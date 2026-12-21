@@ -90,15 +90,14 @@ button{cursor:pointer}
     <div class="walk-scene" aria-hidden="true"></div>
     <div class="walk-path" id="walkPath"><i id="walkDone"></i></div>
     <div class="walker" id="walker" role="slider" tabindex="0" aria-label="拖動人物瀏覽精選物件" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1">
-     <svg viewBox="0 0 48 88" aria-hidden="true"><defs><linearGradient id="wkb" x1="0" x2="1"><stop offset="0" stop-color="#121512"/><stop offset=".62" stop-color="#2c332d"/><stop offset=".86" stop-color="#6d5f45"/><stop offset="1" stop-color="#e2c595"/></linearGradient><radialGradient id="wkh" cx=".72" cy=".32" r=".75"><stop offset="0" stop-color="#f0d9ae"/><stop offset=".3" stop-color="#5a5140"/><stop offset=".7" stop-color="#1f241f"/><stop offset="1" stop-color="#121512"/></radialGradient><radialGradient id="wkg"><stop offset="0" stop-color="#c9a46c" stop-opacity=".55"/><stop offset="1" stop-color="#c9a46c" stop-opacity="0"/></radialGradient></defs>
-      <ellipse cx="24" cy="85" rx="22" ry="5" fill="url(#wkg)"/><ellipse class="wk-sh" cx="24" cy="85.5" rx="11" ry="2" fill="#000" opacity=".55"/>
-      <g class="wk-arm wk-ab"><path d="M21 25 L19 47" stroke="#151915" stroke-width="5" stroke-linecap="round"/></g>
-      <g class="wk-leg wk-lb"><path d="M21 50 L19 81 L15 82.5" fill="none" stroke="#151915" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <path d="M16 24 Q16 19 24 18.5 Q31 19 32 24 L33 52 Q24 55 15 52 Z" fill="url(#wkb)"/>
-      <path d="M31.4 22.5 Q32.3 25 32.6 30 L33 51" fill="none" stroke="#e2c595" stroke-width=".9" stroke-linecap="round" opacity=".85"/>
-      <g class="wk-leg wk-lf"><path d="M27 50 L29 81 L34 82.5" fill="none" stroke="#252b26" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 52 L31.6 80" stroke="#c9a46c" stroke-width=".8" stroke-linecap="round" opacity=".7"/></g>
-      <g class="wk-arm wk-af"><path d="M28 25 L30 47" stroke="#2a312b" stroke-width="5" stroke-linecap="round"/><path d="M30.4 26 L31.8 45" stroke="#e2c595" stroke-width=".7" stroke-linecap="round" opacity=".8"/></g>
-      <circle cx="25" cy="10.5" r="7" fill="url(#wkh)"/>
+     <svg viewBox="0 0 48 88" aria-hidden="true">
+      <ellipse class="wk-sh" cx="24" cy="85.5" rx="12" ry="1.8" fill="#000" opacity=".35"/>
+      <g class="wk-arm wk-ab"><path d="M21 25 L19 47" stroke-width="5" stroke-linecap="round"/></g>
+      <g class="wk-leg wk-lb"><path d="M21 50 L19 81 L15 82.5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <path d="M16 24 Q16 19 24 18.5 Q31 19 32 24 L33 52 Q24 55 15 52 Z"/>
+      <g class="wk-leg wk-lf"><path d="M27 50 L29 81 L34 82.5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g class="wk-arm wk-af"><path d="M28 25 L30 47" stroke-width="5" stroke-linecap="round"/></g>
+      <circle cx="25" cy="10.5" r="7"/>
      </svg>
      <span class="walker-tag" id="walkerTag"></span>
     </div>
@@ -368,7 +367,7 @@ main>section.on{display:block}
     <p class="cv-role">不動產顧問｜住商不動產 台中屯區加盟店</p>
     <p class="cv-motto">聊房市、聊生活、說真話。</p>
     <ul class="cv-points"><li>一個懂生活，也懂房子的房仲。</li><li>用房仲的視角，認識這座城市。</li></ul>
-    <dl class="cv-contact"><dt>Phone</dt><dd><a href="tel:0970819815">0970-819815</a></dd><dt>LINE</dt><dd><a id="cvLine" href="#" target="_blank" rel="noopener">brian541</a></dd></dl>
+    <dl class="cv-contact"><dt>Phone</dt><dd>0970-819815</dd><dt>LINE ID</dt><dd>brian541</dd></dl>
     <div class="cv-act"><a class="btn pri" href="tel:0970819815">撥電話給我</a><a class="btn" id="cvLine2" href="#" target="_blank" rel="noopener">加 LINE 好友</a><button class="btn" type="button" id="shareCard" aria-expanded="false" aria-controls="sharePop">分享我的名片</button></div>
     <div class="share-pop" id="sharePop" hidden>
      <button type="button" data-sh="native">手機分享</button><button type="button" data-sh="line">LINE</button><button type="button" data-sh="fb">Facebook</button><button type="button" data-sh="copy">複製連結</button>
@@ -415,12 +414,13 @@ const CFG=window.SITE_CONFIG||{};const sb=window.supabase&&CFG.url?window.supaba
 const photoUrl=p=>CFG.url+'/storage/v1/object/public/listing-photos/'+String(p).split('/').map(encodeURIComponent).join('/');
 const D={P:[]};
 const LS=()=>DATA.listings.map(l=>({...l,name:l.title,dist:l.district}));
-$('foot').innerHTML=`<div class="ft-grid">
- <div class="ft-brand"><div class="fmark"><img src="logo.svg" alt=""><span>8W HOME　昱韋嚴選好宅</span></div><p>聊房市、聊生活、說真話。</p></div>
- <div class="ft-col"><h4>聯絡</h4><p>王昱韋｜不動產顧問<br><a href="tel:0970819815">0970-819815</a><br><a href="${LINE_URL}" target="_blank" rel="noopener">LINE：brian541</a></p></div>
- <div class="ft-col"><h4>經紀資訊</h4><dl><dt>所屬店頭</dt><dd>住商不動產｜台中屯區加盟店</dd><dt>經紀業</dt><dd>凱安不動產開發有限公司</dd><dt>特許字號</dt><dd>中市地價二字第1110027908號</dd><dt>經紀人</dt><dd>（107）中市經紀字第01220號</dd><dt>營業員</dt><dd>（115）登字第505876號</dd></dl></div>
-</div>
-<div class="ft-note"><span>${esc(NOTE)}物件以實際委託與現況為準。</span><span>© ${new Date().getFullYear()} 8W HOME</span></div>`;
+$('foot').innerHTML=`<div class="ft-bar">
+ <div class="ft-brand"><img class="fmark" src="logo.svg" alt=""><div><b>昱韋嚴選好宅</b><small>8W HOME</small></div></div>
+ <i class="ft-sep" aria-hidden="true"></i>
+ <p class="ft-info"><span>王昱韋｜不動產顧問</span><span>0970-819815</span><span>LINE brian541</span><span>住商不動產 台中屯區加盟店</span><br><span>經紀業 凱安不動產開發有限公司</span><span>中市地價二字第1110027908號</span><span>經紀人（107）中市經紀字第01220號</span><span>營業員（115）登字第505876號</span></p>
+ <p class="ft-copy" title="${esc(NOTE)}物件以實際委託與現況為準。">© ${new Date().getFullYear()} 8W HOME<br>資料以現況為準</p>
+</div>`;
+{const setH=()=>{const h=document.querySelector('header.top');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};setH();addEventListener('resize',setH)}
 
 const fitPh=im=>{const p=im.parentNode;p.classList.toggle('fit',Math.abs(im.naturalWidth/im.naturalHeight-p.clientWidth/p.clientHeight)<.04)};window.fitPh=fitPh;
 const phBox=(p,alt,lazy)=>{const u=esc(photoUrl(p));return`<div class="ph"><i style="background-image:url('${u}')"></i><img src="${u}" alt="${esc(alt)}" loading="${lazy?'lazy':'eager'}" decoding="async" onload="fitPh(this)"></div>`};
@@ -573,7 +573,9 @@ function buildReel(){const all=DATA.listings.filter(l=>(l.photos||[]).length);le
   tr.style.transform=`translate3d(${(cx-w/2-(p+base)*s).toFixed(1)}px,0,0)`;
   els.forEach((e,i)=>{const d=Math.abs(i-(p+base)),f=Math.max(0,1-d);e.style.transform=`translateY(${(-14*f).toFixed(1)}px) scale(${(.9+.14*f).toFixed(3)})`;e.style.opacity=(d>2.6?0:Math.max(.35,1-d*.32)).toFixed(2);e.style.zIndex=String(10-Math.round(d));e.classList.toggle('on',d<.5)});
   const k=Math.round(wrap(p))%n;setBg(base+k);
-  const x=n>1?wrap(p)/(n-1):0,pw=path.clientWidth;walker.style.left=(Math.min(1,x)*pw).toFixed(1)+'px';$('walkDone').style.width=(Math.min(1,x)*100).toFixed(1)+'%';
+  let q=wrap(p);if(q>n-.5)q-=n;const x=(q+.5)/n,pw=path.clientWidth;
+  walker.style.left=(path.offsetLeft+x*pw).toFixed(1)+'px';walker.style.opacity=(q>n-1?Math.max(0,1-(q-(n-1))*2):q<0?Math.max(0,1+q*2):1).toFixed(2);
+  $('walkDone').style.width=(Math.max(0,Math.min(1,x))*100).toFixed(1)+'%';
   walker.setAttribute('aria-valuenow',k+1);$('walkerTag').textContent=pad(k+1)+' / '+pad(n)};
  const tick=t=>{const dt=Math.min(64,t-(last||t));last=t;let moving=false;
   if(drag){const before=pos;pos+=(target-pos)*Math.min(1,dt*.0035);moving=Math.abs(pos-before)>.0005;walker.classList.toggle('back',pos<before)}
@@ -590,7 +592,7 @@ function buildReel(){const all=DATA.listings.filter(l=>(l.photos||[]).length);le
  reel.addEventListener('click',e=>{if(moved>8){e.preventDefault();moved=0}},true);
  reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);pause(4000)}if(e.key==='ArrowLeft'){go(-1);pause(4000)}});
  // 人行道上的人物滑桿
- const toTarget=cx=>{const r=path.getBoundingClientRect();return Math.max(0,Math.min(1,(cx-r.left)/r.width))*(n-1)};
+ const toTarget=cx=>{const r=path.getBoundingClientRect();return Math.max(0,Math.min(n-1,(cx-r.left)/r.width*n-.5))};
  walker.addEventListener('pointerdown',e=>{e.preventDefault();walker.setPointerCapture(e.pointerId);drag=true;target=pos=wrap(pos);phase='drag';walker.classList.add('grab')});
  walker.addEventListener('pointermove',e=>{if(drag)target=toTarget(e.clientX)});
  const end=()=>{if(!drag)return;drag=null;walker.classList.remove('grab');from=pos;target=Math.round(pos);t0=performance.now();phase='move';pause(3500)};
@@ -599,7 +601,7 @@ function buildReel(){const all=DATA.listings.filter(l=>(l.photos||[]).length);le
  walker.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);pause(4000)}if(e.key==='ArrowLeft'){go(-1);pause(4000)}});
  addEventListener('resize',render);render();requestAnimationFrame(tick)}
 // 聯絡我：LINE 與分享名片
-$('cvLine').href=$('cvLine2').href=LINE_URL;
+$('cvLine2').href=LINE_URL;
 if(!navigator.share)document.querySelector('[data-sh=native]').remove();
 $('shareCard').onclick=()=>{const p=$('sharePop'),o=p.hidden;p.hidden=!o;$('shareCard').setAttribute('aria-expanded',String(o))};
 $('sharePop').onclick=e=>{const b=e.target.closest('[data-sh]');if(!b)return;const u=CARD_URL,t='王昱韋｜不動產顧問・8W HOME';

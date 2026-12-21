@@ -9,7 +9,7 @@
 <meta property="og:description" content="台中屯區在售好宅，附房貸、新青安與稅費試算。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://8rianw.github.io/yuwei-home/">
-<meta name="theme-color" content="#1d201e">
+<meta name="theme-color" content="#232724">
 <meta property="og:image" content="https://8rianw.github.io/yuwei-home/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#3b413c;--paper:#2e332f;--deep:#1d201e;--ink:#ecebe6;--mute:#a4aaa2;--line:#4d544e;--walnut:#252926;--on:#ecebe6;--acc:#d9a45c;--sage:#8f9c8a;--sand:#444b45;--warn:#ff8a80}
 *{box-sizing:border-box;min-width:0}
@@ -75,15 +75,21 @@ button{cursor:pointer}
 <header class="top">
  <div class="wrap bar"><a class="brand" href="#home">昱韋嚴選好宅<small>8W Home · Taichung</small></a>
   <nav aria-label="網站導覽"><a href="#home"><i>01</i>精選物件</a><a href="#tools"><i>02</i>買房試算</a><a href="#contact"><i>03</i>聯絡我</a></nav></div>
- <div class="wrap" id="hero"><div class="hero">
-  <div class="lead"><span class="kick">Vol. 01 — Collection</span><h1>住進去之前，先把帳算清楚。</h1>
-   <div class="tag"><span class="q">“</span>台中屯區在售好宅，資料逐筆查核後才上架。看到喜歡的，直接傳訊息給我，帶看、試算、議價一起處理。</div>
-   <ul class="dots"><li>每一筆都確認是完工成屋</li><li>單價一律扣除車位計算</li><li>首購、新青安、稅費當場試算</li></ul></div>
-  <div class="toc"><div><span class="kick">Table of content</span><h2 style="margin-top:10px">本期目錄</h2></div>
-   <ol><li><a href="#home"><b>01</b><span><strong>在售精選</strong>依總價、區域、房數篩選</span></a></li><li><a href="#tools"><b>02</b><span><strong>買房試算</strong>首購、新青安、月付、稅費</span></a></li><li><a href="#contact"><b>03</b><span><strong>聯絡我</strong>預約帶看與議價</span></a></li></ol>
-   <div class="meta"><div><b id="mN">—</b><span>在售物件</span></div><div><b id="mD">—</b><span>行政區</span></div><div><b id="mU">—</b><span>最近更新</span></div></div></div>
- </div></div>
 </header>
+<div id="hero">
+ <div class="stage">
+  <div class="stage-bg" data-depth="-.22" aria-hidden="true"><i id="sbA"></i><i id="sbB"></i></div>
+  <div class="wrap stage-head">
+   <div><span class="kick">Vol. 01 — Featured homes</span><h1>住進去之前，<br>先把帳算清楚。</h1></div>
+   <div class="stage-side"><p class="sub">台中屯區在售好宅，資料逐筆查核後才上架。看到喜歡的，直接傳訊息給我。</p>
+    <div class="meta"><div><b id="mN">—</b><span>在售物件</span></div><div><b id="mD">—</b><span>行政區</span></div><div><b id="mU">—</b><span>最近更新</span></div></div></div>
+  </div>
+  <div class="reel-wrap">
+   <div class="reel" id="reel" role="region" aria-label="精選物件，可左右滑動" tabindex="0"></div>
+   <div class="wrap reel-ctl"><span class="kick" id="reelLbl">Featured</span><span class="reel-line" aria-hidden="true"><i id="reelBar"></i></span><span><button class="btn" type="button" id="rp" aria-label="上一間">←</button><button class="btn" type="button" id="rn" aria-label="下一間">→</button></span></div>
+  </div>
+ </div>
+</div>
 
 <style>
 main>section{display:none;padding:34px 0 60px}
@@ -123,6 +129,18 @@ main>section.on{display:block}
    <label>最少房數<select id="pr"><option value="">不限</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
   </form>
   <div class="grid" id="grid"></div>
+  <div class="morebox"><button class="btn more" type="button" id="more" hidden></button></div>
+  <div class="promise">
+   <div class="pr-head"><span class="kick">Why 8W Home</span><h2>先做功課，<br>再帶你看房。</h2>
+    <p>我是王昱韋，住商不動產台中屯區加盟店的不動產顧問。每一次見面、通話之前，我都會先把物件和行情資料研究清楚，讓你拿到的是看得懂、算得清楚的資訊。</p>
+    <a class="btn pri" href="#contact">預約帶看</a></div>
+   <ol class="pr-list">
+    <li><b>01</b><div><strong>只上架完工成屋</strong><span>每一筆都先確認是完工的成屋才放上網站。</span></div></li>
+    <li><b>02</b><div><strong>數字攤開算</strong><span>單價一律扣除車位計算；首購、新青安、稅費當場試算給你看。</span></div></li>
+    <li><b>03</b><div><strong>見面前先做功課</strong><span>帶看、簽約之前，先把資料研究透徹，你問的我答得出來。</span></div></li>
+   </ol>
+   <p class="pr-lic">經紀人：（107）中市經紀字第01220號　營業員：（115）登字第505876號<br>經紀業：凱安不動產開發有限公司（中市地價二字第1110027908號）</p>
+  </div>
  </div>
 </section>
 
@@ -343,12 +361,15 @@ footer .wrap{white-space:pre-line;opacity:.85}
 <footer><div class="wrap" id="foot"></div></footer>
 <link rel="stylesheet" href="theme.css">
 <div class="toast" id="toast" role="status"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="照片放大檢視" hidden><div class="lbstage"><img id="lbi" alt=""></div>
+ <button class="lbb" id="lbx" type="button" aria-label="關閉">✕</button><button class="lbb" id="lbp" type="button" aria-label="上一張">←</button><button class="lbb" id="lbn" type="button" aria-label="下一張">→</button><span class="lbc" id="lbc"></span></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
 {
 const AGENT='王昱韋｜不動產顧問\n住商不動產｜台中屯區加盟店\n電話：0970-819815\nLINE ID：brian541\n經紀業：凱安不動產開發有限公司\n經紀業特許字號：中市地價二字第1110027908號\n營業員：（115）登字第505876號\n經紀人：（107）中市經紀字第01220號';
+const LINE_URL='https://line.me/ti/p/~brian541';
 const NOTE='房屋坪數、格局及設備依實際現況與權狀資料為準。';
 const $=i=>document.getElementById(i);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -366,21 +387,28 @@ const D={P:[]};
 const LS=()=>DATA.listings.map(l=>({...l,name:l.title,dist:l.district}));
 $('lic').textContent=AGENT;$('foot').textContent=AGENT+'\n\n'+NOTE+'\n物件以實際委託與現況為準。';
 
+const fitPh=im=>{const p=im.parentNode;p.classList.toggle('fit',Math.abs(im.naturalWidth/im.naturalHeight-p.clientWidth/p.clientHeight)<.04)};window.fitPh=fitPh;
+const phBox=(p,alt,lazy)=>{const u=esc(photoUrl(p));return`<div class="ph"><i style="background-image:url('${u}')"></i><img src="${u}" alt="${esc(alt)}" loading="${lazy?'lazy':'eager'}" decoding="async" onload="fitPh(this)"></div>`};
 const unit=l=>l.price&&l.ping?(l.price-(l.parkPrice||0))/(l.ping-(l.parkPing||0)):null;
 function card(l,i){const facts=[l.type,l.layout,l.ping?f1(l.ping)+' 坪':'',l.floorLabel,l.age!=null?'屋齡 '+l.age+' 年':'',l.parking].filter(Boolean);
- const cv=(l.photos||[])[0];return`<a class="card" href="#l-${esc(l.id)}">${cv?`<div class="ph" style="background-image:url('${esc(photoUrl(cv))}')" role="img" aria-label="${esc(l.title)}"></div>`:`<div class="ph none" aria-hidden="true">${esc((l.district||'').replace('區',''))}</div>`}<div class="band"><div class="no">No. ${pad((i||0)+1)}</div><div class="dist">${esc(l.district||'')}${l.community?' · '+esc(l.community):''}</div><div class="nm">${esc(l.title)}</div><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div></div><div class="body">${facts.map(x=>'<span>'+esc(x)+'</span>').join('')}</div><span class="go">View detail →</span></a>`}
+ const cv=(l.photos||[])[0];return`<a class="card" href="#l-${esc(l.id)}">${cv?phBox(cv,l.title,(i||0)>5):`<div class="ph none" aria-hidden="true">${esc((l.district||'').replace('區',''))}</div>`}<div class="band"><div class="no">No. ${pad((i||0)+1)}</div><div class="dist">${esc(l.district||'')}${l.community?' · '+esc(l.community):''}</div><div class="nm">${esc(l.title)}</div><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div></div><div class="body">${facts.map(x=>'<span>'+esc(x)+'</span>').join('')}</div><span class="go">View detail →</span></a>`}
+let SHOW=12;const SHOW_STEP=12;
 function renderHome(){const v=i=>$(i).value;let ls=DATA.listings.filter(l=>(!v('pd')||l.district===v('pd'))&&(!v('pt')||l.type===v('pt'))&&(!v('pmax')||l.price<=+v('pmax'))&&(!v('pr')||l.rooms>=+v('pr')));
  ls.sort((a,b)=>(a.price??1e9)-(b.price??1e9));
  $('cnt').textContent=DATA.listings.length?ls.length+' 間':'';
- $('grid').innerHTML=ls.length?`<div class="lead"><span class="kick">Product collection</span><h3>在售精選</h3><p>依總價由低到高排列，點進去看格局、單價與試算。</p></div>`+ls.map((l,i)=>card(l,i)).join(''):`<p class="empty">${DATA.listings.length?'沒有符合條件的物件，放寬條件或直接告訴我你的需求。':'物件整理上架中。想先聊需求，歡迎到「聯絡我」找我。'}</p>`}
+ const sh=ls.slice(0,SHOW),left=ls.length-sh.length;
+ $('more').hidden=left<=0;$('more').textContent='再看 '+Math.min(left,SHOW_STEP)+' 間（還有 '+left+' 間）';
+ $('grid').innerHTML=ls.length?`<div class="lead"><span class="kick">Product collection</span><h3>在售精選</h3><p>依總價由低到高排列，點進去看格局、單價與試算。</p></div>`+sh.map((l,i)=>card(l,i)).join(''):`<p class="empty">${DATA.listings.length?'沒有符合條件的物件，放寬條件或直接告訴我你的需求。':'物件整理上架中。想先聊需求，歡迎到「聯絡我」找我。'}</p>`}
 function specs(l){const u=unit(l);return[['總價',l.price!=null?l.price.toLocaleString('zh-Hant')+' 萬':''],['單價（扣車位）',u?f1(u)+' 萬/坪':''],['權狀坪數',l.ping?f1(l.ping)+' 坪':''],['主建物',l.mainPing?f1(l.mainPing)+' 坪':''],['格局',l.layout],['樓層',l.floorLabel],['屋齡',l.age!=null?l.age+' 年':''],['車位',l.parking],['管理費',l.fee?l.fee.toLocaleString('zh-Hant')+' 元/月':''],['社區戶數',l.units?l.units+' 戶':'']].filter(([,x])=>x).map(([k,x])=>`<div><span>${esc(k)}</span><b>${esc(x)}</b></div>`).join('')}
 function renderDetail(id){const l=DATA.listings.find(x=>x.id===id);const box=$('detBox');
  if(!l){box.innerHTML='<a class="back" href="#home">← 回到所有物件</a><p class="empty">這間物件已下架或已成交。看看其他在售物件，或直接聯絡我。</p>';return}
- const ph=l.photos||[];box.innerHTML=`<a class="back" href="#home">← 回到所有物件</a>${ph.length?`<div class="gal" id="gal">${ph.map((p,i)=>`<img src="${esc(photoUrl(p))}" alt="${esc(l.title)} 照片 ${i+1}" loading="${i?'lazy':'eager'}">`).join('')}</div>${ph.length>1?`<div class="galnav"><button class="btn" type="button" id="gp" aria-label="上一張">←</button><button class="btn" type="button" id="gn" aria-label="下一張">→</button></div>`:''}`:''}<div class="det"><div><div class="head"><div class="kick">${esc(l.district||'')}${l.community?' · '+esc(l.community):''}${l.type?' · '+esc(l.type):''}</div><h2>${esc(l.title)}</h2><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div></div>
+ const ph=l.photos||[];box.innerHTML=`<a class="back" href="#home">← 回到所有物件</a>${ph.length?`<div class="gal" id="gal">${ph.map((p,i)=>`<button class="gi" type="button" data-i="${i}" aria-label="放大看第 ${i+1} 張"><img src="${esc(photoUrl(p))}" alt="${esc(l.title)} 照片 ${i+1}" loading="${i?'lazy':'eager'}" decoding="async"></button>`).join('')}</div><p class="galcount small">${ph.length} 張照片・點照片可放大</p>${ph.length>1?`<div class="galnav"><button class="btn" type="button" id="gp" aria-label="上一張">←</button><button class="btn" type="button" id="gn" aria-label="下一張">→</button></div>`:''}`:''}<div class="det"><div><div class="head"><div class="kick">${esc(l.district||'')}${l.community?' · '+esc(l.community):''}${l.type?' · '+esc(l.type):''}</div><h2>${esc(l.title)}</h2><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div></div>
  <div class="specs">${specs(l)}</div>${l.intro?`<div class="intro">${esc(l.intro)}</div>`:''}<p class="note">${esc(NOTE)}</p></div>
  <div class="side"><div class="box"><h3>想看這間？</h3><p style="margin:0 0 10px">傳 LINE 給我（ID：brian541）或撥 0970-819815，報上「${esc(l.title.slice(0,18))}」就好。</p><button class="btn pri" type="button" id="share">複製這間的連結</button></div>
  <div class="box"><h3>算算月付</h3><p style="margin:0 0 10px">用這間的總價，看首購或新青安每月要繳多少。</p><a class="btn" href="#tools" data-loan="${esc(l.price??'')}">帶入首購／新青安試算</a></div>
- <div class="box small" style="white-space:pre-line">${esc(AGENT)}</div></div></div>`;
+ <div class="box small" style="white-space:pre-line">${esc(AGENT)}</div></div></div>
+ <div class="mbar"><a class="btn pri" href="${LINE_URL}" target="_blank" rel="noopener">LINE 問這間</a><a class="btn" href="tel:0970819815">撥電話</a></div>`;
+ $('gal')&&($('gal').onclick=e=>{const b=e.target.closest('.gi');if(b)openLB(ph.map(p=>photoUrl(p)),+b.dataset.i,l.title)});
  if($('gn')){const g=$('gal'),step=d=>g.scrollBy({left:d*g.clientWidth*.9,behavior:'smooth'});$('gn').onclick=()=>step(1);$('gp').onclick=()=>step(-1)}
  $('share').onclick=()=>{const url=location.href;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('連結已複製'),()=>toast('請從網址列複製連結'))}}
 async function renderPick(tok){const box=$('pickBox');box.innerHTML='<p class="empty">讀取中…</p>';let p=null;if(sb){const {data}=await sb.rpc('get_pick',{p_token:tok});p=data}
@@ -478,16 +506,47 @@ $('tools').addEventListener('submit',e=>e.preventDefault());
 planSync();calcAll();
 
 
+// 燈箱：全螢幕看整張照片
+let LB={u:[],i:0};
+function openLB(urls,i,t){LB={u:urls,i,t};$('lb').hidden=false;document.body.style.overflow='hidden';showLB();$('lbx').focus()}
+function showLB(){const n=LB.u.length;LB.i=(LB.i+n)%n;$('lbi').src=LB.u[LB.i];$('lbi').alt=(LB.t||'')+' 照片 '+(LB.i+1);$('lbc').textContent=(LB.i+1)+' / '+n}
+function closeLB(){$('lb').hidden=true;document.body.style.overflow=''}
+$('lbx').onclick=closeLB;$('lbp').onclick=()=>{LB.i--;showLB()};$('lbn').onclick=()=>{LB.i++;showLB()};
+$('lb').addEventListener('click',e=>{if(e.target.id==='lb'||e.target.classList.contains('lbstage'))closeLB()});
+addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')closeLB();if(e.key==='ArrowLeft'){LB.i--;showLB()}if(e.key==='ArrowRight'){LB.i++;showLB()}});
+{let x0=null;$('lb').addEventListener('pointerdown',e=>x0=e.clientX);$('lb').addEventListener('pointerup',e=>{if(x0==null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>50){LB.i+=d<0?1:-1;showLB()}})}
+// 首頁精選跑馬燈：後台勾「首頁精選」的物件；還沒勾任何一筆時，先用最近更新的 8 筆
+function buildReel(){const all=DATA.listings.filter(l=>(l.photos||[]).length);let fs=all.filter(l=>l.featured);
+ const auto=!fs.length;if(auto)fs=[...all].sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at))).slice(0,8);
+ const r=$('reel');if(!fs.length){$('hero').classList.add('noreel');return}
+ const slide=(l,k)=>`<a class="slide" href="#l-${esc(l.id)}" data-k="${k}" data-bg="${esc(photoUrl(l.photos[0]))}">${phBox(l.photos[0],l.title,k>2)}<div class="cap"><span class="d">${esc(l.district||'')}${l.type?'・'+esc(l.type):''}</span><b>${esc(l.title)}</b><em>${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</em></div></a>`;
+ const loop=fs.length>2;r.innerHTML=fs.map(slide).join('')+(loop?fs.map(slide).join('').replace(/<a class="slide"/g,'<a class="slide" aria-hidden="true" tabindex="-1"'):'');
+ $('reelLbl').textContent=(auto?'Latest':'Featured')+' · '+fs.length;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let paused=0,last=0,cur=-1,bgFlip=0;
+ const hold=ms=>{paused=performance.now()+ms};
+ ['pointerenter','pointerdown','touchstart','focusin','wheel'].forEach(ev=>r.addEventListener(ev,()=>hold(ev==='pointerenter'?1e9:3500),{passive:true}));
+ r.addEventListener('pointerleave',()=>hold(1200));
+ const sw=()=>(r.querySelector('.slide')||{}).offsetWidth||400;
+ $('rn').onclick=()=>{hold(4000);r.scrollBy({left:sw()+2,behavior:'smooth'})};$('rp').onclick=()=>{hold(4000);r.scrollBy({left:-(sw()+2),behavior:'smooth'})};
+ const setBg=()=>{const mid=r.scrollLeft+r.clientWidth/2;let best=null,bd=1e9;r.querySelectorAll('.slide').forEach(s=>{const c=s.offsetLeft+s.offsetWidth/2,d=Math.abs(c-mid);if(d<bd){bd=d;best=s}});
+  if(!best)return;const k=+best.dataset.k;if(k===cur)return;cur=k;bgFlip^=1;const a=bgFlip?$('sbA'):$('sbB'),b=bgFlip?$('sbB'):$('sbA');a.style.backgroundImage=`url('${best.dataset.bg}')`;a.classList.add('on');b.classList.remove('on')};
+ let pos=null;
+ const tick=t=>{const half=loop?r.scrollWidth/2:0;
+  if(!reduce&&t>paused&&document.visibilityState==='visible'&&!$('hero').hidden){if(pos==null||Math.abs(pos-r.scrollLeft)>2)pos=r.scrollLeft;pos+=Math.min(2,(t-(last||t))*.03);if(half&&pos>=half)pos-=half;r.scrollLeft=pos}
+  else if(loop&&half){if(r.scrollLeft>=half)r.scrollLeft-=half;else if(r.scrollLeft<1)r.scrollLeft+=half}
+  last=t;const p=r.scrollWidth-r.clientWidth;$('reelBar').style.width=(p>0?((r.scrollLeft%(half||p+1))/(half||p))*100:0)+'%';
+  if(t%400<20)setBg();requestAnimationFrame(tick)};
+ setBg();requestAnimationFrame(tick);r.addEventListener('scroll',()=>setBg(),{passive:true})}
 function route(){const h=(location.hash||'#home').slice(1);let sec='home';
  if(/^l-[0-9a-f]+$/i.test(h)){sec='detail';renderDetail(h.slice(2))}
  else if(/^p-[0-9a-z]+$/i.test(h)){sec='pick';renderPick(h.slice(2))}
  else if(['tools','contact'].includes(h))sec=h;
  document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('on',s.id===sec));
- $('hero').style.display=sec==='home'?'':'none';
+ $('hero').style.display=sec==='home'?'':'none';$('hero').hidden=sec!=='home';document.body.dataset.sec=sec;
  document.querySelectorAll('.top nav a').forEach(a=>{if(a.getAttribute('href')==='#'+sec)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(sec!=='home')scrollTo(0,0)}
 addEventListener('hashchange',route);
-$('pf').addEventListener('input',renderHome);$('pf').addEventListener('submit',e=>e.preventDefault());
+$('pf').addEventListener('input',()=>{SHOW=12;renderHome()});$('more').onclick=()=>{SHOW+=SHOW_STEP;renderHome()};$('pf').addEventListener('submit',e=>e.preventDefault());
 document.addEventListener('click',e=>{const a=e.target.closest('[data-loan]');if(!a||!a.dataset.loan)return;$('fs_p').value=a.dataset.loan;$('ln_p').value=a.dataset.loan;document.querySelector('[data-tk="first"]').click();calcAll()});
 (sb?sb.from('public_listings').select('*'):Promise.resolve({data:[]})).then(({data,error})=>{
  if(error)console.warn(error.message);
@@ -496,7 +555,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-loan]');if
  const ds=[...new Set(DATA.listings.map(l=>l.district).filter(Boolean))],ts=[...new Set(DATA.listings.map(l=>l.type).filter(Boolean))];
  $('pd').innerHTML='<option value="">全部</option>'+ds.map(x=>`<option>${esc(x)}</option>`).join('');$('pt').innerHTML='<option value="">全部</option>'+ts.map(x=>`<option>${esc(x)}</option>`).join('');
  $('mN').textContent=DATA.listings.length;$('mD').textContent=ds.length;$('mU').textContent=DATA.updated?DATA.updated.slice(5,10).replace('-','/'):'—';
- fillUnitOpts();renderHome();route()});
+ fillUnitOpts();renderHome();buildReel();route()});
 renderHome();route();
 }
 </script>

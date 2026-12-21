@@ -14,7 +14,7 @@
   var hero = document.getElementById('hero');
   if (hero && !document.querySelector('.ribbon')) {
     var words = ['Taichung', '太平', '東區', '北屯', '北區', '大里', '霧峰', '南屯', '西屯', 'Selected Homes'];
-    var line = words.map(function(w){ return '<span>' + w + '</span><i>·</i>'; }).join('');
+    var line = words.map(function(w){ return '<span>' + w + '</span><i>◆</i>'; }).join('');
     var r = document.createElement('div'); r.className = 'ribbon'; r.setAttribute('aria-hidden', 'true');
     r.innerHTML = '<div class="rt">' + line + '</div><div class="rt">' + line + '</div>';
     hero.appendChild(r);
@@ -31,6 +31,29 @@
     f.innerHTML = (LOGO ? '<img src="' + LOGO + '" alt="">' : '') + '<span>8W HOME　昱韋嚴選好宅</span>';
     foot.insertBefore(f, foot.firstChild);
   }
+  // 景深：每個區塊放一個前景大編號、一道金線，捲動時跟內容用不同速度移動
+  var nums = { home: '01', tools: '02', contact: '03' };
+  document.querySelectorAll('main>section').forEach(function(s){
+    if (!nums[s.id] || s.querySelector('.dnum')) return;
+    var n = document.createElement('span'); n.className = 'dlayer dnum'; n.setAttribute('aria-hidden','true'); n.dataset.depth = '.16'; n.textContent = nums[s.id];
+    var l = document.createElement('span'); l.className = 'dlayer dline'; l.setAttribute('aria-hidden','true'); l.dataset.depth = '.32'; l.style.top = '120px';
+    s.insertBefore(l, s.firstChild); s.insertBefore(n, s.firstChild);
+  });
+  if (!reduce) {
+    var ticking = false, small = matchMedia('(max-width: 760px)');
+    var layers = function(){ return document.querySelectorAll('[data-depth]'); };
+    var paint = function(){
+      ticking = false; var vh = innerHeight, k = small.matches ? .5 : 1;
+      layers().forEach(function(el){
+        var host = el.parentElement; if (!host || !host.offsetParent) return;
+        var r = host.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return;
+        var off = (r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.depth) * k;
+        el.style.transform = 'translate3d(0,' + off.toFixed(1) + 'px,0)';
+      });
+    };
+    addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+    addEventListener('resize', paint); addEventListener('hashchange', function(){ setTimeout(paint, 60); }); paint();
+  }
   // 捲動淡入
   if (reduce || !('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function(es){
@@ -38,7 +61,7 @@
   }, { rootMargin: '0px 0px -8% 0px' });
   var seen = new WeakSet();
   function scan(){
-    document.querySelectorAll('.hero>div, .h2row, .card, .grid .lead, .det>div, .pickhead>div, .contact>div, .tool, .tnav').forEach(function(el, i){
+    document.querySelectorAll('.stage-head>div, .promise>*, .h2row, .card, .grid .lead, .det>div, .pickhead>div, .contact>div, .tool, .tnav').forEach(function(el, i){
       if (seen.has(el)) return; seen.add(el);
       el.classList.add('rv'); el.style.transitionDelay = (el.classList.contains('card') ? (i % 3) * 90 : 0) + 'ms';
       io.observe(el);

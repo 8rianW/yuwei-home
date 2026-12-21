@@ -417,7 +417,7 @@ const F={
  listings:{title:'物件',name:'name',sections:[
   ['基本資料',[['name','物件名稱（內部）','text',1,'wide'],['district','行政區','sel','DIST'],['type','類型','sel','TYPE'],['community_id','所屬社區','ref','communities'],['address','地址（不公開）','text',0,'wide'],['price','開價（萬）','num'],['area_total','權狀坪數','num'],['area_main','主建物坪數','num'],['area_acc','附屬建物坪數','num'],['area_common','共有部分坪數','num'],['area_land','土地坪數','num'],['layout','格局（房/廳/衛/陽台）','text'],['rooms','房數','num'],['baths','衛浴數','num'],['floor','所在樓層','num'],['floors_total','總樓層','num'],['floor_text','樓層/總樓層','text'],['built_year','完工年（西元）','num'],['mgmt_fee','管理費（月均元）','num'],['units','社區戶數','num']]],
   ['車位與設備',[['parking','車位','sel','PARK'],['parking_entry','入庫方式','sel','ENTRY'],['park_area','車位坪數','num'],['park_price','車位價（萬）','num'],['parking_no','車位編號','text'],['parking_rights','車位權利','text'],['moto','機車位','sel','YN3'],['kitchen_fire','廚房明火','sel','YN3'],['decor','裝潢收納','text',0,'wide']]],
-  ['前台公開（客戶看得到）',[['recommendable','可推薦（勾了才會上前台）','bool'],['public_title','公開標題','text',0,'wide'],['public_intro','公開介紹（不要寫門牌、屋主、底價）','area'],['photos','照片','photos']]],
+  ['前台公開（客戶看得到）',[['recommendable','可推薦（勾了才會上前台）','bool'],['featured','首頁精選（上首頁跑馬燈）','bool'],['public_title','公開標題','text',0,'wide'],['public_intro','公開介紹（不要寫門牌、屋主、底價）','area'],['photos','照片','photos']]],
   ['狀態與查核',[['sale_status','銷售狀態','sel','SALE'],['house_check','成屋查核','sel','HCHK'],['object_status','物件狀態','sel','OBJ'],['data_check','資料查核狀態','sel','DCHK'],['data_note','資料來源／查核備註','area']]],
   ['委託與屋主（不公開）',[['owner_type','委託歸屬','sel','OTYPE'],['source','來源','sel','LSRC'],['exclusive','專簽','bool'],['entrust_start','委託開始日','date'],['entrust_end','委託到期日','date'],['floor_price','底價（萬）','num'],['owner_name','屋主姓名','text'],['owner_phone','屋主電話','text'],['owner_demand','屋主訴求','area'],['owner_contact_status','屋主聯絡狀態','sel','OCON'],['owner_report_date','屋主回報日','date'],['last_contact','最後聯絡日','date'],['next_follow','下次追蹤日','date'],['agent','負責業務','text']]],
   ['行銷與廣告',[['target_audience','目標客群','area'],['price_strategy','價格策略','area'],['marketing_strategy','行銷策略','area'],['plan_progress','銷售企劃進度','sel','PLAN'],['listed_on','上架位置','multi','LISTED'],['listing_link','刊登連結','text'],['fb_price','FB 廣告價（萬）','num'],['fb_title','FB 廣告標題','text'],['fb_check','FB 刊登核對','sel','FBCHK'],['fb_date','FB 刊登日期','date'],['fb_note','FB 查核備註','area'],['notes','其他備註','area']]]]},
@@ -460,7 +460,7 @@ async function patch(t,id,obj,msg){return save(t,{id,...obj},msg)}
 const L=r=>{const p=num(r.price),g=num(r.area_total),pp=num(r.park_price)||0,pg=num(r.park_area)||0;return{r,id:r.id,name:r.name||'（未命名）',dist:r.district,type:r.type,price:p,ping:g,
  unit:p&&g&&g-pg>0?(p-pp)/(g-pg):null,age:r.built_year?NOW.getFullYear()-r.built_year:null,rooms:num(r.rooms),floor:num(r.floor),top:num(r.floors_total),park:r.parking,fire:r.kitchen_fire,
  status:r.sale_status,built:r.house_check,ok:!!r.recommendable,own:r.owner_type,exp:r.entrust_end,fb:num(r.fb_price),fbChk:r.fb_check,layout:r.layout,fl:r.floor_text,photos:r.photos||[],
- pub:!!r.recommendable&&r.house_check==='已確認成屋'&&['銷售中','議價中'].includes(r.sale_status)}};
+ feat:!!r.featured,pub:!!r.recommendable&&r.house_check==='已確認成屋'&&['銷售中','議價中'].includes(r.sale_status)}};
 const LS=()=>D.listings.map(L);
 const OPEN_T=r=>!r.status||r.status==='未開始'||r.status==='進行中';
 const LIVE_B=b=>!['已成交','已流失'].includes(b.stage);
@@ -494,7 +494,7 @@ function renderToday(){const a=alerts();
  $('tOwn').innerHTML=a.own.length?a.own.map(o=>`<li class="item"><div><div class="t">${esc(o.name)}</div><div class="m">${esc(o.district||'')} · 已打 ${esc(o.call_count||0)} 次 · ${esc(o.next_step||'')}</div></div><div class="acts"><button class="btn sm pri" data-call="${o.id}">記錄電聯</button></div></li>`).join(''):emptyLi('今天沒有排定電聯的屋主。')}
 
 /* ---------- 物件 ---------- */
-function lCard(l){const flags=[];if(l.pub)flags.push('<span class="chip sage">前台上架中</span>');else if(l.ok)flags.push('<span class="chip warn">勾了可推薦但未上架</span>');
+function lCard(l){const flags=[];if(l.pub)flags.push('<span class="chip sage">前台上架中</span>');if(l.feat)flags.push('<span class="chip">首頁精選</span>');else if(l.ok)flags.push('<span class="chip warn">勾了可推薦但未上架</span>');
  if(l.built!=='已確認成屋')flags.push('<span class="chip warn">成屋'+esc(l.built||'未查')+'</span>');
  if(l.fbChk==='廣告待對應物件'||l.fbChk==='疑似對應待確認')flags.push('<span class="chip warn">'+esc(l.fbChk)+'</span>');
  if(l.own==='自接委託')flags.push('<span class="chip acc">自接</span>');

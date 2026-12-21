@@ -10,15 +10,19 @@
     while (brand.firstChild) tx.appendChild(brand.firstChild);
     brand.appendChild(img); brand.appendChild(tx);
   }
-  // 區域跑馬燈
+  // 區域跑馬燈：內容由物件資料決定（index.html 載入資料後呼叫 window.fillRibbon）
   var hero = document.getElementById('hero');
   if (hero && !document.querySelector('.ribbon')) {
-    var words = ['Taichung', '太平', '東區', '北屯', '北區', '大里', '霧峰', '南屯', '西屯', 'Selected Homes'];
-    var line = words.map(function(w){ return '<span>' + w + '</span><i>◆</i>'; }).join('');
-    var r = document.createElement('div'); r.className = 'ribbon'; r.setAttribute('aria-hidden', 'true');
-    r.innerHTML = '<div class="rt">' + line + '</div><div class="rt">' + line + '</div>';
+    var r = document.createElement('nav'); r.className = 'ribbon'; r.setAttribute('aria-label', '依行政區看物件');
     hero.appendChild(r);
   }
+  window.fillRibbon = function(list, pick){
+    var r = document.querySelector('.ribbon'); if (!r || !list.length) return;
+    var src = list.slice(); while (src.length && src.length < 12) src = src.concat(list);
+    var line = src.map(function(d){ return '<button type="button" data-d="' + d[0] + '">' + d[0] + '<small>' + d[1] + '</small></button><i aria-hidden="true">◆</i>'; }).join('');
+    r.innerHTML = '<div class="rt">' + line + '</div><div class="rt" aria-hidden="true">' + line.replace(/<button /g, '<button tabindex="-1" ') + '</div>';
+    r.onclick = function(e){ var b = e.target.closest('button[data-d]'); if (b) pick(b.getAttribute('data-d')); };
+  };
   // 區塊標題外框英文字
   var map = { home: 'Collection', tools: 'Calculator', contact: 'Contact' };
   document.querySelectorAll('main>section').forEach(function(s){

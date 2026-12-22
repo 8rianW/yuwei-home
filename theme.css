@@ -406,3 +406,26 @@ footer{padding:0!important}
 .stage-head .sub{text-wrap:pretty}
 /* 立體古銅 LOGO：深色投影＋背後暖光暈，讓輪廓從背景分出來 */
 .top .brand .mark,.ft-brand .fmark,footer .fmark img{filter:drop-shadow(0 2px 3px rgba(5,7,5,.75)) drop-shadow(0 0 10px rgba(255,170,80,.22))}
+
+/* ============ v7：顏色層次（材質底 → 深色面板 → 亮色重點）＋看得見的塗料材質 ============ */
+/* 層級：L0 墨綠塗料材質（頁面底）／L1 深墨綠實色（版頭、頁尾、物件卡、篩選列、資訊框）／L2 卡片內文區稍亮／L3 淺鼠尾草亮色（跑馬燈、標籤） */
+:root{--l0:#3c4a40;--l1:#171d19;--l1b:#1d2420;--l2:#222b25;--l3:#b4b296;--edge:#c29a6233;--bg:#3c4a40;--paper:#1d2420;--deep:#141915}
+body{background:var(--l0)}
+body::before{background:linear-gradient(180deg,#0c100e33,#0c100e1a 40%,#0c100e40),var(--l0) url(bg.jpg?v=20261222b) center/cover no-repeat}
+/* 區塊之間不再蓋一層黑，讓材質露出來 */
+.grid,.det,.promise,.cv,.side{background-color:transparent!important}
+/* L1：深色實面，不透明、不模糊，跟材質底拉開明度 */
+.card,.grid .lead,.promise>*,.det>div,.side .box,.filters label,.slide,.pickhead>div,.cv>*,.share-pop button,.lb .lbb{
+ background:var(--l1b)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ box-shadow:0 1px 0 #ffffff0d inset,0 22px 40px -26px #000000d9!important}
+.card{border:1px solid var(--edge)}
+
+.card:hover{box-shadow:0 0 0 1px #c29a6280,0 34px 54px -28px #000!important}
+.filters{border:0!important;gap:2px!important}
+.filters label{background:var(--l1)!important}
+header.top{background:#141a16eb!important}
+footer{background:#121714!important}
+/* 首屏：照片模糊底往材質淡出，不再用實色帶切開 */
+.stage-bg{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 68%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 68%,transparent 100%)}
+.stage-bg::after{background:radial-gradient(80% 60% at 20% 30%,#11161399,transparent)}
+.slide.on{box-shadow:0 0 0 1px #d7ac6d,0 30px 50px -24px #000!important}

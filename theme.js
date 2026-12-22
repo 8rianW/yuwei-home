@@ -1,6 +1,6 @@
 // 前台質感細節：LOGO、跑馬燈、區塊外框字、捲動淡入。只做畫面，不動資料。
 (function(){
-  var LOGO = 'logo.png';
+  var LOGO = 'logo.png?v=20261222';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 頁首 LOGO
   var brand = document.querySelector('.top .brand');

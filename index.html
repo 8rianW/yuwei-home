@@ -386,7 +386,7 @@ footer .wrap{white-space:pre-line;opacity:.85}
 .toast.on{opacity:1}
 </style>
 <footer><div class="wrap" id="foot"></div></footer>
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="theme.css?v=20261222">
 <div class="toast" id="toast" role="status"></div>
 <div class="reel-tip" id="reelTip" aria-hidden="true"></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="照片放大檢視" hidden><div class="lbstage"><img id="lbi" alt=""></div>
@@ -415,7 +415,7 @@ const photoUrl=p=>CFG.url+'/storage/v1/object/public/listing-photos/'+String(p).
 const D={P:[]};
 const LS=()=>DATA.listings.map(l=>({...l,name:l.title,dist:l.district}));
 $('foot').innerHTML=`<div class="ft-bar">
- <div class="ft-brand"><img class="fmark" src="logo.png" alt=""><div><b>昱韋嚴選好宅</b><small>8W HOME</small></div></div>
+ <div class="ft-brand"><img class="fmark" src="logo.png?v=20261222" alt=""><div><b>昱韋嚴選好宅</b><small>8W HOME</small></div></div>
  <i class="ft-sep" aria-hidden="true"></i>
  <p class="ft-info"><span>王昱韋｜不動產顧問</span><span>0970-819815</span><span>LINE brian541</span><span>住商不動產 台中屯區加盟店</span><br><span>經紀業 凱安不動產開發有限公司</span><span>中市地價二字第1110027908號</span><span>經紀人（107）中市經紀字第01220號</span><span>營業員（115）登字第505876號</span></p>
  <p class="ft-copy" title="${esc(NOTE)}物件以實際委託與現況為準。">© ${new Date().getFullYear()} 8W HOME<br>資料以現況為準</p>
@@ -666,6 +666,6 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-loan]');if
 renderHome();route();
 }
 </script>
-<script src="theme.js"></script>
+<script src="theme.js?v=20261222"></script>
 </body>
 </html>

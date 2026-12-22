@@ -227,6 +227,27 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sand)}
 @media(max-width:600px){.crow{grid-template-columns:minmax(0,1fr) 6.5em}.crow .tr{grid-column:1/-1;grid-row:2}}
 .ck{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important;font-size:15px!important}
 .ck input{min-height:auto!important}
+
+.calc form:not(.show-adv) .adv{display:none!important}
+.calc .lt{display:flex;align-items:center;gap:6px}
+.calc .q{flex:none;width:22px;height:22px;min-height:22px;padding:0;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;font:600 12px/1 "Noto Sans TC",sans-serif;cursor:pointer;opacity:.75}
+.calc .q:hover,.calc .q[aria-expanded=true]{opacity:1;color:var(--acc);border-color:var(--acc)}
+.calc .ck .q{margin-left:2px}
+.calc .tipbox{display:block;font-size:13px;line-height:1.65;color:var(--ink);background:#ffffff0d;border-left:2px solid var(--acc);border-radius:0 8px 8px 0;padding:8px 10px;margin:2px 0}
+.calc .ck .tipbox{flex-basis:100%}
+.calc .ck{flex-wrap:wrap}
+.advt{grid-column:1/-1;justify-self:start;min-height:44px;border:1px dashed var(--line);border-radius:99px;background:transparent;color:var(--ink);padding:8px 18px;font-size:14px;cursor:pointer}
+.advt span{display:inline-block;margin-left:6px;transition:transform .2s}
+.show-adv>.advt span{transform:rotate(180deg)}
+.calc .ex{font-size:13px;color:var(--mute);margin:0}
+.calc details.note{font-size:13px;color:var(--mute)}
+.calc details.note summary{cursor:pointer;color:var(--ink);min-height:32px}
+.out .vd{font-size:15px!important;line-height:1.7;opacity:1!important;margin:10px 0 0!important}
+.out.empty dl,.out.empty .stk,.out.empty>p:not(.vd),.out.empty .cta{display:none}
+.out .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.out .cta:empty{display:none}
+.out .cta a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid #ffffff40;color:inherit;text-decoration:none;font-size:14px}
+.out .cta a.pri{background:#ffb48f;color:#1d241f;border-color:#ffb48f}
 </style>
 <section id="tools">
  <div class="wrap">
@@ -234,115 +255,119 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sand)}
   <div class="tnav" id="tnav"><button type="button" data-tk="first" aria-pressed="true">首購／新青安</button><button type="button" data-tk="loan" aria-pressed="false">貸款月繳</button><button type="button" data-tk="afford" aria-pressed="false">購屋能力</button><button type="button" data-tk="unit" aria-pressed="false">單價（扣車位）</button><button type="button" data-tk="buytax" aria-pressed="false">買方稅費</button><button type="button" data-tk="selltax" aria-pressed="false">賣方稅費</button></div>
 
   <div class="calc on" id="k_first">
-   <form>
+   <form><p class="ex wide">已先放範例數字，改成你自己的，結果會馬上更新。</p>
     <fieldset><legend>買方條件</legend>
-     <label>申貸人年齡<input id="fs_age" type="number" min="0" value="32"></label>
-     <label>本人年所得（萬）<input id="fs_inc" type="number" min="0" step="any" value="90"></label>
-     <label>家庭狀況<select id="fs_fam"><option value="1000">一般</option><option value="1200">新婚 2 年內</option><option value="1500">有未成年子女</option></select></label>
-     <label>房屋所在縣市<select id="fs_city"><option value="2000">台中市與其他縣市</option><option value="2500">新北市、新竹縣市</option><option value="3500">台北市</option></select></label>
-     <label class="ck"><input id="fs_home" type="checkbox" checked> 本人、配偶、未成年子女名下都沒有房子</label>
-     <label class="ck"><input id="fs_used" type="checkbox"> 曾經用過青安貸款</label>
+     <label><span class="lt">申貸人年齡<button type="button" class="q" aria-label="說明：申貸人年齡" data-t="借款人本人的年齡。青安要未滿 50 歲，且年齡加上貸款年數不能超過 80。">?</button></span><input id="fs_age" type="number" min="0" inputmode="decimal" value="32"></label>
+     <label><span class="lt">本人年所得（萬）<button type="button" class="q" aria-label="說明：本人年所得（萬）" data-t="去年報稅的綜合所得總額，看國稅局的所得清單。青安限 200 萬以下。">?</button></span><input id="fs_inc" type="number" min="0" inputmode="decimal" step="any" value="90"></label>
+     <label><span class="lt">家庭狀況<button type="button" class="q" aria-label="說明：家庭狀況" data-t="影響青安最多能貸多少：一般 1000 萬、新婚 2 年內 1200 萬、有未成年子女 1500 萬。">?</button></span><select id="fs_fam"><option value="1000">一般</option><option value="1200">新婚 2 年內</option><option value="1500">有未成年子女</option></select></label>
+     <label><span class="lt">房屋所在縣市<button type="button" class="q" aria-label="說明：房屋所在縣市" data-t="青安有房屋總價上限：台北 3500 萬、新北與新竹 2500 萬、其他縣市 2000 萬。">?</button></span><select id="fs_city"><option value="2000">台中市與其他縣市</option><option value="2500">新北市、新竹縣市</option><option value="3500">台北市</option></select></label>
+     <label class="ck"><input id="fs_home" type="checkbox" checked> <span>本人、配偶、未成年子女名下都沒有房子</span></label>
+     <label class="ck"><input id="fs_used" type="checkbox"> <span>曾經用過青安貸款</span><button type="button" class="q" aria-label="說明" data-t="青安一生只能用一次，用過就不能再申請。">?</button></label>
     </fieldset>
     <fieldset><legend>房子與貸款</legend>
-     <label>房屋總價（萬）<input id="fs_p" type="number" min="0" step="any" value="1480"></label>
-     <label>貸款成數（%，青安最高 80）<input id="fs_ltv" type="number" min="0" value="80" max="80"></label>
-     <label>年期<select id="fs_y"><option>30</option><option selected>40</option></select></label>
-     <label>寬限期（年）<select id="fs_g"><option>0</option><option>1</option><option>2</option><option>3</option><option>5</option></select></label>
-     <label>一般首購房貸利率（%）<input id="fs_r" type="number" min="0" step="0.01" value="2.725"></label>
+     <label><span class="lt">房屋總價（萬）</span><input id="fs_p" type="number" min="0" inputmode="decimal" step="any" value="1480"></label>
+     <label class="adv"><span class="lt">貸款成數（%，青安最高 80）<button type="button" class="q" aria-label="說明：貸款成數（%，青安最高 80）" data-t="總價的幾成跟銀行借。8 成就是貸 80%，另外 20% 是自備款。">?</button></span><input id="fs_ltv" type="number" min="0" inputmode="decimal" value="80" max="80"></label>
+     <label class="adv"><span class="lt">年期<button type="button" class="q" aria-label="說明：年期" data-t="貸款分幾年還完。年數越長月付越輕，但總利息越多。">?</button></span><select id="fs_y"><option value="30">30</option><option value="40" selected>40</option></select></label>
+     <label class="adv"><span class="lt">寬限期（年）<button type="button" class="q" aria-label="說明：寬限期（年）" data-t="前幾年只繳利息、不還本金。這幾年月付很輕，但結束後月付會明顯變高，總利息也比較多。">?</button></span><select id="fs_g"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select></label>
+     <label class="adv"><span class="lt">一般首購房貸利率（%）<button type="button" class="q" aria-label="說明：一般首購房貸利率（%）" data-t="超過青安額度、或不符合青安時，用一般房貸的利率。請改成銀行實際報的數字。">?</button></span><input id="fs_r" type="number" min="0" inputmode="decimal" step="0.01" value="2.725"></label>
     </fieldset>
-    <p class="small wide">青安 3.0（2026/8/1–2029/7/31 受理）：未滿 50 歲，且申貸年齡＋貸款年限不超過 80；本人年所得 200 萬以下；本人、配偶及未成年子女無自有住宅；一生限貸一次。最高 8 成、最長 40 年、寬限期最長 5 年。利率前 3 年 1.9%（2026/12/18 央行升息半碼後調升），第 4–6 年推估 2.025%、2.15%、2.275%，第 7 年起約 2.4%（一段式機動，隨郵政儲金利率調整，以銀行公告為準）。超過青安額度的部分，假設用一般首購房貸補足；能不能搭配、利率多少，依銀行審核。一般首購利率預設 2.725%（已反映 12/18 升息半碼的估計值），請改成銀行實際報價。</p>
+    <button type="button" class="advt wide" aria-expanded="false">進階設定（不確定可以不填）<span>▾</span></button>
+    <details class="note wide adv"><summary>青安 3.0 規定說明</summary><p>青安 3.0（2026/8/1–2029/7/31 受理）：未滿 50 歲，且申貸年齡＋貸款年限不超過 80；本人年所得 200 萬以下；本人、配偶及未成年子女無自有住宅；一生限貸一次。最高 8 成、最長 40 年、寬限期最長 5 年。利率前 3 年 1.9%（2026/12/18 央行升息半碼後調升），第 4–6 年推估 2.025%、2.15%、2.275%，第 7 年起約 2.4%（一段式機動，隨郵政儲金利率調整，以銀行公告為準）。超過青安額度的部分，假設用一般首購房貸補足；能不能搭配、利率多少，依銀行審核。</p></details>
    </form>
-   <div class="out" aria-live="polite"><div class="lab" id="fo_lab">用青安，前 3 年每月還款</div><div class="big" id="fo_m">—</div><dl id="fo_ok"></dl><dl id="fo_dl"></dl><p id="fo_p"></p></div>
+   <div class="out" aria-live="polite"><div class="lab" id="fo_lab">用青安，前 3 年每月還款</div><div class="big" id="fo_m">—</div><p class="vd" id="fo_v"></p><dl id="fo_ok"></dl><dl id="fo_dl"></dl><p id="fo_p"></p><div class="cta" data-k="fo"></div></div>
    <div class="cmp" id="fo_cmp"></div>
   </div>
 
   <div class="calc" id="k_loan">
-   <form>
-    <label>房屋總價（萬）<input id="ln_p" type="number" min="0" step="any" value="1280"></label>
-    <label>貸款方案<select id="ln_plan"><option value="0.8">首購一般房貸（8 成）</option><option value="qa">青安 3.0（8 成，補貼利率）</option><option value="2nd">名下第 2 戶（無成數上限，無寬限期）</option><option value="0.4">第 3 戶以上／高價住宅（4 成）</option><option value="c">自訂成數</option></select></label>
-    <label>貸款成數（%）<input id="ln_ltv" type="number" min="0" step="1" value="80"></label>
-    <label>年利率（%）<input id="ln_r" type="number" min="0" step="0.001" value="2.525"></label>
-    <label>年期<select id="ln_y"><option>20</option><option selected>30</option><option>40</option></select></label>
-    <label>寬限期（年）<select id="ln_g"><option>0</option><option>1</option><option>2</option><option>3</option><option>5</option></select></label>
-    <label>還款方式<select id="ln_m"><option value="eq">本息平均攤還</option><option value="pr">本金平均攤還</option></select></label>
-    <label id="ln_capL">額度上限（萬，可空白）<input id="ln_cap" type="number" min="0" step="any"></label>
-    <p class="small wide" id="ln_note"></p>
+   <form><p class="ex wide">已先放範例數字，改成你自己的，結果會馬上更新。</p>
+    <label><span class="lt">房屋總價（萬）</span><input id="ln_p" type="number" min="0" inputmode="decimal" step="any" value="1280"></label>
+    <label><span class="lt">貸款方案<button type="button" class="q" aria-label="說明：貸款方案" data-t="名下沒房子選首購；符合青安條件選青安；名下已經有房子，選第 2 戶或第 3 戶以上。選了會自動帶入成數。">?</button></span><select id="ln_plan"><option value="0.8">首購一般房貸（8 成）</option><option value="qa">青安 3.0（8 成，補貼利率）</option><option value="2nd">名下第 2 戶（無成數上限，無寬限期）</option><option value="0.4">第 3 戶以上／高價住宅（4 成）</option><option value="c">自訂成數</option></select></label>
+    <label><span class="lt">年期<button type="button" class="q" aria-label="說明：年期" data-t="貸款分幾年還完。年數越長月付越輕，但總利息越多。">?</button></span><select id="ln_y"><option value="20">20</option><option value="30" selected>30</option><option value="40">40</option></select></label>
+    <label class="adv"><span class="lt">貸款成數（%）<button type="button" class="q" aria-label="說明：貸款成數（%）" data-t="總價的幾成跟銀行借。選貸款方案會自動帶入，選「自訂成數」才能修改。">?</button></span><input id="ln_ltv" type="number" min="0" inputmode="decimal" step="1" value="80"></label>
+    <label class="adv"><span class="lt">年利率（%）<button type="button" class="q" aria-label="說明：年利率（%）" data-t="銀行報給你的房貸利率。選青安時，這個利率只用在超過青安額度、由一般房貸補足的部分。">?</button></span><input id="ln_r" type="number" min="0" inputmode="decimal" step="0.001" value="2.525"></label>
+    <label class="adv"><span class="lt">寬限期（年）<button type="button" class="q" aria-label="說明：寬限期（年）" data-t="前幾年只繳利息、不還本金。這幾年月付很輕，但結束後月付會明顯變高，總利息也比較多。第 2 戶以上不能用。">?</button></span><select id="ln_g"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select></label>
+    <label class="adv"><span class="lt">還款方式<button type="button" class="q" aria-label="說明：還款方式" data-t="本息平均：每月繳一樣多，最常見。本金平均：一開始繳比較多、之後越來越少，總利息比較少。">?</button></span><select id="ln_m"><option value="eq">本息平均攤還</option><option value="pr">本金平均攤還</option></select></label>
+    <label id="ln_capL" class="adv"><span class="lt">額度上限（萬，可空白）<button type="button" class="q" aria-label="說明：額度上限（萬，可空白）" data-t="銀行願意借你的最高金額。不知道就空白，會照成數計算。">?</button></span><input id="ln_cap" type="number" min="0" inputmode="decimal" step="any"></label>
+    <button type="button" class="advt wide" aria-expanded="false">進階設定（不確定可以不填）<span>▾</span></button>
+    <p class="small wide adv" id="ln_note"></p>
    </form>
-   <div class="out" aria-live="polite"><div class="lab">寬限期後每月還款</div><div class="big" id="lo_m">—</div><dl id="lo_dl"></dl><div class="stk" id="lo_stk"></div><p id="lo_p"></p></div>
+   <div class="out" aria-live="polite"><div class="lab">寬限期後每月還款</div><div class="big" id="lo_m">—</div><p class="vd" id="lo_v"></p><dl id="lo_dl"></dl><div class="stk" id="lo_stk"></div><p id="lo_p"></p><div class="cta" data-k="lo"></div></div>
   </div>
 
   <div class="calc" id="k_afford">
-   <form>
-    <label>家庭月收入（元）<input id="af_inc" type="number" min="0" value="90000"></label>
-    <label>其他每月貸款（元）<input id="af_debt" type="number" min="0" value="0"></label>
-    <label>可用自備款（萬）<input id="af_down" type="number" min="0" step="any" value="300"></label>
-    <label>月付占收入上限（%）<input id="af_dti" type="number" min="0" value="40"></label>
-    <label>貸款成數（%）<input id="af_ltv" type="number" min="0" value="80"></label>
-    <label>年利率（%）<input id="af_r" type="number" min="0" step="0.001" value="2.525"></label>
-    <label>年期<select id="af_y"><option>20</option><option selected>30</option><option>40</option></select></label>
-    <label>購屋雜支（占總價 %）<input id="af_c" type="number" min="0" step="0.1" value="2"></label>
-    <p class="small wide">月付占收入上限：一般建議月付金不超過收入 1/3，銀行審核多看所有貸款月付合計占收入的比例（常見抓 50%–60%）。雜支涵蓋契稅、印花稅、規費、代書與仲介費。</p>
+   <form><p class="ex wide">已先放範例數字，改成你自己的，結果會馬上更新。</p>
+    <label><span class="lt">家庭月收入（元）<button type="button" class="q" aria-label="說明：家庭月收入（元）" data-t="夫妻或一起還款的人，每月收入加起來（稅後實拿即可）。">?</button></span><input id="af_inc" type="number" min="0" inputmode="decimal" value="90000"></label>
+    <label><span class="lt">其他每月貸款（元）<button type="button" class="q" aria-label="說明：其他每月貸款（元）" data-t="車貸、信貸、學貸等每月要繳的金額。沒有就填 0。">?</button></span><input id="af_debt" type="number" min="0" inputmode="decimal" value="0"></label>
+    <label><span class="lt">可用自備款（萬）<button type="button" class="q" aria-label="說明：可用自備款（萬）" data-t="買房能拿出來的現金，包含頭期款和稅費。">?</button></span><input id="af_down" type="number" min="0" inputmode="decimal" step="any" value="300"></label>
+    <label class="adv"><span class="lt">月付占收入上限（%）<button type="button" class="q" aria-label="說明：月付占收入上限（%）" data-t="每月房貸加其他貸款，最多占收入幾成。一般建議 1/3（約 33%）比較輕鬆；銀行審核常抓 50%–60%。">?</button></span><input id="af_dti" type="number" min="0" inputmode="decimal" value="40"></label>
+    <label class="adv"><span class="lt">貸款成數（%）<button type="button" class="q" aria-label="說明：貸款成數（%）" data-t="總價的幾成跟銀行借。名下沒房子的首購通常 8 成。">?</button></span><input id="af_ltv" type="number" min="0" inputmode="decimal" value="80"></label>
+    <label class="adv"><span class="lt">年利率（%）<button type="button" class="q" aria-label="說明：年利率（%）" data-t="銀行報給你的房貸利率。">?</button></span><input id="af_r" type="number" min="0" inputmode="decimal" step="0.001" value="2.525"></label>
+    <label class="adv"><span class="lt">年期<button type="button" class="q" aria-label="說明：年期" data-t="貸款分幾年還完。">?</button></span><select id="af_y"><option value="20">20</option><option value="30" selected>30</option><option value="40">40</option></select></label>
+    <label class="adv"><span class="lt">購屋雜支（占總價 %）<button type="button" class="q" aria-label="說明：購屋雜支（占總價 %）" data-t="契稅、印花稅、規費、代書費、仲介費等，一般約總價 2%–3%。">?</button></span><input id="af_c" type="number" min="0" inputmode="decimal" step="0.1" value="2"></label>
+    <button type="button" class="advt wide" aria-expanded="false">進階設定（不確定可以不填）<span>▾</span></button>
    </form>
-   <div class="out" aria-live="polite"><div class="lab">最高可負擔總價</div><div class="big" id="ao_p">—</div><dl id="ao_dl"></dl><p id="ao_p2"></p></div>
+   <div class="out" aria-live="polite"><div class="lab">最高可負擔總價</div><div class="big" id="ao_p">—</div><p class="vd" id="ao_v"></p><dl id="ao_dl"></dl><p id="ao_p2"></p><div class="cta" data-k="ao"></div></div>
   </div>
 
   <div class="calc" id="k_unit">
-   <form>
-    <label class="wide">從物件帶入<select id="un_l"><option value="">（手動輸入）</option></select></label>
-    <label>總價（萬）<input id="un_p" type="number" min="0" step="any" value="1588"></label>
-    <label>權狀總坪數（含車位）<input id="un_g" type="number" min="0" step="any" value="52.3"></label>
-    <label>車位價（萬）<input id="un_cp" type="number" min="0" step="any" value="200"></label>
-    <label>車位坪數<input id="un_cg" type="number" min="0" step="any" value="10.5"></label>
-    <label>主建物坪數（算公設比）<input id="un_m" type="number" min="0" step="any"></label>
-    <label>附屬建物坪數<input id="un_a" type="number" min="0" step="any"></label>
-    <p class="small wide">車位坪數看權狀「共有部分」裡的停車位持分；同一社區比價時，用扣車位單價才公平。</p>
+   <form><p class="ex wide">已先放範例數字，改成你自己的，結果會馬上更新。</p>
+    <label class="wide"><span class="lt">從物件帶入</span><select id="un_l"><option value="">（手動輸入）</option></select></label>
+    <label><span class="lt">總價（萬）</span><input id="un_p" type="number" min="0" inputmode="decimal" step="any" value="1588"></label>
+    <label><span class="lt">權狀總坪數（含車位）<button type="button" class="q" aria-label="說明：權狀總坪數（含車位）" data-t="廣告或權狀上的總坪數，通常包含車位。">?</button></span><input id="un_g" type="number" min="0" inputmode="decimal" step="any" value="52.3"></label>
+    <label><span class="lt">車位價（萬）<button type="button" class="q" aria-label="說明：車位價（萬）" data-t="總價裡車位占多少錢。沒有車位就填 0。">?</button></span><input id="un_cp" type="number" min="0" inputmode="decimal" step="any" value="200"></label>
+    <label><span class="lt">車位坪數<button type="button" class="q" aria-label="說明：車位坪數" data-t="權狀「共有部分」裡車位的坪數。沒有車位就填 0。">?</button></span><input id="un_cg" type="number" min="0" inputmode="decimal" step="any" value="10.5"></label>
+    <label class="adv"><span class="lt">主建物坪數（算公設比）<button type="button" class="q" aria-label="說明：主建物坪數（算公設比）" data-t="權狀上「主建物」的坪數，就是室內實際使用的面積。">?</button></span><input id="un_m" type="number" min="0" inputmode="decimal" step="any"></label>
+    <label class="adv"><span class="lt">附屬建物坪數<button type="button" class="q" aria-label="說明：附屬建物坪數" data-t="權狀上的陽台、雨遮等附屬建物坪數。">?</button></span><input id="un_a" type="number" min="0" inputmode="decimal" step="any"></label>
+    <button type="button" class="advt wide" aria-expanded="false">進階設定（不確定可以不填）<span>▾</span></button>
    </form>
-   <div class="out" aria-live="polite"><div class="lab">扣除車位後的建物單價</div><div class="big" id="uo_u">—</div><dl id="uo_dl"></dl><p id="uo_p"></p></div>
+   <div class="out" aria-live="polite"><div class="lab">扣除車位後的建物單價</div><div class="big" id="uo_u">—</div><p class="vd" id="uo_v"></p><dl id="uo_dl"></dl><p id="uo_p"></p><div class="cta" data-k="uo"></div></div>
   </div>
 
   <div class="calc" id="k_buytax">
-   <form>
-    <label>成交總價（萬）<input id="bt_p" type="number" min="0" step="any" value="1280"></label>
-    <label>房屋評定現值（萬）<input id="bt_h" type="number" min="0" step="any" value="80"></label>
-    <label>公告土地現值總額（萬）<input id="bt_l" type="number" min="0" step="any" value="320"></label>
-    <label>土地申報地價總額（萬）<input id="bt_d" type="number" min="0" step="any" value="70"></label>
-    <label>房貸金額（萬，算設定規費）<input id="bt_loan" type="number" min="0" step="any" value="1024"></label>
-    <label>買方仲介服務費（%）<input id="bt_fee" type="number" min="0" step="0.1" value="2"></label>
-    <label>代書費（元）<input id="bt_sc" type="number" min="0" value="18000"></label>
-    <label>履約保證費（買方負擔，%）<input id="bt_esc" type="number" min="0" step="0.001" value="0.03"></label>
-    <p class="small wide">房屋部分：契稅＝評定現值×6%、印花稅＝評定現值×0.1%、移轉登記費＝評定現值×0.1%。土地部分：已開徵土地增值稅的土地免契稅；印花稅＝公告現值×0.1%、移轉登記費＝申報地價×0.1%（也有地政士以公告現值計算，差額不大）。每張權狀書狀費 80 元。房貸設定登記費＝房貸×1.2×0.1%。評定現值看房屋稅單，公告現值、申報地價看地價稅單或地政網站。仲介服務費依規定買賣雙方合計不超過 6%。</p>
+   <form><p class="ex wide">已先放範例數字，改成你自己的，結果會馬上更新。</p>
+    <label><span class="lt">成交總價（萬）</span><input id="bt_p" type="number" min="0" inputmode="decimal" step="any" value="1280"></label>
+    <label><span class="lt">房貸金額（萬）<button type="button" class="q" aria-label="說明：房貸金額（萬）" data-t="跟銀行借多少，用來算抵押權設定的規費。空白就用總價 8 成估算。">?</button></span><input id="bt_loan" type="number" min="0" inputmode="decimal" step="any" placeholder="空白＝總價 8 成"></label>
+    <label class="adv"><span class="lt">房屋評定現值（萬）<button type="button" class="q" aria-label="說明：房屋評定現值（萬）" data-t="看房屋稅單上的「課稅現值」，契稅就是用它算的。不知道可以空白，會依總價概估。">?</button></span><input id="bt_h" type="number" min="0" inputmode="decimal" step="any" placeholder="空白＝依總價概估"></label>
+    <label class="adv"><span class="lt">公告土地現值總額（萬）<button type="button" class="q" aria-label="說明：公告土地現值總額（萬）" data-t="看地價稅單或請代書查詢。不知道可以空白，會依總價概估。">?</button></span><input id="bt_l" type="number" min="0" inputmode="decimal" step="any" placeholder="空白＝依總價概估"></label>
+    <label class="adv"><span class="lt">土地申報地價總額（萬）<button type="button" class="q" aria-label="說明：土地申報地價總額（萬）" data-t="看地價稅單上的「申報地價」。不知道可以空白，會依總價概估。">?</button></span><input id="bt_d" type="number" min="0" inputmode="decimal" step="any" placeholder="空白＝依總價概估"></label>
+    <label class="adv"><span class="lt">買方仲介服務費（%）<button type="button" class="q" aria-label="說明：買方仲介服務費（%）" data-t="買方付給仲介的服務費，法規上限買賣雙方合計 6%，買方常見 1%–2%。">?</button></span><input id="bt_fee" type="number" min="0" inputmode="decimal" step="0.1" value="2"></label>
+    <label class="adv"><span class="lt">代書費（元）<button type="button" class="q" aria-label="說明：代書費（元）" data-t="地政士辦過戶、貸款手續的費用，一般 1.5 萬–2 萬。">?</button></span><input id="bt_sc" type="number" min="0" inputmode="decimal" value="18000"></label>
+    <label class="adv"><span class="lt">履約保證費（買方負擔，%）<button type="button" class="q" aria-label="說明：履約保證費（買方負擔，%）" data-t="由第三方保管價金，確保一手交錢一手交屋。通常總價的 0.06%，買賣雙方各付一半。">?</button></span><input id="bt_esc" type="number" min="0" inputmode="decimal" step="0.001" value="0.03"></label>
+    <button type="button" class="advt wide" aria-expanded="false">進階設定（不確定可以不填）<span>▾</span></button>
+    <details class="note wide adv"><summary>計算方式</summary><p>房屋部分：契稅＝評定現值×6%、印花稅＝評定現值×0.1%、移轉登記費＝評定現值×0.1%。土地部分：已開徵土地增值稅的土地免契稅；印花稅＝公告現值×0.1%、移轉登記費＝申報地價×0.1%。每張權狀書狀費 80 元。房貸設定登記費＝房貸×1.2×0.1%。現值空白時，以台中常見比例概估：房屋評定現值約總價 6%、公告土地現值約 25%、申報地價約 5.5%。</p></details>
    </form>
-   <div class="out" aria-live="polite"><div class="lab">買方稅費合計</div><div class="big" id="bo_t">—</div><dl id="bo_dl"></dl><p>另外要準備的自備款、裝潢與搬家費不在這裡。</p></div>
+   <div class="out" aria-live="polite"><div class="lab">買方稅費合計</div><div class="big" id="bo_t">—</div><p class="vd" id="bo_v"></p><dl id="bo_dl"></dl><p>另外要準備的自備款、裝潢與搬家費不在這裡。</p><div class="cta" data-k="bo"></div></div>
   </div>
 
   <div class="calc" id="k_selltax">
-   <form>
-    <fieldset><legend>土地增值稅</legend>
-     <label>本次申報移轉現值（萬）<input id="st_now" type="number" min="0" step="any" value="420"></label>
-     <label>前次移轉現值（萬）<input id="st_prev" type="number" min="0" step="any" value="260"></label>
-     <label>物價指數（%）<input id="st_cpi" type="number" min="0" step="0.1" value="105"></label>
-     <label>改良土地費用等（萬）<input id="st_imp" type="number" min="0" step="any" value="0"></label>
-     <label>取得年份（西元，填了自動判斷持有年數與稅制）<input id="st_buy" type="number" min="0" placeholder="例如 2018"></label>
-     <label>土地持有年數<input id="st_yrs" type="number" min="0" value="8"></label>
-     <label class="ck"><input id="st_self" type="checkbox"> 適用自用住宅 10%</label>
+   <form><p class="ex wide">已先放範例數字，改成你自己的，結果會馬上更新。</p>
+    <fieldset><legend>房子</legend>
+     <label><span class="lt">成交價（萬）<button type="button" class="q" aria-label="說明：成交價（萬）" data-t="這次賣出的價格。">?</button></span><input id="st_sale" type="number" min="0" inputmode="decimal" step="any" value="1680"></label>
+     <label><span class="lt">當初買進價格（萬）<button type="button" class="q" aria-label="說明：當初買進價格（萬）" data-t="當初買進的總價，加上當時的契稅、代書費等取得費用。">?</button></span><input id="st_cost" type="number" min="0" inputmode="decimal" step="any" value="1200"></label>
+     <label><span class="lt">取得年份（西元）<button type="button" class="q" aria-label="說明：取得年份（西元）" data-t="當初買進（過戶）的年份。填了會自動判斷持有年數、稅率，以及是不是 2016 年前的舊制。">?</button></span><input id="st_buy" type="number" min="0" inputmode="decimal" value="2019" placeholder="例如 2018"></label>
+     <label><span class="lt">持有情形<button type="button" class="q" aria-label="說明：持有情形" data-t="房地合一稅依持有多久決定稅率，填了取得年份會自動選。本人、配偶或未成年子女設籍並自住滿 6 年，可選自住優惠。">?</button></span><select id="st_hold"><option value="0.45">2 年以內（45%）</option><option value="0.35">2–5 年（35%）</option><option value="0.2" selected>5–10 年（20%）</option><option value="0.15">超過 10 年（15%）</option><option value="self">自住設籍滿 6 年（400 萬免稅＋10%）</option><option value="0.2nv">非自願出售 5 年內（20%）</option></select></label>
+     <label class="ck"><input id="st_old" type="checkbox"> <span>2016 年前取得（舊制，不適用房地合一）</span><button type="button" class="q" aria-label="說明" data-t="2016 年以前買的房子不課房地合一稅，改把房屋的財產交易所得併入綜合所得稅。">?</button></label>
+     <label class="st-old"><span class="lt">房屋評定現值（萬）<button type="button" class="q" aria-label="說明：房屋評定現值（萬）" data-t="看房屋稅單上的「課稅現值」。">?</button></span><input id="st_hv" type="number" min="0" inputmode="decimal" step="any"></label>
+     <label class="st-old"><span class="lt">房屋交易所得標準（%）<button type="button" class="q" aria-label="說明：房屋交易所得標準（%）" data-t="國稅局每年公告各區的比例，例如 30%。可以問國稅局或代書。">?</button></span><input id="st_std" type="number" min="0" inputmode="decimal" step="0.1" placeholder="依所在區域填"></label>
+     <label class="st-old"><span class="lt">綜所稅適用稅率<button type="button" class="q" aria-label="說明：綜所稅適用稅率" data-t="看去年報稅時的級距；不確定可以先選 12%。">?</button></span><select id="st_mtr"><option value="0.05">5%</option><option value="0.12" selected>12%</option><option value="0.2">20%</option><option value="0.3">30%</option><option value="0.4">40%</option></select></label>
     </fieldset>
-    <fieldset><legend>房地合一稅</legend>
-     <label>成交價（萬）<input id="st_sale" type="number" min="0" step="any" value="1680"></label>
-     <label>取得成本（萬）<input id="st_cost" type="number" min="0" step="any" value="1200"></label>
-     <label>可減除費用（萬，空白自動帶）<input id="st_exp" type="number" min="0" step="any"></label>
-     <label>持有情形<select id="st_hold"><option value="0.45">2 年以內（45%）</option><option value="0.35">2–5 年（35%）</option><option value="0.2" selected>5–10 年（20%）</option><option value="0.15">超過 10 年（15%）</option><option value="self">自住設籍滿 6 年（400 萬免稅＋10%）</option><option value="0.2nv">非自願出售 5 年內（20%）</option></select></label>
-     <label class="ck"><input id="st_old" type="checkbox"> 2016 年前取得（舊制，不適用房地合一）</label>
-     <label class="st-old">房屋評定現值（萬，看房屋稅單）<input id="st_hv" type="number" min="0" step="any"></label>
-     <label class="st-old">房屋交易所得標準（%，國稅局每年公告）<input id="st_std" type="number" min="0" step="0.1" placeholder="依所在區域填"></label>
-     <label class="st-old">綜所稅適用稅率<select id="st_mtr"><option value="0.05">5%</option><option value="0.12" selected>12%</option><option value="0.2">20%</option><option value="0.3">30%</option><option value="0.4">40%</option></select></label>
+    <fieldset class="adv"><legend>土地增值稅（要有地價資料）</legend>
+     <label><span class="lt">本次申報移轉現值（萬）<button type="button" class="q" aria-label="說明：本次申報移轉現值（萬）" data-t="賣出時的土地公告現值 × 你的土地持分，代書會算；可以看地價稅單或請代書查。">?</button></span><input id="st_now" type="number" min="0" inputmode="decimal" step="any" placeholder="空白＝先不算"></label>
+     <label><span class="lt">前次移轉現值（萬）<button type="button" class="q" aria-label="說明：前次移轉現值（萬）" data-t="上次買進時申報的土地移轉現值，看當時的土增稅繳款書或過戶資料。">?</button></span><input id="st_prev" type="number" min="0" inputmode="decimal" step="any" placeholder="空白＝先不算"></label>
+     <label><span class="lt">物價指數（%）<button type="button" class="q" aria-label="說明：物價指數（%）" data-t="財政部每月公告，用來扣掉通膨。買進越久數字越大；不確定時填 100，算出的稅會偏高。">?</button></span><input id="st_cpi" type="number" min="0" inputmode="decimal" step="0.1" value="105"></label>
+     <label><span class="lt">改良土地費用等（萬）<button type="button" class="q" aria-label="說明：改良土地費用等（萬）" data-t="整地、工程受益費等可以扣除的費用，一般住宅大多是 0。">?</button></span><input id="st_imp" type="number" min="0" inputmode="decimal" step="any" value="0"></label>
+     <label><span class="lt">土地持有年數<button type="button" class="q" aria-label="說明：土地持有年數" data-t="持有 20 年以上有減徵，填了取得年份會自動帶入。">?</button></span><input id="st_yrs" type="number" min="0" inputmode="decimal" value="7"></label>
+     <label class="ck"><input id="st_self" type="checkbox"> <span>適用自用住宅 10%</span><button type="button" class="q" aria-label="說明" data-t="本人、配偶或直系親屬在這裡設籍，沒有出租或營業，都市土地 3 公畝內。一生一次，或符合一生一屋條件。">?</button></label>
     </fieldset>
-    <fieldset><legend>仲介與其他費用</legend>
-     <label>賣方仲介服務費（%）<input id="st_fee" type="number" min="0" step="0.1" value="4"></label>
-     <label>代書、塗銷等其他費用（元）<input id="st_oth" type="number" min="0" value="0"></label>
+    <fieldset class="adv"><legend>費用</legend>
+     <label><span class="lt">可減除費用（萬，空白自動帶）<button type="button" class="q" aria-label="說明：可減除費用（萬，空白自動帶）" data-t="仲介費、代書費等有單據的費用。空白就用下面的仲介費和其他費用自動帶入。">?</button></span><input id="st_exp" type="number" min="0" inputmode="decimal" step="any"></label>
+     <label><span class="lt">賣方仲介服務費（%）<button type="button" class="q" aria-label="說明：賣方仲介服務費（%）" data-t="賣方付給仲介的服務費，法規上限買賣雙方合計 6%，賣方常見 4%。">?</button></span><input id="st_fee" type="number" min="0" inputmode="decimal" step="0.1" value="4"></label>
+     <label><span class="lt">代書、塗銷等其他費用（元）<button type="button" class="q" aria-label="說明：代書、塗銷等其他費用（元）" data-t="代書費、塗銷抵押權等費用。">?</button></span><input id="st_oth" type="number" min="0" inputmode="decimal" value="0"></label>
     </fieldset>
-    <p class="small wide">房地合一所得＝成交價－成本－費用－土地漲價總數額。仲介費、代書費這類有單據的費用可以減除，「可減除費用」空白時會自動帶入；完全沒有單據時，才按成交價 3% 計、上限 30 萬。仲介服務費依規定買賣雙方合計不超過 6%，賣方預設 4%。土增稅的長期持有減徵：20、30、40 年以上，就超過 20% 稅率的部分分別減 20%、30%、40%。</p>
+    <button type="button" class="advt wide" aria-expanded="false">進階設定（不確定可以不填）<span>▾</span></button>
+    <details class="note wide adv"><summary>計算方式</summary><p>房地合一所得＝成交價－成本－費用－土地漲價總數額。完全沒有單據時，費用按成交價 3% 計、上限 30 萬。土增稅的長期持有減徵：20、30、40 年以上，就超過 20% 稅率的部分分別減 20%、30%、40%。</p></details>
    </form>
-   <div class="out" aria-live="polite"><div class="lab">賣方稅費合計（含仲介費）</div><div class="big" id="so_t">—</div><dl id="so_dl"></dl><p id="so_p"></p></div>
+   <div class="out" aria-live="polite"><div class="lab">賣方稅費合計（含仲介費）</div><div class="big" id="so_t">—</div><p class="vd" id="so_v"></p><dl id="so_dl"></dl><p id="so_p"></p><div class="cta" data-k="so"></div></div>
   </div>
  </div>
 </section>
@@ -773,13 +798,16 @@ const W=n=>n==null||!isFinite(n)?'—':Math.round(n).toLocaleString('zh-Hant')+'
 const WW=n=>n==null||!isFinite(n)?'—':f1(n/1e4)+' 萬';
 const dl=(id,rows)=>{$(id).innerHTML=rows.map(r=>r==='-'?'<div class="sep"></div>':r[0]==='#'?`<div class="sep"></div><dt class="hd">${esc(r[1])}</dt><dd class="hd">${esc(r[2]||'')}</dd>`:`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')};
 const QA=y=>y<3?1.9:y===3?2.025:y===4?2.15:y===5?2.275:2.4;
+const lbl=i=>{const l=$(i).closest('label');return(l.querySelector('.lt')||l).firstChild.textContent.replace(/（.*?）/g,'').trim()};
+const need=(k,ids)=>{const miss=ids.filter(i=>$(i).value==='').map(lbl),o=$('k_'+k).querySelector('.out');o.classList.toggle('empty',miss.length>0);if(miss.length){o.querySelector('.big').textContent='—';o.querySelector('.vd').textContent='請先填：'+miss.join('、')+'。'}return miss.length>0};
+const VD=(i,t)=>{$(i).textContent=t};
 const sumS=(a,b)=>{const n=Math.max(a.length,b.length);return Array.from({length:n},(_,i)=>(a[i]||0)+(b[i]||0))};
 function amort(P,N,G,rateAt,method){let bal=P,pmt=0,lastR=null,totI=0,first=null,graceP=null,maxP=0,prin=null;
  for(let m=0;m<N;m++){const r=rateAt(m)/1200,it=bal*r;let pay;
   if(m<G){pay=it}else{if(method==='pr'){if(prin==null)prin=bal/(N-G);pay=prin+it}else{if(m===G||r!==lastR){const k=N-m;pmt=r?bal*r/(1-Math.pow(1+r,-k)):bal/k}pay=pmt}bal-=pay-it}
   lastR=r;totI+=it;if(m<G&&graceP==null)graceP=pay;if(m>=G&&first==null)first=pay;if(pay>maxP)maxP=pay}
  return{totI,first,graceP,maxP}}
-function calcLoan(){const plan=$('ln_plan').value,qa=plan==='qa';
+function calcLoan(){const plan=$('ln_plan').value,qa=plan==='qa';if(need('loan',qa?['ln_p']:['ln_p','ln_r','ln_ltv']))return;
  const P=(V('ln_p')||0)*1e4,ltv=(V('ln_ltv')||0)/100,y=+$('ln_y').value,g=+$('ln_g').value;
  const cap=V('ln_cap');let L=P*ltv;if(cap)L=Math.min(L,cap*1e4);
  const rate=V('ln_r')||0,rateAt=qa?(m=>QA(Math.floor(m/12))):(()=>rate);
@@ -790,40 +818,42 @@ function calcLoan(){const plan=$('ln_plan').value,qa=plan==='qa';
  else a=amort(L,y*12,g*12,rateAt,$('ln_m').value);
  $('lo_m').textContent=W(a.first);
  dl('lo_dl',[['貸款金額',WW(L)],...(qa?[['青安額度',WW(qPart)+(gPart>0?'，一般房貸補 '+WW(gPart):'')]]:[]),['自備款（不含稅費）',WW(P-L)],'-',g?['寬限期每月（只繳息）',W(a.graceP)]:['第一期月繳',W(a.first)],['最高一期月繳',W(a.maxP)],'-',['總利息',WW(a.totI)],['本息合計',WW(L+a.totI)]]);
+ VD('lo_v',`總價 ${f1(P/1e4)} 萬、貸 ${f1(L/1e4)} 萬、分 ${y} 年還，${g?'寬限期後':''}每月大約繳 ${W(a.first)}。月收入建議至少 ${W(Math.ceil(a.first*3/1000)*1000)}，月付不超過收入 1/3 會比較輕鬆。`);
  const tot=L+a.totI||1;$('lo_stk').innerHTML=`<i style="width:${L/tot*100}%;background:#f7eee2"></i><i style="width:${a.totI/tot*100}%;background:#ffb48f"></i>`;
  $('lo_p').textContent='淺色＝本金，橘色＝利息。'+(qa?'青安利率前 3 年 1.9%（2026/12/18 升息半碼後），第 4–6 年推估 2.025%／2.15%／2.275%，之後 2.4%（機動利率，以銀行實際公告為準）。超過青安額度的部分，以「年利率」欄位的一般房貸利率計算。':'')}
-function planSync(){const p=$('ln_plan').value,n=$('ln_note');if(p!=='qa'&&window.__qaCap){$('ln_cap').value='';$('ln_y').value='30';window.__qaCap=false}$('ln_g').disabled=false;$('ln_ltv').readOnly=p!=='c'&&p!=='2nd';
- $('ln_capL').firstChild.textContent=p==='qa'?'青安額度（萬：一般 1000／新婚 1200／有未成年子女 1500）':'額度上限（萬，可空白）';
+function planSync(){const p=$('ln_plan').value,n=$('ln_note');if(p==='c')$('k_loan').querySelector('form').classList.add('show-adv');if(p!=='qa'&&window.__qaCap){$('ln_cap').value='';$('ln_y').value='30';window.__qaCap=false}$('ln_g').disabled=false;$('ln_ltv').readOnly=p!=='c'&&p!=='2nd';
+ $('ln_capL').querySelector('.lt').firstChild.textContent=p==='qa'?'青安額度（萬：一般 1000／新婚 1200／有未成年子女 1500）':'額度上限（萬，可空白）';
  if(p==='qa'){window.__qaCap=true;$('ln_ltv').value=80;$('ln_y').value='40';if(!$('ln_cap').value)$('ln_cap').value=1000;$('ln_r').disabled=false;n.textContent='青安 3.0（2026/8/1 起）：無自有住宅、未滿 50 歲、本人年所得 200 萬以下；額度一般 1000 萬，新婚 1200 萬、有未成年子女 1500 萬；台中購屋總價上限 2000 萬；最長 40 年、寬限期最長 5 年。超過額度的部分以一般房貸補足，利率填在「年利率」。'}
  else{$('ln_r').disabled=false;if(p!=='c'&&p!=='2nd')$('ln_ltv').value=Math.round(+p*100);
   if(p==='2nd'){$('ln_ltv').readOnly=false;$('ln_ltv').value=80}
   
   if(p==='2nd'||p==='0.4'){$('ln_g').value='0';$('ln_g').disabled=true}
   n.textContent=p==='2nd'?'名下已有房的第 2 戶：央行自 2026/12/18 起取消成數上限，實際可貸成數由銀行依鑑價與個人條件核定（預設帶 8 成，可自行修改）；仍不能有寬限期。':p==='0.4'?'第 3 戶以上、高價住宅、公司法人購屋：自 2026/12/18 起成數上限 4 成，不能有寬限期。高價住宅門檻：台北市 8000 萬、新北市 7000 萬、其他地區 5000 萬以上。':p==='0.8'?'名下無房的首購通常最高 8 成，實際依銀行鑑價與個人條件。名下已有房者即使貸第 1 戶也不能有寬限期。':''}
- calcLoan()}
+ calcLoan();ctas()}
 function pmtOf(L,r,y){const k=y*12,i=r/1200;return i?L*i/(1-Math.pow(1+i,-k)):L/k}
-function calcAfford(){const inc=V('af_inc')||0,debt=V('af_debt')||0,down=(V('af_down')||0)*1e4,dti=(V('af_dti')||0)/100,ltv=(V('af_ltv')||0)/100,r=V('af_r')||0,y=+$('af_y').value,c=(V('af_c')||0)/100;
+function calcAfford(){if(need('afford',['af_inc','af_down']))return;const inc=V('af_inc')||0,debt=V('af_debt')||0,down=(V('af_down')||0)*1e4,dti=(V('af_dti')||0)/100,ltv=(V('af_ltv')||0)/100,r=V('af_r')||0,y=+$('af_y').value,c=(V('af_c')||0)/100;
  const maxPay=Math.max(0,inc*dti-debt),unitPay=pmtOf(1,r,y),maxLoan=unitPay?maxPay/unitPay:0;
  const pDown=down/Math.max(1e-9,1-ltv+c),pInc=(down+maxLoan)/(1+c),P=Math.max(0,Math.min(pDown,pInc));
  const loan=Math.min(ltv*P,maxLoan),pay=pmtOf(loan,r,y);
  $('ao_p').textContent=WW(P);
  dl('ao_dl',[['每月最多可繳房貸',W(maxPay)],['收入可支撐的貸款',WW(maxLoan)],'-',['這個總價要貸',WW(loan)],['每月月繳',W(pay)],['月付占收入',inc?Math.round((pay+debt)/inc*100)+'%':'—'],['自備款＋雜支',WW(P*(1+c)-loan)]]);
+ VD('ao_v',`以月收入 ${W(inc)}、自備款 ${f1(down/1e4)} 萬來算，大約可以買 ${f1(Math.floor(P/1e5)/10)} 萬以內的房子，每月房貸約 ${W(pay)}。`);
  $('ao_p2').textContent=pDown<pInc?'卡在自備款：多存自備款最能拉高總價。':'卡在收入：月收入或年期是上限，自備款還有餘裕。'}
-function calcUnit(){const p=V('un_p'),g=V('un_g'),cp=V('un_cp')||0,cg=V('un_cg')||0,m=V('un_m'),a=V('un_a');
+function calcUnit(){if(need('unit',['un_p','un_g']))return;const p=V('un_p'),g=V('un_g'),cp=V('un_cp')||0,cg=V('un_cg')||0,m=V('un_m'),a=V('un_a');
  const u=p&&g&&g-cg>0?(p-cp)/(g-cg):null;$('uo_u').textContent=u?f1(u)+' 萬/坪':'—';
  const rows=[['含車位單價（總價÷總坪）',p&&g?f1(p/g)+' 萬/坪':'—'],['建物價（扣車位）',p!=null?f1(p-cp)+' 萬':'—'],['建物坪數（扣車位）',g?f1(g-cg)+' 坪':'—']];
  if(m&&g){const pub=g-cg-m-(a||0);rows.push('-',['公設坪數（不含車位）',f1(pub)+' 坪'],['公設比（扣車位）',Math.round(pub/(g-cg)*1000)/10+'%'],['主建物單價',p?f1((p-cp)/m)+' 萬/坪':'—'])}
- dl('uo_dl',rows);
+ dl('uo_dl',rows);VD('uo_v',u?`扣掉車位後，這間每坪大約 ${f1(u)} 萬。跟同社區或附近物件比價時，用這個數字比較公平。`:'車位坪數要小於總坪數。');
  const d=$('un_l').value?LS().find(l=>l.id===$('un_l').value)?.dist:null;const ds=d?D.deals.filter(x=>x.district===d&&!x.special).map(x=>num(x.unit)):[];const mm=med(ds);
  $('uo_p').textContent=u&&mm?`${d}成交中位數 ${f1(mm)} 萬/坪（${ds.length} 筆），這間${u>mm?'高':'低'}了 ${f1(Math.abs(u-mm))} 萬/坪。`:'在「社區實價」補上成交紀錄後，這裡會自動跟同區成交比較。'}
-function calcBuy(){const p=(V('bt_p')||0)*1e4,h=(V('bt_h')||0)*1e4,l=(V('bt_l')||0)*1e4,ld=(V('bt_d')||0)*1e4,loan=(V('bt_loan')||0)*1e4;
+function calcBuy(){if(need('buytax',['bt_p']))return;const p=(V('bt_p')||0)*1e4,est=['bt_h','bt_l','bt_d'].some(i=>$(i).value===''),pick=(i,r)=>V(i)!=null?V(i)*1e4:p*r,h=pick('bt_h',0.06),l=pick('bt_l',0.25),ld=pick('bt_d',0.055),loan=pick('bt_loan',0.8);
  const hDeed=h*0.06,hStamp=h*0.001,hReg=h*0.001,hBook=h?80:0,lStamp=l*0.001,lReg=ld*0.001,lBook=(l||ld)?80:0;
  const hT=hDeed+hStamp+hReg+hBook,lT=lStamp+lReg+lBook,mort=loan*1.2*0.001+(loan?80:0),fee=p*(V('bt_fee')||0)/100,sc=V('bt_sc')||0,esc_=p*(V('bt_esc')||0)/100,cT=mort+fee+sc+esc_,t=hT+lT+cT;
- $('bo_t').textContent=W(t);dl('bo_dl',[['#','房屋部分',W(hT)],['契稅（評定現值×6%）',W(hDeed)],['印花稅（評定現值×0.1%）',W(hStamp)],['移轉登記費（評定現值×0.1%）',W(hReg)],['建物權狀書狀費',W(hBook)],['#','土地部分',W(lT)],['契稅','免'],['印花稅（公告現值×0.1%）',W(lStamp)],['移轉登記費（申報地價×0.1%）',W(lReg)],['土地權狀書狀費',W(lBook)],['#','房地合併',W(cT)],['房貸設定登記費',W(mort)],['仲介服務費',W(fee)],['代書費',W(sc)],['履約保證費',W(esc_)],'-',['占總價',p?(t/p*100).toFixed(2)+'%':'—']])}
-function calcSell(){const now=(V('st_now')||0)*1e4,prev=(V('st_prev')||0)*1e4,cpi=(V('st_cpi')||100)/100,imp=(V('st_imp')||0)*1e4,yrs=V('st_yrs')||0;
+ $('bo_t').textContent=W(t);VD('bo_v',`買這間除了頭期款，還要再準備約 ${f1(t/1e4)} 萬的稅費和規費（約總價 ${p?(t/p*100).toFixed(1):'—'}%）。`+(est?'房屋、土地現值是依總價概估，有稅單可以在進階設定填實際數字。':''));dl('bo_dl',[['#','房屋部分',W(hT)],['契稅（評定現值×6%）',W(hDeed)],['印花稅（評定現值×0.1%）',W(hStamp)],['移轉登記費（評定現值×0.1%）',W(hReg)],['建物權狀書狀費',W(hBook)],['#','土地部分',W(lT)],['契稅','免'],['印花稅（公告現值×0.1%）',W(lStamp)],['移轉登記費（申報地價×0.1%）',W(lReg)],['土地權狀書狀費',W(lBook)],['#','房地合併',W(cT)],['房貸設定登記費',W(mort)],['仲介服務費',W(fee)],['代書費',W(sc)],['履約保證費',W(esc_)],'-',['占總價',p?(t/p*100).toFixed(2)+'%':'—']])}
+function calcSell(){if(need('selltax',['st_sale','st_cost']))return;const noL=$('st_now').value===''||$('st_prev').value==='',now=(V('st_now')||0)*1e4,prev=(V('st_prev')||0)*1e4,cpi=(V('st_cpi')||100)/100,imp=(V('st_imp')||0)*1e4,yrs=V('st_yrs')||0;
  const base=prev*cpi+imp,gain=Math.max(0,now-base),ratio=base?gain/base:0;let lvt;
  if($('st_self').checked)lvt=gain*0.1;else{const gen=ratio<1?gain*0.2:ratio<2?gain*0.3-base*0.1:gain*0.4-base*0.3;const red=yrs>=40?0.4:yrs>=30?0.3:yrs>=20?0.2:0;lvt=gen-red*(gen-gain*0.2)}
- lvt=Math.max(0,lvt);
+ lvt=noL?0:Math.max(0,lvt);
  const sale=(V('st_sale')||0)*1e4,cost=(V('st_cost')||0)*1e4,fee=sale*(V('st_fee')||0)/100,oth=V('st_oth')||0,expAuto=fee+oth>0?fee+oth:Math.min(sale*0.03,300000),exp=V('st_exp')!=null?V('st_exp')*1e4:expAuto;
  const inc=sale-cost-exp-gain,h=$('st_hold').value,old=$('st_old').checked;let it=0,rn='';
  document.querySelectorAll('#k_selltax .st-old').forEach(x=>x.style.display=old?'':'none');
@@ -833,10 +863,11 @@ function calcSell(){const now=(V('st_now')||0)*1e4,prev=(V('st_prev')||0)*1e4,cp
  else if(h==='self'){it=Math.max(0,inc-4e6)*0.1;rn='自住優惠：所得 400 萬內免稅，超過部分 10%；6 年內限用一次。'}
  else{const r=parseFloat(h);it=inc*r;rn='稅率 '+Math.round(r*100)+'%。'}
  $('so_t').textContent=WW(lvt+it+fee+oth);
- dl('so_dl',[['#','土地部分',W(lvt)],['土地漲價總數額',WW(gain)],['漲價倍數',base?(ratio*100).toFixed(0)+'%':'—'],['土地增值稅',W(lvt)],['#','房屋部分','0 元'],['移轉稅','無'],['房屋稅、地價稅','依持有天數分算，未列入'],['#','房地合併',WW(it+fee+oth)],['可減除費用',WW(exp)],...(old?[['舊制財產交易所得（概估）',WW(oldInc)],['併入綜所稅（概估）',W(it)]]:[['房地合一課稅所得',WW(Math.max(0,inc))],['房地合一稅（房屋＋土地合併課）',W(it)]]),['仲介服務費',W(fee)],['其他費用',W(oth)],'-',['稅費合計',WW(lvt+it+fee+oth)],['扣完後實拿',WW(sale-lvt-it-fee-oth)]]);
+ dl('so_dl',noL?[['#','土地增值稅','未計'],['原因','進階設定還沒填地價資料'],'-',['#','房地合併',WW(it+fee+oth)],...(old?[['舊制財產交易所得（概估）',WW(oldInc)],['併入綜所稅（概估）',W(it)]]:[['可減除費用',WW(exp)],['房地合一課稅所得',WW(Math.max(0,inc))],['房地合一稅',W(it)]]),['仲介服務費',W(fee)],['其他費用',W(oth)],'-',['稅費合計（不含土增稅）',WW(it+fee+oth)],['扣完後實拿',WW(sale-it-fee-oth)]]:[['#','土地部分',W(lvt)],['土地漲價總數額',WW(gain)],['漲價倍數',base?(ratio*100).toFixed(0)+'%':'—'],['土地增值稅',W(lvt)],['#','房屋部分','0 元'],['移轉稅','無'],['房屋稅、地價稅','依持有天數分算，未列入'],['#','房地合併',WW(it+fee+oth)],['可減除費用',WW(exp)],...(old?[['舊制財產交易所得（概估）',WW(oldInc)],['併入綜所稅（概估）',W(it)]]:[['房地合一課稅所得',WW(Math.max(0,inc))],['房地合一稅（房屋＋土地合併課）',W(it)]]),['仲介服務費',W(fee)],['其他費用',W(oth)],'-',['稅費合計',WW(lvt+it+fee+oth)],['扣完後實拿',WW(sale-lvt-it-fee-oth)]]);
+ VD('so_v',`賣 ${f1(sale/1e4)} 萬，扣掉稅費和仲介費，大約可以拿到 ${f1((sale-lvt-it-fee-oth)/1e4)} 萬。`+(noL?'這還沒算土地增值稅：打開進階設定填地價資料，或請代書幫你查。':''));
  $('so_p').textContent=rn+(!$('st_self').checked?' 若符合自用住宅用地（一生一次或一生一屋），勾選後土增稅改按 10%。':'')}
 function sched(P,N,G,rateAt,method){const out=[];let bal=P,pmt=0,lastR=null,prin=null;for(let m=0;m<N;m++){const r=rateAt(m)/1200,it=bal*r;let pay;if(m<G)pay=it;else if(method==='pr'){if(prin==null)prin=bal/(N-G);pay=prin+it;bal-=prin}else{if(m===G||r!==lastR){const k=N-m;pmt=r?bal*r/(1-Math.pow(1+r,-k)):bal/k}pay=pmt;bal-=pay-it}lastR=r;out.push(pay)}return out}
-function calcFirst(){const age=V('fs_age')||0,inc=V('fs_inc')||0,cap=+$('fs_fam').value,ceil=+$('fs_city').value,P=(V('fs_p')||0)*1e4,ltvIn=(V('fs_ltv')||0)/100,ltv=Math.min(ltvIn,0.8),g=+$('fs_g').value,rg=V('fs_r')||0;
+function calcFirst(){if(need('first',['fs_age','fs_inc','fs_p'])){$('fo_cmp').innerHTML='';return}const age=V('fs_age')||0,inc=V('fs_inc')||0,cap=+$('fs_fam').value,ceil=+$('fs_city').value,P=(V('fs_p')||0)*1e4,ltvIn=(V('fs_ltv')||0)/100,ltv=Math.min(ltvIn,0.8),g=+$('fs_g').value,rg=V('fs_r')||0;
  let y=+$('fs_y').value;const yMax=Math.min(40,80-age);
  const chk=[['未滿 50 歲',age<50],['本人年所得 200 萬以下',inc<=200],['本人、配偶、未成年子女無自有住宅',$('fs_home').checked],['沒用過青安（一生一次）',!$('fs_used').checked],['總價不超過 '+ceil+' 萬（所在縣市上限）',P<=ceil*1e4],['年齡＋年期不超過 80',age+y<=80]];
  const ok=chk.slice(0,5).every(c=>c[1]);/* 第 6 項只影響年期，不影響資格 */if(ok&&age+y>80)y=Math.max(1,yMax);
@@ -847,11 +878,11 @@ function calcFirst(){const age=V('fs_age')||0,inc=V('fs_inc')||0,cap=+$('fs_fam'
  dl('fo_ok',chk.map(([k,v],i)=>[k,v?'✓ 符合':i===5&&age<50?'→ 年期自動改為 '+Math.max(1,yMax)+' 年':'✗ 不符']));
  if(!ok){$('fo_lab').textContent='不符合青安，一般首購每月還款';$('fo_m').textContent=W(at(sB,G));
   dl('fo_dl',['-',['貸款金額',WW(L)],['年期',y+' 年'],g?['寬限期每月（只繳息）',W(at(sB,0))]:['每月還款',W(at(sB,0))],['總利息',WW(tot(sB,L))]]);
-  $('fo_p').textContent='有任何一項「不符」就不能申請青安，上面改用一般首購房貸利率計算。';return}
+  $('fo_p').textContent='有任何一項「不符」就不能申請青安，上面改用一般首購房貸利率計算。';VD('fo_v',`目前不符合青安（${chk.filter(c=>!c[1]).map(c=>c[0]).join('、')}）。用一般首購房貸，總價 ${f1(P/1e4)} 萬每月大約繳 ${W(at(sB,G))}。`);return}
  $('fo_lab').textContent=g?'用青安，寬限期每月只繳息':'用青安，前 3 年每月還款';$('fo_m').textContent=W(at(sQ,0)+at(sG,0));
  const marks=[[0,'第 1–3 年'],[36,'第 4 年'],[48,'第 5 年'],[60,'第 6 年'],[72,'第 7 年起']];if(G&&!marks.some(x=>x[0]===G))marks.push([G,'寬限期結束後']);marks.sort((a,b)=>a[0]-b[0]);
  const rows=['-',['青安額度',WW(qa)+(gen>0?'，一般房貸補 '+WW(gen):'')],['年期',y+' 年'+(age+(+$('fs_y').value)>80?'（受 80 條款限制）':'')],'-',...marks.filter(([m])=>m<N).map(([m,l])=>[l+(m<G?'（只繳息）':''),W(at(sQ,m)+at(sG,m))]),'-',['只用一般首購，第 1 期',W(at(sB,0))],['前 3 年每月省',W(at(sB,0)-at(sQ,0)-at(sG,0))],['全期利息少付',WW(tot(sB,L)-tot(sQ,qa)-tot(sG,gen))]];
- dl('fo_dl',rows);
+ dl('fo_dl',rows);VD('fo_v',`符合新青安！總價 ${f1(P/1e4)} 萬、貸 ${Math.round(ltv*100)}%，${g?'寬限期每月只繳息 ':'前 3 年每月大約繳 '}${W(at(sQ,0)+at(sG,0))}，比一般首購少繳 ${W(at(sB,0)-at(sQ,0)-at(sG,0))}。`);
  $('fo_p').textContent=(ltvIn>0.8?'⚠ 青安最高貸 8 成，已改以 8 成計算。':'')+(g?'⚠ 寬限期結束後開始還本，月付會明顯變高。':'')+'青安補貼後的利率逐年調升，上表是各階段的月付。';}
 function cmpFirst(ok,qaCap,L,rg,age){if(!(L>0)){$('fo_cmp').innerHTML='';return}const yq=n=>Math.max(1,Math.min(n,80-age));
  const plan=(label,useQ,yrs,gr)=>{const N=yrs*12,G=gr*12,q=useQ?Math.min(L,qaCap):0,gen=L-q;const a=q?sched(q,N,G,m=>QA(Math.floor(m/12))):[],b=gen?sched(gen,N,G,()=>rg):[];const pay=Array.from({length:N},(_,m)=>(a[m]||0)+(b[m]||0));return{label,yrs,gr,first:pay[0],peak:Math.max(...pay),I:pay.reduce((s,x)=>s+x,0)-L}};
@@ -859,7 +890,12 @@ function cmpFirst(ok,qaCap,L,rg,age){if(!(L>0)){$('fo_cmp').innerHTML='';return}
  ps.push(plan('一般首購',0,30,0),plan('一般首購',0,40,0));
  const mx=Math.max(...ps.map(p=>p.I)),minI=Math.min(...ps.map(p=>p.I)),minF=Math.min(...ps.map(p=>p.first));
  $('fo_cmp').innerHTML=`<h3>總利息比較：月繳最低，不等於總成本最低</h3><p>同樣貸 ${esc(WW(L))}，一般首購利率 ${esc(rg)}%；新青安超過額度的部分以一般首購利率計算。年期越長、用寬限期，月繳越輕，但利息越多。</p>`+ps.map(p=>`<div class="crow${p.I===minI?' best':''}"><div class="nm">${esc(p.label)} ${p.yrs} 年${p.gr?'（寬限 '+p.gr+' 年）':''}<small>第一期 ${esc(W(p.first))}${p.gr?'，之後最高 '+esc(W(p.peak)):''}${p.first===minF?' · 月繳最低':''}</small></div><div class="tr"><i style="width:${p.I/mx*100}%"></i></div><div class="v">${esc(WW(p.I))}<small>總利息${p.I===minI?' · 最省':''}</small></div></div>`).join('')+`<p style="margin:12px 0 0">假設利率在整段期間維持現在的水準、本息平均攤還；實際利率會隨基準利率調整。新青安的年期已依「年齡＋年期不超過 80」自動縮短。</p>`}
-function calcAll(){calcFirst();calcLoan();calcAfford();calcUnit();calcBuy();calcSell()}
+function ctas(){if(!document.getElementById('pmax'))return;const bud={fo:V('fs_p'),lo:V('ln_p'),ao:$('k_afford').querySelector('.out.empty')?null:Math.floor(+$('ao_p').textContent.replace(/[^\d.]/g,''))};
+ document.querySelectorAll('#tools .cta').forEach(c=>{const b=bud[c.dataset.k];c.innerHTML=(b?`<a href="#home" class="pri" data-bud="${b}">看 ${b} 萬內的物件</a>`:'')+'<a href="#contact">找昱韋免費幫你試算</a>'})}
+function calcAll(){calcFirst();calcLoan();calcAfford();calcUnit();calcBuy();calcSell();ctas()}
+$('tools').addEventListener('click',e=>{const q=e.target.closest('.q');if(q){e.preventDefault();const l=q.closest('label');let b=l.querySelector('.tipbox');const on=q.getAttribute('aria-expanded')==='true';if(b)b.remove();if(!on){b=document.createElement('span');b.className='tipbox';b.textContent=q.dataset.t;(q.closest('.lt')||q).after(b)}q.setAttribute('aria-expanded',!on);return}
+ const a=e.target.closest('.advt');if(a){const f=a.closest('form'),on=f.classList.toggle('show-adv');a.setAttribute('aria-expanded',on);a.firstChild.textContent=on?'收起進階設定':'進階設定（不確定可以不填）';return}
+ const c=e.target.closest('[data-bud]');if(c&&document.getElementById('pmax')){$('pmax').value=c.dataset.bud;$('pmax').dispatchEvent(new Event('input',{bubbles:true}))}});
 function fillUnitOpts(){const cur=$('un_l').value;$('un_l').innerHTML='<option value="">（手動輸入）</option>'+LS().filter(l=>l.price&&l.ping).map(l=>`<option value="${esc(l.id)}">${esc(l.name.slice(0,40))}</option>`).join('');$('un_l').value=cur}
 $('tnav').addEventListener('click',e=>{const b=e.target.closest('[data-tk]');if(!b)return;document.querySelectorAll('#tnav button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.calc').forEach(c=>c.classList.toggle('on',c.id==='k_'+b.dataset.tk))});
 $('tools').addEventListener('input',e=>{if(e.target.id==='ln_plan'){planSync();return}

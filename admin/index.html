@@ -438,7 +438,7 @@ const O={
 /* ---------- 欄位設定（產生表單用）---------- */
 const F={
  listings:{title:'物件',name:'name',sections:[
-  ['基本資料',[['name','物件名稱（內部）','text',1,'wide'],['district','行政區','sel','DIST'],['type','類型','sel','TYPE'],['community_id','所屬社區','ref','communities'],['address','地址（不公開）','text',0,'wide'],['price','開價（萬）','num'],['area_total','權狀坪數','num'],['area_main','主建物坪數','num'],['area_acc','附屬建物坪數','num'],['area_common','共有部分坪數','num'],['area_land','土地坪數','num'],['layout','格局（房/廳/衛/陽台）','text'],['rooms','房數','num'],['baths','衛浴數','num'],['floor','所在樓層','num'],['floors_total','總樓層','num'],['floor_text','樓層/總樓層','text'],['built_year','完工年（西元）','num'],['mgmt_fee','管理費（月均元）','num'],['units','社區戶數','num']]],
+  ['基本資料',[['name','物件名稱（內部）','text',1,'wide'],['district','行政區','sel','DIST'],['type','類型','sel','TYPE'],['community_id','所屬社區','ref','communities'],['address','地址（不公開）','text',0,'wide'],['price','開價（萬）','num'],['area_total','權狀坪數','num'],['area_main','主建物坪數','num'],['area_acc','附屬建物坪數','num'],['area_common','共有部分坪數','num'],['area_land','土地坪數','num'],['rooms','房','num'],['_halls','廳','num'],['baths','衛','num'],['_balc','陽台','num'],['_lext','其他空間（選填，例：儲藏室）','text'],['layout','格局（自動產生）','text'],['floor','所在樓層','num'],['floors_total','總樓層','num'],['floor_text','樓層/總樓層','text'],['built_year','完工年（西元）','num'],['mgmt_fee','管理費（月均元）','num'],['units','社區戶數','num']]],
   ['車位與設備',[['parking','車位','sel','PARK'],['parking_entry','入庫方式','sel','ENTRY'],['park_area','車位坪數','num'],['park_price','車位價（萬）','num'],['parking_no','車位編號','text'],['parking_rights','車位權利','text'],['moto','機車位','sel','YN3'],['kitchen_fire','廚房明火','sel','YN3'],['decor','裝潢收納','text',0,'wide']]],
   ['前台公開（客戶看得到）',[['recommendable','可推薦（勾了才會上前台）','bool'],['featured','首頁精選（上首頁跑馬燈）','bool'],['public_title','公開標題','text',0,'wide'],['public_intro','公開介紹（不要寫門牌、屋主、底價）','area'],['photos','照片','photos']]],
   ['狀態與查核',[['sale_status','銷售狀態','sel','SALE'],['house_check','成屋查核','sel','HCHK'],['object_status','物件狀態','sel','OBJ'],['data_check','資料查核狀態','sel','DCHK'],['data_note','資料來源／查核備註','area']]],
@@ -635,6 +635,13 @@ function cleanIntro(t){if(!t)return t;const out=[];for(let ln of String(t).split
  else{ln=ln.replace(/¤/g,'').trim();if(ln)out.push(headL(ln)&&!/^【/.test(ln)?'【'+ln+'】':ln)}}
  return out.join('\n').replace(/[ \u3000]{2,}/g,' ').replace(/\s*▪\s*/g,'\n・').replace(/【【(.+?)】】/g,'【$1】').replace(/\n{2,}/g,'\n').trim()}
 /* ---------- 物件編輯：分頁、少重複輸入、右側前台預覽 ---------- */
+// 格局拆成 房／廳／衛／陽台／其他空間，存檔時再組回「3房2廳2衛2陽台＋儲藏室」
+function splitLayout(r){const raw=String(r.layout||'').replace(/\s/g,'');const sl=raw.match(/^(\d+)\/(\d+)\/(\d+)(?:\/(\d+))?/);const x=raw.replace(/[／/、,，]/g,'');
+ const g=k=>{const m=x.match(new RegExp('(\\d+)'+k));return m?+m[1]:null};const pick=(i,k)=>sl?(sl[i]!=null?+sl[i]:null):g(k);
+ return{rooms:r.rooms??pick(1,'房'),_halls:pick(2,'廳'),baths:r.baths??pick(3,'衛'),_balc:pick(4,'陽台'),_lext:(x.match(/＋[^＋]+/g)||[]).map(y=>y.slice(1)).join('、')||null}}
+function joinLayout(d){const n=k=>d[k]!=null&&d[k]!==''&&+d[k]>0?+d[k]:null;const r=n('rooms'),h=n('_halls'),b=n('baths'),p=n('_balc');
+ if(r==null&&h==null&&b==null&&p==null)return null;const ext=String(d._lext||'').split(/[、,，＋+\s]+/).filter(Boolean).map(x=>'＋'+x).join('');
+ return(r!=null?r+'房':'')+(h!=null?h+'廳':'')+(b!=null?b+'衛':'')+(p!=null?p+'陽台':'')+ext}
 function showTab(i){document.querySelectorAll('#ef fieldset[data-tab]').forEach(f=>f.hidden=+f.dataset.tab!==i);document.querySelectorAll('.etabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.tab===i));$('dB').scrollTop=0}
 function enhanceListing(row){
  const v=k=>{const e=$('f_'+k);return e?e.value:''},set=(k,x)=>{const e=$('f_'+k);if(e&&x!=null&&x!==''&&e.value!==String(x)){e.value=x}};
@@ -645,8 +652,8 @@ function enhanceListing(row){
  $('f_community_id')&&$('f_community_id').addEventListener('change',()=>{const c=byId('communities',v('community_id'));if(!c)return;if(!v('district'))set('district',c.district);if(!v('units'))set('units',c.units);if(!v('built_year'))set('built_year',c.built_year);sync()});
  function sync(){
   // 格局 → 房數、衛浴數
-  const m=String(v('layout')).replace(/[／/]/g,'').match(/(\d+)房(?:(\d+)廳)?(?:(\d+)衛)?/)||String(v('layout')).match(/^(\d+)\/\d+\/(\d+)/);
-  if(m){const r=m[1],b=m.length>3?m[3]:m[2];set('rooms',r);if(b)set('baths',b);lock('rooms',true,'依「格局」自動帶入');lock('baths',!!b,'依「格局」自動帶入')}else{lock('rooms',false);lock('baths',false)}
+  const lay=joinLayout({rooms:v('rooms'),_halls:v('_halls'),baths:v('baths'),_balc:v('_balc'),_lext:v('_lext')});
+  if(lay){set('layout',lay);lock('layout',true,'依「房／廳／衛／陽台」自動產生')}else lock('layout',false);
   // 樓層、總樓層 ↔ 樓層/總樓層
   const fl=v('floor'),tp=v('floors_total');
   if(fl&&tp){set('floor_text',fl+'樓／'+tp+'樓');lock('floor_text',true,'依「所在樓層」「總樓層」自動產生')}
@@ -667,10 +674,10 @@ function enhanceListing(row){
   const facts=[d.type,d.layout,d.area_total?(+d.area_total).toFixed(1).replace(/\.0$/,'')+' 坪':'',fl,d.built_year?'屋齡 '+(NOW.getFullYear()-d.built_year)+' 年':'',pk].filter(Boolean);
   const chk=[['可推薦',!!d.recommendable],['成屋查核：已確認成屋',d.house_check==='已確認成屋'],['銷售狀態：銷售中／議價中',['銷售中','議價中'].includes(d.sale_status)],['開價',d.price!=null],['照片',(edit.photos||[]).length>0],['公開介紹',!!d.public_intro]];
   const live=chk.slice(0,3).every(x=>x[1]);
-  box.innerHTML=`<div class="pvk">前台卡片預覽</div><div class="pvc">${cv?`<img src="${esc(photoUrl(cv))}" alt="">`:'<div class="pvn">還沒有照片</div>'}<div class="pvb"><div class="pvd">${esc(d.district||'')}${cname?' · '+esc(cname):''}</div><div class="pvt">${esc(title||'（標題會自動產生）')}</div><div class="pvp">${d.price!=null?esc((+d.price).toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div><div class="pvf">${facts.map(x=>'<span>'+esc(x)+'</span>').join('')}</div></div></div>
+  if($('f_public_title'))$('f_public_title').value=title;box.innerHTML=`<div class="pvk">前台卡片預覽</div><div class="pvc">${cv?`<img src="${esc(photoUrl(cv))}" alt="">`:'<div class="pvn">還沒有照片</div>'}<div class="pvb"><div class="pvd">${esc(d.district||'')}${cname?' · '+esc(cname):''}</div><div class="pvt">${esc(title||'（標題會自動產生）')}</div><div class="pvp">${d.price!=null?esc((+d.price).toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div><div class="pvf">${facts.map(x=>'<span>'+esc(x)+'</span>').join('')}</div></div></div>
   <div class="pvs ${live?'on':''}">${live?'會出現在前台':'還不會出現在前台'}</div><ul class="pvl">${chk.map(([k,ok])=>`<li class="${ok?'ok':''}">${ok?'✓':'○'} ${esc(k)}</li>`).join('')}</ul><p class="small" style="margin:8px 0 0">前三項都打勾才會上架；後三項建議補齊。</p>`}
  $('ef').addEventListener('input',sync);$('ef').addEventListener('change',sync);window.__pv=preview;sync()}
-function openEdit(t,id){const row=id?{...byId(t,id)}:{};if(id&&!row.id)return;edit={t,id,photos:[...(row.photos||[])]};
+function openEdit(t,id){const row=id?{...byId(t,id)}:{};if(id&&!row.id)return;if(t==='listings')Object.assign(row,splitLayout(row));edit={t,id,photos:[...(row.photos||[])]};
  $('dT').textContent=(id?'編輯':'新增')+F[t].title+(id?'：'+String(row[F[t].name]||'').slice(0,30):'');
  $('dlg').classList.toggle('xl',t==='listings');
  $('dB').innerHTML=t==='listings'
@@ -685,7 +692,7 @@ function openEdit(t,id){const row=id?{...byId(t,id)}:{};if(id&&!row.id)return;ed
   const ia=$('f_public_intro');if(ia){const b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent='整理內文（刪表情符號、#標籤、聯絡資訊）';b.style.marginTop='6px';
    b.onclick=()=>{const before=ia.value;const after=cleanIntro(before)||'';if(after===before){toast('內文已經是乾淨格式');return}ia.value=after;toast('已整理，確認沒問題再按存檔')};ia.parentNode.appendChild(b)}}
  if($('phIn'))$('phIn').onchange=e=>uploadPhotos([...e.target.files]);
- $('e_save').onclick=async()=>{const f=$('ef');const bad=f.querySelector(':invalid');if(bad&&t==='listings'){const fs=bad.closest('fieldset[data-tab]');if(fs)showTab(+fs.dataset.tab)}if(!f.reportValidity())return;const data=readForm(t);if(t==='listings')data.public_title=genTitle({...row,...data});if(id)data.id=id;$('e_save').disabled=true;const r=await save(t,data);$('e_save').disabled=false;if(r){if(!id&&t==='listings'){toast('已新增，可以上傳照片了');openEdit(t,r.id)}else $('dlg').close()}};
+ $('e_save').onclick=async()=>{const f=$('ef');const bad=f.querySelector(':invalid');if(bad&&t==='listings'){const fs=bad.closest('fieldset[data-tab]');if(fs)showTab(+fs.dataset.tab)}if(!f.reportValidity())return;const data=readForm(t);if(t==='listings'){const lay=joinLayout(data);if(lay)data.layout=lay;for(const k of Object.keys(data))if(k[0]==='_')delete data[k];data.public_title=genTitle({...row,...data})}if(id)data.id=id;$('e_save').disabled=true;const r=await save(t,data);$('e_save').disabled=false;if(r){if(!id&&t==='listings'){toast('已新增，可以上傳照片了');openEdit(t,r.id)}else $('dlg').close()}};
  if($('e_del'))$('e_del').onclick=async()=>{if(!confirm('確定刪除這筆'+F[t].title+'？刪除後無法復原。'))return;const {error}=await sb.from(t).delete().eq('id',id);if(error){toast('刪除失敗：'+error.message);return}D[t]=D[t].filter(r=>r.id!==id);$('dlg').close();toast('已刪除');renderAll()};
  $('dlg').showModal()}
 function renderPhotos(){setTimeout(()=>window.__pv&&$('edp')&&window.__pv(),0);const p=edit.photos;$('ph').innerHTML=p.length?p.map((x,i)=>`<figure><img src="${esc(photoUrl(x))}" alt="照片 ${i+1}" loading="lazy"><figcaption>${i?`<button type="button" data-pcover="${i}">設為封面</button>`:'<span class="chip acc">封面</span>'}<button type="button" data-pdel="${i}">刪除</button></figcaption></figure>`).join(''):'<p class="small">還沒有照片。新物件要先存檔一次才能上傳。</p>'}

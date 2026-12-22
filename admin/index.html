@@ -837,7 +837,7 @@ function calcAfford(){if(need('afford',['af_inc','af_down']))return;const inc=V(
  const loan=Math.min(ltv*P,maxLoan),pay=pmtOf(loan,r,y);
  $('ao_p').textContent=WW(P);
  dl('ao_dl',[['每月最多可繳房貸',W(maxPay)],['收入可支撐的貸款',WW(maxLoan)],'-',['這個總價要貸',WW(loan)],['每月月繳',W(pay)],['月付占收入',inc?Math.round((pay+debt)/inc*100)+'%':'—'],['自備款＋雜支',WW(P*(1+c)-loan)]]);
- VD('ao_v',`以月收入 ${W(inc)}、自備款 ${f1(down/1e4)} 萬來算，大約可以買 ${f1(Math.floor(P/1e5)/10)} 萬以內的房子，每月房貸約 ${W(pay)}。`);
+ VD('ao_v',`以月收入 ${W(inc)}、自備款 ${f1(down/1e4)} 萬來算，大約可以買 ${f1(Math.floor(P/1e3)/10)} 萬以內的房子，每月房貸約 ${W(pay)}。`);
  $('ao_p2').textContent=pDown<pInc?'卡在自備款：多存自備款最能拉高總價。':'卡在收入：月收入或年期是上限，自備款還有餘裕。'}
 function calcUnit(){if(need('unit',['un_p','un_g']))return;const p=V('un_p'),g=V('un_g'),cp=V('un_cp')||0,cg=V('un_cg')||0,m=V('un_m'),a=V('un_a');
  const u=p&&g&&g-cg>0?(p-cp)/(g-cg):null;$('uo_u').textContent=u?f1(u)+' 萬/坪':'—';

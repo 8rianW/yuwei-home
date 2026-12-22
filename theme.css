@@ -486,3 +486,34 @@ h1,h2,h3,.card .nm,.slide .cap,.pr-list strong{font-feature-settings:"palt" 1}
 .stage-head h1{letter-spacing:.06em!important}
 /* 內文與小字改用一般字重，深色底上比較好讀 */
 body,.stage-side .sub,.promise p,.card .body,.ft-info,.card .dist,.filters label,.pr-list span,.specs span,.det .intro,.small{font-weight:400!important}
+
+/* ============ v10：全站字級統一（12／13／15／17／20／26／34／44）============ */
+/* 英文小標：最小 11px */
+.kick,.card .go,.cv-contact dt,.cv-photo figcaption,.ft-copy,.walker-tag{font-size:11px!important}
+.top .brand small,.ft-brand small{font-size:11px!important;letter-spacing:.32em!important}
+/* 中文標籤：12px、字距 0.12em */
+.stage-side .meta span,.slide .cap .d{font-size:12px!important;letter-spacing:.12em!important;font-weight:400!important}
+.ribbon .rt button{font-size:13px!important;letter-spacing:.2em!important;font-weight:400!important}
+/* 13px：規格、頁尾、計數、編號、小註 */
+.h2row #cnt,.ft-info,#tools .small,.card .no{font-size:13px!important}
+.top nav a{font-weight:400!important}
+@media(min-width:761px){.top nav a{font-size:13px!important}.top .brand{font-size:17px!important}}
+/* 15px：說明內文 */
+.stage-side .sub,.pr-head p,.cv-points li{font-size:15px!important}
+/* 17px：小標題、物件名稱 */
+.card .nm,.pr-list strong{font-size:17px!important}
+.ft-brand b{font-size:15px!important}
+/* 20px：區塊副標 */
+#tools .cmp h3{font-size:20px!important}
+/* 26px：區塊標題、大編號 */
+.h2row h2,.pr-list b{font-size:26px!important}
+/* 34px：大數字、段落主張 */
+.stage-side .meta b,.pr-head h2{font-size:34px!important}
+/* 44px：首屏標題、名片姓名 */
+.cv-name{font-size:44px!important}
+/* 試算區：和全站同一套風格，不再用描粗的粗體 */
+#tools fieldset legend{font:400 17px "Noto Serif TC",serif!important;letter-spacing:.06em}
+#tools .out .big{font-weight:500!important;font-size:clamp(32px,5vw,44px)!important}
+#tools .crow .v{font-weight:500!important;font-size:17px!important}
+#tools .out dl dd{font-weight:500!important}
+@media(max-width:760px){.stage-side .meta b{font-size:30px!important}.cv-name{font-size:36px!important}}

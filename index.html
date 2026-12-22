@@ -422,7 +422,7 @@ footer .wrap{white-space:pre-line;opacity:.85}
 .toast.on{opacity:1}
 </style>
 <footer><div class="wrap" id="foot"></div></footer>
-<link rel="stylesheet" href="theme.css?v=20261222g">
+<link rel="stylesheet" href="theme.css?v=20261222i">
 <div class="toast" id="toast" role="status"></div>
 <div class="reel-tip" id="reelTip" aria-hidden="true"></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="照片放大檢視" hidden><div class="lbstage"><img id="lbi" alt=""></div>
@@ -472,7 +472,7 @@ const dedupe=t=>{const a=String(t).split('｜');for(let i=1;i<a.length;i++){cons
 const segT=t=>String(t).split('｜').map((x,i,a)=>'<span class="seg">'+esc(x)+(i<a.length-1?'｜':'')+'</span>').join('');
 const LAND=l=>l.type==='土地';const lp=l=>l.landPing||l.ping;const f1u=x=>x!=null&&x!==''?(+x).toLocaleString('zh-Hant',{maximumFractionDigits:1}):'';
 const unit=l=>LAND(l)?(l.price&&lp(l)?l.price/lp(l):null):l.price&&l.ping?(l.price-(l.parkPrice||0))/(l.ping-(l.parkPing||0)):null;
-function card(l,i){const facts=(LAND(l)?[l.type,lp(l)?'地坪 '+f1(lp(l))+' 坪':'',l.zoning,l.roadWidth?'臨路 '+f1u(l.roadWidth)+' 米':'',l.frontage?'面寬 '+f1u(l.frontage)+' 米':'',unit(l)?'單價 '+f1(unit(l))+' 萬/坪':'']:[l.type,l.layout,l.ping?f1(l.ping)+' 坪':'',l.floorLabel,l.age!=null?'屋齡 '+l.age+' 年':'',l.parking]).filter(Boolean);
+function card(l,i){const facts=(LAND(l)?[lp(l)?'地坪 '+f1(lp(l))+' 坪':'',l.zoning,l.roadWidth?'臨路 '+f1u(l.roadWidth)+' 米':'',l.frontage?'面寬 '+f1u(l.frontage)+' 米':'',unit(l)?'單價 '+f1(unit(l))+' 萬/坪':'']:[l.layout,l.ping?f1(l.ping)+' 坪':'',l.floorLabel,l.age!=null?'屋齡 '+l.age+' 年':'',l.parking]).filter(Boolean);
  const cv=(l.photos||[])[0];return`<a class="card" href="#l-${esc(l.id)}">${cv?phBox(cv,dispT(l),(i||0)>5):`<div class="ph none" aria-hidden="true">${esc(DD(l.district).replace('區',''))}</div>`}<div class="band"><div class="no">No. ${pad((i||0)+1)}</div><div class="dist">${esc([dispT(l).includes((DD(l.district)||'@@').replace(/區$/,''))?'':DD(l.district),l.type].filter(Boolean).join(' · '))}</div><div class="nm">${segT(dispT(l))}</div><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div></div><div class="body">${facts.map(x=>'<span>'+esc(x)+'</span>').join('')}</div><span class="go">看詳情 →</span></a>`}
 let SHOW=12;const SHOW_STEP=12;
 function syncChips(){const c=$('qchips');if(!c||!DATA.loaded)return;const ds=[...$('pd').options].map(o=>o.value);c.innerHTML=ds.map(d=>`<button type="button" data-d="${esc(d)}" aria-pressed="${$('pd').value===d}">${esc(d||'全部')}</button>`).join('');const n=['pt','pmax','pr'].filter(i=>$(i).value).length;$('ftog').textContent=n?`篩選（${n}）`:'篩選'}

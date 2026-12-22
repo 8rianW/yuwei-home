@@ -586,3 +586,5 @@ body,.stage-side .sub,.promise p,.card .body,.ft-info,.card .dist,.filters label
  .specs span{white-space:normal;letter-spacing:.04em!important}
  .pnav .pn{padding:14px 16px}
 }
+.rel .card .no{display:none}
+@media(max-width:760px){.card .body{gap:2px 0!important}.card .body span{background:none!important;padding:0!important;white-space:nowrap}.card .body span:not(:last-child)::after{content:"・";color:var(--gold);opacity:.7;margin:0 2px}.card .body span:nth-child(3)::after{content:none}}

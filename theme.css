@@ -404,3 +404,5 @@ footer{padding:0!important}
 .walker-tag{color:var(--gold2)}
 .walker{transition:opacity .2s}
 .stage-head .sub{text-wrap:pretty}
+/* 立體古銅 LOGO：深色投影＋背後暖光暈，讓輪廓從背景分出來 */
+.top .brand .mark,.ft-brand .fmark,footer .fmark img{filter:drop-shadow(0 2px 3px rgba(5,7,5,.75)) drop-shadow(0 0 10px rgba(255,170,80,.22))}

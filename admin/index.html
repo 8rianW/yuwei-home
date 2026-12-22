@@ -428,7 +428,7 @@ const photoUrl=p=>CFG.url+'/storage/v1/object/public/listing-photos/'+p.split('/
 const O={
  DIST:['中區','東區','南區','西區','北區','西屯','南屯','北屯','太平','大里','霧峰','烏日','大雅','潭子','神岡','龍井','沙鹿','清水','梧棲','其他'],
  TYPE:['電梯大樓','華廈','公寓','透天/別墅','土地'],SALE:['待查證','待上架','銷售中','議價中','已成交','暫停'],HCHK:['待查證','已確認成屋','非成屋'],
- PARK:['無車位','平面','機械上','機械下'],ENTRY:['升降','坡道','門口'],YN3:['有','無','待查'],OTYPE:['自接委託','非自接委託','待確認'],LSRC:['自行開發','公件','配件','同業配件'],
+ ZONE:['住宅區','商業區','工業區','農業區','特定農業區','一般農業區','山坡地保育區','鄉村區','特定專用區'],PARK:['無車位','平面','機械上','機械下'],ENTRY:['升降','坡道','門口'],YN3:['有','無','待查'],OTYPE:['自接委託','非自接委託','待確認'],LSRC:['自行開發','公件','配件','同業配件'],
  DCHK:['原始資料部分核對','歷史紀錄待原件','資料衝突待確認'],FBCHK:['截圖已核對','疑似對應待確認','廣告待對應物件','本次截圖未見'],LISTED:['FB','IG','小幫手'],PLAN:['待規劃','企劃中','執行中','復盤調整','已完成'],
  OBJ:['待開發','待上架','已委託','已出價','已簽約','已結案'],OCON:['待聯絡','需追蹤','已聯絡'],
  STAGE:['新名單','需求確認','積極帶看','已出價','暫緩','已成交','已流失'],GRADE:['A+','A','A-','B+','B','B-','C'],HTYPE:['電梯大樓','華廈','公寓','透天/別墅'],
@@ -441,7 +441,7 @@ const O={
 /* ---------- 欄位設定（產生表單用）---------- */
 const F={
  listings:{title:'物件',name:'name',sections:[
-  ['基本資料',[['name','物件名稱（內部）','text',1,'wide'],['district','行政區','sel','DIST'],['type','類型','sel','TYPE'],['community_id','所屬社區','ref','communities'],['address','地址（不公開）','text',0,'wide'],['price','開價（萬）','num'],['area_total','權狀坪數','num'],['area_main','主建物坪數','num'],['area_acc','附屬建物坪數','num'],['area_common','共有部分坪數','num'],['area_land','土地坪數','num'],['rooms','房','num'],['_halls','廳','num'],['baths','衛','num'],['_balc','陽台','num'],['_lext','其他空間（選填，例：儲藏室）','text'],['layout','格局（自動產生）','text'],['floor','所在樓層','num'],['floors_total','總樓層','num'],['floor_text','樓層/總樓層','text'],['built_year','完工年（西元）','num'],['mgmt_fee','管理費（月均元）','num'],['units','社區戶數','num']]],
+  ['基本資料',[['name','物件名稱（內部）','text',1,'wide'],['district','行政區（可選台中各區，外縣市直接輸入，例：雲林斗六）','dl','DIST'],['type','類型','sel','TYPE'],['community_id','所屬社區','ref','communities'],['address','地址（不公開）','text',0,'wide'],['price','開價（萬）','num'],['area_total','權狀坪數','num'],['area_main','主建物坪數','num'],['area_acc','附屬建物坪數','num'],['area_common','共有部分坪數','num'],['area_land','土地坪數','num'],['land_zoning','使用分區','dl','ZONE'],['road_width','臨路寬度（米）','num'],['frontage','面寬（米）','num'],['rooms','房','num'],['_halls','廳','num'],['baths','衛','num'],['_balc','陽台','num'],['_lext','其他空間（選填，例：儲藏室）','text'],['layout','格局（自動產生）','text'],['floor','所在樓層','num'],['floors_total','總樓層','num'],['floor_text','樓層/總樓層','text'],['built_year','完工年（西元）','num'],['mgmt_fee','管理費（月均元）','num'],['units','社區戶數','num']]],
   ['車位與設備',[['parking','車位','sel','PARK'],['parking_entry','入庫方式','sel','ENTRY'],['park_area','車位坪數','num'],['park_price','車位價（萬）','num'],['parking_no','車位編號','text'],['parking_rights','車位權利','text'],['moto','機車位','sel','YN3'],['kitchen_fire','廚房明火','sel','YN3'],['decor','裝潢收納','text',0,'wide']]],
   ['前台公開（客戶看得到）',[['recommendable','可推薦（勾了才會上前台）','bool'],['featured','首頁精選（上首頁跑馬燈）','bool'],['public_title','公開標題','text',0,'wide'],['public_intro','公開介紹（不要寫門牌、屋主、底價）','area'],['photos','照片','photos']]],
   ['狀態與查核',[['sale_status','銷售狀態','sel','SALE'],['house_check','成屋查核','sel','HCHK'],['object_status','物件狀態','sel','OBJ'],['data_check','資料查核狀態','sel','DCHK'],['data_note','資料來源／查核備註','area']]],
@@ -602,8 +602,11 @@ function renderMarket(){const ls=LS().filter(l=>l.unit&&l.status!=='已成交'&&
 
 /* ---------- 通用表單 ---------- */
 let edit=null;
+const LANDF=['land_zoning','road_width','frontage'];const HAS_LAND=()=>D.listings.some(r=>'land_zoning' in r);
 function fieldHtml(t,[k,l,type,arg,wide],row){const v=row[k];const id='f_'+k;const W=wide==='wide'||type==='area'?' class="wide"':'';
  if(type==='text')return`<label${W}>${esc(l)}<input id="${id}" value="${esc(v??'')}"${arg===1?' required':''}></label>`;
+ if(type==='dl'){if(LANDF.includes(k)&&!HAS_LAND())return'';return`<label${W}>${esc(l)}<input id="${id}" list="dl_${k}" value="${esc(v??'')}" autocomplete="off"><datalist id="dl_${k}">${O[arg].map(o=>`<option value="${esc(o)}">`).join('')}</datalist></label>`}
+ if(LANDF.includes(k)&&!HAS_LAND())return'';
  if(type==='num')return`<label>${esc(l)}<input id="${id}" type="number" step="any" value="${esc(v??'')}"></label>`;
  if(type==='date')return`<label>${esc(l)}<input id="${id}" type="date" value="${esc(v??'')}"></label>`;
  if(type==='area')return`<label class="wide">${esc(l)}<textarea id="${id}" rows="3">${esc(v??'')}</textarea></label>`;
@@ -618,7 +621,7 @@ function readForm(t){const out={};for(const [,fs] of F[t].sections)for(const [k,
  return out}
 /* ---------- 對外標題：由系統依欄位產生（行政區｜社區或路段｜樓層特色 格局） ---------- */
 const EMO=/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\u2190-\u21FF\u3297\u3299\u25AA\u25AB\u25FE\u25FD\uFE0F\u200D]+/gu;
-const distTxt=d=>!d?'':(/[區市]$/.test(d)||d==='其他')?d:d+'區';
+const distTxt=d=>!d?'':(O.DIST.includes(d)&&d!=='其他'&&!/區$/.test(d))?d+'區':d;
 const roadOf=a=>{const x=String(a||'').replace(/\s/g,'').replace(/^(台|臺)?\S{0,2}?[市縣]/,'').replace(/^\S{1,3}?區/,'');const m=x.match(/^[^\d０-９巷弄號]*?(?:路|街|大道)(?:[一二三四五六七八九十]+段)?/);return m?m[0]:''};
 const oldMid=t=>{t=String(t||'');EMO.lastIndex=0;if(EMO.test(t)){EMO.lastIndex=0;return''}const a=t.split('｜');return a.length>=3?a[1].trim():''};
 const layoutTxt=r=>{let x=String(r.layout||'').replace(/\s/g,'');const sl=x.match(/^(\d+)\/(\d+)\/(\d+)/);if(sl)x=sl[1]+'房'+sl[2]+'廳'+sl[3]+'衛';x=x.replace(/[／/、,，]/g,'');
@@ -661,6 +664,9 @@ function enhanceListing(row){
   const fl=v('floor'),tp=v('floors_total');
   if(fl&&tp){set('floor_text',fl+'樓／'+tp+'樓');lock('floor_text',true,'依「所在樓層」「總樓層」自動產生')}
   else{lock('floor_text',false);const ft=String(v('floor_text')).match(/(\d+)\D+(\d+)/);if(ft&&!fl&&!tp){set('floor',ft[1]);set('floors_total',ft[2]);return sync()}}
+  // 土地才顯示的欄位
+  const isLand=v('type')==='土地';['area_land',...LANDF].forEach(k=>{const e=$('f_'+k);const lb=e&&e.closest('label');if(lb)lb.style.display=(k==='area_land'||isLand)?'':'none'});
+  const lp=+v('area_land');hint('area_land',isLand&&+v('price')&&lp?'土地單價約 '+(+v('price')/lp).toFixed(1)+' 萬/坪':'');
   // 屋齡提示
   const by=+v('built_year');hint('built_year',by>1900?'屋齡約 '+(NOW.getFullYear()-by)+' 年':'');
   // 無車位：車位相關欄位停用

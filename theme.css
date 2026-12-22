@@ -410,8 +410,8 @@ footer{padding:0!important}
 /* ============ v7：顏色層次（材質底 → 深色面板 → 亮色重點）＋看得見的塗料材質 ============ */
 /* 層級：L0 墨綠塗料材質（頁面底）／L1 深墨綠實色（版頭、頁尾、物件卡、篩選列、資訊框）／L2 卡片內文區稍亮／L3 淺鼠尾草亮色（跑馬燈、標籤） */
 :root{--l0:#3c4a40;--l1:#171d19;--l1b:#1d2420;--l2:#222b25;--l3:#b4b296;--edge:#c29a6233;--bg:#3c4a40;--paper:#1d2420;--deep:#141915}
-body{background:var(--l0)}
-body::before{background:linear-gradient(180deg,#0c100e33,#0c100e1a 40%,#0c100e40),var(--l0) url(bg.jpg?v=20261222b) center/cover no-repeat}
+html{background:var(--l0)}body{background:transparent!important}
+body::before{opacity:1!important;mix-blend-mode:normal!important;z-index:-1!important;background:linear-gradient(180deg,#0c100e33,#0c100e1a 40%,#0c100e40),var(--l0) url(bg.jpg?v=20261222b) center/cover no-repeat}
 /* 區塊之間不再蓋一層黑，讓材質露出來 */
 .grid,.det,.promise,.cv,.side{background-color:transparent!important}
 /* L1：深色實面，不透明、不模糊，跟材質底拉開明度 */

@@ -146,7 +146,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sand)}
 </div></section>
 
 <section id="listings"><div class="wrap">
- <div class="h2row"><h2>物件</h2><div class="acts"><span class="small" id="lCount"></span><button class="btn" type="button" id="mkThumbs" title="替每間物件的封面照產生 800px 縮圖，前台列表會載入得更快">產生列表縮圖</button><button class="btn pri" type="button" data-new="listings">＋ 新增物件</button></div></div>
+ <div class="h2row"><h2>物件</h2><div class="acts"><span class="small" id="lCount"></span><button class="btn" type="button" id="tidyAll">標題與內文整理</button><button class="btn" type="button" id="mkThumbs" title="替每間物件的封面照產生 800px 縮圖，前台列表會載入得更快">產生列表縮圖</button><button class="btn pri" type="button" data-new="listings">＋ 新增物件</button></div></div>
  <form class="filters" id="lfil">
   <label>搜尋<input id="fq" type="search" placeholder="名稱、地址、社區"></label>
   <label>行政區<select id="fd"></select></label>
@@ -590,18 +590,62 @@ function fieldHtml(t,[k,l,type,arg,wide],row){const v=row[k];const id='f_'+k;con
 function readForm(t){const out={};for(const [,fs] of F[t].sections)for(const [k,,type,arg] of fs){const e=$('f_'+k);if(type==='photos'){out.photos=edit.photos;continue}if(!e)continue;
  if(type==='num')out[k]=e.value===''?null:+e.value;else if(type==='bool')out[k]=e.checked;else if(type==='multi')out[k]=[...e.querySelectorAll('input:checked')].map(x=>x.value);else if(type==='date'||type==='ref'||type==='sel')out[k]=e.value||null;else out[k]=e.value.trim()===''?null:e.value}
  return out}
+/* ---------- 對外標題：由系統依欄位產生（行政區｜社區或路段｜樓層特色 格局） ---------- */
+const EMO=/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\u2190-\u21FF\u3297\u3299\u25AA\u25AB\u25FE\u25FD\uFE0F\u200D]+/gu;
+const distTxt=d=>!d?'':(/[區市]$/.test(d)||d==='其他')?d:d+'區';
+const roadOf=a=>{const x=String(a||'').replace(/\s/g,'').replace(/^(台|臺)?\S{0,2}?[市縣]/,'').replace(/^\S{1,3}?區/,'');const m=x.match(/^[^\d０-９巷弄號]*?(?:路|街|大道)(?:[一二三四五六七八九十]+段)?/);return m?m[0]:''};
+const oldMid=t=>{t=String(t||'');EMO.lastIndex=0;if(EMO.test(t)){EMO.lastIndex=0;return''}const a=t.split('｜');return a.length>=3?a[1].trim():''};
+const layoutTxt=r=>{let x=String(r.layout||'').replace(/\s/g,'');const sl=x.match(/^(\d+)\/(\d+)\/(\d+)/);if(sl)x=sl[1]+'房'+sl[2]+'廳'+sl[3]+'衛';x=x.replace(/[／/、,，]/g,'');
+ const m=x.match(/(\d+房)(\d+廳)?(\d+衛)?/);const extra=(x.match(/＋(儲藏室|和室|書房|工作室|夾層)/g)||[]).join('');
+ if(m)return m[1]+(m[2]||'')+(m[3]||'')+extra;
+ if(r.rooms)return r.rooms+'房'+(r.baths?r.baths+'衛':'');
+ if(r.type==='土地'){const a=num(r.area_land)||num(r.area_total);return a?a+'坪':''}return''};
+const featTxt=r=>{const f=num(r.floor);if(['電梯大樓','華廈'].includes(r.type)&&f>=10)return'高樓層';if(['電梯大樓','華廈','公寓'].includes(r.type)&&f===1)return'一樓';return''};
+function genTitle(r){const mid=nameOf('communities',r.community_id)||oldMid(r.public_title)||roadOf(r.address)||'';
+ return[distTxt(r.district),mid,[featTxt(r),layoutTxt(r)].filter(Boolean).join(' ')].filter(Boolean).join('｜')}
+/* ---------- 公開介紹整理：刪表情符號、#標籤、聯絡與經紀業資訊，條列改「・」 ---------- */
+const DROPL=/0970|LINE|line\.me|經紀業|經紀人|營業員|字第|王昱韋|地價二字|住商不動產|凱安不動產|預約賞屋|歡迎來電|私訊|^【?不動產經紀資訊】?$|^[\s—\-─━_=~·•]+$/;
+const headL=p=>p.length<=10&&!/[，。、！？：:｜0-9]/.test(p);
+function cleanIntro(t){if(!t)return t;const out=[];for(let ln of String(t).split(/\n/)){ln=ln.replace(/#[^\s#]+/g,'').trim();if(!ln||DROPL.test(ln))continue;ln=ln.replace(EMO,'¤');const n=(ln.match(/¤/g)||[]).length;
+ if(n>=2){const ps=ln.split('¤').map(x=>x.trim()).filter(Boolean);const m=[];for(const p of ps){if(m.length&&/｜$/.test(m[m.length-1]))m[m.length-1]+=' '+p;else m.push(p)}
+  const lead=ln.trim().startsWith('¤')?null:m.shift();if(lead)out.push(headL(lead)?'【'+lead+'】':lead);m.forEach(p=>out.push('・'+p))}
+ else{ln=ln.replace(/¤/g,'').trim();if(ln)out.push(headL(ln)&&!/^【/.test(ln)?'【'+ln+'】':ln)}}
+ return out.join('\n').replace(/[ \u3000]{2,}/g,' ').replace(/\s*▪\s*/g,'\n・').replace(/【【(.+?)】】/g,'【$1】').replace(/\n{2,}/g,'\n').trim()}
 function openEdit(t,id){const row=id?{...byId(t,id)}:{};if(id&&!row.id)return;edit={t,id,photos:[...(row.photos||[])]};
  $('dT').textContent=(id?'編輯':'新增')+F[t].title+(id?'：'+String(row[F[t].name]||'').slice(0,30):'');
  $('dB').innerHTML=`<form id="ef">${F[t].sections.map(([n,fs])=>`<fieldset><legend>${esc(n)}</legend>${fs.map(f=>fieldHtml(t,f,row)).join('')}</fieldset>`).join('')}</form>`;
  $('dF').innerHTML=`<span>${id?`<button class="btn danger" type="button" id="e_del">刪除</button>`:''}</span><span style="display:flex;gap:8px">${t==='listings'&&id?`<a class="btn" href="${esc(SITE+'#l-'+sid(id))}" target="_blank" rel="noopener">前台頁面</a>`:''}<button class="btn pri" type="button" id="e_save">存檔</button></span>`;
  if($('ph'))renderPhotos();
+ if(t==='listings'&&$('f_public_title')){const ti=$('f_public_title');ti.readOnly=true;ti.title='由系統依行政區、社區（或地址路段）、樓層與格局自動產生';
+  const lb=ti.closest('label');if(lb)lb.firstChild.textContent='公開標題（系統自動產生）';
+  const upd=()=>{ti.value=genTitle({...row,...readForm('listings')})};upd();$('ef').addEventListener('input',upd);$('ef').addEventListener('change',upd);
+  const ia=$('f_public_intro');if(ia){const b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent='整理內文（刪表情符號、#標籤、聯絡資訊）';b.style.marginTop='6px';
+   b.onclick=()=>{const before=ia.value;const after=cleanIntro(before)||'';if(after===before){toast('內文已經是乾淨格式');return}ia.value=after;toast('已整理，確認沒問題再按存檔')};ia.parentNode.appendChild(b)}}
  if($('phIn'))$('phIn').onchange=e=>uploadPhotos([...e.target.files]);
- $('e_save').onclick=async()=>{const f=$('ef');if(!f.reportValidity())return;const data=readForm(t);if(id)data.id=id;$('e_save').disabled=true;const r=await save(t,data);$('e_save').disabled=false;if(r){if(!id&&t==='listings'){toast('已新增，可以上傳照片了');openEdit(t,r.id)}else $('dlg').close()}};
+ $('e_save').onclick=async()=>{const f=$('ef');if(!f.reportValidity())return;const data=readForm(t);if(t==='listings')data.public_title=genTitle({...row,...data});if(id)data.id=id;$('e_save').disabled=true;const r=await save(t,data);$('e_save').disabled=false;if(r){if(!id&&t==='listings'){toast('已新增，可以上傳照片了');openEdit(t,r.id)}else $('dlg').close()}};
  if($('e_del'))$('e_del').onclick=async()=>{if(!confirm('確定刪除這筆'+F[t].title+'？刪除後無法復原。'))return;const {error}=await sb.from(t).delete().eq('id',id);if(error){toast('刪除失敗：'+error.message);return}D[t]=D[t].filter(r=>r.id!==id);$('dlg').close();toast('已刪除');renderAll()};
  $('dlg').showModal()}
 function renderPhotos(){const p=edit.photos;$('ph').innerHTML=p.length?p.map((x,i)=>`<figure><img src="${esc(photoUrl(x))}" alt="照片 ${i+1}" loading="lazy"><figcaption>${i?`<button type="button" data-pcover="${i}">設為封面</button>`:'<span class="chip acc">封面</span>'}<button type="button" data-pdel="${i}">刪除</button></figcaption></figure>`).join(''):'<p class="small">還沒有照片。新物件要先存檔一次才能上傳。</p>'}
 const tPath=p=>String(p).replace(/([^/]+)$/,'t_$1');
 function shrink(file,max=1800,q=.85){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error('壓縮失敗')),'image/jpeg',q);URL.revokeObjectURL(img.src)};img.onerror=()=>rej(new Error('讀不到這張圖'));img.src=URL.createObjectURL(file)})}
+// 一次檢查所有物件：標題改成系統格式、內文整理；先預覽，勾選後才寫入
+document.addEventListener('click',e=>{if(!e.target.closest('#tidyAll'))return;
+ const rows=D.listings.map(r=>{const nt=genTitle(r),ni=cleanIntro(r.public_intro);return{r,nt,ni,ct:nt!==(r.public_title||''),ci:(ni||'')!==(r.public_intro||'')}}).filter(x=>x.ct||x.ci);
+ $('dT').textContent='標題與內文整理（'+rows.length+' 筆需要調整）';
+ $('dB').innerHTML=rows.length?`<p class="small" style="margin:0 0 12px">勾選要套用的項目，按「套用勾選的」才會寫入。內文可以展開比對整理前後。標題之後會在每次存檔時自動產生。</p><div class="tidy">${rows.map((x,i)=>`<div class="tdr" style="border-top:1px solid var(--line);padding:12px 0">
+  <div style="font-weight:600;margin-bottom:6px">${esc(x.r.name||'（未命名）')}</div>
+  ${x.ct?`<label class="ck" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" data-tt="${i}" checked><span><span class="small">標題</span><br><s style="opacity:.6">${esc(x.r.public_title||'（空白）')}</s><br>→ <b>${esc(x.nt)}</b></span></label>`:''}
+  ${x.ci?`<label class="ck" style="display:flex;gap:8px;align-items:flex-start;margin-top:8px"><input type="checkbox" data-ti="${i}" checked><span class="small">內文整理（${(x.r.public_intro||'').length} → ${(x.ni||'').length} 字）</span></label>
+  <details style="margin:6px 0 0 26px"><summary class="small">展開比對</summary><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px"><pre style="white-space:pre-wrap;font:12px/1.7 inherit;opacity:.6;margin:0">${esc(x.r.public_intro||'')}</pre><pre style="white-space:pre-wrap;font:12px/1.7 inherit;margin:0">${esc(x.ni||'')}</pre></div></details>`:''}
+ </div>`).join('')}</div>`:'<p>全部物件的標題和內文都已經是統一格式。</p>';
+ $('dF').innerHTML=`<span></span><span style="display:flex;gap:8px"><button class="btn" type="button" id="td_x">取消</button>${rows.length?'<button class="btn pri" type="button" id="td_go">套用勾選的</button>':''}</span>`;
+ $('td_x').onclick=()=>$('dlg').close();
+ if($('td_go'))$('td_go').onclick=async()=>{const b=$('td_go');b.disabled=true;let ok=0,bad=0;
+  for(const [i,x] of rows.entries()){const up={};if(x.ct&&document.querySelector(`[data-tt="${i}"]`)?.checked)up.public_title=x.nt;if(x.ci&&document.querySelector(`[data-ti="${i}"]`)?.checked)up.public_intro=x.ni||null;
+   if(!Object.keys(up).length)continue;b.textContent='寫入中 '+(i+1)+'/'+rows.length;
+   const {data,error}=await sb.from('listings').update(up).eq('id',x.r.id).select().single();if(error){bad++;console.warn(error)}else{ok++;const k=D.listings.findIndex(r=>r.id===data.id);if(k>=0)D.listings[k]=data}}
+  $('dlg').close();renderAll();toast('已更新 '+ok+' 筆'+(bad?'，失敗 '+bad+' 筆':''))};
+ $('dlg').showModal()});
 // 前台列表與轉盤用的縮圖：每間物件的封面照各做一張 800px（已有的會覆蓋）
 document.addEventListener('click',async e=>{if(!e.target.closest('#mkThumbs'))return;const b=e.target.closest('#mkThumbs');
  const ls=(D.listings||[]).filter(l=>(l.photos||[]).length);if(!ls.length){toast('沒有可處理的照片');return}

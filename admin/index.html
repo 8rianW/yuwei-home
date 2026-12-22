@@ -655,7 +655,7 @@ function readForm(t){const out={};for(const [,fs] of F[t].sections)for(const [k,
 /* ---------- 對外標題：由系統依欄位產生（行政區｜社區或路段｜樓層特色 格局） ---------- */
 const EMO=/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\u2190-\u21FF\u3297\u3299\u25AA\u25AB\u25FE\u25FD\uFE0F\u200D]+/gu;
 const distTxt=d=>!d?'':(O.DIST.includes(d)&&d!=='其他'&&!/區$/.test(d))?d+'區':d;
-const roadOf=a=>{const x=String(a||'').replace(/\s/g,'').replace(/^(台|臺)?\S{0,2}?[市縣]/,'').replace(/^\S{1,3}?區/,'');const m=x.match(/^[^\d０-９巷弄號]*?(?:路|街|大道)(?:[一二三四五六七八九十]+段)?/);return m?m[0]:''};
+const roadOf=a=>{const x=String(a||'').replace(/\s/g,'').replace(/^(台|臺)?\S{0,2}?[市縣]/,'').replace(/^\S{1,3}?[區鄉鎮]/,'').replace(/^\S{1,2}?市(?=\S*?(路|街|大道))/,'');const m=x.match(/^[^\d０-９巷弄號]*?(?:路|街|大道)(?:[一二三四五六七八九十]+段)?/);return m?m[0]:''};
 const oldMid=t=>{t=String(t||'');EMO.lastIndex=0;if(EMO.test(t)){EMO.lastIndex=0;return''}const a=t.split('｜');return a.length>=3?a[1].trim():''};
 const layoutTxt=r=>{let x=String(r.layout||'').replace(/\s/g,'');const sl=x.match(/^(\d+)\/(\d+)\/(\d+)/);if(sl)x=sl[1]+'房'+sl[2]+'廳'+sl[3]+'衛';x=x.replace(/[／/、,，]/g,'');
  const m=x.match(/(\d+房)(\d+廳)?(\d+衛)?/);const extra=(x.match(/＋(儲藏室|和室|書房|工作室|夾層)/g)||[]).join('');

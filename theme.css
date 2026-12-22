@@ -517,3 +517,72 @@ body,.stage-side .sub,.promise p,.card .body,.ft-info,.card .dist,.filters label
 #tools .crow .v{font-weight:500!important;font-size:17px!important}
 #tools .out dl dd{font-weight:500!important}
 @media(max-width:760px){.stage-side .meta b{font-size:30px!important}.cv-name{font-size:36px!important}}
+
+/* ===== v11：UX／美感整體修正 ===== */
+/* 頁尾：每段資訊可以整段換行，不再壓到右側 */
+.ft-info span{display:inline-block}
+/* 首頁數字：載入前顯示淡淡閃爍 */
+.meta b.skel{display:block;width:2.2em;height:1em;border-radius:3px;background:linear-gradient(100deg,#ffffff08 30%,#ffffff1a 50%,#ffffff08 70%) 0 0/300% 100%;animation:skel 1.4s linear infinite}
+/* 首頁轉盤：照片填滿卡片 */
+.slide .ph>img{object-fit:cover}.slide .ph>i{display:none}
+/* 卡片：規格改成小標籤，換行時不會有圓點跑到行首 */
+.card .body{gap:6px!important}
+.card .body span{background:#ffffff0d;padding:2px 9px;border-radius:3px;line-height:1.7}
+.card .body span+span::before{content:none!important}
+.card .go{letter-spacing:.22em!important;font-size:12px!important}
+/* 首頁：賣方入口 */
+.pr-act{display:flex;flex-wrap:wrap;gap:10px}
+/* 物件頁：照片高度收斂，張數與左右鍵疊在照片上 */
+.galw{position:relative;margin-bottom:2px}
+.galw .gal{margin-bottom:0}
+.galw .galcount{position:absolute;left:12px;bottom:12px;margin:0;padding:4px 10px;background:#0009;color:#f3efe6;border-radius:3px;pointer-events:none}
+.galw .galnav{position:absolute;right:12px;bottom:12px;margin:0}
+.galw .galnav .btn{background:#000a!important;border-color:#ffffff33!important;min-width:44px;min-height:44px}
+@media(min-width:761px){.gal .gi{height:clamp(240px,52vh,500px)!important}}
+.back{margin-bottom:14px}
+/* 物件頁：聯絡按鈕 */
+.ask .askbtn{display:grid;gap:8px}
+.ask .askbtn .btn{justify-content:center;text-align:center}
+.linkbtn{background:none;border:0;padding:10px 0 0;color:var(--mute);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linkbtn:hover{color:var(--gold2)}
+@media(min-width:881px){.det .side{position:sticky;top:calc(var(--hh,77px) + 12px);align-self:start}}
+/* 物件頁：上一間／下一間、同區其他物件 */
+.pnav{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2px}
+.pnav .pn{display:block;padding:18px 24px;background:var(--l1);color:var(--ink);text-decoration:none;min-height:44px}
+.pnav .pn:last-child{text-align:right}
+.pnav .pn small{display:block;font-size:12px;letter-spacing:.12em;color:var(--gold)}
+.pnav .pn span{display:block;margin-top:4px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pnav .pn:hover{background:var(--l1b)}
+.rel{margin-top:56px}
+.rel h3{font:400 20px "Noto Serif TC",serif;letter-spacing:.06em;margin:0 0 18px}
+/* 手機篩選：快速選區＋收合 */
+.mfil{display:none}
+@media(max-width:760px){
+ .mfil{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+ .qchips{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;padding:2px 0}
+ .qchips::-webkit-scrollbar{display:none}
+ .qchips button{flex:none;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--ink);font-size:14px;white-space:nowrap}
+ .qchips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1d241f}
+ .ftog{flex:none;min-height:40px;padding:6px 14px!important}
+ .filters{display:none!important}
+ .filters.open{display:grid!important;grid-template-columns:1fr 1fr}
+ .filters.open label:first-child{display:none}
+ /* 手機：橫式小卡，一個畫面看得到 3–4 間 */
+ .grid{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+ .card{display:grid!important;grid-template-columns:132px minmax(0,1fr);grid-template-areas:"ph band" "ph body";align-items:start}
+ .card .ph{grid-area:ph;aspect-ratio:auto!important;height:100%;min-height:148px}
+ .card .ph>img{position:absolute;inset:0;object-fit:cover}.card .ph>i{display:none}
+ .card .band{grid-area:band;padding:12px 14px 0!important}
+ .card .no,.card .go{display:none!important}
+ .card .dist{margin-top:0!important}
+ .card .nm{font-size:15px!important;line-height:1.45!important;margin-top:2px!important}
+ .card .price{font-size:22px!important;margin-top:6px!important}
+ .card .body{grid-area:body;padding:6px 14px 12px!important;font-size:12px!important;gap:4px!important}
+ .card .body span{padding:1px 7px}
+ .card .body span:nth-child(n+4){display:none}
+ .card.sk{display:block!important}
+ /* 物件頁規格：不切字 */
+ .specs div{padding:14px 18px!important}
+ .specs span{white-space:normal;letter-spacing:.04em!important}
+ .pnav .pn{padding:14px 16px}
+}

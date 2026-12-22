@@ -83,7 +83,7 @@ button{cursor:pointer}
   <div class="wrap stage-head">
    <div><span class="kick">Vol. 01 — Featured homes</span><h1>好的、不好的，<br>都先跟你說清楚。</h1></div>
    <div class="stage-side"><p class="sub">在售好宅，資料逐筆查核後才上架。<br>看到喜歡的，直接傳訊息給我。</p>
-    <div class="meta"><div><b id="mN">—</b><span>在售物件</span></div><div><b id="mD">—</b><span>行政區</span></div><div><b id="mU">—</b><span>最近更新</span></div></div></div>
+    <div class="meta"><div><b id="mN" class="skel"></b><span>在售物件</span></div><div><b id="mD" class="skel"></b><span>行政區</span></div><div><b id="mU" class="skel"></b><span>最近更新</span></div></div></div>
   </div>
   <div class="reel-wrap">
    <div class="reel" id="reel" role="region" aria-label="精選物件，可用左右鍵或拖動下方的人物瀏覽" tabindex="0"><div class="reel-track" id="reelTrack"></div></div>
@@ -138,6 +138,7 @@ main>section.on{display:block}
 <section id="home">
  <div class="wrap">
   <div class="h2row"><div><span class="kick">01 — Collection</span><h2 style="margin-top:8px">在售精選</h2></div><p class="small" id="cnt"></p></div>
+  <div class="mfil"><div class="qchips" id="qchips" role="group" aria-label="快速選行政區"></div><button type="button" class="btn ftog" id="ftog" aria-expanded="false" aria-controls="pf">篩選</button></div>
   <form class="filters" id="pf">
    <label>行政區<select id="pd"><option value="">全部</option></select></label>
    <label>類型<select id="pt"><option value="">全部</option></select></label>
@@ -150,7 +151,7 @@ main>section.on{display:block}
   <div class="promise">
    <div class="pr-head"><span class="kick">Why 8W Home</span><h2>把你的家，<br>當成自己的事。</h2>
     <p>我是王昱韋，住商不動產的不動產顧問。買一間房、賣一間房，常常是一個家庭最重要的決定。我想做的，是把每個細節替你顧好：說真話、不催促，從第一次看屋陪你走到交屋那一天。</p>
-    <a class="btn pri" href="#contact">跟我聊聊</a></div>
+    <div class="pr-act"><a class="btn pri" href="#contact">跟我聊聊</a><a class="btn" href="#tools" data-tool="selltax">想賣房？先算稅費</a></div></div>
    <ol class="pr-list">
     <li><b>01</b><div><strong>說真話</strong><span>好的、不好的，都直接告訴你。不包裝、不話術，讓你看清楚再決定。</span></div></li>
     <li><b>02</b><div><strong>有溫度的服務</strong><span>每一通電話、每一次帶看都認真對待；你的時間和心情，我都放在心上。</span></div></li>
@@ -421,7 +422,7 @@ footer .wrap{white-space:pre-line;opacity:.85}
 .toast.on{opacity:1}
 </style>
 <footer><div class="wrap" id="foot"></div></footer>
-<link rel="stylesheet" href="theme.css?v=20261222f">
+<link rel="stylesheet" href="theme.css?v=20261222g">
 <div class="toast" id="toast" role="status"></div>
 <div class="reel-tip" id="reelTip" aria-hidden="true"></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="照片放大檢視" hidden><div class="lbstage"><img id="lbi" alt=""></div>
@@ -464,35 +465,45 @@ const fitPh=im=>{const p=im.parentNode;p.classList.toggle('fit',Math.abs(im.natu
 const phBox=(p,alt,lazy)=>{const u=esc(thumbUrl(p)),o=esc(photoUrl(p));return`<div class="ph"><i style="background-image:url('${u}')"></i><img src="${u}" data-o="${o}" alt="${esc(alt)}" loading="${lazy?'lazy':'eager'}" decoding="async" onload="fitPh(this)" onerror="phFb(this)"></div>`};
 // 標題若是社群貼文格式（含表情符號或太長），改用行政區＋社區／類型＋格局組成乾淨標題
 const EMO=/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u;
-const dispT=l=>{const t=String(l.title||'').trim();if(!EMO.test(t)&&t.length<=34)return t;return[l.district,l.community||l.type,l.layout].filter(Boolean).join('｜')||t.replace(EMO,'').slice(0,30)};
+const dispT=l=>{const t=String(l.title||'').trim();if(!EMO.test(t)&&t.length<=34)return dedupe(t);return[DD(l.district),l.community||l.type,l.layout].filter(Boolean).join('｜')||t.replace(EMO,'').slice(0,30)};
+const DD=d=>d&&d!=='其他'?d:'';
+const INAREA=l=>!/[縣]/.test(l.district||'')||/^(台|臺)中/.test(l.district||'');
+const dedupe=t=>{const a=String(t).split('｜');for(let i=1;i<a.length;i++){const m=a[i].match(/^(\S{1,3}?[市區鄉鎮])/);if(m&&a[0].includes(m[1])&&a[i].length>m[1].length)a[i]=a[i].slice(m[1].length)}return a.filter(x=>x&&x!=='其他').join('｜')};
 const segT=t=>String(t).split('｜').map((x,i,a)=>'<span class="seg">'+esc(x)+(i<a.length-1?'｜':'')+'</span>').join('');
 const LAND=l=>l.type==='土地';const lp=l=>l.landPing||l.ping;const f1u=x=>x!=null&&x!==''?(+x).toLocaleString('zh-Hant',{maximumFractionDigits:1}):'';
 const unit=l=>LAND(l)?(l.price&&lp(l)?l.price/lp(l):null):l.price&&l.ping?(l.price-(l.parkPrice||0))/(l.ping-(l.parkPing||0)):null;
 function card(l,i){const facts=(LAND(l)?[l.type,lp(l)?'地坪 '+f1(lp(l))+' 坪':'',l.zoning,l.roadWidth?'臨路 '+f1u(l.roadWidth)+' 米':'',l.frontage?'面寬 '+f1u(l.frontage)+' 米':'',unit(l)?'單價 '+f1(unit(l))+' 萬/坪':'']:[l.type,l.layout,l.ping?f1(l.ping)+' 坪':'',l.floorLabel,l.age!=null?'屋齡 '+l.age+' 年':'',l.parking]).filter(Boolean);
- const cv=(l.photos||[])[0];return`<a class="card" href="#l-${esc(l.id)}">${cv?phBox(cv,dispT(l),(i||0)>5):`<div class="ph none" aria-hidden="true">${esc((l.district||'').replace('區',''))}</div>`}<div class="band"><div class="no">No. ${pad((i||0)+1)}</div><div class="dist">${esc(l.district||'')}${l.community?' · '+esc(l.community):''}</div><div class="nm">${segT(dispT(l))}</div><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div></div><div class="body">${facts.map(x=>'<span>'+esc(x)+'</span>').join('')}</div><span class="go">View detail →</span></a>`}
+ const cv=(l.photos||[])[0];return`<a class="card" href="#l-${esc(l.id)}">${cv?phBox(cv,dispT(l),(i||0)>5):`<div class="ph none" aria-hidden="true">${esc(DD(l.district).replace('區',''))}</div>`}<div class="band"><div class="no">No. ${pad((i||0)+1)}</div><div class="dist">${esc([dispT(l).includes((DD(l.district)||'@@').replace(/區$/,''))?'':DD(l.district),l.type].filter(Boolean).join(' · '))}</div><div class="nm">${segT(dispT(l))}</div><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div></div><div class="body">${facts.map(x=>'<span>'+esc(x)+'</span>').join('')}</div><span class="go">看詳情 →</span></a>`}
 let SHOW=12;const SHOW_STEP=12;
-function renderHome(){const v=i=>$(i).value;let ls=DATA.listings.filter(l=>(!v('pd')||l.district===v('pd'))&&(!v('pt')||l.type===v('pt'))&&(!v('pmax')||l.price<=+v('pmax'))&&(!v('pr')||l.rooms>=+v('pr')));
+function syncChips(){const c=$('qchips');if(!c||!DATA.loaded)return;const ds=[...$('pd').options].map(o=>o.value);c.innerHTML=ds.map(d=>`<button type="button" data-d="${esc(d)}" aria-pressed="${$('pd').value===d}">${esc(d||'全部')}</button>`).join('');const n=['pt','pmax','pr'].filter(i=>$(i).value).length;$('ftog').textContent=n?`篩選（${n}）`:'篩選'}
+function renderHome(){const v=i=>$(i).value;syncChips();let ls=DATA.listings.filter(l=>(!v('pd')||l.district===v('pd'))&&(!v('pt')||l.type===v('pt'))&&(!v('pmax')||l.price<=+v('pmax'))&&(!v('pr')||l.rooms>=+v('pr')));
  const so=v('ps')||'rec',up=l=>String(l.updated_at||'');
  if(so==='lo')ls.sort((a,b)=>(a.price??1e9)-(b.price??1e9));
  else if(so==='hi')ls.sort((a,b)=>(b.price??-1)-(a.price??-1));
  else if(so==='new')ls.sort((a,b)=>up(b).localeCompare(up(a)));
- else ls.sort((a,b)=>(!!b.featured-!!a.featured)||(!!(b.photos||[]).length-!!(a.photos||[]).length)||up(b).localeCompare(up(a)));
+ else ls.sort((a,b)=>(INAREA(b)-INAREA(a))||(!!b.featured-!!a.featured)||(!!(b.photos||[]).length-!!(a.photos||[]).length)||up(b).localeCompare(up(a)));
  $('cnt').textContent=DATA.listings.length?ls.length+' 間':'';
- const sh=ls.slice(0,SHOW),left=ls.length-sh.length;
+ DATA.order=ls.map(l=>l.id);const sh=ls.slice(0,SHOW),left=ls.length-sh.length;
  $('more').hidden=left<=0;$('more').textContent='再看 '+Math.min(left,SHOW_STEP)+' 間（還有 '+left+' 間）';
  if(!DATA.loaded){$('more').hidden=true;$('cnt').textContent='';$('grid').innerHTML=Array(6).fill('<div class="card sk" aria-hidden="true"><div class="ph"></div><div class="band"><i></i><i></i><i></i></div></div>').join('');return}
  $('grid').innerHTML=ls.length?sh.map((l,i)=>card(l,i)).join(''):`<p class="empty">${DATA.listings.length?'沒有符合條件的物件，放寬條件或直接告訴我你的需求。':'物件整理上架中。想先聊需求，歡迎到「聯絡我」找我。'}</p>`}
 function specs(l){const u=unit(l);if(LAND(l))return[['總價',l.price!=null?l.price.toLocaleString('zh-Hant')+' 萬':''],['土地單價',u?f1(u)+' 萬/坪':''],['地坪',lp(l)?f1(lp(l))+' 坪':''],['使用分區',l.zoning],['臨路寬度',l.roadWidth?f1u(l.roadWidth)+' 米':''],['面寬',l.frontage?f1u(l.frontage)+' 米':'']].filter(([,x])=>x).map(([k,x])=>`<div><span>${esc(k)}</span><b>${esc(x)}</b></div>`).join('');return[['總價',l.price!=null?l.price.toLocaleString('zh-Hant')+' 萬':''],['單價（扣車位）',u?f1(u)+' 萬/坪':''],['權狀坪數',l.ping?f1(l.ping)+' 坪':''],['主建物',l.mainPing?f1(l.mainPing)+' 坪':''],['格局',l.layout],['樓層',l.floorLabel],['屋齡',l.age!=null?l.age+' 年':''],['車位',l.parking],['管理費',l.fee?Math.round(l.fee).toLocaleString('zh-Hant')+' 元/月':''],['社區戶數',l.units?l.units+' 戶':'']].filter(([,x])=>x).map(([k,x])=>`<div><span>${esc(k)}</span><b>${esc(x)}</b></div>`).join('')}
+function related(l){const o=DATA.order&&DATA.order.length?DATA.order:DATA.listings.map(x=>x.id),k=o.indexOf(l.id),prv=k>0?DATA.listings.find(x=>x.id===o[k-1]):null,nxt=k>=0&&k<o.length-1?DATA.listings.find(x=>x.id===o[k+1]):null;
+ const others=DATA.listings.filter(x=>x.id!==l.id),same=others.filter(x=>DD(x.district)&&x.district===l.district),near=l.price?others.filter(x=>!same.includes(x)&&x.price&&Math.abs(x.price-l.price)/l.price<.3&&INAREA(x)):[];
+ const pick=[...same,...near].slice(0,4);
+ const pn=(x,t)=>x?`<a class="pn" href="#l-${esc(x.id)}"><small>${t}</small><span>${esc(dispT(x))}</span></a>`:'<span></span>';
+ return `<nav class="pnav" aria-label="上一間／下一間">${pn(prv,'← 上一間')}${pn(nxt,'下一間 →')}</nav>`+(pick.length?`<section class="rel"><h3>${same.length?esc(DD(l.district))+'的其他物件':'價位相近的物件'}</h3><div class="grid">${pick.map((x,i)=>card(x,i+9)).join('')}</div></section>`:'')}
 function renderDetail(id){const l=DATA.listings.find(x=>x.id===id);const box=$('detBox');
  if(!l){box.innerHTML='<a class="back" href="#home">← 回到所有物件</a><p class="empty">這間物件已下架或已成交。看看其他在售物件，或直接聯絡我。</p>';return}
- const ph=l.photos||[];box.innerHTML=`<a class="back" href="#home">← 回到所有物件</a>${ph.length?`<div class="gal" id="gal">${ph.map((p,i)=>`<button class="gi" type="button" data-i="${i}" aria-label="放大看第 ${i+1} 張"><img src="${esc(photoUrl(p))}" alt="${esc(dispT(l))} 照片 ${i+1}" loading="${i?'lazy':'eager'}" decoding="async"></button>`).join('')}</div><p class="galcount small">${ph.length} 張照片・點照片可放大</p>${ph.length>1?`<div class="galnav"><button class="btn" type="button" id="gp" aria-label="上一張">←</button><button class="btn" type="button" id="gn" aria-label="下一張">→</button></div>`:''}`:''}<div class="det"><div><div class="head"><div class="kick">${esc(l.district||'')}${l.community?' · '+esc(l.community):''}${l.type?' · '+esc(l.type):''}</div><h2>${segT(dispT(l))}</h2><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div></div>
+ const ph=l.photos||[];box.innerHTML=`<a class="back" href="#home">← 回到所有物件</a>${ph.length?`<div class="galw"><div class="gal" id="gal">${ph.map((p,i)=>`<button class="gi" type="button" data-i="${i}" aria-label="放大看第 ${i+1} 張"><img src="${esc(photoUrl(p))}" alt="${esc(dispT(l))} 照片 ${i+1}" loading="${i?'lazy':'eager'}" decoding="async"></button>`).join('')}</div><p class="galcount small"><span id="gcur">1</span> / ${ph.length}・點照片可放大</p>${ph.length>1?`<div class="galnav"><button class="btn" type="button" id="gp" aria-label="上一張">←</button><button class="btn" type="button" id="gn" aria-label="下一張">→</button></div>`:''}</div>`:''}<div class="det"><div><div class="head"><div class="kick">${esc([DD(l.district),l.community&&!dispT(l).includes(l.community)?l.community:'',l.type].filter(Boolean).join(' · '))}</div><h2>${segT(dispT(l))}</h2><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div></div>
  <div class="specs">${specs(l)}</div>${l.intro?`<div class="intro">${esc(l.intro)}</div>`:''}<p class="note">${esc(NOTE)}</p></div>
- <div class="side"><div class="box"><h3>想看這間？</h3><p style="margin:0 0 10px">傳 <a href="${LINE_URL}" target="_blank" rel="noopener">LINE 給我</a>或撥 <a href="tel:0970819815">0970-819815</a>，報上「${esc(dispT(l).slice(0,18))}」就好。</p><button class="btn pri" type="button" id="share">複製這間的連結</button></div>
+ <div class="side"><div class="box ask"><h3>想看這間？</h3><p style="margin:0 0 14px">LINE 或電話都可以，報上「${esc(dispT(l).slice(0,18))}」就好。</p><div class="askbtn"><a class="btn pri" href="${LINE_URL}" target="_blank" rel="noopener">LINE 問這間</a><a class="btn" href="tel:0970819815">撥電話 0970-819815</a></div><button class="linkbtn" type="button" id="share">複製這間的連結</button></div>
  <div class="box"><h3>算算月付</h3><p style="margin:0 0 10px">用這間的總價，看首購或新青安每月要繳多少。</p><a class="btn" href="#tools" data-loan="${esc(l.price??'')}">帶入首購／新青安試算</a></div>
  <div class="box small" style="white-space:pre-line">${esc(AGENT)}</div></div></div>
+ ${related(l)}
  <div class="mbar"><a class="btn pri" href="${LINE_URL}" target="_blank" rel="noopener">LINE 問這間</a><a class="btn" href="tel:0970819815">撥電話</a></div>`;
  $('gal')&&($('gal').onclick=e=>{const b=e.target.closest('.gi');if(b)openLB(ph.map(p=>photoUrl(p)),+b.dataset.i,dispT(l))});
- if($('gn')){const g=$('gal'),step=d=>g.scrollBy({left:d*g.clientWidth*.9,behavior:'smooth'});$('gn').onclick=()=>step(1);$('gp').onclick=()=>step(-1)}
+ if($('gn')){const g=$('gal'),its=[...g.children],idx=()=>{const x=g.scrollLeft+4;let k=0;its.forEach((e,i)=>{if(e.offsetLeft-g.offsetLeft<=x)k=i});return k},to=k=>{k=Math.max(0,Math.min(its.length-1,k));g.scrollTo({left:its[k].offsetLeft-g.offsetLeft,behavior:'smooth'})};$('gn').onclick=()=>to(idx()+1);$('gp').onclick=()=>to(idx()-1);g.addEventListener('scroll',()=>{$('gcur').textContent=idx()+1},{passive:true})}
  $('share').onclick=()=>{const url=location.href;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('連結已複製'),()=>toast('請從網址列複製連結'))}}
 async function renderPick(tok){const box=$('pickBox');box.innerHTML='<p class="empty">讀取中…</p>';let p=null;if(sb){const {data}=await sb.rpc('get_pick',{p_token:tok});p=data}
  if(!p){box.innerHTML='<p class="empty">這份精選清單已更新或失效，請跟我要最新的連結。</p>';return}
@@ -628,7 +639,7 @@ function buildReel(){const all=DATA.listings.filter(l=>(l.photos||[]).length);le
  if(!fs.length)fs=[...all].sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at))).slice(0,8);
  const n=fs.length;if(!n){$('hero').classList.add('noreel');return}
  const tr=$('reelTrack'),reel=$('reel'),walker=$('walker'),path=$('walkPath'),tip=$('reelTip');
- const slide=(l,k,c)=>`<a class="slide" href="#l-${esc(l.id)}" data-k="${k}" data-tip="${esc((l.district||'')+(l.type?'・'+l.type:''))}" data-bg="${esc(photoUrl(l.photos[0]))}"${c?' aria-hidden="true" tabindex="-1"':''}>${phBox(l.photos[0],dispT(l),c!==0||k>2)}<div class="cap"><span class="d">${esc(l.district||'')}${l.type?'・'+esc(l.type):''}</span><em>${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</em></div></a>`;
+ const slide=(l,k,c)=>`<a class="slide" href="#l-${esc(l.id)}" data-k="${k}" data-tip="${esc(DD(l.district)+(l.type?(DD(l.district)?'・':'')+l.type:''))}" data-bg="${esc(photoUrl(l.photos[0]))}"${c?' aria-hidden="true" tabindex="-1"':''}>${phBox(l.photos[0],dispT(l),c!==0||k>2)}<div class="cap"><span class="d">${esc(DD(l.district))}${l.type?(DD(l.district)?'・':'')+esc(l.type):''}</span><em>${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</em></div></a>`;
  const copies=n>1?3:1;tr.innerHTML=[...Array(copies)].map((_,c)=>fs.map((l,k)=>slide(l,k,c===1||copies===1?0:1)).join('')).join('');
  const els=[...tr.children],base=copies===3?n:0;walker.setAttribute('aria-valuemax',n);
  const reduce=false; // 依需求：一律自動播放
@@ -722,17 +733,20 @@ function route(){const h=(location.hash||'#home').slice(1);let sec='home';
  document.querySelectorAll('.top nav a').forEach(a=>{if(a.getAttribute('href')==='#'+sec)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(sec!=='home')scrollTo(0,0)}
 addEventListener('hashchange',route);
-$('pf').addEventListener('input',()=>{SHOW=12;renderHome()});$('more').onclick=()=>{SHOW+=SHOW_STEP;renderHome()};$('pf').addEventListener('submit',e=>e.preventDefault());
+$('pf').addEventListener('input',()=>{SHOW=12;renderHome()});
+$('qchips').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;$('pd').value=b.dataset.d;SHOW=12;renderHome()});
+$('ftog').onclick=()=>{const o=$('pf').classList.toggle('open');$('ftog').setAttribute('aria-expanded',o)};$('more').onclick=()=>{SHOW+=SHOW_STEP;renderHome()};$('pf').addEventListener('submit',e=>e.preventDefault());
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tool]');if(t)setTimeout(()=>{const b=document.querySelector(`[data-tk="${t.dataset.tool}"]`);b&&b.click()},50)});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-loan]');if(!a||!a.dataset.loan)return;$('fs_p').value=a.dataset.loan;$('ln_p').value=a.dataset.loan;document.querySelector('[data-tk="first"]').click();calcAll()});
 (sb?sb.from('public_listings').select('*'):Promise.resolve({data:[]})).then(({data,error})=>{
  if(error)console.warn(error.message);
  DATA.loaded=true;const d=data||[];DATA.listings=d.filter(l=>l&&/^[0-9a-f]+$/i.test(l.id||'')&&l.title);DATA.updated=d.reduce((m,l)=>l.updated_at>m?l.updated_at:m,'');
  if(DATA.updated){const t=new Date(DATA.updated);DATA.updated=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())}
- const ds=[...new Set(DATA.listings.map(l=>l.district).filter(Boolean))],ts=[...new Set(DATA.listings.map(l=>l.type).filter(Boolean))];
+ const ds=[...new Set(DATA.listings.map(l=>DD(l.district)).filter(Boolean))],ts=[...new Set(DATA.listings.map(l=>l.type).filter(Boolean))];
  $('pd').innerHTML='<option value="">全部</option>'+ds.map(x=>`<option>${esc(x)}</option>`).join('');$('pt').innerHTML='<option value="">全部</option>'+ts.map(x=>`<option>${esc(x)}</option>`).join('');
- $('mN').textContent=DATA.listings.length;$('mD').textContent=ds.length;$('mU').textContent=DATA.updated?DATA.updated.slice(5,10).replace('-','/'):'—';
+ ['mN','mD','mU'].forEach(i=>$(i).classList.remove('skel'));$('mN').textContent=DATA.listings.length;$('mD').textContent=ds.length;$('mU').textContent=DATA.updated?DATA.updated.slice(5,10).replace('-','/'):'—';
  fillUnitOpts();renderHome();buildReel();route();
- const cnt={};DATA.listings.forEach(l=>{if(l.district)cnt[l.district]=(cnt[l.district]||0)+1});
+ const cnt={};DATA.listings.forEach(l=>{if(DD(l.district))cnt[l.district]=(cnt[l.district]||0)+1});
  window.fillRibbon&&fillRibbon(Object.entries(cnt).sort((a,b)=>b[1]-a[1]),d=>{if(location.hash&&location.hash!=='#home')location.hash='#home';$('pd').value=d;SHOW=12;renderHome();toast('已篩選：'+d);setTimeout(()=>$('pf').scrollIntoView({behavior:'smooth',block:'start'}),60)})});
 renderHome();route();
 // 試算（手機）：結果在畫面外時，底部顯示目前結果，點了就跳過去

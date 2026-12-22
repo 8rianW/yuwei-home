@@ -486,7 +486,7 @@ async function patch(t,id,obj,msg){return save(t,{id,...obj},msg)}
 const L=r=>{const p=num(r.price),g=num(r.area_total),pp=num(r.park_price)||0,pg=num(r.park_area)||0;return{r,id:r.id,name:r.name||'（未命名）',dist:r.district,type:r.type,price:p,ping:g,
  unit:p&&g&&g-pg>0?(p-pp)/(g-pg):null,age:r.built_year?NOW.getFullYear()-r.built_year:null,rooms:num(r.rooms),floor:num(r.floor),top:num(r.floors_total),park:r.parking,fire:r.kitchen_fire,
  status:r.sale_status,built:r.house_check,ok:!!r.recommendable,own:r.owner_type,exp:r.entrust_end,fb:num(r.fb_price),fbChk:r.fb_check,layout:r.layout,fl:r.floor_text,photos:r.photos||[],
- feat:!!r.featured,pub:!!r.recommendable&&r.house_check==='已確認成屋'&&['銷售中','議價中'].includes(r.sale_status)}};
+ feat:!!r.featured,pub:!!r.recommendable&&(r.house_check==='已確認成屋'||r.type==='土地')&&['銷售中','議價中'].includes(r.sale_status)}};
 const LS=()=>D.listings.map(L);
 const OPEN_T=r=>!r.status||r.status==='未開始'||r.status==='進行中';
 const LIVE_B=b=>!['已成交','已流失'].includes(b.stage);
@@ -520,8 +520,8 @@ function renderToday(){const a=alerts();
  $('tOwn').innerHTML=a.own.length?a.own.map(o=>`<li class="item"><div><div class="t">${esc(o.name)}</div><div class="m">${esc(o.district||'')} · 已打 ${esc(o.call_count||0)} 次 · ${esc(o.next_step||'')}</div></div><div class="acts"><button class="btn sm pri" data-call="${o.id}">記錄電聯</button></div></li>`).join(''):emptyLi('今天沒有排定電聯的屋主。')}
 
 /* ---------- 物件 ---------- */
-function lCard(l){const flags=[];if(l.pub)flags.push('<span class="chip sage">前台上架中</span>');if(l.feat)flags.push('<span class="chip feat">★ 精選</span>');if(l.ok&&!l.pub){const why=[l.built!=='已確認成屋'?'成屋未確認':'',!['銷售中','議價中'].includes(l.status)?'銷售狀態「'+(l.status||'未填')+'」':''].filter(Boolean);flags.push('<span class="chip warn">未上架：'+esc(why.join('、'))+'</span>')}
- if(l.built!=='已確認成屋')flags.push('<span class="chip warn">成屋'+esc(l.built||'未查')+'</span>');
+function lCard(l){const flags=[];if(l.pub)flags.push('<span class="chip sage">前台上架中</span>');if(l.feat)flags.push('<span class="chip feat">★ 精選</span>');if(l.ok&&!l.pub){const why=[l.built!=='已確認成屋'&&l.type!=='土地'?'成屋未確認':'',!['銷售中','議價中'].includes(l.status)?'銷售狀態「'+(l.status||'未填')+'」':''].filter(Boolean);flags.push('<span class="chip warn">未上架：'+esc(why.join('、'))+'</span>')}
+ if(l.built!=='已確認成屋'&&l.type!=='土地')flags.push('<span class="chip warn">成屋'+esc(l.built||'未查')+'</span>');
  if(l.fbChk==='廣告待對應物件'||l.fbChk==='疑似對應待確認')flags.push('<span class="chip warn">'+esc(l.fbChk)+'</span>');
  if(l.own==='自接委託')flags.push('<span class="chip acc">自接</span>');
  const facts=[l.dist,l.type,l.layout||(l.rooms?l.rooms+'房':''),l.ping?f1(l.ping)+'坪':'',l.fl||(l.floor?l.floor+'F':''),l.age!=null?'屋齡 '+l.age+' 年':'',l.park].filter(Boolean);
@@ -549,7 +549,7 @@ function match(b,l){const c=[],m=[];const rg=b.regions||[];
  if(b.parking_need==='必須平面'){if(!l.park)m.push('車位');else if(l.park!=='平面')c.push('車位為'+l.park)}
  if(b.parking_need==='需車位不限形式'){if(!l.park)m.push('車位');else if(l.park==='無車位')c.push('無車位')}
  if(b.fire_need==='必須'){if(!l.fire||l.fire==='待查')m.push('明火');else if(l.fire==='無')c.push('無明火')}
- const unv=[];if(!l.ok)unv.push('未開可推薦');if(l.built!=='已確認成屋')unv.push('成屋'+(l.built||'未查'));if(!['銷售中','議價中'].includes(l.status))unv.push('狀態'+(l.status||'未填'));
+ const unv=[];if(!l.ok)unv.push('未開可推薦');if(l.built!=='已確認成屋'&&l.type!=='土地')unv.push('成屋'+(l.built||'未查'));if(!['銷售中','議價中'].includes(l.status))unv.push('狀態'+(l.status||'未填'));
  return{tier:c.length?'no':(!m.length&&!unv.length?'rec':'cand'),c,m,unv}}
 function renderBuyers(){const bs=D.buyers.filter(LIVE_B).sort((a,b)=>(a.grade||'Z').localeCompare(b.grade||'Z'));if(!selB&&bs[0])selB=bs[0].id;
  $('bList').innerHTML=bs.length?bs.map(b=>`<button class="bbtn" type="button" data-sb="${b.id}" aria-pressed="${b.id===selB}"><span class="g">${esc(b.grade||'—')}</span><strong>${esc(b.name)}</strong><span class="small">${esc((b.regions||[]).join('、')||'區域未填')} · ${b.budget_max?esc(b.budget_max)+' 萬內':'預算未填'} · ${esc(b.stage||'')}</span></button>`).join(''):'<p class="empty">沒有活躍買方。</p>';
@@ -681,7 +681,7 @@ function enhanceListing(row){
   const fl=['電梯大樓','華廈'].includes(d.type)&&+d.floor>=10?'高樓層':d.type==='透天/別墅'&&d.floors_total?'全棟 1-'+d.floors_total+' 樓':'';
   const pk=['平面','機械上','機械下'].includes(d.parking)?(d.parking_entry||'')+d.parking+'車位':d.parking==='無車位'?'無車位':'';
   const facts=[d.type,d.layout,d.area_total?(+d.area_total).toFixed(1).replace(/\.0$/,'')+' 坪':'',fl,d.built_year?'屋齡 '+(NOW.getFullYear()-d.built_year)+' 年':'',pk].filter(Boolean);
-  const chk=[['可推薦',!!d.recommendable],['成屋查核：已確認成屋',d.house_check==='已確認成屋'],['銷售狀態：銷售中／議價中',['銷售中','議價中'].includes(d.sale_status)],['開價',d.price!=null],['照片',(edit.photos||[]).length>0],['公開介紹',!!d.public_intro]];
+  const chk=[['可推薦',!!d.recommendable],[d.type==='土地'?'成屋查核：土地免查':'成屋查核：已確認成屋',d.house_check==='已確認成屋'||d.type==='土地'],['銷售狀態：銷售中／議價中',['銷售中','議價中'].includes(d.sale_status)],['開價',d.price!=null],['照片',(edit.photos||[]).length>0],['公開介紹',!!d.public_intro]];
   const live=chk.slice(0,3).every(x=>x[1]);
   if($('f_public_title'))$('f_public_title').value=title;box.innerHTML=`<div class="pvk">前台卡片預覽</div><div class="pvc">${cv?`<img src="${esc(photoUrl(cv))}" alt="">`:'<div class="pvn">還沒有照片</div>'}<div class="pvb"><div class="pvd">${esc(d.district||'')}${cname?' · '+esc(cname):''}</div><div class="pvt">${esc(title||'（標題會自動產生）')}</div><div class="pvp">${d.price!=null?esc((+d.price).toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div><div class="pvf">${facts.map(x=>'<span>'+esc(x)+'</span>').join('')}</div></div></div>
   <div class="pvs ${live?'on':''}">${live?'會出現在前台':'還不會出現在前台'}</div><ul class="pvl">${chk.map(([k,ok])=>`<li class="${ok?'ok':''}">${ok?'✓':'○'} ${esc(k)}</li>`).join('')}</ul><p class="small" style="margin:8px 0 0">前三項都打勾才會上架；後三項建議補齊。</p>`}

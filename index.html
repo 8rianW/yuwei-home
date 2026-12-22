@@ -496,7 +496,7 @@ function calcLoan(){const plan=$('ln_plan').value,qa=plan==='qa';
  dl('lo_dl',[['貸款金額',WW(L)],...(qa?[['青安額度',WW(qPart)+(gPart>0?'，一般房貸補 '+WW(gPart):'')]]:[]),['自備款（不含稅費）',WW(P-L)],'-',g?['寬限期每月（只繳息）',W(a.graceP)]:['第一期月繳',W(a.first)],['最高一期月繳',W(a.maxP)],'-',['總利息',WW(a.totI)],['本息合計',WW(L+a.totI)]]);
  const tot=L+a.totI||1;$('lo_stk').innerHTML=`<i style="width:${L/tot*100}%;background:#f7eee2"></i><i style="width:${a.totI/tot*100}%;background:#ffb48f"></i>`;
  $('lo_p').textContent='淺色＝本金，橘色＝利息。'+(qa?'青安利率前 3 年 1.9%（2026/12/18 升息半碼後），第 4–6 年推估 2.025%／2.15%／2.275%，之後 2.4%（機動利率，以銀行實際公告為準）。超過青安額度的部分，以「年利率」欄位的一般房貸利率計算。':'')}
-function planSync(){const p=$('ln_plan').value,n=$('ln_note');if(p!=='qa'&&window.__qaCap){$('ln_cap').value='';window.__qaCap=false}$('ln_g').disabled=false;$('ln_ltv').readOnly=p!=='c'&&p!=='2nd';
+function planSync(){const p=$('ln_plan').value,n=$('ln_note');if(p!=='qa'&&window.__qaCap){$('ln_cap').value='';$('ln_y').value='30';window.__qaCap=false}$('ln_g').disabled=false;$('ln_ltv').readOnly=p!=='c'&&p!=='2nd';
  $('ln_capL').firstChild.textContent=p==='qa'?'青安額度（萬：一般 1000／新婚 1200／有未成年子女 1500）':'額度上限（萬，可空白）';
  if(p==='qa'){window.__qaCap=true;$('ln_ltv').value=80;$('ln_y').value='40';if(!$('ln_cap').value)$('ln_cap').value=1000;$('ln_r').disabled=false;n.textContent='青安 3.0（2026/8/1 起）：無自有住宅、未滿 50 歲、本人年所得 200 萬以下；額度一般 1000 萬，新婚 1200 萬、有未成年子女 1500 萬；台中購屋總價上限 2000 萬；最長 40 年、寬限期最長 5 年。超過額度的部分以一般房貸補足，利率填在「年利率」。'}
  else{$('ln_r').disabled=false;if(p!=='c'&&p!=='2nd')$('ln_ltv').value=Math.round(+p*100);

@@ -477,3 +477,12 @@ footer{background:#121714!important}
 .tbar span:last-child{font-size:12px;color:var(--gold);white-space:nowrap}
 .tbar.on{display:flex}
 @media(min-width:761px){.tbar{display:none!important}}
+
+/* ============ v9：字型細修 ============ */
+/* 數字改用 Playfair Display（只載入 0–9），1 不再像大寫 I；字母仍用 Cormorant Garamond */
+:root{--num:"Playfair Display","Cormorant Garamond","Noto Serif TC",serif}
+/* 標題標點擠壓：逗號、句號只佔半格，字距收斂 */
+h1,h2,h3,.card .nm,.slide .cap,.pr-list strong{font-feature-settings:"palt" 1}
+.stage-head h1{letter-spacing:.06em!important}
+/* 內文與小字改用一般字重，深色底上比較好讀 */
+body,.stage-side .sub,.promise p,.card .body,.ft-info,.card .dist,.filters label,.pr-list span,.specs span,.det .intro,.small{font-weight:400!important}

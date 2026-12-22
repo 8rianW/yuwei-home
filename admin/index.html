@@ -377,6 +377,7 @@ dialog::backdrop{background:#2b231dcc}
 .db input.auto{background:transparent;border-style:dashed;color:var(--mute)}
 .db .hint{font-size:12px;color:var(--acc)}
 .db label.off{opacity:.45}
+.chip.feat{background:#c29a62;color:#1d241f;border-color:#c29a62}
 .db fieldset[hidden]{display:none}
 .db label:has(#f_rooms),.db label:has(#f__lext){grid-column-start:1}
 .edp{position:sticky;top:0;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
@@ -519,7 +520,7 @@ function renderToday(){const a=alerts();
  $('tOwn').innerHTML=a.own.length?a.own.map(o=>`<li class="item"><div><div class="t">${esc(o.name)}</div><div class="m">${esc(o.district||'')} · 已打 ${esc(o.call_count||0)} 次 · ${esc(o.next_step||'')}</div></div><div class="acts"><button class="btn sm pri" data-call="${o.id}">記錄電聯</button></div></li>`).join(''):emptyLi('今天沒有排定電聯的屋主。')}
 
 /* ---------- 物件 ---------- */
-function lCard(l){const flags=[];if(l.pub)flags.push('<span class="chip sage">前台上架中</span>');if(l.feat)flags.push('<span class="chip">首頁精選</span>');else if(l.ok)flags.push('<span class="chip warn">勾了可推薦但未上架</span>');
+function lCard(l){const flags=[];if(l.pub)flags.push('<span class="chip sage">前台上架中</span>');if(l.feat)flags.push('<span class="chip feat">★ 精選</span>');if(l.ok&&!l.pub){const why=[l.built!=='已確認成屋'?'成屋未確認':'',!['銷售中','議價中'].includes(l.status)?'銷售狀態「'+(l.status||'未填')+'」':''].filter(Boolean);flags.push('<span class="chip warn">未上架：'+esc(why.join('、'))+'</span>')}
  if(l.built!=='已確認成屋')flags.push('<span class="chip warn">成屋'+esc(l.built||'未查')+'</span>');
  if(l.fbChk==='廣告待對應物件'||l.fbChk==='疑似對應待確認')flags.push('<span class="chip warn">'+esc(l.fbChk)+'</span>');
  if(l.own==='自接委託')flags.push('<span class="chip acc">自接</span>');

@@ -497,7 +497,7 @@ label[hidden]{display:none!important}
 <div class="toast" id="toast" role="status"></div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../vendor/supabase-2.45.4.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o"></script>
 <script src="../config.js"></script>
 <script>
 {
@@ -822,7 +822,7 @@ function renderTasks(){let ts=[...D.tasks];if(tSeg==='open')ts=ts.filter(OPEN_T)
 
 /* ---------- 實價登錄 CSV 匯入 ---------- */
 function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f!==''||row.length){row.push(f);rows.push(row)}return rows}
-const loadXLSX=()=>window.XLSX?Promise.resolve(window.XLSX):new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';sc.onload=()=>ok(window.XLSX);sc.onerror=()=>no(new Error('Excel 讀取工具載入失敗'));document.head.appendChild(sc)});
+const loadXLSX=()=>window.XLSX?Promise.resolve(window.XLSX):new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='../vendor/xlsx-0.18.5.full.min.js';sc.onload=()=>ok(window.XLSX);sc.onerror=()=>no(new Error('Excel 讀取工具載入失敗'));document.head.appendChild(sc)});
 async function readCSVFile(file){const buf=await file.arrayBuffer();const u=new Uint8Array(buf.slice(0,4));
  if(/\.xlsx?$/i.test(file.name)||(u[0]===0xD0&&u[1]===0xCF)||(u[0]===0x50&&u[1]===0x4B)){const X=await loadXLSX();const wb=X.read(buf,{type:'array'});const nm=['不動產買賣','預售屋買賣'].find(n=>wb.Sheets[n])||wb.SheetNames[0];return X.utils.sheet_to_csv(wb.Sheets[nm],{FS:',',RS:'\n',blankrows:false})}let t=new TextDecoder('utf-8').decode(buf);if((t.match(/\uFFFD/g)||[]).length>5){try{t=new TextDecoder('big5').decode(buf)}catch(_){}}return t.replace(/^\uFEFF/,'')}
 const PING=3.30579;

@@ -727,26 +727,32 @@ function renderTasks(){let ts=[...D.tasks];if(tSeg==='open')ts=ts.filter(OPEN_T)
 
 /* ---------- 實價登錄 CSV 匯入 ---------- */
 function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f!==''||row.length){row.push(f);rows.push(row)}return rows}
-async function readCSVFile(file){const buf=await file.arrayBuffer();let t=new TextDecoder('utf-8').decode(buf);if((t.match(/\uFFFD/g)||[]).length>5){try{t=new TextDecoder('big5').decode(buf)}catch(_){}}return t.replace(/^\uFEFF/,'')}
+const loadXLSX=()=>window.XLSX?Promise.resolve(window.XLSX):new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';sc.onload=()=>ok(window.XLSX);sc.onerror=()=>no(new Error('Excel 讀取工具載入失敗'));document.head.appendChild(sc)});
+async function readCSVFile(file){const buf=await file.arrayBuffer();const u=new Uint8Array(buf.slice(0,4));
+ if(/\.xlsx?$/i.test(file.name)||(u[0]===0xD0&&u[1]===0xCF)||(u[0]===0x50&&u[1]===0x4B)){const X=await loadXLSX();const wb=X.read(buf,{type:'array'});const nm=['不動產買賣','預售屋買賣'].find(n=>wb.Sheets[n])||wb.SheetNames[0];return X.utils.sheet_to_csv(wb.Sheets[nm],{FS:',',RS:'\n',blankrows:false})}let t=new TextDecoder('utf-8').decode(buf);if((t.match(/\uFFFD/g)||[]).length>5){try{t=new TextDecoder('big5').decode(buf)}catch(_){}}return t.replace(/^\uFEFF/,'')}
 const PING=3.30579;
+// 會讓單價失真的備註：特殊關係、債務、瑕疵、法拍、合建、增建外推、預售屋交屋或讓渡等
+const SPEC=/親友|特殊關係|員工|共有人|債權|債務|急買|急賣|瑕疵|凶|法拍|拍賣|政府機關|合建|畸零|毗鄰|租約|公共設施保留地|增建|外推|加蓋|未登記|夾層|預售屋|讓渡/;
 function lvrRows(text){const rows=parseCSV(text).filter(r=>r.length>5);if(!rows.length)return{err:'讀不到資料'};const h=rows[0].map(x=>x.trim());const ix=n=>h.findIndex(x=>x===n||x.startsWith(n));
  const I={d:ix('鄉鎮市區'),tg:ix('交易標的'),ad:ix('土地位置建物門牌'),dt:ix('交易年月日'),fl:ix('移轉層次'),top:ix('總樓層數'),bt:ix('建物型態'),by:ix('建築完成年月'),ba:ix('建物移轉總面積'),r:ix('建物現況格局-房'),l:ix('建物現況格局-廳'),w:ix('建物現況格局-衛'),tot:ix('總價元'),pa:ix('車位移轉總面積'),pp:ix('車位總價元'),nt:ix('備註'),no:ix('編號')};
  if(I.d<0||I.tot<0||I.ba<0||I.no<0)return{err:'這不是內政部實價登錄的「不動產買賣」CSV（找不到鄉鎮市區、總價元、建物移轉總面積、編號等欄位）'};
+ const pre=h.includes('建案名稱');
  const roc=s=>{s=String(s||'').trim();if(!/^\d{6,7}$/.test(s))return null;const y=+s.slice(0,s.length-4)+1911,m=s.slice(-4,-2),d=s.slice(-2);return`${y}-${m}-${d}`};
  const out=[];for(const r of rows.slice(1)){const dist0=(r[I.d]||'').trim();if(!dist0||/[a-z]/i.test(dist0))continue;const tg=r[I.tg]||'';if(!/建物/.test(tg))continue;
   const ba=+r[I.ba]||0,pa=+r[I.pa]||0,tot=+r[I.tot]||0,pp=+r[I.pp]||0;if(!ba||!tot)continue;const net=(ba-pa)/PING;if(net<=0)continue;
-  const dt=roc(r[I.dt]);const bY=roc(String(r[I.by]||'').padEnd(7,'0').slice(0,7)),age=dt&&bY?Math.max(0,+dt.slice(0,4)-+bY.slice(0,4)):null;
+  const dt=roc(r[I.dt]);const byRaw=String(r[I.by]||'').trim(),bY0=/^\d{5,7}$/.test(byRaw)?roc(byRaw.padStart(7,'0').slice(0,7)):null,bY=bY0&&+bY0.slice(0,4)>1911?bY0:null,age=dt&&bY?Math.max(0,+dt.slice(0,4)-+bY.slice(0,4)):null;
   const d=dist0.replace(/區$/,''),dist=O.DIST.includes(d)?d:O.DIST.includes(dist0)?dist0:dist0;
   const lay=[r[I.r],r[I.l],r[I.w]].every(x=>x!==undefined&&x!=='')?`${r[I.r]}房${r[I.l]}廳${r[I.w]}衛`:null;
-  const note=(r[I.nt]||'').trim();
+  const note=(r[I.nt]||'').trim(),unitV=Math.round((tot-pp)/1e4/net*10)/10,odd=!(unitV>=5&&unitV<=200);
+  const why=[pre?'預售屋':'',SPEC.test(note)?'備註':'' ,odd?'單價異常':''].filter(Boolean);
   out.push({notion_id:'lvr:'+r[I.no],title:[dist0,(r[I.ad]||'').replace(/^(臺|台)中市/,'').replace(dist0,''),(r[I.bt]||'').replace(/\(.*\)/,'')].filter(Boolean).join('｜').slice(0,80),district:dist,date:dt,
-   total:Math.round(tot/1e3)/10,unit:Math.round((tot-pp)/1e4/net*10)/10,area:Math.round(ba/PING*10)/10,park_price:pp?Math.round(pp/1e3)/10:null,floor:[r[I.fl],r[I.top]].filter(Boolean).join('／')||null,layout:lay,age,special:!!note,source:'實價登錄',notes:note||null})}
+   total:Math.round(tot/1e3)/10,unit:unitV,area:Math.round(ba/PING*10)/10,park_price:pp?Math.round(pp/1e3)/10:null,floor:[r[I.fl],r[I.top]].filter(Boolean).join('／')||null,layout:lay,age,special:why.length>0,source:'實價登錄',notes:[why.length?'特殊：'+why.join('、'):'',note].filter(Boolean).join('｜')||null})}
  return{rows:out}}
 document.addEventListener('click',e=>{if(!e.target.closest('#lvrImp'))return;
  $('dT').textContent='匯入實價登錄';
- $('dB').innerHTML=`<p>到 <a href="https://plvr.land.moi.gov.tw/DownloadOpenData" target="_blank" rel="noopener">內政部實價登錄「資料下載」</a>，選「本期下載」→ 格式選 <b>CSV</b> → 勾 <b>臺中市</b> 的 <b>不動產買賣</b> → 下載。解壓縮後找檔名是 <b>b_lvr_land_a.csv</b> 的檔案，拖到下面或點選。</p>
-  <label class="phdrop wide" id="lvrDrop">把 CSV 拖到這裡，或點這裡選擇<input id="lvrIn" type="file" accept=".csv,text/csv"></label><div id="lvrPv" style="margin-top:12px"></div>
-  <p class="small">只匯入含建物的交易（不含純土地、純車位）。單價會扣掉車位價與車位坪數；備註欄有寫東西的（例如親友交易、含增建）會標成「特殊」，不算進單價中位數。重複匯入同一個檔案不會重複新增。</p>`;
+ $('dB').innerHTML=`<p>到 <a href="https://plvr.land.moi.gov.tw/DownloadOpenData" target="_blank" rel="noopener">內政部實價登錄「資料下載」</a>，在「非本期下載 → 前季下載」選季別（或用「本期下載」），格式選 <b>CSV</b> 或 <b>XLS</b>，下載方式選「進階下載」並勾 <b>臺中市</b> 的 <b>不動產買賣</b>。解壓縮後找 <b>b_lvr_land_a</b>（.csv 或 .xls）拖到下面。<br><span class="small">b_lvr_land_b 是預售屋，匯入的話會全部標成「特殊」，不算進單價中位數。</span></p>
+  <label class="phdrop wide" id="lvrDrop">把檔案拖到這裡，或點這裡選擇（CSV 或 Excel 都可以）<input id="lvrIn" type="file" accept=".csv,.xls,.xlsx,text/csv"></label><div id="lvrPv" style="margin-top:12px"></div>
+  <p class="small">只匯入含建物的交易（不含純土地、純車位）。單價會扣掉車位價與車位坪數；親友交易、增建外推、預售屋交屋或讓渡、單價明顯異常（每坪低於 5 萬或高於 200 萬）會標成「特殊」，不算進單價中位數。重複匯入同一個檔案不會重複新增。</p>`;
  $('dF').innerHTML=`<span></span><button class="btn pri" type="button" id="lvrGo" disabled>匯入</button>`;
  let parsed=[];const show=async file=>{$('lvrPv').innerHTML='讀取中…';const r=lvrRows(await readCSVFile(file));if(r.err){$('lvrPv').innerHTML='<p class="small" style="color:var(--acc)">'+esc(r.err)+'</p>';return}
   const have=new Set(D.deals.map(x=>x.notion_id).filter(Boolean));

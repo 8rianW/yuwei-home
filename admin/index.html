@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-PeqbL+eh6sL+7fsOrG8cqI9Adsr3YFsjMCJBIuLBf4U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -217,7 +218,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sand)}
 <section id="clients"><div class="wrap">
  <div class="h2row"><h2>委託屋主</h2><div class="acts"><button class="btn" type="button" id="clImp">從物件匯入屋主</button><button class="btn pri" type="button" data-new="clients">＋ 新增委託屋主</button></div></div>
  <p class="small" style="margin-top:-6px">跟你簽委託的屋主。一位屋主可以有多間委託物件；回報、生日、委託到期都會提醒在「今日行動」。開發案改成「取得委託」時會自動轉進來。</p>
- <form class="filters" id="clfil" onsubmit="return false"><label>搜尋<input id="clq" type="search" placeholder="姓名、電話、LINE、物件"></label><label>狀態<select id="cls"><option value="">全部</option></select></label></form>
+ <form class="filters" id="clfil" data-nosub><label>搜尋<input id="clq" type="search" placeholder="姓名、電話、LINE、物件"></label><label>狀態<select id="cls"><option value="">全部</option></select></label></form>
  <div class="cols" style="grid-template-columns:minmax(0,.8fr) minmax(0,2fr)"><div style="display:grid;gap:8px;align-content:start" id="clList"></div><div id="clDetail" class="card"><p class="empty">選一位屋主查看委託與回報。</p></div></div>
 </div></section>
 
@@ -225,7 +226,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sand)}
  <div class="h2row"><h2>屋主開發</h2><div class="acts"><button class="btn pri" type="button" data-new="owners">＋ 新增開發案</button></div></div>
  <p class="small" style="margin-top:-6px">只納入成屋；仲介勿擾與拒絕來電者只做市場研究。</p>
  <div class="funnel" id="oFunnel"></div>
- <form class="filters" id="ofil" onsubmit="return false"><label>搜尋<input id="oq" type="search" placeholder="名稱、區域、下一步"></label><label>開發狀態<select id="ost"><option value="">全部</option></select></label><label>屋主態度<select id="oat"><option value="">全部</option></select></label><div class="chks"><label class="chk"><input id="odue" type="checkbox"> 只看今天該打的</label><label class="chk"><input id="ocall" type="checkbox"> 只看可以主動聯絡的</label></div></form>
+ <form class="filters" id="ofil" data-nosub><label>搜尋<input id="oq" type="search" placeholder="名稱、區域、下一步"></label><label>開發狀態<select id="ost"><option value="">全部</option></select></label><label>屋主態度<select id="oat"><option value="">全部</option></select></label><div class="chks"><label class="chk"><input id="odue" type="checkbox"> 只看今天該打的</label><label class="chk"><input id="ocall" type="checkbox"> 只看可以主動聯絡的</label></div></form>
  <div class="scroll"><table class="stack" id="oTable"><thead><tr><th>物件</th><th>區域／開價</th><th>屋主態度</th><th>開發狀態</th><th>電聯</th><th>下次電聯</th><th>下一步</th><th>動作</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
@@ -659,7 +660,7 @@ function renderListings(){const v=i=>$(i).value;let ls=LS();const qv=v('fq').tri
  const arrow=k=>S.k===k?(S.dir>0?' ↑':' ↓'):'';
  const why=l=>[!l.ok?'沒勾可推薦':'',l.built!=='已確認成屋'&&l.type!=='土地'?'成屋未確認':'',!['銷售中','議價中'].includes(l.status)?'狀態「'+(l.status||'未填')+'」':''].filter(Boolean).join('、');
  $('lGrid').innerHTML=`<div class="ltab-wrap"><table class="ltab"><thead><tr><th class="th"></th><th data-sort="name">物件${arrow('name')}</th><th>區</th><th data-sort="price" class="num">開價${arrow('price')}</th><th data-sort="unit" class="num">單價${arrow('unit')}</th><th data-sort="ping" class="num">坪數${arrow('ping')}</th><th>銷售狀態</th><th class="c">可推薦</th><th class="c">精選</th><th>前台</th><th data-sort="upd">更新${arrow('upd')}</th></tr></thead><tbody>${ls.map(l=>{const cv=l.photos[0];
-  return`<tr><td class="th">${cv?`<img src="${esc(photoUrl(tPath(cv)))}" data-o="${esc(photoUrl(cv))}" onerror="if(this.dataset.o){this.src=this.dataset.o;this.dataset.o=''}" alt="" loading="lazy">`:'<span></span>'}</td>
+  return`<tr><td class="th">${cv?`<img src="${esc(photoUrl(tPath(cv)))}" data-o="${esc(photoUrl(cv))}" alt="" loading="lazy">`:'<span></span>'}</td>
   <td class="nm"><button type="button" data-edit="listings:${l.id}">${esc(String(l.name).replace(/^[\d,，.]+萬\s*[｜|]\s*/,''))}</button><small>${esc([l.type,l.layout||'',l.age!=null?'屋齡 '+l.age+' 年':''].filter(Boolean).join(' · '))}${l.own==='自接委託'?' · 自接':''}</small></td>
   <td>${esc(l.dist||'')}</td><td class="num">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+' 萬':'—'}</td><td class="num">${l.unit?esc(f1(l.unit)):'—'}</td><td class="num">${l.ping?esc(f1(l.ping)):'—'}</td>
   <td><select data-lst="${l.id}" aria-label="銷售狀態"><option value="">未填</option>${O.SALE.map(o=>`<option${o===l.status?' selected':''}>${esc(o)}</option>`).join('')}</select></td>
@@ -755,7 +756,7 @@ function renderClients(){if(!$('clList'))return;if($('cls').options.length<2)$('
  <h3 style="margin-top:22px">委託物件</h3><ul class="list">${ls.length?ls.map(l=>{const r=l.r,d=r.entrust_end?dayDiff(r.entrust_end):null;return`<li class="item"><div><div class="t">${esc(shortN(l.name))}</div><div class="m">${r.exclusive?'<span class="chip sage">專簽</span>':'<span class="chip">一般</span>'}${r.entrust_start||r.entrust_end?esc((r.entrust_start||'？')+' ～ '+(r.entrust_end||'？')):'委託期間未填'}${d!=null?` <span class="chip ${d<0?'acc':d<=30?'warn':''}">${d<0?'已到期':'剩 '+d+' 天'}</span>`:''} · 開價 ${l.price!=null?esc(l.price)+' 萬':'—'}${r.entrust_price!=null?' · 委託價 '+esc(r.entrust_price)+' 萬':''}${r.floor_price!=null?' · 底價 '+esc(r.floor_price)+' 萬':''}${r.service_fee!=null?' · 服務費 '+esc(r.service_fee)+'%':''} · ${esc(l.status||'銷售狀態未填')}</div></div><div class="acts"><button class="btn sm" data-edit="listings:${l.id}">查看</button></div></li>`}).join(''):emptyLi('還沒有連結物件。到物件的「委託與屋主」分頁選這位屋主，就會出現在這裡。')}</ul>
  ${(()=>{const ids=new Set(ls.map(l=>l.id));const ts=D.tasks.filter(t=>OPEN_T(t)&&(t.client_id===c.id||ids.has(t.listing_id))).sort(TSORT);return`<h3 style="margin-top:22px">待辦任務</h3><ul class="list">${ts.length?ts.map(taskItem).join(''):emptyLi('沒有跟這位屋主有關的待辦。按上面「＋ 任務」可以排一個，例如約簽約、送回報、談續約。')}</ul>`})()}
  <h3 style="margin-top:22px">回報屋主</h3>
- <form class="card" id="rpf" style="background:var(--sand);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px" onsubmit="return false">
+ <form class="card" id="rpf" style="background:var(--sand);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px" data-nosub>
   <label>日期<input type="date" id="rp_d" value="${esc(TODAY)}"></label>
   <label>物件<select id="rp_l"><option value="">（不指定）</option>${ls.map(l=>`<option value="${l.id}">${esc(shortN(l.name).slice(0,24))}</option>`).join('')}</select></label>
   <label>這段期間帶看組數<input type="number" min="0" id="rp_v" inputmode="numeric" value="${(()=>{const ids=new Set(ls.map(l=>l.id));const n=D.tasks.filter(t=>(t.category==='帶看'||t.kind==='帶看')&&t.status==='已完成'&&ids.has(t.listing_id)&&(!c.last_report||(t.date||'')>c.last_report)).length;return n||''})()}"></label>
@@ -1105,7 +1106,9 @@ async function uploadPhotos(files){files=files.filter(f=>/^image\//.test(f.type)
 function renderAll(){renderHead();renderToday();renderListings();renderBuyers();renderOwners();renderClients();renderTasks();renderMarket();if(typeof fillUnitOpts==='function'){fillUnitOpts();calcUnit()}}
 $('fd').innerHTML='<option value="">全部</option>'+O.DIST.map(d=>`<option>${d}</option>`).join('');$('ft').innerHTML='<option value="">全部</option>'+O.TYPE.map(d=>`<option>${d}</option>`).join('');
 $('fs').innerHTML+=O.SALE.map(s=>`<option>${s}</option>`).join('');
-$('lfil').addEventListener('input',renderListings);$('lfil').addEventListener('submit',e=>e.preventDefault());
+$('lfil').addEventListener('input',renderListings);
+document.addEventListener('submit',e=>{if(e.target.matches&&e.target.matches('[data-nosub]'))e.preventDefault()},true);
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.dataset.o){t.src=t.dataset.o;t.dataset.o=''}},true);$('lfil').addEventListener('submit',e=>e.preventDefault());
 $('dX').onclick=tryClose;
 $('reload').onclick=()=>loadAll();
 $('logout').onclick=async()=>{await sb.auth.signOut();location.reload()};

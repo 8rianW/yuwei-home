@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T/Z1GJpH8CZo0gBjvRXPdZwE6I8CJOllIIRHwpWT174='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>昱韋嚴選好宅｜8W HOME</title>
 <meta name="description" content="在售好宅，資料逐筆查核後才上架，全台服務。王昱韋｜住商不動產台中屯區加盟店。">
@@ -396,7 +397,7 @@ main>section.on{display:block}
  <div class="wrap">
   <div class="h2row"><div><span class="kick">03 — About me</span><h2 style="margin-top:8px">聯絡我</h2></div></div>
   <article class="cv">
-   <figure class="cv-photo"><img id="cvImg" src="me.jpg" alt="王昱韋" onerror="this.remove()"><span class="cv-mono" aria-hidden="true">昱韋</span><figcaption>WANG YU-WEI · 8W HOME</figcaption></figure>
+   <figure class="cv-photo"><img id="cvImg" src="me.jpg" alt="王昱韋"><span class="cv-mono" aria-hidden="true">昱韋</span><figcaption>WANG YU-WEI · 8W HOME</figcaption></figure>
    <div class="cv-body">
     <span class="kick">Real estate consultant</span>
     <h2 class="cv-name">王昱韋</h2>
@@ -450,7 +451,7 @@ const CFG=window.SITE_CONFIG||{};const sb=window.supabase&&CFG.url?window.supaba
 const photoUrl=p=>CFG.url+'/storage/v1/object/public/listing-photos/'+String(p).split('/').map(encodeURIComponent).join('/');
 // 列表與轉盤用 800px 縮圖（後台產生，檔名前加 t_）；還沒有縮圖時自動改用原圖
 const thumbUrl=p=>photoUrl(String(p).replace(/([^/]+)$/,'t_$1'));
-window.phFb=im=>{im.onerror=null;const o=im.dataset.o;im.src=o;const i=im.previousElementSibling;if(i)i.style.backgroundImage="url('"+o+"')"};
+window.phFb=im=>{im.onerror=null;const o=im.dataset.o;if(!o)return;im.dataset.o='';im.src=o;const i=im.previousElementSibling;if(i)i.style.backgroundImage="url('"+o+"')"};
 const D={P:[]};
 const LS=()=>DATA.listings.map(l=>({...l,name:l.title,dist:l.district}));
 $('foot').innerHTML=`<div class="ft-bar">
@@ -462,7 +463,11 @@ $('foot').innerHTML=`<div class="ft-bar">
 {const setH=()=>{const h=document.querySelector('header.top');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};setH();addEventListener('resize',setH)}
 
 const fitPh=im=>{const p=im.parentNode;p.classList.toggle('fit',Math.abs(im.naturalWidth/im.naturalHeight-p.clientWidth/p.clientHeight)<.04)};window.fitPh=fitPh;
-const phBox=(p,alt,lazy)=>{const u=esc(thumbUrl(p)),o=esc(photoUrl(p));return`<div class="ph"><i style="background-image:url('${u}')"></i><img src="${u}" data-o="${o}" alt="${esc(alt)}" loading="${lazy?'lazy':'eager'}" decoding="async" onload="fitPh(this)" onerror="phFb(this)"></div>`};
+const phBox=(p,alt,lazy)=>{const u=esc(thumbUrl(p)),o=esc(photoUrl(p));return`<div class="ph"><i style="background-image:url('${u}')"></i><img src="${u}" data-o="${o}" alt="${esc(alt)}" loading="${lazy?'lazy':'eager'}" decoding="async"></div>`};
+// 安全規則不允許 HTML 內嵌事件，改用全域監聽
+document.addEventListener('load',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.parentNode&&t.parentNode.classList&&t.parentNode.classList.contains('ph'))fitPh(t)},true);
+document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG')return;if(t.id==='cvImg'){t.remove();return}if(t.parentNode&&t.parentNode.classList&&t.parentNode.classList.contains('ph'))phFb(t)},true);
+{const im=document.getElementById('cvImg');if(im&&im.complete&&!im.naturalWidth)im.remove()}
 // 標題若是社群貼文格式（含表情符號或太長），改用行政區＋社區／類型＋格局組成乾淨標題
 const EMO=/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u;
 const dispT=l=>{const t=String(l.title||'').trim();if(!EMO.test(t)&&t.length<=34)return dedupe(t);return[DD(l.district),l.community||l.type,l.layout].filter(Boolean).join('｜')||t.replace(EMO,'').slice(0,30)};

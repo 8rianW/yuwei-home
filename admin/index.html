@@ -1006,9 +1006,9 @@ function route(){const h=(location.hash||'#today').slice(1);const ok=['today','l
 addEventListener('hashchange',route);
 
 /* ---------- 登入 ---------- */
-async function start(session){$('login').style.visibility='visible';if(!session){$('login').style.display='grid';$('app').style.display='none';return}
+async function start(session){if(!session){$('login').style.visibility='visible';$('login').style.display='grid';$('app').style.display='none';return}
  const {data:isAdm,error}=await sb.rpc('is_admin');
- if(error||!isAdm){$('lmsg').textContent='這個帳號（'+session.user.email+'）不在管理員名單裡。';$('login').style.display='grid';$('app').style.display='none';return}
+ if(error||!isAdm){$('login').style.visibility='visible';$('lmsg').textContent='這個帳號（'+session.user.email+'）不在管理員名單裡。';$('login').style.display='grid';$('app').style.display='none';return}
  $('login').style.display='none';$('app').style.display='block';$('who').textContent=session.user.email;route();await loadAll()}
 try{const m=localStorage.getItem('adm_email');if(m)$('le').value=m}catch{}
 $('lmagic').onclick=async()=>{if(!sb)return;const em=$('le').value.trim();if(!$('le').reportValidity())return;try{localStorage.setItem('adm_email',em)}catch{}

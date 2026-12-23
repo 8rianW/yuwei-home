@@ -588,3 +588,8 @@ body,.stage-side .sub,.promise p,.card .body,.ft-info,.card .dist,.filters label
 }
 .rel .card .no{display:none}
 @media(max-width:760px){.card .body{gap:2px 0!important}.card .body span{background:none!important;padding:0!important;white-space:nowrap}.card .body span:not(:last-child)::after{content:"・";color:var(--gold);opacity:.7;margin:0 2px}.card .body span:nth-child(3)::after{content:none}}
+/* 物件說明：【段落標題】自動變小標，段落間留白；資料裡不需要空行 */
+.det .intro{white-space:normal}
+.det .intro span{display:block}
+.det .intro .ih{margin-top:1.4em;font-size:13px;letter-spacing:.16em;color:var(--gold2)}
+.det .intro .ih:first-child{margin-top:0}

@@ -422,7 +422,7 @@ footer .wrap{white-space:pre-line;opacity:.85}
 .toast.on{opacity:1}
 </style>
 <footer><div class="wrap" id="foot"></div></footer>
-<link rel="stylesheet" href="theme.css?v=20261222i">
+<link rel="stylesheet" href="theme.css?v=20261223a">
 <div class="toast" id="toast" role="status"></div>
 <div class="reel-tip" id="reelTip" aria-hidden="true"></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="照片放大檢視" hidden><div class="lbstage"><img id="lbi" alt=""></div>
@@ -488,6 +488,7 @@ function renderHome(){const v=i=>$(i).value;syncChips();let ls=DATA.listings.fil
  if(!DATA.loaded){$('more').hidden=true;$('cnt').textContent='';$('grid').innerHTML=Array(6).fill('<div class="card sk" aria-hidden="true"><div class="ph"></div><div class="band"><i></i><i></i><i></i></div></div>').join('');return}
  $('grid').innerHTML=ls.length?sh.map((l,i)=>card(l,i)).join(''):`<p class="empty">${DATA.listings.length?'沒有符合條件的物件，放寬條件或直接告訴我你的需求。':'物件整理上架中。想先聊需求，歡迎到「聯絡我」找我。'}</p>`}
 function specs(l){const u=unit(l);if(LAND(l))return[['總價',l.price!=null?l.price.toLocaleString('zh-Hant')+' 萬':''],['土地單價',u?f1(u)+' 萬/坪':''],['地坪',lp(l)?f1(lp(l))+' 坪':''],['使用分區',l.zoning],['臨路寬度',l.roadWidth?f1u(l.roadWidth)+' 米':''],['面寬',l.frontage?f1u(l.frontage)+' 米':'']].filter(([,x])=>x).map(([k,x])=>`<div><span>${esc(k)}</span><b>${esc(x)}</b></div>`).join('');return[['總價',l.price!=null?l.price.toLocaleString('zh-Hant')+' 萬':''],['單價（扣車位）',u?f1(u)+' 萬/坪':''],['權狀坪數',l.ping?f1(l.ping)+' 坪':''],['主建物',l.mainPing?f1(l.mainPing)+' 坪':''],['格局',l.layout],['樓層',l.floorLabel],['屋齡',l.age!=null?l.age+' 年':''],['車位',l.parking],['管理費',l.fee?Math.round(l.fee).toLocaleString('zh-Hant')+' 元/月':''],['社區戶數',l.units?l.units+' 戶':'']].filter(([,x])=>x).map(([k,x])=>`<div><span>${esc(k)}</span><b>${esc(x)}</b></div>`).join('')}
+const introHTML=t=>String(t).split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>/^【[^】]{1,12}】$/.test(x)?`<span class="ih">${esc(x.slice(1,-1))}</span>`:`<span>${esc(x)}</span>`).join('');
 function related(l){const o=DATA.order&&DATA.order.length?DATA.order:DATA.listings.map(x=>x.id),k=o.indexOf(l.id),prv=k>0?DATA.listings.find(x=>x.id===o[k-1]):null,nxt=k>=0&&k<o.length-1?DATA.listings.find(x=>x.id===o[k+1]):null;
  const others=DATA.listings.filter(x=>x.id!==l.id),same=others.filter(x=>DD(x.district)&&x.district===l.district),near=l.price?others.filter(x=>!same.includes(x)&&x.price&&Math.abs(x.price-l.price)/l.price<.3&&INAREA(x)):[];
  const pick=[...same,...near].slice(0,4);
@@ -496,7 +497,7 @@ function related(l){const o=DATA.order&&DATA.order.length?DATA.order:DATA.listin
 function renderDetail(id){const l=DATA.listings.find(x=>x.id===id);const box=$('detBox');
  if(!l){box.innerHTML='<a class="back" href="#home">← 回到所有物件</a><p class="empty">這間物件已下架或已成交。看看其他在售物件，或直接聯絡我。</p>';return}
  const ph=l.photos||[];box.innerHTML=`<a class="back" href="#home">← 回到所有物件</a>${ph.length?`<div class="galw"><div class="gal" id="gal">${ph.map((p,i)=>`<button class="gi" type="button" data-i="${i}" aria-label="放大看第 ${i+1} 張"><img src="${esc(photoUrl(p))}" alt="${esc(dispT(l))} 照片 ${i+1}" loading="${i?'lazy':'eager'}" decoding="async"></button>`).join('')}</div><p class="galcount small"><span id="gcur">1</span> / ${ph.length}・點照片可放大</p>${ph.length>1?`<div class="galnav"><button class="btn" type="button" id="gp" aria-label="上一張">←</button><button class="btn" type="button" id="gn" aria-label="下一張">→</button></div>`:''}</div>`:''}<div class="det"><div><div class="head"><div class="kick">${esc([DD(l.district),l.community&&!dispT(l).includes(l.community)?l.community:'',l.type].filter(Boolean).join(' · '))}</div><h2>${segT(dispT(l))}</h2><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div></div>
- <div class="specs">${specs(l)}</div>${l.intro?`<div class="intro">${esc(l.intro)}</div>`:''}<p class="note">${esc(NOTE)}</p></div>
+ <div class="specs">${specs(l)}</div>${l.intro?`<div class="intro">${introHTML(l.intro)}</div>`:''}<p class="note">${esc(NOTE)}</p></div>
  <div class="side"><div class="box ask"><h3>想看這間？</h3><p style="margin:0 0 14px">LINE 或電話都可以，報上「${esc(dispT(l).slice(0,18))}」就好。</p><div class="askbtn"><a class="btn pri" href="${LINE_URL}" target="_blank" rel="noopener">LINE 問這間</a><a class="btn" href="tel:0970819815">撥電話 0970-819815</a></div><button class="linkbtn" type="button" id="share">複製這間的連結</button></div>
  <div class="box"><h3>算算月付</h3><p style="margin:0 0 10px">用這間的總價，看首購或新青安每月要繳多少。</p><a class="btn" href="#tools" data-loan="${esc(l.price??'')}">帶入首購／新青安試算</a></div>
  <div class="box small" style="white-space:pre-line">${esc(AGENT)}</div></div></div>

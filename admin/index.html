@@ -656,8 +656,9 @@ function fieldHtml(t,[k,l,type,arg,wide],row){const v=row[k];const id='f_'+k;con
  if(type==='ref'){const rows=[...D[arg]].sort((a,b)=>String(a[F[arg].name]).localeCompare(String(b[F[arg].name]),'zh-Hant'));return`<label class="wide">${esc(l)}<select id="${id}"><option value="">—</option>${rows.map(r=>`<option value="${r.id}"${r.id===v?' selected':''}>${esc(String(r[F[arg].name]).slice(0,60))}</option>`).join('')}</select></label>`}
  if(type==='photos')return`<div class="photos" id="ph"></div><label class="wide">上傳照片（可多選，會自動縮到長邊 1800px；第一張是封面）<input id="phIn" type="file" accept="image/*" multiple></label>`;
  return''}
+const tidyLines=t=>String(t??'').replace(/\r/g,'').split('\n').map(l=>l.replace(/[ \t\u3000]+$/,'')).filter(l=>l.trim()).join('\n').trim();
 function readForm(t){const out={};for(const [,fs] of F[t].sections)for(const [k,,type,arg] of fs){const e=$('f_'+k);if(type==='photos'){out.photos=edit.photos;continue}if(!e)continue;
- if(type==='num')out[k]=e.value===''?null:+e.value;else if(type==='bool')out[k]=e.checked;else if(type==='multi')out[k]=[...e.querySelectorAll('input:checked')].map(x=>x.value);else if(type==='date'||type==='ref'||type==='sel')out[k]=e.value||null;else out[k]=e.value.trim()===''?null:e.value}
+ if(type==='num')out[k]=e.value===''?null:+e.value;else if(type==='bool')out[k]=e.checked;else if(type==='multi')out[k]=[...e.querySelectorAll('input:checked')].map(x=>x.value);else if(type==='date'||type==='ref'||type==='sel')out[k]=e.value||null;else out[k]=e.value.trim()===''?null:(k==='public_intro'?tidyLines(e.value):e.value)}
  return out}
 /* ---------- 對外標題：由系統依欄位產生（行政區｜社區或路段｜樓層特色 格局） ---------- */
 const EMO=/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\u2190-\u21FF\u3297\u3299\u25AA\u25AB\u25FE\u25FD\uFE0F\u200D]+/gu;
@@ -739,7 +740,8 @@ function openEdit(t,id){const row=id?{...byId(t,id)}:{};if(id&&!row.id)return;if
   const upd=()=>{ti.value=genTitle({...row,...readForm('listings')})};upd();$('ef').addEventListener('input',upd);$('ef').addEventListener('change',upd);
   enhanceListing(row);
   const ia=$('f_public_intro');if(ia){const b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent='整理內文（刪表情符號、#標籤、聯絡資訊）';b.style.marginTop='6px';
-   b.onclick=()=>{const before=ia.value;const after=cleanIntro(before)||'';if(after===before){toast('內文已經是乾淨格式');return}ia.value=after;toast('已整理，確認沒問題再按存檔')};ia.parentNode.appendChild(b)}}
+   b.onclick=()=>{const before=ia.value;const after=cleanIntro(before)||'';if(after===before){toast('內文已經是乾淨格式');return}ia.value=after;toast('已整理，確認沒問題再按存檔')};ia.parentNode.appendChild(b);
+   const tidy=()=>{const v=tidyLines(ia.value);if(v!==ia.value){ia.value=v;return true}};ia.addEventListener('paste',()=>setTimeout(()=>{if(tidy())toast('已自動刪掉空行')},0));ia.addEventListener('blur',tidy)}}
  if($('phIn'))$('phIn').onchange=e=>uploadPhotos([...e.target.files]);
  $('e_save').onclick=async()=>{const f=$('ef');const bad=f.querySelector(':invalid');if(bad&&t==='listings'){const fs=bad.closest('fieldset[data-tab]');if(fs)showTab(+fs.dataset.tab)}if(!f.reportValidity())return;const data=readForm(t);if(t==='listings'){const lay=joinLayout(data);if(lay)data.layout=lay;for(const k of Object.keys(data))if(k[0]==='_')delete data[k];data.public_title=genTitle({...row,...data})}if(id)data.id=id;$('e_save').disabled=true;const r=await save(t,data);$('e_save').disabled=false;if(r){if(!id&&t==='listings'){toast('已新增，可以上傳照片了');openEdit(t,r.id)}else $('dlg').close()}};
  if($('e_del'))$('e_del').onclick=async()=>{if(!confirm('確定刪除這筆'+F[t].title+'？刪除後無法復原。'))return;const {error}=await sb.from(t).delete().eq('id',id);if(error){toast('刪除失敗：'+error.message);return}D[t]=D[t].filter(r=>r.id!==id);$('dlg').close();toast('已刪除');renderAll()};

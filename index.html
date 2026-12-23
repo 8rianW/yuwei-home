@@ -467,7 +467,7 @@ const phBox=(p,alt,lazy)=>{const u=esc(thumbUrl(p)),o=esc(photoUrl(p));return`<d
 const EMO=/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u;
 const dispT=l=>{const t=String(l.title||'').trim();if(!EMO.test(t)&&t.length<=34)return dedupe(t);return[DD(l.district),l.community||l.type,l.layout].filter(Boolean).join('｜')||t.replace(EMO,'').slice(0,30)};
 const DD=d=>d&&d!=='其他'?d:'';
-const INAREA=l=>!/[縣]/.test(l.district||'')||/^(台|臺)中/.test(l.district||'');
+const INAREA=l=>!/[縣市]/.test(l.district||'')||/^(台|臺)中/.test(l.district||'');
 const dedupe=t=>{const a=String(t).split('｜');for(let i=1;i<a.length;i++){const m=a[i].match(/^(\S{1,3}?[市區鄉鎮])/);if(m&&a[0].includes(m[1])&&a[i].length>m[1].length)a[i]=a[i].slice(m[1].length)}return a.filter(x=>x&&x!=='其他').join('｜')};
 const segT=t=>String(t).split('｜').map((x,i,a)=>'<span class="seg">'+esc(x)+(i<a.length-1?'｜':'')+'</span>').join('');
 const LAND=l=>l.type==='土地';const lp=l=>l.landPing||l.ping;const f1u=x=>x!=null&&x!==''?(+x).toLocaleString('zh-Hant',{maximumFractionDigits:1}):'';

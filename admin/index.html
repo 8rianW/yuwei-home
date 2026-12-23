@@ -71,6 +71,40 @@ button{cursor:pointer}
 .kpi span{font-size:13px;opacity:.85}
 .kpi.hot b{color:#ffb48f}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+/* A：只有今日行動顯示大標題，其他分頁改成細狀態列 */
+body:not([data-sec=today]) .mast{padding-top:10px}
+body:not([data-sec=today]) .mast h1,body:not([data-sec=today]) .mast .sub{display:none}
+body:not([data-sec=today]) .mast .top{margin-bottom:8px}
+body:not([data-sec=today]) .kpi{padding:6px 12px 8px}
+body:not([data-sec=today]) .kpi b{font-size:18px!important;display:inline;margin-right:6px}
+body:not([data-sec=today]) .kpi span,body:not([data-sec=today]) .kpi small{font-size:11px}
+/* B：物件精簡列表 */
+.vt{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.vt button{border:0;background:transparent;padding:6px 14px;min-height:36px;font-size:13px;cursor:pointer;color:inherit}
+.vt button[aria-pressed=true]{background:var(--walnut);color:var(--on)}
+.ltab-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.ltab{width:100%;border-collapse:collapse;font-size:14px}
+.ltab th{background:var(--sand);text-align:left;font-weight:600;font-size:12px;padding:10px 8px;white-space:nowrap;border-bottom:1px solid var(--line)}
+.ltab th[data-sort]{cursor:pointer;user-select:none}
+.ltab th[data-sort]:hover{color:var(--acc)}
+.ltab td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ltab tr:hover td{background:#00000006}
+.ltab .th{width:64px}
+.ltab .th img,.ltab .th span{display:block;width:56px;height:42px;border-radius:6px;object-fit:cover;background:var(--sand)}
+.ltab .nm{min-width:240px}
+.ltab .nm button{all:unset;cursor:pointer;font-weight:600;line-height:1.45}
+.ltab .nm button:hover{color:var(--acc);text-decoration:underline}
+.ltab .nm small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+.ltab .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ltab select{min-height:32px;padding:2px 6px;font-size:13px;border-radius:8px}
+.ltab input[type=checkbox]{width:18px;height:18px;cursor:pointer}
+.ltab .c{text-align:center}
+/* D：照片拖進來上傳 */
+.phdrop{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}
+.phdrop.over{border-color:var(--acc);background:#c96a3a14}
+.phdrop input{display:block;margin:8px auto 0}
+/* E：公開介紹自動長高 */
+#f_public_intro{min-height:220px;resize:vertical;line-height:1.7}
 nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
 nav.tabs a{flex:none;padding:14px 14px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;min-height:48px}
 nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--acc)}
@@ -148,7 +182,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sand)}
 </div></section>
 
 <section id="listings"><div class="wrap">
- <div class="h2row"><h2>物件</h2><div class="acts"><span class="small" id="lCount"></span><button class="btn" type="button" id="tidyAll">標題與內文整理</button><button class="btn" type="button" id="mkThumbs" title="替每間物件的封面照產生 800px 縮圖，前台列表會載入得更快">產生列表縮圖</button><button class="btn pri" type="button" data-new="listings">＋ 新增物件</button></div></div>
+ <div class="h2row"><h2>物件</h2><div class="acts"><span class="small" id="lCount"></span><span class="vt" role="group" aria-label="顯示方式"><button type="button" data-lv="list">列表</button><button type="button" data-lv="grid">卡片</button></span><button class="btn" type="button" id="tidyAll">標題與內文整理</button><button class="btn" type="button" id="mkThumbs" title="替每間物件的封面照產生 800px 縮圖，前台列表會載入得更快">產生列表縮圖</button><button class="btn pri" type="button" data-new="listings">＋ 新增物件</button></div></div>
  <form class="filters" id="lfil">
   <label>搜尋<input id="fq" type="search" placeholder="名稱、地址、社區"></label>
   <label>行政區<select id="fd"></select></label>
@@ -568,15 +602,39 @@ function lCard(l){const flags=[];if(l.pub)flags.push('<span class="chip sage">�
  if(l.own==='自接委託')flags.push('<span class="chip acc">自接</span>');
  const facts=[l.dist,l.type,l.layout||(l.rooms?l.rooms+'房':''),l.ping?f1(l.ping)+'坪':'',l.fl||(l.floor?l.floor+'F':''),l.age!=null?'屋齡 '+l.age+' 年':'',l.park].filter(Boolean);
  const cover=l.photos[0];
- return`<button class="lcard" type="button" data-edit="listings:${l.id}"><div class="ph" ${cover?`style="background-image:url('${esc(photoUrl(cover))}')"`:''}>${cover?'':'沒有照片'}</div><div class="band"><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'未定價'}${l.unit?'<small>'+esc(f1(l.unit))+' 萬/坪</small>':''}</div><div class="nm">${esc(l.name)}</div></div><div class="body"><div class="facts">${facts.map(x=>'<span>'+esc(x)+'</span>').join('')}</div><div><span class="chip">${esc(l.status||'未填狀態')}</span>${flags.join('')}</div></div></button>`}
+ const shortNm=String(l.name).replace(/^[\d,，.]+萬\s*[｜|]\s*/,'');
+ return`<button class="lcard" type="button" data-edit="listings:${l.id}"><div class="ph" ${cover?`style="background-image:url('${esc(photoUrl(cover))}')"`:''}>${cover?'':'沒有照片'}</div><div class="band"><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'未定價'}${l.unit?'<small>'+esc(f1(l.unit))+' 萬/坪</small>':''}</div><div class="nm">${esc(shortNm)}</div></div><div class="body"><div class="facts">${facts.map(x=>'<span>'+esc(x)+'</span>').join('')}</div><div><span class="chip">${esc(l.status||'未填狀態')}</span>${flags.join('')}</div></div></button>`}
 function renderListings(){const v=i=>$(i).value;let ls=LS();const qv=v('fq').trim().toLowerCase();
  ls=ls.filter(l=>{if(qv&&!(l.name+' '+(l.r.address||'')+' '+nameOf('communities',l.r.community_id)).toLowerCase().includes(qv))return false;
   if(v('fd')&&l.dist!==v('fd'))return false;if(v('ft')&&l.type!==v('ft'))return false;if(v('fmax')&&!(l.price<=+v('fmax')))return false;if(v('fr')&&!(l.rooms>=+v('fr')))return false;
   const s=v('fs');if(s==='open'&&['已成交','暫停'].includes(l.status))return false;if(s&&s!=='open'&&l.status!==s)return false;
   if($('fok').checked&&!l.pub)return false;if($('fmine').checked&&l.own!=='自接委託')return false;return true});
- ls.sort((a,b)=>(b.pub-a.pub)||((a.price??1e9)-(b.price??1e9)));
+ const S=LSORT,val=(l,k)=>k==='name'?l.name:k==='upd'?(l.r.updated_at||''):l[k];
+ if(S.k)ls.sort((a,b)=>{const x=val(a,S.k),y=val(b,S.k);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return(typeof x==='string'?x.localeCompare(y,'zh-Hant'):x-y)*S.dir});
+ else ls.sort((a,b)=>(b.pub-a.pub)||((a.price??1e9)-(b.price??1e9)));
  $('lCount').textContent=ls.length+' 筆，共 '+D.listings.length+' 筆';
- $('lGrid').innerHTML=ls.length?ls.map(lCard).join(''):'<p class="empty">沒有符合條件的物件。</p>'}
+ document.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===LVIEW));
+ if(!ls.length){$('lGrid').className='';$('lGrid').innerHTML='<p class="empty">沒有符合條件的物件。</p>';return}
+ if(LVIEW==='grid'){$('lGrid').className='grid';$('lGrid').innerHTML=ls.map(lCard).join('');return}
+ $('lGrid').className='';
+ const arrow=k=>S.k===k?(S.dir>0?' ↑':' ↓'):'';
+ const why=l=>[!l.ok?'沒勾可推薦':'',l.built!=='已確認成屋'&&l.type!=='土地'?'成屋未確認':'',!['銷售中','議價中'].includes(l.status)?'狀態「'+(l.status||'未填')+'」':''].filter(Boolean).join('、');
+ $('lGrid').innerHTML=`<div class="ltab-wrap"><table class="ltab"><thead><tr><th class="th"></th><th data-sort="name">物件${arrow('name')}</th><th>區</th><th data-sort="price" class="num">開價${arrow('price')}</th><th data-sort="unit" class="num">單價${arrow('unit')}</th><th data-sort="ping" class="num">坪數${arrow('ping')}</th><th>銷售狀態</th><th class="c">可推薦</th><th class="c">精選</th><th>前台</th><th data-sort="upd">更新${arrow('upd')}</th></tr></thead><tbody>${ls.map(l=>{const cv=l.photos[0];
+  return`<tr><td class="th">${cv?`<img src="${esc(photoUrl(tPath(cv)))}" data-o="${esc(photoUrl(cv))}" onerror="if(this.dataset.o){this.src=this.dataset.o;this.dataset.o=''}" alt="" loading="lazy">`:'<span></span>'}</td>
+  <td class="nm"><button type="button" data-edit="listings:${l.id}">${esc(String(l.name).replace(/^[\d,，.]+萬\s*[｜|]\s*/,''))}</button><small>${esc([l.type,l.layout||'',l.age!=null?'屋齡 '+l.age+' 年':''].filter(Boolean).join(' · '))}${l.own==='自接委託'?' · 自接':''}</small></td>
+  <td>${esc(l.dist||'')}</td><td class="num">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+' 萬':'—'}</td><td class="num">${l.unit?esc(f1(l.unit)):'—'}</td><td class="num">${l.ping?esc(f1(l.ping)):'—'}</td>
+  <td><select data-lst="${l.id}" aria-label="銷售狀態"><option value="">未填</option>${O.SALE.map(o=>`<option${o===l.status?' selected':''}>${esc(o)}</option>`).join('')}</select></td>
+  <td class="c"><input type="checkbox" data-lrec="${l.id}" aria-label="可推薦"${l.ok?' checked':''}></td>
+  <td class="c"><input type="checkbox" data-lfeat="${l.id}" aria-label="首頁精選"${l.feat?' checked':''}></td>
+  <td>${l.pub?'<span class="chip sage">上架中</span>':`<span class="chip warn" title="${esc(why(l))}">未上架</span>`}</td>
+  <td class="small">${esc(md((l.r.updated_at||'').slice(0,10)))}</td></tr>`}).join('')}</tbody></table></div>`}
+let LVIEW=(()=>{try{return localStorage.getItem('adm_lview')||'list'}catch{return'list'}})(),LSORT={k:null,dir:1};
+document.addEventListener('click',e=>{const v=e.target.closest('[data-lv]');if(v){LVIEW=v.dataset.lv;try{localStorage.setItem('adm_lview',LVIEW)}catch{}renderListings();return}
+ const h=e.target.closest('.ltab th[data-sort]');if(h){const k=h.dataset.sort;LSORT=LSORT.k===k?(LSORT.dir>0?{k,dir:-1}:{k:null,dir:1}):{k,dir:k==='upd'?-1:1};renderListings()}});
+document.addEventListener('change',async e=>{const t=e.target;
+ if(t.dataset.lst){t.disabled=true;const r=await patch('listings',t.dataset.lst,{sale_status:t.value||null},'銷售狀態已改成「'+(t.value||'未填')+'」');if(!r)renderListings();return}
+ if(t.dataset.lrec){t.disabled=true;const r=await patch('listings',t.dataset.lrec,{recommendable:t.checked},t.checked?'已勾選可推薦':'已取消可推薦');if(!r)renderListings();return}
+ if(t.dataset.lfeat){t.disabled=true;const r=await patch('listings',t.dataset.lfeat,{featured:t.checked},t.checked?'已設為首頁精選':'已取消首頁精選');if(!r)renderListings()}});
 
 /* ---------- 配案 ---------- */
 let selB=null;
@@ -656,7 +714,7 @@ function fieldHtml(t,[k,l,type,arg,wide],row){const v=row[k];const id='f_'+k;con
  if(type==='sel')return`<label>${esc(l)}<select id="${id}"><option value="">—</option>${O[arg].map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
  if(type==='multi'){const s=new Set(v||[]);return`<div class="wide" style="grid-column:1/-1"><span class="small">${esc(l)}</span><div class="multi" id="${id}">${O[arg].map(o=>`<label><input type="checkbox" value="${esc(o)}"${s.has(o)?' checked':''}>${esc(o)}</label>`).join('')}</div></div>`}
  if(type==='ref'){const rows=[...D[arg]].sort((a,b)=>String(a[F[arg].name]).localeCompare(String(b[F[arg].name]),'zh-Hant'));return`<label class="wide">${esc(l)}<select id="${id}"><option value="">—</option>${rows.map(r=>`<option value="${r.id}"${r.id===v?' selected':''}>${esc(String(r[F[arg].name]).slice(0,60))}</option>`).join('')}</select></label>`}
- if(type==='photos')return`<div class="photos" id="ph"></div><label class="wide">上傳照片（可多選，會自動縮到長邊 1800px；第一張是封面）<input id="phIn" type="file" accept="image/*" multiple></label>`;
+ if(type==='photos')return`<div class="photos" id="ph"></div><label class="wide phdrop" id="phDrop">把照片從資料夾拖到這裡，或點這裡選擇（可多選；會自動縮到長邊 1800px）<input id="phIn" type="file" accept="image/*" multiple></label>`;
  return''}
 const tidyLines=t=>String(t??'').replace(/\r/g,'').split('\n').map(l=>l.replace(/[ \t\u3000]+$/,'')).filter(l=>l.trim()).join('\n').trim();
 function readForm(t){const out={};for(const [,fs] of F[t].sections)for(const [k,,type,arg] of fs){const e=$('f_'+k);if(type==='photos'){out.photos=edit.photos;continue}if(!e)continue;
@@ -743,12 +801,20 @@ function openEdit(t,id){const row=id?{...byId(t,id)}:{};if(id&&!row.id)return;if
   enhanceListing(row);
   const ia=$('f_public_intro');if(ia){const b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent='整理內文（刪表情符號、#標籤、聯絡資訊）';b.style.marginTop='6px';
    b.onclick=()=>{const before=ia.value;const after=cleanIntro(before)||'';if(after===before){toast('內文已經是乾淨格式');return}ia.value=after;toast('已整理，確認沒問題再按存檔')};ia.parentNode.appendChild(b);
-   const tidy=()=>{const v=tidyLines(ia.value);if(v!==ia.value){ia.value=v;return true}};ia.addEventListener('paste',()=>setTimeout(()=>{if(tidy())toast('已自動刪掉空行')},0));ia.addEventListener('blur',tidy)}}
+   const tidy=()=>{const v=tidyLines(ia.value);if(v!==ia.value){ia.value=v;return true}};ia.addEventListener('paste',()=>setTimeout(()=>{if(tidy())toast('已自動刪掉空行')},0));ia.addEventListener('blur',tidy);
+   const grow=()=>{ia.style.height='auto';ia.style.height=Math.min(ia.scrollHeight+4,window.innerHeight*.7)+'px'};ia.addEventListener('input',grow);requestAnimationFrame(grow);$('dB').addEventListener('click',ev=>{if(ev.target.closest('.etabs'))requestAnimationFrame(grow)})}}
  if($('phIn'))$('phIn').onchange=e=>uploadPhotos([...e.target.files]);
+ if($('phDrop')){const z=$('phDrop'),isF=e=>[...(e.dataTransfer?.types||[])].includes('Files');
+  z.ondragover=e=>{if(!isF(e))return;e.preventDefault();z.classList.add('over')};z.ondragleave=()=>z.classList.remove('over');
+  z.ondrop=e=>{if(!isF(e))return;e.preventDefault();z.classList.remove('over');uploadPhotos([...e.dataTransfer.files])}}
  $('e_save').onclick=async()=>{const f=$('ef');const bad=f.querySelector(':invalid');if(bad&&t==='listings'){const fs=bad.closest('fieldset[data-tab]');if(fs)showTab(+fs.dataset.tab)}if(!f.reportValidity())return;const data=readForm(t);if(t==='listings'){const lay=joinLayout(data);if(lay)data.layout=lay;for(const k of Object.keys(data))if(k[0]==='_')delete data[k];data.public_title=genTitle({...row,...data})}if(id)data.id=id;$('e_save').disabled=true;const r=await save(t,data);$('e_save').disabled=false;if(r){if(!id&&t==='listings'){toast('已新增，可以上傳照片了');openEdit(t,r.id)}else $('dlg').close()}};
  if($('e_del'))$('e_del').onclick=async()=>{if(!confirm('確定刪除這筆'+F[t].title+'？刪除後無法復原。'))return;const {error}=await sb.from(t).delete().eq('id',id);if(error){toast('刪除失敗：'+error.message);return}D[t]=D[t].filter(r=>r.id!==id);$('dlg').close();toast('已刪除');renderAll()};
- $('dlg').showModal()}
-function renderPhotos(){setTimeout(()=>window.__pv&&$('edp')&&window.__pv(),0);const p=edit.photos;$('ph').innerHTML=p.length?(p.length>1?'<p class="phhint">按住照片拖曳可以調整順序，放開就會儲存；第一張是封面。</p>':'')+p.map((x,i)=>`<figure draggable="true" data-i="${i}"><span class="pno">${i+1}</span><img src="${esc(photoUrl(x))}" alt="照片 ${i+1}" loading="lazy" draggable="false"><figcaption>${i?`<button type="button" data-pcover="${i}">設為封面</button>`:'<span class="chip acc">封面</span>'}<button type="button" data-pdel="${i}">刪除</button></figcaption></figure>`).join(''):'<p class="small">還沒有照片。新物件要先存檔一次才能上傳。</p>';phDrag()}
+ $('dlg').showModal();edit.snap=null;setTimeout(()=>{if($('ef'))edit.snap=JSON.stringify(readForm(t))},60)}
+const isDirty=()=>!!($('ef')&&edit&&edit.snap!=null&&JSON.stringify(readForm(edit.t))!==edit.snap);
+function tryClose(){if(isDirty()&&!confirm('這筆有修改還沒存檔，確定要關閉嗎？\n\n按「取消」可以回去存檔。'))return;$('dlg').close()}
+$('dlg').addEventListener('cancel',e=>{if(isDirty()){e.preventDefault();tryClose()}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&$('dlg').open&&$('e_save')){e.preventDefault();$('e_save').click()}});
+function renderPhotos(){setTimeout(()=>window.__pv&&$('edp')&&window.__pv(),0);const p=edit.photos;$('ph').innerHTML=p.length?(p.length>1?'<p class="phhint">按住照片拖曳可以調整順序，放開就會儲存；第一張是封面。</p>':'')+p.map((x,i)=>`<figure draggable="true" data-i="${i}"><span class="pno">${i+1}</span><img src="${esc(photoUrl(x))}" alt="照片 ${i+1}" loading="lazy" draggable="false"><figcaption>${i?`<button type="button" data-pcover="${i}">設為封面</button>`:'<span class="chip acc">封面</span>'}<button type="button" data-pdel="${i}">刪除</button></figcaption></figure>`).join(''):'<p class="small">還沒有照片。可以直接把照片拖到下面的框裡；新物件會自動先存檔。</p>';phDrag()}
 // 照片拖曳排序：放開後立即儲存
 function phDrag(){const ph=$('ph');let from=null;
  const clr=()=>ph.querySelectorAll('.drag,.dropL,.dropR').forEach(x=>x.classList.remove('drag','dropL','dropR'));
@@ -789,7 +855,8 @@ document.addEventListener('click',async e=>{if(!e.target.closest('#mkThumbs'))re
    const {error}=await sb.storage.from('listing-photos').upload(tPath(p),tb,{contentType:'image/jpeg',upsert:true});if(error)throw error;ok++}
   catch(err){bad++;console.warn('縮圖失敗',l.name||l.id,err)}}
  b.disabled=false;b.textContent='產生列表縮圖';toast('縮圖完成 '+ok+' 張'+(bad?'，失敗 '+bad+' 張（請把畫面截圖給我）':''))});
-async function uploadPhotos(files){if(!edit.id){toast('請先存檔一次再上傳照片');return}
+async function uploadPhotos(files){files=files.filter(f=>/^image\//.test(f.type));if(!files.length){toast('只能上傳圖片檔');return}
+ if(!edit.id){if(edit.t!=='listings'||!$('e_save'))return;toast('先幫你存檔，再上傳照片…');await $('e_save').onclick();if(!edit.id){toast('請先填好必填欄位，存檔後才能上傳照片');return}}
  let n=0;for(const f of files){try{toast('上傳中 '+(n+1)+'/'+files.length);const b=await shrink(f);const path=edit.id+'/'+Date.now()+'-'+n+'.jpg';const {error}=await sb.storage.from('listing-photos').upload(path,b,{contentType:'image/jpeg'});if(error)throw error;edit.photos.push(path);n++;try{const tb=await shrink(b,800,.78);await sb.storage.from('listing-photos').upload(tPath(path),tb,{contentType:'image/jpeg',upsert:true})}catch(_){}}catch(e){toast('有一張上傳失敗：'+(e.message||e))}}
  if(n){await patch('listings',edit.id,{photos:edit.photos},'已上傳 '+n+' 張照片');renderPhotos()}$('phIn').value=''}
 
@@ -798,7 +865,7 @@ function renderAll(){renderHead();renderToday();renderListings();renderBuyers();
 $('fd').innerHTML='<option value="">全部</option>'+O.DIST.map(d=>`<option>${d}</option>`).join('');$('ft').innerHTML='<option value="">全部</option>'+O.TYPE.map(d=>`<option>${d}</option>`).join('');
 $('fs').innerHTML+=O.SALE.map(s=>`<option>${s}</option>`).join('');
 $('lfil').addEventListener('input',renderListings);$('lfil').addEventListener('submit',e=>e.preventDefault());
-$('dX').onclick=()=>$('dlg').close();
+$('dX').onclick=tryClose;
 $('reload').onclick=()=>loadAll();
 $('logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
 $('tSeg').addEventListener('click',e=>{const b=e.target.closest('[data-ts]');if(!b)return;tSeg=b.dataset.ts;document.querySelectorAll('#tSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderTasks()});
@@ -931,7 +998,7 @@ planSync();calcAll();
 
 
 function route(){const h=(location.hash||'#today').slice(1);const ok=['today','listings','buyers','owners','tasks','market','tools'].includes(h)?h:'today';
- document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('on',s.id===ok));
+ document.body.dataset.sec=ok;document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('on',s.id===ok));
  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+ok)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 addEventListener('hashchange',route);
 
@@ -945,7 +1012,7 @@ $('lmagic').onclick=async()=>{if(!sb)return;const em=$('le').value.trim();if(!$(
  const b=$('lmagic');b.disabled=true;$('lmsg').textContent='寄送中…';
  const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});
  b.disabled=false;$('lmsg').textContent=error?(/rate|seconds/i.test(error.message)?'寄太頻繁了，請等一下再寄：'+error.message:'寄送失敗：'+error.message):'已寄出！請到 '+em+' 收信，點信裡的登入連結。每條連結只能用一次。';if(!error){b.textContent='再寄一次'}};
-{const h=new URLSearchParams(location.hash.slice(1));if(h.get('error_code')||h.get('error')){$('lmsg').textContent=h.get('error_code')==='otp_expired'?'這條登入連結已經用過或過期了（每條連結只能用一次），請再寄一次。':'登入連結有問題：'+(h.get('error_description')||h.get('error'));history.replaceState(null,'',location.pathname)}}
+{if(/access_token=/.test(location.hash)){$('lmsg').textContent='登入中…';$('lf').style.opacity='.5'}const h=new URLSearchParams(location.hash.slice(1));if(h.get('error_code')||h.get('error')){$('lmsg').textContent=h.get('error_code')==='otp_expired'?'這條登入連結已經用過或過期了（每條連結只能用一次），請再寄一次。':'登入連結有問題：'+(h.get('error_description')||h.get('error'));history.replaceState(null,'',location.pathname)}}
 $('lf').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return;if(!$('lp').value){$('lmsg').textContent='請輸入密碼，或改用上面的登入連結。';return}$('lmsg').textContent='登入中…';const {data,error}=await sb.auth.signInWithPassword({email:$('le').value.trim(),password:$('lp').value});if(error){$('lmsg').textContent='登入失敗：'+error.message;return}start(data.session)});
 if(sb){let _st=null;sb.auth.getSession().then(({data})=>{if(data.session)_st=data.session.user.id;start(data.session)});sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT')start(null);else if(ev==='SIGNED_IN'&&s&&_st!==s.user.id&&$('app').style.display!=='block'){_st=s.user.id;start(s)}})}
 }

@@ -151,6 +151,9 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sand)}
 .tier h4 b{font:800 22px "Noto Serif TC",serif}
 .funnel{display:grid;gap:6px;margin-bottom:20px}
 .frow{display:grid;grid-template-columns:7em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:14px}
+.frow{cursor:pointer;border-radius:8px;padding:2px 4px}.frow:hover{background:#00000008}.frow.on{background:#c96a3a1a;font-weight:700}
+#oTable td:nth-child(2),#oTable td:nth-child(5),#oTable td:nth-child(6),#oTable td:nth-child(8){white-space:nowrap}
+#ofil .chks{display:grid;gap:4px;align-content:end;padding-bottom:4px}#ofil .chks .chk{padding-top:0;font-size:14px}
 .frow .tr{background:var(--sand);border-radius:6px;height:22px;overflow:hidden}.frow .tr i{display:block;height:100%;background:var(--acc)}
 .dist{display:grid;gap:6px}
 .drow{display:grid;grid-template-columns:4em minmax(0,1fr) 8.5em;gap:10px;align-items:center;font-size:14px}
@@ -209,7 +212,8 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sand)}
  <div class="h2row"><h2>屋主開發</h2><div class="acts"><button class="btn pri" type="button" data-new="owners">＋ 新增開發案</button></div></div>
  <p class="small" style="margin-top:-6px">只納入成屋；仲介勿擾與拒絕來電者只做市場研究。</p>
  <div class="funnel" id="oFunnel"></div>
- <div class="scroll"><table class="stack" id="oTable"><thead><tr><th>物件</th><th>區域／開價</th><th>屋主態度</th><th>開發狀態</th><th>電聯</th><th>下次電聯</th><th>下一步</th><th></th></tr></thead><tbody></tbody></table></div>
+ <form class="filters" id="ofil" onsubmit="return false"><label>搜尋<input id="oq" type="search" placeholder="名稱、區域、下一步"></label><label>開發狀態<select id="ost"><option value="">全部</option></select></label><label>屋主態度<select id="oat"><option value="">全部</option></select></label><div class="chks"><label class="chk"><input id="odue" type="checkbox"> 只看今天該打的</label><label class="chk"><input id="ocall" type="checkbox"> 只看可以主動聯絡的</label></div></form>
+ <div class="scroll"><table class="stack" id="oTable"><thead><tr><th>物件</th><th>區域／開價</th><th>屋主態度</th><th>開發狀態</th><th>電聯</th><th>下次電聯</th><th>下一步</th><th>動作</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
 <section id="tasks"><div class="wrap">
@@ -219,7 +223,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sand)}
 </div></section>
 
 <section id="market"><div class="wrap">
- <div class="h2row"><h2>社區與實價</h2><div class="acts"><button class="btn" type="button" data-new="communities">＋ 新增社區</button><button class="btn pri" type="button" data-new="deals">＋ 新增成交</button></div></div>
+ <div class="h2row"><h2>社區與實價</h2><div class="acts"><button class="btn" type="button" data-new="communities">＋ 新增社區</button><button class="btn" type="button" id="lvrImp">匯入實價登錄 CSV</button><button class="btn pri" type="button" data-new="deals">＋ 新增成交</button></div></div>
  <p class="small" style="margin-top:-6px">綠條＝在售物件的開價單價中位數，橘線＝實價成交單價中位數（扣車位、排除特殊交易）。</p>
  <div class="cols">
   <div><h3>各區單價（萬／坪）</h3><div class="dist" id="mDist"></div>
@@ -659,7 +663,9 @@ function renderBuyers(){const bs=D.buyers.filter(LIVE_B).sort((a,b)=>(a.grade||'
  const b=byId('buyers',selB);if(!b){$('bDetail').innerHTML='<p class="empty">選一位買方開始配案。</p>';return}
  const seen=rel(b.id,'seen'),ai=rel(b.id,'ai'),fit=rel(b.id,'fit');
  const res=LS().filter(l=>!['已成交','暫停'].includes(l.status)).map(l=>({l,...match(b,l)}));
- const T={rec:res.filter(x=>x.tier==='rec'),cand:res.filter(x=>x.tier==='cand'),no:res.filter(x=>x.tier==='no')};
+ const hiB=num(b.budget_max);
+ res.forEach(x=>{if(x.tier!=='no'||x.c.length!==1)return;const over=hiB&&x.l.price>hiB?(x.l.price-hiB)/hiB:0;if(/^超預算/.test(x.c[0])&&over>0.15)return;x.tier='near';x.gap=over});
+ const T={rec:res.filter(x=>x.tier==='rec'),cand:res.filter(x=>x.tier==='cand'),near:res.filter(x=>x.tier==='near').sort((a,b)=>(a.gap||0)-(b.gap||0)),no:res.filter(x=>x.tier==='no')};
  const row=x=>`<li class="item"><div><div class="t">${esc(x.l.name)}</div><div class="m">${x.c.length?'<span class="chip warn">'+esc(x.c.join('、'))+'</span>':''}${x.m.length?'<span class="chip">缺：'+esc(x.m.join('、'))+'</span>':''}${x.unv.length&&!x.c.length?'<span class="chip">'+esc(x.unv.join('、'))+'</span>':''}${seen.has(x.l.id)?'<span class="chip sage">已看過</span>':''}${fit.has(x.l.id)?'<span class="chip sage">已確認適合</span>':''}${ai.has(x.l.id)?'<span class="chip acc">AI 候選</span>':''}</div></div><div class="acts"><button class="btn sm" data-edit="listings:${x.l.id}">查看</button>${x.tier!=='no'&&!ai.has(x.l.id)&&!fit.has(x.l.id)?`<button class="btn sm" data-rel="ai:${x.l.id}">列入候選</button>`:''}${!fit.has(x.l.id)&&x.tier!=='no'?`<button class="btn sm pri" data-rel="fit:${x.l.id}">確認適合</button>`:fit.has(x.l.id)?`<button class="btn sm" data-unrel="fit:${x.l.id}">取消適合</button>`:''}${!seen.has(x.l.id)?`<button class="btn sm" data-rel="seen:${x.l.id}">已看過</button>`:''}</div></li>`;
  const pickUrl=SITE+'#p-'+b.pick_token;
  $('bDetail').innerHTML=`<div class="h2row"><h2 style="font-size:26px">${esc(b.name)}</h2><div class="acts"><button class="btn sm" data-edit="buyers:${b.id}">編輯需求</button></div></div>
@@ -668,6 +674,7 @@ function renderBuyers(){const bs=D.buyers.filter(LIVE_B).sort((a,b)=>(a.grade||'
  <div class="card" style="margin-top:12px;background:var(--sand)"><strong>專屬配案頁</strong>：${b.pick_open?`已開啟，放「確認適合」且前台有上架的物件（目前 ${[...fit].filter(id=>{const r=byId('listings',id);return r&&L(r).pub}).length} 間）。<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn sm" href="${esc(pickUrl)}" target="_blank" rel="noopener">打開</a><button class="btn sm" type="button" data-copy="${esc(pickUrl)}">複製連結</button></div>`:`未開啟。<button class="btn sm" type="button" data-pickon="${b.id}">開啟配案頁</button>`}</div>
  <div class="tier"><h4><b>${T.rec.length}</b>正式推薦<span class="small">條件全符合，且已確認成屋、在售、可推薦</span></h4><ul class="list">${T.rec.map(row).join('')||emptyLi('目前沒有可正式推薦的物件。')}</ul></div>
  <div class="tier"><h4><b>${T.cand.length}</b>待核候選<span class="small">已知條件沒衝突，但資料不足或未查證</span></h4><ul class="list">${T.cand.map(row).join('')||emptyLi('沒有待核候選。')}</ul></div>
+ <div class="tier"><h4><b>${T.near.length}</b>差一點符合<span class="small">只差一個條件（預算最多超過 15%），可以主動問買方要不要看</span></h4><ul class="list">${T.near.map(row).join('')||emptyLi('沒有只差一點的物件。')}</ul></div>
  <details class="tier"><summary><h4 style="display:inline-flex"><b>${T.no.length}</b>不符合</h4></summary><ul class="list">${T.no.map(row).join('')}</ul></details>`}
 async function setRel(kind,lid,on){const bid=selB;
  const {error}=on?await sb.from('buyer_listings').upsert({buyer_id:bid,listing_id:lid,kind}):await sb.from('buyer_listings').delete().match({buyer_id:bid,listing_id:lid,kind});
@@ -679,10 +686,17 @@ async function setRel(kind,lid,on){const bid=selB;
 
 /* ---------- 屋主 ---------- */
 function renderOwners(){const c={};D.owners.forEach(o=>{const s=o.status||'未填';c[s]=(c[s]||0)+1});const mx=Math.max(1,...Object.values(c));
- $('oFunnel').innerHTML=[...O.OST,'未填'].filter(s=>c[s]).map(s=>`<div class="frow"><span>${esc(s)}</span><span class="tr"><i style="width:${c[s]/mx*100}%"></i></span><b>${c[s]}</b></div>`).join('')||'<p class="empty">還沒有開發案。</p>';
- const os=[...D.owners].sort((a,b)=>(a.next_call||'9').localeCompare(b.next_call||'9'));
+ if($('ost').options.length<2){$('ost').insertAdjacentHTML('beforeend',[...O.OST,'未填'].map(x=>`<option>${esc(x)}</option>`).join(''));$('oat').insertAdjacentHTML('beforeend',[...new Set(D.owners.map(o=>o.attitude).filter(Boolean))].map(x=>`<option>${esc(x)}</option>`).join(''))}
+ const fs=$('ost').value;
+ $('oFunnel').innerHTML=[...O.OST,'未填'].filter(s=>c[s]).map(s=>`<div class="frow${fs===s?' on':''}" role="button" tabindex="0" data-ofs="${esc(s)}" title="點一下只看「${esc(s)}」"><span>${esc(s)}</span><span class="tr"><i style="width:${c[s]/mx*100}%"></i></span><b>${c[s]}</b></div>`).join('')||'<p class="empty">還沒有開發案。</p>';
+ const q=$('oq').value.trim().toLowerCase(),at=$('oat').value;
+ const os=[...D.owners].filter(o=>{if(q&&!([o.name,o.district,o.next_step,o.case_no].join(' ').toLowerCase().includes(q)))return false;if(fs&&(o.status||'未填')!==fs)return false;if(at&&o.attitude!==at)return false;
+  if($('odue').checked&&!(o.next_call&&o.next_call<=TODAY&&!NOCALL(o)))return false;if($('ocall').checked&&NOCALL(o))return false;return true}).sort((a,b)=>(a.next_call||'9').localeCompare(b.next_call||'9'));
  $('oTable').tBodies[0].innerHTML=os.map(o=>{const no=NOCALL(o);const why=['明確拒絕來電','仲介勿擾'].includes(o.attitude)?'只做研究':o.house_check!=='已確認成屋'?'未確認成屋':'不主動聯絡';
   return`<tr class="click" data-edit="owners:${o.id}"><td><strong>${esc(o.name)}</strong>${o.grade?' <span class="chip">'+esc(o.grade)+'</span>':''}</td><td>${esc(o.district||'')} ${o.price!=null?esc(o.price)+' 萬':''}</td><td>${esc(o.attitude||'')}</td><td>${esc(o.status||'')}</td><td>${esc(o.call_count||0)} 次${o.last_call?' · '+esc(md(o.last_call)):''}</td><td>${o.next_call?(o.next_call<=TODAY&&!no?'<span class="chip acc">'+esc(md(o.next_call))+'</span>':esc(md(o.next_call))):''}</td><td>${esc(o.next_step||'')}</td><td>${no?'<span class="small">'+esc(why)+'</span>':`<button class="btn sm pri" data-call="${o.id}">記錄電聯</button>`}</td></tr>`}).join('')||'<tr><td colspan="8" class="small">還沒有開發案。</td></tr>'}
+document.addEventListener('click',e=>{const f=e.target.closest('[data-ofs]');if(!f)return;$('ost').value=$('ost').value===f.dataset.ofs?'':f.dataset.ofs;renderOwners()});
+document.addEventListener('keydown',e=>{const f=e.target.closest&&e.target.closest('[data-ofs]');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();f.click()}});
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#ofil'))renderOwners()});
 function openCall(id){const o=byId('owners',id);if(!o)return;$('dT').textContent=o.name;
  $('dB').innerHTML=`<fieldset><legend>這通電話的結果</legend><label>開發狀態<select id="c_st">${O.OST.map(s=>`<option${s===o.status?' selected':''}>${s}</option>`).join('')}</select></label><label>下次電聯<input type="date" id="c_nx" value="${esc(addDays(7))}"></label><label class="wide">下一步<input id="c_next" value="${esc(o.next_step||'')}"></label></fieldset><p class="small">存檔時電聯次數加 1，最後電聯記為今天。若選「拒絕合作」，請清空下次電聯。${o.public_contact?'<br>公開聯絡方式：'+esc(o.public_contact):''}</p>`;
  $('dF').innerHTML=`<span></span><button class="btn pri" type="button" id="c_save">存檔</button>`;
@@ -690,9 +704,66 @@ function openCall(id){const o=byId('owners',id);if(!o)return;$('dT').textContent
  $('dlg').showModal()}
 
 /* ---------- 任務 ---------- */
+function openDone(id){const r=byId('tasks',id);if(!r)return;const o=r.owner_id?byId('owners',r.owner_id):null;
+ $('dT').textContent='完成：'+String(r.title).slice(0,30);
+ $('dB').innerHTML=`<fieldset><legend>${o?'這通電話的結果':'做完了，記一下結果（都可以空白）'}</legend>
+  ${o?`<label>開發狀態<select id="k_st">${O.OST.map(x=>`<option${x===o.status?' selected':''}>${x}</option>`).join('')}</select></label>`:''}
+  <label class="wide">結果<input id="k_res" placeholder="${o?'例如：屋主說年後再談、願意看估價':'例如：已傳資料給買方'}"></label>
+  <label>${o?'下次電聯':'下一次跟進'}（選填）<input type="date" id="k_nx" value="${o?esc(addDays(7)):''}"></label>
+  <label class="wide">${o?'下一步':'下一步要做什麼'}<input id="k_next" value="${esc(o?(o.next_step||''):'')}"></label></fieldset>
+  <p class="small">${o?'存檔時：任務標為完成；屋主電聯次數加 1、最後電聯記為今天。':'有填「下一次跟進」日期，會自動建立一個新任務。'}${o&&o.public_contact?'<br>公開聯絡方式：'+esc(o.public_contact):''}</p>`;
+ $('dF').innerHTML=`<span></span><span style="display:flex;gap:8px"><button class="btn" type="button" id="k_quick">直接完成</button><button class="btn pri" type="button" id="k_save">記錄並完成</button></span>`;
+ const go=async full=>{const res=full?$('k_res').value.trim():'',nx=full?$('k_nx').value:'',nxt=full?$('k_next').value.trim():'';
+  $('k_save').disabled=$('k_quick').disabled=true;
+  const ok=await patch('tasks',r.id,{status:'已完成',...(res?{result:res}:{}),...(nx?{next_date:nx}:{})},'任務完成 ✓');
+  if(ok&&full&&o)await patch('owners',o.id,{status:$('k_st').value,call_count:(o.call_count||0)+1,last_call:TODAY,next_call:nx||null,...(nxt?{next_step:nxt}:{})},'任務完成，電聯已記錄');
+  if(ok&&full&&nx&&!o)await save('tasks',{title:nxt||r.title,date:nx,status:'未開始',category:r.category||null,priority:r.priority||null,buyer_id:r.buyer_id||null,listing_id:r.listing_id||null,owner_id:r.owner_id||null},'已完成，並建立 '+md(nx)+' 的新任務');
+  if(ok)$('dlg').close();else{$('k_save').disabled=$('k_quick').disabled=false}};
+ $('k_quick').onclick=()=>go(false);$('k_save').onclick=()=>go(true);
+ $('dlg').showModal();setTimeout(()=>$('k_res').focus(),50)}
 let tSeg='open';
 function renderTasks(){let ts=[...D.tasks];if(tSeg==='open')ts=ts.filter(OPEN_T);if(tSeg==='week')ts=ts.filter(r=>r.date&&r.date>=TODAY&&r.date<=addDays(7));
  ts.sort((a,b)=>(a.date||'9').localeCompare(b.date||'9'));$('tList').innerHTML=ts.length?ts.map(taskItem).join(''):emptyLi('沒有任務。')}
+
+/* ---------- 實價登錄 CSV 匯入 ---------- */
+function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f!==''||row.length){row.push(f);rows.push(row)}return rows}
+async function readCSVFile(file){const buf=await file.arrayBuffer();let t=new TextDecoder('utf-8').decode(buf);if((t.match(/\uFFFD/g)||[]).length>5){try{t=new TextDecoder('big5').decode(buf)}catch(_){}}return t.replace(/^\uFEFF/,'')}
+const PING=3.30579;
+function lvrRows(text){const rows=parseCSV(text).filter(r=>r.length>5);if(!rows.length)return{err:'讀不到資料'};const h=rows[0].map(x=>x.trim());const ix=n=>h.findIndex(x=>x===n||x.startsWith(n));
+ const I={d:ix('鄉鎮市區'),tg:ix('交易標的'),ad:ix('土地位置建物門牌'),dt:ix('交易年月日'),fl:ix('移轉層次'),top:ix('總樓層數'),bt:ix('建物型態'),by:ix('建築完成年月'),ba:ix('建物移轉總面積'),r:ix('建物現況格局-房'),l:ix('建物現況格局-廳'),w:ix('建物現況格局-衛'),tot:ix('總價元'),pa:ix('車位移轉總面積'),pp:ix('車位總價元'),nt:ix('備註'),no:ix('編號')};
+ if(I.d<0||I.tot<0||I.ba<0||I.no<0)return{err:'這不是內政部實價登錄的「不動產買賣」CSV（找不到鄉鎮市區、總價元、建物移轉總面積、編號等欄位）'};
+ const roc=s=>{s=String(s||'').trim();if(!/^\d{6,7}$/.test(s))return null;const y=+s.slice(0,s.length-4)+1911,m=s.slice(-4,-2),d=s.slice(-2);return`${y}-${m}-${d}`};
+ const out=[];for(const r of rows.slice(1)){const dist0=(r[I.d]||'').trim();if(!dist0||/[a-z]/i.test(dist0))continue;const tg=r[I.tg]||'';if(!/建物/.test(tg))continue;
+  const ba=+r[I.ba]||0,pa=+r[I.pa]||0,tot=+r[I.tot]||0,pp=+r[I.pp]||0;if(!ba||!tot)continue;const net=(ba-pa)/PING;if(net<=0)continue;
+  const dt=roc(r[I.dt]);const bY=roc(String(r[I.by]||'').padEnd(7,'0').slice(0,7)),age=dt&&bY?Math.max(0,+dt.slice(0,4)-+bY.slice(0,4)):null;
+  const d=dist0.replace(/區$/,''),dist=O.DIST.includes(d)?d:O.DIST.includes(dist0)?dist0:dist0;
+  const lay=[r[I.r],r[I.l],r[I.w]].every(x=>x!==undefined&&x!=='')?`${r[I.r]}房${r[I.l]}廳${r[I.w]}衛`:null;
+  const note=(r[I.nt]||'').trim();
+  out.push({notion_id:'lvr:'+r[I.no],title:[dist0,(r[I.ad]||'').replace(/^(臺|台)中市/,'').replace(dist0,''),(r[I.bt]||'').replace(/\(.*\)/,'')].filter(Boolean).join('｜').slice(0,80),district:dist,date:dt,
+   total:Math.round(tot/1e3)/10,unit:Math.round((tot-pp)/1e4/net*10)/10,area:Math.round(ba/PING*10)/10,park_price:pp?Math.round(pp/1e3)/10:null,floor:[r[I.fl],r[I.top]].filter(Boolean).join('／')||null,layout:lay,age,special:!!note,source:'實價登錄',notes:note||null})}
+ return{rows:out}}
+document.addEventListener('click',e=>{if(!e.target.closest('#lvrImp'))return;
+ $('dT').textContent='匯入實價登錄';
+ $('dB').innerHTML=`<p>到 <a href="https://plvr.land.moi.gov.tw/DownloadOpenData" target="_blank" rel="noopener">內政部實價登錄「資料下載」</a>，選「本期下載」→ 格式選 <b>CSV</b> → 勾 <b>臺中市</b> 的 <b>不動產買賣</b> → 下載。解壓縮後找檔名是 <b>b_lvr_land_a.csv</b> 的檔案，拖到下面或點選。</p>
+  <label class="phdrop wide" id="lvrDrop">把 CSV 拖到這裡，或點這裡選擇<input id="lvrIn" type="file" accept=".csv,text/csv"></label><div id="lvrPv" style="margin-top:12px"></div>
+  <p class="small">只匯入含建物的交易（不含純土地、純車位）。單價會扣掉車位價與車位坪數；備註欄有寫東西的（例如親友交易、含增建）會標成「特殊」，不算進單價中位數。重複匯入同一個檔案不會重複新增。</p>`;
+ $('dF').innerHTML=`<span></span><button class="btn pri" type="button" id="lvrGo" disabled>匯入</button>`;
+ let parsed=[];const show=async file=>{$('lvrPv').innerHTML='讀取中…';const r=lvrRows(await readCSVFile(file));if(r.err){$('lvrPv').innerHTML='<p class="small" style="color:var(--acc)">'+esc(r.err)+'</p>';return}
+  const have=new Set(D.deals.map(x=>x.notion_id).filter(Boolean));
+  const months=$('lvrM')?+$('lvrM').value:12;
+  const build=()=>{const m=+($('lvrM')?.value||12),only=$('lvrA')?.checked!==false,cut=addDays(-m*30.5);
+   parsed=r.rows.filter(x=>!have.has(x.notion_id)&&(!x.date||x.date>=cut)&&(!only||(O.DIST.includes(x.district)&&x.district!=='其他')));
+   const by={};parsed.forEach(x=>{by[x.district]=(by[x.district]||0)+1});
+   $('lvrSum').innerHTML=`會匯入 <b>${parsed.length}</b> 筆（檔案共 ${r.rows.length} 筆含建物交易，已匯入過 ${r.rows.filter(x=>have.has(x.notion_id)).length} 筆）。<br><span class="small">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>esc(k)+' '+v).join('・')||'—'}</span>`;
+   $('lvrGo').disabled=!parsed.length;$('lvrGo').textContent=parsed.length?'匯入 '+parsed.length+' 筆':'匯入'};
+  $('lvrPv').innerHTML=`<div class="card" style="background:var(--sand)"><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:end"><label>只匯入最近<select id="lvrM"><option value="3">3 個月</option><option value="6">6 個月</option><option value="12" selected>12 個月</option><option value="36">3 年</option><option value="999">全部</option></select></label><label class="chk"><input type="checkbox" id="lvrA" checked> 只匯入我的服務區域（台中各區）</label></div><p id="lvrSum" style="margin:10px 0 0"></p></div>`;
+  $('lvrM').onchange=build;$('lvrA').onchange=build;build()};
+ $('lvrIn').onchange=e=>e.target.files[0]&&show(e.target.files[0]);
+ const z=$('lvrDrop');z.ondragover=e=>{e.preventDefault();z.classList.add('over')};z.ondragleave=()=>z.classList.remove('over');z.ondrop=e=>{e.preventDefault();z.classList.remove('over');const f=e.dataTransfer.files[0];if(f)show(f)};
+ $('lvrGo').onclick=async()=>{const b=$('lvrGo');b.disabled=true;let ok=0;for(let i=0;i<parsed.length;i+=300){const part=parsed.slice(i,i+300);b.textContent='匯入中 '+Math.min(i+300,parsed.length)+'/'+parsed.length;
+   const {data,error}=await sb.from('deals').upsert(part,{onConflict:'notion_id',ignoreDuplicates:true}).select();if(error){toast('匯入失敗：'+error.message);break}ok+=(data||[]).length;D.deals.push(...(data||[]))}
+  $('dlg').close();renderAll();toast('已匯入 '+ok+' 筆成交紀錄')};
+ $('dlg').showModal()});
 
 /* ---------- 社區實價 ---------- */
 function renderMarket(){const ls=LS().filter(l=>l.unit&&l.status!=='已成交'&&l.type!=='土地');const deals=D.deals.filter(p=>!p.special&&num(p.unit));
@@ -875,7 +946,7 @@ $('tSeg').addEventListener('click',e=>{const b=e.target.closest('[data-ts]');if(
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-edit],[data-new],[data-done],[data-later],[data-sb],[data-rel],[data-unrel],[data-call],[data-copy],[data-pickon],[data-pcover],[data-pdel]');if(!t)return;const d=t.dataset;
  if(d.edit){const [tb,id]=d.edit.split(':');openEdit(tb,id)}
  else if(d.new)openEdit(d.new,null);
- else if(d.done){t.disabled=true;await patch('tasks',d.done,{status:'已完成'},'任務完成 ✓')}
+ else if(d.done)openDone(d.done);
  else if(d.later){t.disabled=true;await patch('tasks',d.later,{date:addDays(1)},'已改到明天')}
  else if(d.sb){selB=d.sb;renderBuyers()}
  else if(d.rel){t.disabled=true;const [k,id]=d.rel.split(':');await setRel(k,id,true)}

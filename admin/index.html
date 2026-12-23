@@ -85,6 +85,8 @@ body:not([data-sec=today]) .kpi span,body:not([data-sec=today]) .kpi small{font-
 #lfil .chks{display:grid;gap:4px;align-content:end;padding-bottom:4px}
 #lfil .chks .chk{margin:0;padding-top:0;font-size:14px}
 #login{visibility:hidden}
+#rpf label{display:grid;gap:4px;font-size:13px;color:var(--mute)}#rpf label input,#rpf label select,#rpf label textarea{width:100%;color:var(--ink)}#rpf textarea{min-height:84px;resize:vertical}
+.mk{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.7}.mk b{font-size:15px}.mk .up{color:var(--acc)}.mk .dn{color:#5b8a5e}
 /* B：物件精簡列表 */
 .vt{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
 .vt button{border:0;background:transparent;padding:6px 14px;min-height:36px;font-size:13px;cursor:pointer;color:inherit}
@@ -576,13 +578,15 @@ const byId=(t,id)=>D[t].find(r=>r.id===id);
 const nameOf=(t,id)=>{const r=id&&byId(t,id);return r?(r[F[t].name]||''):''};
 async function save(t,row,msg){const {id,...rest}=row;
  if(typeof rest.client_id==='string'&&rest.client_id.startsWith('newc:')){const nm=rest.client_id.slice(5).trim();const ex=(D.clients||[]).find(x=>String(x.name).trim()===nm);
-  if(ex)rest.client_id=ex.id;else{const {data:c,error:ce}=await sb.from('clients').insert({name:nm,phone:rest.owner_phone||null,status:'委託中',next_report:TODAY}).select().single();if(ce){toast('建立委託屋主失敗：'+ce.message);return null}D.clients.push(c);rest.client_id=c.id;toast('已建立委託屋主「'+nm+'」')}}
+  if(ex)rest.client_id=ex.id;else{const {data:c,error:ce}=await sb.from('clients').insert({name:nm,phone:rest.owner_phone||null,status:'委託中',next_report:addDays(7)}).select().single();if(ce){toast('建立委託屋主失敗：'+ce.message);return null}D.clients.push(c);rest.client_id=c.id;toast('已建立委託屋主「'+nm+'」')}}
  if(typeof rest.community_id==='string'&&rest.community_id.startsWith('new:')){const nm=rest.community_id.slice(4).trim();const ex=D.communities.find(x=>String(x.name).trim()===nm);
   if(ex)rest.community_id=ex.id;else{const {data:c,error:ce}=await sb.from('communities').insert({name:nm,district:rest.district||null,type:rest.type||null}).select().single();if(ce){toast('建立社區失敗：'+ce.message);return null}D.communities.push(c);rest.community_id=c.id;toast('已建立新社區「'+nm+'」')}}
  const q=id?sb.from(t).update(rest).eq('id',id).select().single():sb.from(t).insert(rest).select().single();
  const {data,error}=await q;if(error){toast('存檔失敗：'+error.message);return null}
  const i=D[t].findIndex(r=>r.id===data.id);if(i>=0)D[t][i]=data;else D[t].unshift(data);toast(msg||'已存檔');
- if(t==='owners'&&data.status==='取得委託'&&!(D.clients||[]).some(c=>c.source_owner_id===data.id)){const {data:c,error:ce}=await sb.from('clients').insert({name:data.owner_name||data.name,status:'委託中',next_report:TODAY,source_owner_id:data.id,notes:'由開發案「'+data.name+'」轉入'+(data.public_contact?'；聯絡方式：'+data.public_contact:'')}).select().single();if(!ce){D.clients.push(c);toast('已取得委託，屋主已轉入「委託屋主」')}}
+ if(t==='listings'&&data.sale_status==='已成交'&&data.client_id){const c=byId('clients',data.client_id);if(c&&c.status==='委託中'&&D.listings.filter(l=>l.client_id===c.id).every(l=>l.sale_status==='已成交')){const {data:c2}=await sb.from('clients').update({status:'已成交',deal_date:c.deal_date||TODAY}).eq('id',c.id).select().single();if(c2){Object.assign(c,c2);toast('屋主「'+c.name+'」已改成「已成交」，記得成交後維繫')}}
+  if(c&&c.source_owner_id){const o=byId('owners',c.source_owner_id);if(o&&o.status!=='已售出'){const {data:o2}=await sb.from('owners').update({status:'已售出'}).eq('id',o.id).select().single();if(o2)Object.assign(o,o2)}}}
+ if(t==='owners'&&data.status==='取得委託'&&!(D.clients||[]).some(c=>c.source_owner_id===data.id)){const {data:c,error:ce}=await sb.from('clients').insert({name:data.owner_name||data.name,status:'委託中',next_report:addDays(7),source_owner_id:data.id,notes:'由開發案「'+data.name+'」轉入'+(data.public_contact?'；聯絡方式：'+data.public_contact:'')}).select().single();if(!ce){D.clients.push(c);toast('已取得委託，屋主已轉入「委託屋主」')}}
  renderAll();return data}
 async function patch(t,id,obj,msg){return save(t,{id,...obj},msg)}
 
@@ -743,14 +747,14 @@ function renderClients(){if(!$('clList'))return;if($('cls').options.length<2)$('
  const ls=clListings(c.id),reps=(D.client_reports||[]).filter(r=>r.client_id===c.id).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created_at||'').localeCompare(a.created_at||''));
  const files=(c.files||[]).map(f=>{const [path,...n]=String(f).split('|');return{path,name:n.join('|')||path.split('/').pop()}});
  const info=[['電話',c.phone],['LINE',c.line_id],['方便聯絡',c.contact_time],['生日',c.birthday],['回報週期',c.report_every?c.report_every+' 天':''],['上次回報',c.last_report],['下次回報',c.next_report],['成交日',c.deal_date],['地址',c.address]].filter(([,v])=>v!=null&&v!=='');
- $('clDetail').innerHTML=`<div class="h2row"><h2 style="font-size:26px">${esc(c.name)} <span class="chip">${esc(c.status||'')}</span></h2><div class="acts">${c.phone?`<a class="btn sm" href="tel:${esc(String(c.phone).replace(/[^\d+]/g,''))}">撥電話</a>`:''}<button class="btn sm" data-edit="clients:${c.id}">編輯資料</button></div></div>
+ $('clDetail').innerHTML=`<div class="h2row"><h2 style="font-size:26px">${esc(c.name)} <span class="chip">${esc(c.status||'')}</span></h2><div class="acts"><button class="btn sm" type="button" data-clnew="${c.id}">＋ 這位屋主的物件</button>${c.phone?`<a class="btn sm" href="tel:${esc(String(c.phone).replace(/[^\d+]/g,''))}">撥電話</a>`:''}<button class="btn sm" data-edit="clients:${c.id}">編輯資料</button></div></div>
  <div class="need">${info.map(([k,v])=>`<div><span>${esc(k)}</span>${esc(v)}</div>`).join('')||'<p class="small">還沒填聯絡資料，按「編輯資料」補上電話、LINE、生日。</p>'}</div>
- <h3 style="margin-top:22px">委託物件</h3><ul class="list">${ls.length?ls.map(l=>{const r=l.r,d=r.entrust_end?dayDiff(r.entrust_end):null;return`<li class="item"><div><div class="t">${esc(shortN(l.name))}</div><div class="m">${r.exclusive?'<span class="chip sage">專簽</span>':'<span class="chip">一般</span>'}${r.entrust_start||r.entrust_end?esc((r.entrust_start||'？')+' ～ '+(r.entrust_end||'？')):'委託期間未填'}${d!=null?` <span class="chip ${d<0?'acc':d<=30?'warn':''}">${d<0?'已到期':'剩 '+d+' 天'}</span>`:''} · 開價 ${l.price!=null?esc(l.price)+' 萬':'—'}${r.entrust_price!=null?' · 委託價 '+esc(r.entrust_price)+' 萬':''}${r.floor_price!=null?' · 底價 '+esc(r.floor_price)+' 萬':''}${r.service_fee!=null?' · 服務費 '+esc(r.service_fee)+'%':''} · ${esc(l.status||'')}</div></div><div class="acts"><button class="btn sm" data-edit="listings:${l.id}">查看</button></div></li>`}).join(''):emptyLi('還沒有連結物件。到物件的「委託與屋主」分頁選這位屋主，就會出現在這裡。')}</ul>
+ <h3 style="margin-top:22px">委託物件</h3><ul class="list">${ls.length?ls.map(l=>{const r=l.r,d=r.entrust_end?dayDiff(r.entrust_end):null;return`<li class="item"><div><div class="t">${esc(shortN(l.name))}</div><div class="m">${r.exclusive?'<span class="chip sage">專簽</span>':'<span class="chip">一般</span>'}${r.entrust_start||r.entrust_end?esc((r.entrust_start||'？')+' ～ '+(r.entrust_end||'？')):'委託期間未填'}${d!=null?` <span class="chip ${d<0?'acc':d<=30?'warn':''}">${d<0?'已到期':'剩 '+d+' 天'}</span>`:''} · 開價 ${l.price!=null?esc(l.price)+' 萬':'—'}${r.entrust_price!=null?' · 委託價 '+esc(r.entrust_price)+' 萬':''}${r.floor_price!=null?' · 底價 '+esc(r.floor_price)+' 萬':''}${r.service_fee!=null?' · 服務費 '+esc(r.service_fee)+'%':''} · ${esc(l.status||'銷售狀態未填')}</div></div><div class="acts"><button class="btn sm" data-edit="listings:${l.id}">查看</button></div></li>`}).join(''):emptyLi('還沒有連結物件。到物件的「委託與屋主」分頁選這位屋主，就會出現在這裡。')}</ul>
  <h3 style="margin-top:22px">回報屋主</h3>
  <form class="card" id="rpf" style="background:var(--sand);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px" onsubmit="return false">
   <label>日期<input type="date" id="rp_d" value="${esc(TODAY)}"></label>
   <label>物件<select id="rp_l"><option value="">（不指定）</option>${ls.map(l=>`<option value="${l.id}">${esc(shortN(l.name).slice(0,24))}</option>`).join('')}</select></label>
-  <label>這段期間帶看組數<input type="number" min="0" id="rp_v" inputmode="numeric"></label>
+  <label>這段期間帶看組數<input type="number" min="0" id="rp_v" inputmode="numeric" value="${(()=>{const ids=new Set(ls.map(l=>l.id));const n=D.tasks.filter(t=>t.category==='帶看'&&t.status==='已完成'&&ids.has(t.listing_id)&&(!c.last_report||(t.date||'')>c.last_report)).length;return n||''})()}"></label>
   <label style="grid-column:1/-1">回報內容<textarea id="rp_c" rows="3" placeholder="例如：本週帶看 2 組，一組覺得總價偏高；廣告點閱 350 次；建議調整到 1,450 萬"></textarea></label>
   <div style="grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn pri" type="button" id="rp_go">記錄回報</button><span class="small">記錄後，下次回報會自動排在 ${esc(c.report_every||7)} 天後。</span></div></form>
  <ul class="list" style="margin-top:10px">${reps.length?reps.map(r=>`<li class="item"><div><div class="t">${esc(md(r.date)||'')}${r.listing_id?' · '+esc(shortN(nameOf('listings',r.listing_id)).slice(0,24)):''}${r.views!=null?' · 帶看 '+esc(r.views)+' 組':''}</div><div class="m" style="white-space:pre-line">${esc(r.content||'')}</div></div><div class="acts"><button class="btn sm" data-rpdel="${r.id}">刪除</button></div></li>`).join(''):emptyLi('還沒有回報紀錄。')}</ul>
@@ -766,7 +770,8 @@ function renderClients(){if(!$('clList'))return;if($('cls').options.length<2)$('
    const {error}=await sb.storage.from('contracts').upload(path,f,{contentType:f.type||'application/octet-stream'});if(error){toast('上傳失敗：'+error.message);continue}list.push(path+'|'+f.name.replace(/\|/g,' '));n++}
   if(n)await patch('clients',c.id,{files:list},'已上傳 '+n+' 個檔案')};
  $('cfIn').onchange=e=>up(e.target.files);const z=$('cfDrop');z.ondragover=e=>{e.preventDefault();z.classList.add('over')};z.ondragleave=()=>z.classList.remove('over');z.ondrop=e=>{e.preventDefault();z.classList.remove('over');up(e.dataTransfer.files)}}
-document.addEventListener('click',async e=>{const t=e.target.closest('[data-sc],[data-rpdel],[data-fopen],[data-fdel],#clImp');if(!t)return;const d=t.dataset;
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-sc],[data-rpdel],[data-fopen],[data-fdel],[data-clnew],#clImp');if(!t)return;const d=t.dataset;
+ if(d.clnew){const c=byId('clients',d.clnew);if(c)openEdit('listings',null,{client_id:c.id,owner_type:'自接委託',owner_name:c.name,owner_phone:c.phone||null});return}
  if(d.sc){selC=d.sc;renderClients();if(location.hash!=='#clients')location.hash='#clients';return}
  if(d.rpdel){if(!confirm('刪除這筆回報紀錄？'))return;const {error}=await sb.from('client_reports').delete().eq('id',d.rpdel);if(error){toast('刪除失敗：'+error.message);return}D.client_reports=D.client_reports.filter(r=>r.id!==d.rpdel);toast('已刪除');renderClients();return}
  if(d.fopen){const w=window.open('','_blank');const {data,error}=await sb.storage.from('contracts').createSignedUrl(d.fopen,120);if(error){if(w)w.close();toast('打不開：'+error.message);return}if(w)w.location=data.signedUrl;else location.href=data.signedUrl;return}
@@ -782,7 +787,7 @@ function openClImport(){const norm=x=>String(x||'').replace(/[\s-]/g,'');
  $('ci_x').onclick=()=>$('dlg').close();
  if($('ci_go'))$('ci_go').onclick=async()=>{$('ci_go').disabled=true;let n=0;for(const x of document.querySelectorAll('[data-ci]:checked')){const [k,arr]=gs[+x.dataset.ci];const [nm,ph]=k.split('|');
    let c=(D.clients||[]).find(c=>String(c.name).trim()===nm&&norm(c.phone)===ph);
-   if(!c){const r0=arr[0];const {data,error}=await sb.from('clients').insert({name:nm,phone:r0.owner_phone||null,status:'委託中',last_report:r0.owner_report_date||null,next_report:TODAY}).select().single();if(error){toast('匯入失敗：'+error.message);continue}c=data;D.clients.push(c)}
+   if(!c){const r0=arr[0];const {data,error}=await sb.from('clients').insert({name:nm,phone:r0.owner_phone||null,status:'委託中',last_report:r0.owner_report_date||null,next_report:addDays(7)}).select().single();if(error){toast('匯入失敗：'+error.message);continue}c=data;D.clients.push(c)}
    const {error:le}=await sb.from('listings').update({client_id:c.id}).in('id',arr.map(l=>l.id));if(!le){arr.forEach(l=>l.client_id=c.id);n++}}
   $('dlg').close();renderAll();toast('已匯入 '+n+' 位委託屋主')};
  $('dlg').showModal()}
@@ -801,6 +806,7 @@ function openDone(id){const r=byId('tasks',id);if(!r)return;const o=r.owner_id?b
   $('k_save').disabled=$('k_quick').disabled=true;
   const ok=await patch('tasks',r.id,{status:'已完成',...(res?{result:res}:{}),...(nx?{next_date:nx}:{})},'任務完成 ✓');
   if(ok&&full&&o)await patch('owners',o.id,{status:$('k_st').value,call_count:(o.call_count||0)+1,last_call:TODAY,next_call:nx||null,...(nxt?{next_step:nxt}:{})},'任務完成，電聯已記錄');
+  if(ok&&r.buyer_id){const b=byId('buyers',r.buyer_id);if(b)await patch('buyers',b.id,{last_contact:TODAY,...(nx?{next_follow:nx}:{}),...(full&&nxt?{next_action:nxt}:{})},'買方「'+b.name+'」的聯絡日已更新')}
   if(ok&&full&&nx&&!o)await save('tasks',{title:nxt||r.title,date:nx,status:'未開始',category:r.category||null,priority:r.priority||null,buyer_id:r.buyer_id||null,listing_id:r.listing_id||null,owner_id:r.owner_id||null},'已完成，並建立 '+md(nx)+' 的新任務');
   if(ok)$('dlg').close();else{$('k_save').disabled=$('k_quick').disabled=false}};
  $('k_quick').onclick=()=>go(false);$('k_save').onclick=()=>go(true);
@@ -1002,15 +1008,24 @@ function enhanceListing(row){
   const chk=[['可推薦',!!d.recommendable],[d.type==='土地'?'成屋查核：土地免查':'成屋查核：已確認成屋',d.house_check==='已確認成屋'||d.type==='土地'],['銷售狀態：銷售中／議價中',['銷售中','議價中'].includes(d.sale_status)],['開價',d.price!=null],['照片',(edit.photos||[]).length>0],['公開介紹',!!d.public_intro]];
   const live=chk.slice(0,3).every(x=>x[1]);
   if($('f_public_title'))$('f_public_title').value=title;box.innerHTML=`<div class="pvk">前台卡片預覽</div><div class="pvc">${cv?`<img src="${esc(photoUrl(cv))}" alt="">`:'<div class="pvn">還沒有照片</div>'}<div class="pvb"><div class="pvd">${esc(d.district||'')}${cname?' · '+esc(cname):''}</div><div class="pvt">${esc(title||'（標題會自動產生）')}</div><div class="pvp">${d.price!=null?esc((+d.price).toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div><div class="pvf">${facts.map(x=>'<span>'+esc(x)+'</span>').join('')}</div></div></div>
-  <div class="pvs ${live?'on':''}">${live?'會出現在前台':'還不會出現在前台'}</div><ul class="pvl">${chk.map(([k,ok])=>`<li class="${ok?'ok':''}">${ok?'✓':'○'} ${esc(k)}</li>`).join('')}</ul><p class="small" style="margin:8px 0 0">前三項都打勾才會上架；後三項建議補齊。</p>`}
+  <div class="pvs ${live?'on':''}">${live?'會出現在前台':'還不會出現在前台'}</div><ul class="pvl">${chk.map(([k,ok])=>`<li class="${ok?'ok':''}">${ok?'✓':'○'} ${esc(k)}</li>`).join('')}</ul><p class="small" style="margin:8px 0 0">前三項都打勾才會上架；後三項建議補齊。</p>${mktRef(d)}`}
  $('ef').addEventListener('input',sync);$('ef').addEventListener('change',sync);window.__pv=preview;sync()}
-function openEdit(t,id){const row=id?{...byId(t,id)}:{};if(id&&!row.id)return;if(t==='listings')Object.assign(row,splitLayout(row));edit={t,id,photos:[...(row.photos||[])]};
+// 行情參考：同社區成交、同區近 12 個月成交、同區在售開價（都扣車位、排除特殊交易）
+function mktRef(d){const pr=+d.price,ar=+d.area_total,pp=+d.park_price||0,pa=+d.park_area||0;if(!pr||!ar||ar-pa<=0)return'';const u=(pr-pp)/(ar-pa);
+ const cut=addDays(-365),dist=String(d.district||'').replace(/區$/,'');const ok=x=>!x.special&&num(x.unit);
+ const cid=typeof d.community_id==='string'&&!d.community_id.startsWith('new:')?d.community_id:null;
+ const cm=cid?D.deals.filter(x=>x.community_id===cid&&ok(x)):[];const dm=D.deals.filter(x=>String(x.district||'').replace(/區$/,'')===dist&&(x.date||'')>=cut&&ok(x)&&(!d.type||!x.title||!/透天/.test(x.title)===(d.type!=='透天/別墅')));
+ const lm=LS().filter(l=>l.id!==edit.id&&String(l.dist||'').replace(/區$/,'')===dist&&l.unit&&l.type===d.type&&['銷售中','議價中'].includes(l.status));
+ const row=(lab,arr)=>{const m=med(arr);if(m==null)return'';const p=(u-m)/m*100;return`<div>${esc(lab)}：中位 <b>${esc(f1(m))}</b> 萬/坪（${arr.length} 筆）・這間 <span class="${p>0?'up':'dn'}">${p>0?'高':'低'} ${esc(Math.abs(p).toFixed(0))}%</span></div>`};
+ const rows=[row('同社區實價成交',cm.map(x=>num(x.unit))),row((d.district||'同區')+' 近 12 個月成交',dm.map(x=>num(x.unit))),row((d.district||'同區')+' 同類型在售開價',lm.map(l=>l.unit))].filter(Boolean);
+ return`<div class="mk"><div class="pvk" style="margin-bottom:6px">行情參考（扣車位）</div>這間約 <b>${esc(f1(u))}</b> 萬/坪${rows.length?rows.join(''):'<div class="small">還沒有可比較的成交或在售資料。到「社區實價」匯入實價登錄後就會出現。</div>'}</div>`}
+function openEdit(t,id,pre){const row=id?{...byId(t,id)}:{...(t==='listings'?{sale_status:'待上架'}:{}),...(pre||{})};if(id&&!row.id)return;if(t==='listings')Object.assign(row,splitLayout(row));edit={t,id,photos:[...(row.photos||[])]};
  $('dT').textContent=(id?'編輯':'新增')+F[t].title+(id?'：'+String(row[F[t].name]||'').slice(0,30):'');
  $('dlg').classList.toggle('xl',t==='listings');
  $('dB').innerHTML=t==='listings'
   ?`<div class="ed"><div class="edl"><nav class="etabs" role="tablist">${F[t].sections.map(([n],i)=>`<button type="button" role="tab" data-tab="${i}" aria-selected="${i===0}">${esc(n.replace(/（.*）/,''))}<small id="tc${i}"></small></button>`).join('')}</nav><form id="ef">${F[t].sections.map(([n,fs],i)=>`<fieldset data-tab="${i}"${i?' hidden':''}><legend>${esc(n)}</legend>${fs.map(f=>fieldHtml(t,f,row)).join('')}</fieldset>`).join('')}</form></div><aside class="edp" id="edp" aria-label="前台預覽"></aside></div>`
   :`<form id="ef">${F[t].sections.map(([n,fs])=>`<fieldset><legend>${esc(n)}</legend>${fs.map(f=>fieldHtml(t,f,row)).join('')}</fieldset>`).join('')}</form>`;
- $('dF').innerHTML=`<span>${id?`<button class="btn danger" type="button" id="e_del">刪除</button>`:''}</span><span style="display:flex;gap:8px">${t==='listings'&&id?`<a class="btn" href="${esc(SITE+'#l-'+sid(id))}" target="_blank" rel="noopener">前台頁面</a>`:''}${t==='communities'&&id?'<button class="btn" type="button" id="e_lvr">帶入實價</button>':''}<button class="btn pri" type="button" id="e_save">存檔</button></span>`;
+ $('dF').innerHTML=`<span>${id?`<button class="btn danger" type="button" id="e_del">刪除</button>`:''}</span><span style="display:flex;gap:8px">${t==='listings'&&id?`<a class="btn" href="${esc(SITE+'#l-'+sid(id))}" target="_blank" rel="noopener">前台頁面</a>`:''}${t==='communities'&&id?'<button class="btn" type="button" id="e_lvr">帶入實價</button>':''}${t==='owners'&&id?'<button class="btn" type="button" id="e_mkl">用這筆建立物件</button>':''}<button class="btn pri" type="button" id="e_save">存檔</button></span>`;
  if($('ph'))renderPhotos();
  if(t==='listings'&&$('f_public_title')){const ti=$('f_public_title');ti.readOnly=true;ti.title='由系統依行政區、社區（或地址路段）、樓層與格局自動產生';
   const lb=ti.closest('label');if(lb)lb.firstChild.textContent='公開標題（系統自動產生）';
@@ -1025,6 +1040,7 @@ function openEdit(t,id){const row=id?{...byId(t,id)}:{};if(id&&!row.id)return;if
   z.ondragover=e=>{if(!isF(e))return;e.preventDefault();z.classList.add('over')};z.ondragleave=()=>z.classList.remove('over');
   z.ondrop=e=>{if(!isF(e))return;e.preventDefault();z.classList.remove('over');uploadPhotos([...e.dataTransfer.files])}}
  $('e_save').onclick=async()=>{const f=$('ef');const bad=f.querySelector(':invalid');if(bad&&t==='listings'){const fs=bad.closest('fieldset[data-tab]');if(fs)showTab(+fs.dataset.tab)}if(!f.reportValidity())return;const data=readForm(t);if(t==='listings'){const lay=joinLayout(data);if(lay)data.layout=lay;for(const k of Object.keys(data))if(k[0]==='_')delete data[k];data.public_title=genTitle({...row,...data})}if(id)data.id=id;$('e_save').disabled=true;const r=await save(t,data);$('e_save').disabled=false;if(r){if(!id&&t==='listings'){toast('已新增，可以上傳照片了');openEdit(t,r.id)}else if(t==='communities'&&r.address&&(!id||r.address!==row.address))openLvr(r.id);else $('dlg').close()}};
+ if($('e_mkl'))$('e_mkl').onclick=()=>{const o=byId('owners',id);if(!o)return;const c=(D.clients||[]).find(x=>x.source_owner_id===o.id);openEdit('listings',null,{name:o.name,district:o.district,price:o.price,house_check:o.house_check||null,owner_type:'自接委託',source:'自行開發',owner_name:o.owner_name||null,client_id:c?c.id:null});toast('已帶入開發案資料，補齊後存檔')};
  if($('e_lvr'))$('e_lvr').onclick=async()=>{if(isDirty()){const d=readForm(t);d.id=id;const r=await save(t,d,'已存檔');if(!r)return}openLvr(id)};
  if($('e_del'))$('e_del').onclick=async()=>{if(!confirm('確定刪除這筆'+F[t].title+'？刪除後無法復原。'))return;const {error}=await sb.from(t).delete().eq('id',id);if(error){toast('刪除失敗：'+error.message);return}D[t]=D[t].filter(r=>r.id!==id);$('dlg').close();toast('已刪除');renderAll()};
  $('dlg').showModal();edit.snap=null;setTimeout(()=>{if($('ef'))edit.snap=JSON.stringify(readForm(t))},60)}

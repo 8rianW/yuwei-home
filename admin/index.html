@@ -78,6 +78,9 @@ body:not([data-sec=today]) .mast .top{margin-bottom:8px}
 body:not([data-sec=today]) .kpi{padding:6px 12px 8px}
 body:not([data-sec=today]) .kpi b{font-size:18px!important;display:inline;margin-right:6px}
 body:not([data-sec=today]) .kpi span,body:not([data-sec=today]) .kpi small{font-size:11px}
+#lfil .chks{display:grid;gap:4px;align-content:end;padding-bottom:4px}
+#lfil .chks .chk{margin:0;padding-top:0;font-size:14px}
+#login{visibility:hidden}
 /* B：物件精簡列表 */
 .vt{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
 .vt button{border:0;background:transparent;padding:6px 14px;min-height:36px;font-size:13px;cursor:pointer;color:inherit}
@@ -190,8 +193,8 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sand)}
   <label>總價上限（萬）<input id="fmax" type="number" inputmode="numeric"></label>
   <label>最少房數<select id="fr"><option value="">不限</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
   <label>銷售狀態<select id="fs"><option value="open">在售／待查證</option><option value="">全部</option></select></label>
-  <label class="chk"><input id="fok" type="checkbox"> 只看前台有上架的</label>
-  <label class="chk"><input id="fmine" type="checkbox"> 只看自接委託</label>
+  <div class="chks"><label class="chk"><input id="fok" type="checkbox"> 只看前台有上架的</label>
+  <label class="chk"><input id="fmine" type="checkbox"> 只看自接委託</label></div>
  </form>
  <div class="grid" id="lGrid"></div>
 </div></section>
@@ -1003,7 +1006,7 @@ function route(){const h=(location.hash||'#today').slice(1);const ok=['today','l
 addEventListener('hashchange',route);
 
 /* ---------- 登入 ---------- */
-async function start(session){if(!session){$('login').style.display='grid';$('app').style.display='none';return}
+async function start(session){$('login').style.visibility='visible';if(!session){$('login').style.display='grid';$('app').style.display='none';return}
  const {data:isAdm,error}=await sb.rpc('is_admin');
  if(error||!isAdm){$('lmsg').textContent='這個帳號（'+session.user.email+'）不在管理員名單裡。';$('login').style.display='grid';$('app').style.display='none';return}
  $('login').style.display='none';$('app').style.display='block';$('who').textContent=session.user.email;route();await loadAll()}
@@ -1014,6 +1017,7 @@ $('lmagic').onclick=async()=>{if(!sb)return;const em=$('le').value.trim();if(!$(
  b.disabled=false;$('lmsg').textContent=error?(/rate|seconds/i.test(error.message)?'寄太頻繁了，請等一下再寄：'+error.message:'寄送失敗：'+error.message):'已寄出！請到 '+em+' 收信，點信裡的登入連結。每條連結只能用一次。';if(!error){b.textContent='再寄一次'}};
 {if(/access_token=/.test(location.hash)){$('lmsg').textContent='登入中…';$('lf').style.opacity='.5'}const h=new URLSearchParams(location.hash.slice(1));if(h.get('error_code')||h.get('error')){$('lmsg').textContent=h.get('error_code')==='otp_expired'?'這條登入連結已經用過或過期了（每條連結只能用一次），請再寄一次。':'登入連結有問題：'+(h.get('error_description')||h.get('error'));history.replaceState(null,'',location.pathname)}}
 $('lf').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return;if(!$('lp').value){$('lmsg').textContent='請輸入密碼，或改用上面的登入連結。';return}$('lmsg').textContent='登入中…';const {data,error}=await sb.auth.signInWithPassword({email:$('le').value.trim(),password:$('lp').value});if(error){$('lmsg').textContent='登入失敗：'+error.message;return}start(data.session)});
+if(!sb)$('login').style.visibility='visible';
 if(sb){let _st=null;sb.auth.getSession().then(({data})=>{if(data.session)_st=data.session.user.id;start(data.session)});sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT')start(null);else if(ev==='SIGNED_IN'&&s&&_st!==s.user.id&&$('app').style.display!=='block'){_st=s.user.id;start(s)}})}
 }
 </script>

@@ -153,7 +153,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sand)}
 .frow{display:grid;grid-template-columns:7em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:14px}
 .frow{cursor:pointer;border-radius:8px;padding:2px 4px}.frow:hover{background:#00000008}.frow.on{background:#c96a3a1a;font-weight:700}
 #oTable td:nth-child(2),#oTable td:nth-child(5),#oTable td:nth-child(6),#oTable td:nth-child(8){white-space:nowrap}
-#ofil .chks{display:grid;gap:4px;align-content:end;padding-bottom:4px}#ofil .chks .chk{padding-top:0;font-size:14px}
+#ofil label{align-content:start}#ofil .chks{display:grid;gap:4px;align-content:end;padding-bottom:4px}#ofil .chks .chk{padding-top:0;font-size:14px}
 .frow .tr{background:var(--sand);border-radius:6px;height:22px;overflow:hidden}.frow .tr i{display:block;height:100%;background:var(--acc)}
 .dist{display:grid;gap:6px}
 .drow{display:grid;grid-template-columns:4em minmax(0,1fr) 8.5em;gap:10px;align-items:center;font-size:14px}
@@ -665,7 +665,7 @@ function renderBuyers(){const bs=D.buyers.filter(LIVE_B).sort((a,b)=>(a.grade||'
  const res=LS().filter(l=>!['已成交','暫停'].includes(l.status)).map(l=>({l,...match(b,l)}));
  const hiB=num(b.budget_max);
  res.forEach(x=>{if(x.tier!=='no'||x.c.length!==1)return;const over=hiB&&x.l.price>hiB?(x.l.price-hiB)/hiB:0;if(/^超預算/.test(x.c[0])&&over>0.15)return;x.tier='near';x.gap=over});
- const T={rec:res.filter(x=>x.tier==='rec'),cand:res.filter(x=>x.tier==='cand'),near:res.filter(x=>x.tier==='near').sort((a,b)=>(a.gap||0)-(b.gap||0)),no:res.filter(x=>x.tier==='no')};
+ const T={rec:res.filter(x=>x.tier==='rec'),cand:res.filter(x=>x.tier==='cand'),near:res.filter(x=>x.tier==='near').sort((a,b)=>((a.gap?0:1)-(b.gap?0:1))||((a.gap||0)-(b.gap||0))||((a.l.price??1e9)-(b.l.price??1e9))),no:res.filter(x=>x.tier==='no')};
  const row=x=>`<li class="item"><div><div class="t">${esc(x.l.name)}</div><div class="m">${x.c.length?'<span class="chip warn">'+esc(x.c.join('、'))+'</span>':''}${x.m.length?'<span class="chip">缺：'+esc(x.m.join('、'))+'</span>':''}${x.unv.length&&!x.c.length?'<span class="chip">'+esc(x.unv.join('、'))+'</span>':''}${seen.has(x.l.id)?'<span class="chip sage">已看過</span>':''}${fit.has(x.l.id)?'<span class="chip sage">已確認適合</span>':''}${ai.has(x.l.id)?'<span class="chip acc">AI 候選</span>':''}</div></div><div class="acts"><button class="btn sm" data-edit="listings:${x.l.id}">查看</button>${x.tier!=='no'&&!ai.has(x.l.id)&&!fit.has(x.l.id)?`<button class="btn sm" data-rel="ai:${x.l.id}">列入候選</button>`:''}${!fit.has(x.l.id)&&x.tier!=='no'?`<button class="btn sm pri" data-rel="fit:${x.l.id}">確認適合</button>`:fit.has(x.l.id)?`<button class="btn sm" data-unrel="fit:${x.l.id}">取消適合</button>`:''}${!seen.has(x.l.id)?`<button class="btn sm" data-rel="seen:${x.l.id}">已看過</button>`:''}</div></li>`;
  const pickUrl=SITE+'#p-'+b.pick_token;
  $('bDetail').innerHTML=`<div class="h2row"><h2 style="font-size:26px">${esc(b.name)}</h2><div class="acts"><button class="btn sm" data-edit="buyers:${b.id}">編輯需求</button></div></div>

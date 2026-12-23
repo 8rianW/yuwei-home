@@ -396,7 +396,14 @@ dialog::backdrop{background:#2b231dcc}
 .db .multi input{width:auto;min-height:auto}
 .dfoot{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;position:sticky;bottom:0;background:var(--paper);padding:12px 20px;border-top:1px solid var(--line)}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;grid-column:1/-1}
-.photos figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--sand)}
+.photos figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--sand);position:relative;cursor:grab;transition:opacity .15s,box-shadow .15s}
+.photos figure:active{cursor:grabbing}
+.photos figure.drag{opacity:.35}
+.photos figure.dropL{box-shadow:-4px 0 0 0 var(--acc)}
+.photos figure.dropR{box-shadow:4px 0 0 0 var(--acc)}
+.photos .pno{position:absolute;left:6px;top:6px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#000b;color:#fff;font-size:12px;line-height:22px;text-align:center;pointer-events:none}
+.photos img{-webkit-user-drag:none;user-select:none}
+.phhint{grid-column:1/-1;margin:0;font-size:13px;color:var(--mute)}
 .photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .photos figcaption{display:flex;gap:4px;padding:6px;flex-wrap:wrap}
 .photos figcaption button{font-size:12px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:3px 8px;min-height:32px}
@@ -737,7 +744,17 @@ function openEdit(t,id){const row=id?{...byId(t,id)}:{};if(id&&!row.id)return;if
  $('e_save').onclick=async()=>{const f=$('ef');const bad=f.querySelector(':invalid');if(bad&&t==='listings'){const fs=bad.closest('fieldset[data-tab]');if(fs)showTab(+fs.dataset.tab)}if(!f.reportValidity())return;const data=readForm(t);if(t==='listings'){const lay=joinLayout(data);if(lay)data.layout=lay;for(const k of Object.keys(data))if(k[0]==='_')delete data[k];data.public_title=genTitle({...row,...data})}if(id)data.id=id;$('e_save').disabled=true;const r=await save(t,data);$('e_save').disabled=false;if(r){if(!id&&t==='listings'){toast('已新增，可以上傳照片了');openEdit(t,r.id)}else $('dlg').close()}};
  if($('e_del'))$('e_del').onclick=async()=>{if(!confirm('確定刪除這筆'+F[t].title+'？刪除後無法復原。'))return;const {error}=await sb.from(t).delete().eq('id',id);if(error){toast('刪除失敗：'+error.message);return}D[t]=D[t].filter(r=>r.id!==id);$('dlg').close();toast('已刪除');renderAll()};
  $('dlg').showModal()}
-function renderPhotos(){setTimeout(()=>window.__pv&&$('edp')&&window.__pv(),0);const p=edit.photos;$('ph').innerHTML=p.length?p.map((x,i)=>`<figure><img src="${esc(photoUrl(x))}" alt="照片 ${i+1}" loading="lazy"><figcaption>${i?`<button type="button" data-pcover="${i}">設為封面</button>`:'<span class="chip acc">封面</span>'}<button type="button" data-pdel="${i}">刪除</button></figcaption></figure>`).join(''):'<p class="small">還沒有照片。新物件要先存檔一次才能上傳。</p>'}
+function renderPhotos(){setTimeout(()=>window.__pv&&$('edp')&&window.__pv(),0);const p=edit.photos;$('ph').innerHTML=p.length?(p.length>1?'<p class="phhint">按住照片拖曳可以調整順序，放開就會儲存；第一張是封面。</p>':'')+p.map((x,i)=>`<figure draggable="true" data-i="${i}"><span class="pno">${i+1}</span><img src="${esc(photoUrl(x))}" alt="照片 ${i+1}" loading="lazy" draggable="false"><figcaption>${i?`<button type="button" data-pcover="${i}">設為封面</button>`:'<span class="chip acc">封面</span>'}<button type="button" data-pdel="${i}">刪除</button></figcaption></figure>`).join(''):'<p class="small">還沒有照片。新物件要先存檔一次才能上傳。</p>';phDrag()}
+// 照片拖曳排序：放開後立即儲存
+function phDrag(){const ph=$('ph');let from=null;
+ const clr=()=>ph.querySelectorAll('.drag,.dropL,.dropR').forEach(x=>x.classList.remove('drag','dropL','dropR'));
+ const side=(e,f)=>{const r=f.getBoundingClientRect();return e.clientX>r.left+r.width/2};
+ ph.ondragstart=e=>{const f=e.target.closest('figure');if(!f)return;from=+f.dataset.i;f.classList.add('drag');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(from))};
+ ph.ondragover=e=>{const f=e.target.closest('figure');if(from==null||!f)return;e.preventDefault();e.dataTransfer.dropEffect='move';ph.querySelectorAll('.dropL,.dropR').forEach(x=>x.classList.remove('dropL','dropR'));if(+f.dataset.i!==from)f.classList.add(side(e,f)?'dropR':'dropL')};
+ ph.ondragend=()=>{from=null;clr()};
+ ph.ondrop=async e=>{const f=e.target.closest('figure');if(from==null||!f){clr();return}e.preventDefault();let to=+f.dataset.i+(side(e,f)?1:0);const a=from;from=null;clr();if(to>a)to--;if(to===a)return;
+  const old=[...edit.photos];const x=edit.photos.splice(a,1)[0];edit.photos.splice(to,0,x);renderPhotos();
+  const r=await patch('listings',edit.id,{photos:edit.photos},to===0||a===0?'已調整順序，封面已更新':'已調整照片順序');if(!r){edit.photos=old;renderPhotos()}}}
 const tPath=p=>String(p).replace(/([^/]+)$/,'t_$1');
 function shrink(file,max=1800,q=.85){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error('壓縮失敗')),'image/jpeg',q);URL.revokeObjectURL(img.src)};img.onerror=()=>rej(new Error('讀不到這張圖'));img.src=URL.createObjectURL(file)})}
 // 一次檢查所有物件：標題改成系統格式、內文整理；先預覽，勾選後才寫入

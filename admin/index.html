@@ -524,7 +524,7 @@ const O={
 /* ---------- 欄位設定（產生表單用）---------- */
 const F={
  listings:{title:'物件',name:'name',sections:[
-  ['基本資料',[['name','物件名稱（內部）','text',1,'wide'],['district','行政區（可選台中各區，外縣市直接輸入，例：雲林斗六）','dl','DIST'],['type','類型','sel','TYPE'],['community_id','所屬社區','ref','communities'],['address','地址（不公開）','text',0,'wide'],['price','開價（萬）','num'],['area_total','權狀坪數','num'],['area_main','主建物坪數','num'],['area_acc','附屬建物坪數','num'],['area_common','共有部分坪數','num'],['area_land','土地坪數','num'],['land_zoning','使用分區','dl','ZONE'],['road_width','臨路寬度（米）','num'],['frontage','面寬（米）','num'],['rooms','房','num'],['_halls','廳','num'],['baths','衛','num'],['_balc','陽台','num'],['_lext','其他空間（選填，例：儲藏室）','text'],['layout','格局（自動產生）','text'],['floor','所在樓層','num'],['floors_total','總樓層','num'],['floor_text','樓層/總樓層','text'],['built_year','完工年（西元）','num'],['mgmt_fee','管理費（月均元）','num'],['units','社區戶數','num']]],
+  ['基本資料',[['name','物件名稱（內部）','text',1,'wide'],['district','行政區（可選台中各區，外縣市直接輸入，例：雲林斗六）','dl','DIST'],['type','類型','sel','TYPE'],['community_id','所屬社區（打字搜尋；新名稱存檔時自動建立）','cref'],['address','地址（不公開）','text',0,'wide'],['price','開價（萬）','num'],['area_total','權狀坪數','num'],['area_main','主建物坪數','num'],['area_acc','附屬建物坪數','num'],['area_common','共有部分坪數','num'],['area_land','土地坪數','num'],['land_zoning','使用分區','dl','ZONE'],['road_width','臨路寬度（米）','num'],['frontage','面寬（米）','num'],['rooms','房','num'],['_halls','廳','num'],['baths','衛','num'],['_balc','陽台','num'],['_lext','其他空間（選填，例：儲藏室）','text'],['layout','格局（自動產生）','text'],['floor','所在樓層','num'],['floors_total','總樓層','num'],['floor_text','樓層/總樓層','text'],['built_year','完工年（西元）','num'],['mgmt_fee','管理費（月均元）','num'],['units','社區戶數','num']]],
   ['車位與設備',[['parking','車位','sel','PARK'],['parking_entry','入庫方式','sel','ENTRY'],['park_area','車位坪數','num'],['park_price','車位價（萬）','num'],['parking_no','車位編號','text'],['parking_rights','車位權利','text'],['moto','機車位','sel','YN3'],['kitchen_fire','廚房明火','sel','YN3'],['decor','裝潢收納','text',0,'wide']]],
   ['前台公開（客戶看得到）',[['recommendable','可推薦（勾了才會上前台）','bool'],['featured','首頁精選（上首頁跑馬燈）','bool'],['public_title','公開標題','text',0,'wide'],['public_intro','公開介紹（不要寫門牌、屋主、底價）','area'],['photos','照片','photos']]],
   ['狀態與查核',[['sale_status','銷售狀態','sel','SALE'],['house_check','成屋查核','sel','HCHK'],['object_status','物件狀態','sel','OBJ'],['data_check','資料查核狀態','sel','DCHK'],['data_note','資料來源／查核備註','area']]],
@@ -548,7 +548,7 @@ const F={
   ['社區',[['name','社區名稱','text',1],['district','行政區','sel','DIST'],['type','建物類型','sel','HTYPE'],['address','地址','text',0,'wide'],['built_year','完工年','num'],['units','總戶數','num'],['floors','總樓層','num'],['builder','建商','text'],['fee_per_ping','管理費（元/坪）','num'],['parking_types','車位型態','multi','PTYPES'],['price_range','行情區間（萬/坪）','text'],['on_sale','目前在售戶數','num'],['updated_on','最後更新日','date']]],
   ['環境',[['facilities','公設','area'],['school','學區','area'],['life','生活機能','area'],['transport','交通','area'],['pros','優點','area'],['cons','缺點／嫌惡設施','area'],['status_note','現況備註','area'],['source','資料來源','text',0,'wide']]]]},
  deals:{title:'成交紀錄',name:'title',sections:[
-  ['成交',[['title','紀錄名稱（社區 樓層 格局）','text',1,'wide'],['community_id','社區','ref','communities'],['district','行政區','sel','DIST'],['date','交易日期','date'],['total','總價（萬）','num'],['unit','單價（萬/坪，扣車位）','num'],['area','建物坪數','num'],['park_price','車位價（萬）','num'],['floor','樓層','text'],['layout','格局','text'],['age','屋齡','num'],['special','特殊交易（親友、增建、瑕疵…）','bool'],['source','資料來源','sel','DSRC'],['notes','備註／來源網址','area']]]]}};
+  ['成交',[['title','紀錄名稱（社區 樓層 格局）','text',1,'wide'],['community_id','社區（打字搜尋；新名稱存檔時自動建立）','cref'],['district','行政區','sel','DIST'],['date','交易日期','date'],['total','總價（萬）','num'],['unit','單價（萬/坪，扣車位）','num'],['area','建物坪數','num'],['park_price','車位價（萬）','num'],['floor','樓層','text'],['layout','格局','text'],['age','屋齡','num'],['special','特殊交易（親友、增建、瑕疵…）','bool'],['source','資料來源','sel','DSRC'],['notes','備註／來源網址','area']]]]}};
 
 /* ---------- 資料 ---------- */
 const D={listings:[],buyers:[],owners:[],tasks:[],communities:[],deals:[],bl:[]};
@@ -560,6 +560,8 @@ async function loadAll(){
 const byId=(t,id)=>D[t].find(r=>r.id===id);
 const nameOf=(t,id)=>{const r=id&&byId(t,id);return r?(r[F[t].name]||''):''};
 async function save(t,row,msg){const {id,...rest}=row;
+ if(typeof rest.community_id==='string'&&rest.community_id.startsWith('new:')){const nm=rest.community_id.slice(4).trim();const ex=D.communities.find(x=>String(x.name).trim()===nm);
+  if(ex)rest.community_id=ex.id;else{const {data:c,error:ce}=await sb.from('communities').insert({name:nm,district:rest.district||null,type:rest.type||null}).select().single();if(ce){toast('建立社區失敗：'+ce.message);return null}D.communities.push(c);rest.community_id=c.id;toast('已建立新社區「'+nm+'」')}}
  const q=id?sb.from(t).update(rest).eq('id',id).select().single():sb.from(t).insert(rest).select().single();
  const {data,error}=await q;if(error){toast('存檔失敗：'+error.message);return null}
  const i=D[t].findIndex(r=>r.id===data.id);if(i>=0)D[t][i]=data;else D[t].unshift(data);toast(msg||'已存檔');renderAll();return data}
@@ -793,11 +795,13 @@ function fieldHtml(t,[k,l,type,arg,wide],row){const v=row[k];const id='f_'+k;con
  if(type==='bool')return`<label class="ck${wide?' wide':''}"><input id="${id}" type="checkbox"${v?' checked':''}> ${esc(l)}</label>`;
  if(type==='sel')return`<label>${esc(l)}<select id="${id}"><option value="">—</option>${O[arg].map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
  if(type==='multi'){const s=new Set(v||[]);return`<div class="wide" style="grid-column:1/-1"><span class="small">${esc(l)}</span><div class="multi" id="${id}">${O[arg].map(o=>`<label><input type="checkbox" value="${esc(o)}"${s.has(o)?' checked':''}>${esc(o)}</label>`).join('')}</div></div>`}
+ if(type==='cref'){const nm=v?nameOf('communities',v):'';const ns=[...D.communities].map(c=>c.name).sort((a,b)=>String(a).localeCompare(String(b),'zh-Hant'));return`<label class="wide">${esc(l)}<input id="${id}" list="dl_comm" autocomplete="off" value="${esc(nm)}" placeholder="例如：親家景一方"><datalist id="dl_comm">${ns.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></label>`}
  if(type==='ref'){const rows=[...D[arg]].sort((a,b)=>String(a[F[arg].name]).localeCompare(String(b[F[arg].name]),'zh-Hant'));return`<label class="wide">${esc(l)}<select id="${id}"><option value="">—</option>${rows.map(r=>`<option value="${r.id}"${r.id===v?' selected':''}>${esc(String(r[F[arg].name]).slice(0,60))}</option>`).join('')}</select></label>`}
  if(type==='photos')return`<div class="photos" id="ph"></div><label class="wide phdrop" id="phDrop">把照片從資料夾拖到這裡，或點這裡選擇（可多選；會自動縮到長邊 1800px）<input id="phIn" type="file" accept="image/*" multiple></label>`;
  return''}
 const tidyLines=t=>String(t??'').replace(/\r/g,'').split('\n').map(l=>l.replace(/[ \t\u3000]+$/,'')).filter(l=>l.trim()).join('\n').trim();
 function readForm(t){const out={};for(const [,fs] of F[t].sections)for(const [k,,type,arg] of fs){const e=$('f_'+k);if(type==='photos'){out.photos=edit.photos;continue}if(!e)continue;
+ if(type==='cref'){const nm=e.value.trim();const c=nm&&D.communities.find(x=>String(x.name).trim()===nm);out[k]=!nm?null:c?c.id:'new:'+nm;continue}
  if(type==='num')out[k]=e.value===''?null:+e.value;else if(type==='bool')out[k]=e.checked;else if(type==='multi')out[k]=[...e.querySelectorAll('input:checked')].map(x=>x.value);else if(type==='date'||type==='ref'||type==='sel')out[k]=e.value||null;else out[k]=e.value.trim()===''?null:(k==='public_intro'?tidyLines(e.value):e.value)}
  return out}
 /* ---------- 對外標題：由系統依欄位產生（行政區｜社區或路段｜樓層特色 格局） ---------- */
@@ -811,7 +815,7 @@ const layoutTxt=r=>{let x=String(r.layout||'').replace(/\s/g,'');const sl=x.matc
  if(r.rooms)return r.rooms+'房'+(r.baths?r.baths+'衛':'');
  if(r.type==='土地'){const a=num(r.area_land)||num(r.area_total);return a?a+'坪':''}return''};
 const featTxt=r=>{const f=num(r.floor);if(['電梯大樓','華廈'].includes(r.type)&&f>=10)return'高樓層';if(['電梯大樓','華廈','公寓'].includes(r.type)&&f===1)return'一樓';return''};
-function genTitle(r){const mid=nameOf('communities',r.community_id)||oldMid(r.public_title)||roadOf(r.address)||'';
+function genTitle(r){const mid=(typeof r.community_id==='string'&&r.community_id.startsWith('new:')?r.community_id.slice(4):nameOf('communities',r.community_id))||oldMid(r.public_title)||roadOf(r.address)||'';
  return[distTxt(r.district),mid,[featTxt(r),layoutTxt(r)].filter(Boolean).join(' ')].filter(Boolean).join('｜')}
 /* ---------- 公開介紹整理：刪表情符號、#標籤、聯絡與經紀業資訊，條列改「・」 ---------- */
 const DROPL=/0970|LINE|line\.me|經紀業|經紀人|營業員|字第|王昱韋|地價二字|住商不動產|凱安不動產|預約賞屋|歡迎來電|私訊|^【?不動產經紀資訊】?$|^[\s—\-─━_=~·•]+$/;
@@ -836,7 +840,7 @@ function enhanceListing(row){
  const hint=(k,txt)=>{const e=$('f_'+k);if(!e)return;const lb=e.closest('label');if(!lb)return;let h=lb.querySelector('.hint');if(!h){h=document.createElement('span');h.className='hint';lb.appendChild(h)}h.textContent=txt||''};
  document.querySelectorAll('.etabs button').forEach(b=>b.onclick=()=>showTab(+b.dataset.tab));
  // 社區選了：行政區、戶數、完工年空白時自動帶入
- $('f_community_id')&&$('f_community_id').addEventListener('change',()=>{const c=byId('communities',v('community_id'));if(!c)return;if(!v('district'))set('district',c.district);if(!v('units'))set('units',c.units);if(!v('built_year'))set('built_year',c.built_year);sync()});
+ $('f_community_id')&&$('f_community_id').addEventListener('change',()=>{const c=D.communities.find(x=>String(x.name).trim()===v('community_id').trim());if(!c)return;if(!v('district'))set('district',c.district);if(!v('units'))set('units',c.units);if(!v('built_year'))set('built_year',c.built_year);sync()});
  function sync(){
   // 格局 → 房數、衛浴數
   const lay=joinLayout({rooms:v('rooms'),_halls:v('_halls'),baths:v('baths'),_balc:v('_balc'),_lext:v('_lext')});
@@ -858,7 +862,7 @@ function enhanceListing(row){
   document.querySelectorAll('#ef fieldset[data-tab]').forEach(fs=>{const els=[...fs.querySelectorAll('input:not([type=file]):not([type=checkbox]),select,textarea')];const n=els.filter(e=>e.value).length;const c=$('tc'+fs.dataset.tab);if(c)c.textContent=n+'/'+els.length});
   preview()}
  function preview(){const d={...row,...readForm('listings')};const box=$('edp');if(!box)return;
-  const cv=(edit.photos||[])[0],title=genTitle(d),cname=nameOf('communities',d.community_id);
+  const cv=(edit.photos||[])[0],title=genTitle(d),cname=typeof d.community_id==='string'&&d.community_id.startsWith('new:')?d.community_id.slice(4):nameOf('communities',d.community_id);
   const fl=['電梯大樓','華廈'].includes(d.type)&&+d.floor>=10?'高樓層':d.type==='透天/別墅'&&d.floors_total?'全棟 1-'+d.floors_total+' 樓':'';
   const pk=['平面','機械上','機械下'].includes(d.parking)?(d.parking_entry||'')+d.parking+'車位':d.parking==='無車位'?'無車位':'';
   const facts=[d.type,d.layout,d.area_total?(+d.area_total).toFixed(1).replace(/\.0$/,'')+' 坪':'',fl,d.built_year?'屋齡 '+(NOW.getFullYear()-d.built_year)+' 年':'',pk].filter(Boolean);

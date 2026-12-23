@@ -44,12 +44,14 @@ button{cursor:pointer}
 <section id="login">
  <form id="lf">
   <h1>昱韋嚴選好宅<br>後台</h1>
-  <p class="small" id="lmsg">請用管理員帳號登入。</p>
+  <p class="small" id="lmsg">輸入管理員 Email，我們會寄一封登入連結給你，點連結就直接登入，不用記密碼。</p>
   <label>Email<input id="le" type="email" autocomplete="username" required></label>
-  <label>密碼<input id="lp" type="password" autocomplete="current-password" required minlength="8"></label>
-  <button class="btn pri" type="submit">登入</button>
-  <button class="btn" type="button" id="lsignup">第一次使用：用這組 Email 和密碼建立帳號</button>
-  <p class="small">只有管理員名單裡的 Email 看得到資料。建立帳號後，Supabase 會寄一封確認信，點完信裡的連結再回來登入。</p>
+  <button class="btn pri" type="button" id="lmagic">寄登入連結到信箱</button>
+  <details id="lpw"><summary class="small" style="cursor:pointer;margin-top:4px">改用密碼登入</summary>
+   <label style="margin-top:10px">密碼<input id="lp" type="password" autocomplete="current-password" minlength="8"></label>
+   <button class="btn" type="submit" style="margin-top:10px;width:100%">用密碼登入</button>
+  </details>
+  <p class="small">只有管理員名單裡的 Email 能登入。連結 1 小時內有效；收不到信請看垃圾郵件，或過幾分鐘再寄一次。</p>
  </form>
 </section>
 
@@ -938,9 +940,13 @@ async function start(session){if(!session){$('login').style.display='grid';$('ap
  const {data:isAdm,error}=await sb.rpc('is_admin');
  if(error||!isAdm){$('lmsg').textContent='這個帳號（'+session.user.email+'）不在管理員名單裡。';$('login').style.display='grid';$('app').style.display='none';return}
  $('login').style.display='none';$('app').style.display='block';$('who').textContent=session.user.email;route();await loadAll()}
-$('lf').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return;$('lmsg').textContent='登入中…';const {data,error}=await sb.auth.signInWithPassword({email:$('le').value.trim(),password:$('lp').value});if(error){$('lmsg').textContent='登入失敗：'+error.message;return}start(data.session)});
-$('lsignup').onclick=async()=>{if(!sb)return;const f=$('lf');if(!f.reportValidity())return;const {error}=await sb.auth.signUp({email:$('le').value.trim(),password:$('lp').value,options:{emailRedirectTo:location.href}});$('lmsg').textContent=error?'建立失敗：'+error.message:'已送出，請到信箱點確認連結，再回來登入。'};
-if(sb){sb.auth.getSession().then(({data})=>start(data.session));sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT')start(null)})}
+try{const m=localStorage.getItem('adm_email');if(m)$('le').value=m}catch{}
+$('lmagic').onclick=async()=>{if(!sb)return;const em=$('le').value.trim();if(!$('le').reportValidity())return;try{localStorage.setItem('adm_email',em)}catch{}
+ const b=$('lmagic');b.disabled=true;$('lmsg').textContent='寄送中…';
+ const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});
+ b.disabled=false;$('lmsg').textContent=error?(/rate|seconds/i.test(error.message)?'寄太頻繁了，請等一下再寄：'+error.message:'寄送失敗：'+error.message):'已寄出！請到 '+em+' 收信，點「登入」連結就會回到這裡。';if(!error){b.textContent='再寄一次'}};
+$('lf').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return;if(!$('lp').value){$('lmsg').textContent='請輸入密碼，或改用上面的登入連結。';return}$('lmsg').textContent='登入中…';const {data,error}=await sb.auth.signInWithPassword({email:$('le').value.trim(),password:$('lp').value});if(error){$('lmsg').textContent='登入失敗：'+error.message;return}start(data.session)});
+if(sb){let _st=null;sb.auth.getSession().then(({data})=>{if(data.session)_st=data.session.user.id;start(data.session)});sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT')start(null);else if(ev==='SIGNED_IN'&&s&&_st!==s.user.id&&$('app').style.display!=='block'){_st=s.user.id;start(s)}})}
 }
 </script>
 </body>

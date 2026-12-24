@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4kGc+rjXkKkQxmouISiEDhva+o+5KSfcYqmD3mBkacw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JIzHZY8OblRRzMOyglZptEopjfO3E9Jp3Ai8ms8J3xs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -473,6 +473,7 @@ dialog::backdrop{background:#2b231dcc}
 .etabs button[aria-selected=true]{background:var(--walnut);color:var(--on);border-color:var(--walnut)}
 .db input.auto{background:transparent;border-style:dashed;color:var(--mute)}
 .db .hint{font-size:12px;color:var(--acc)}
+.atoast{position:fixed;right:16px;bottom:16px;z-index:9999;max-width:min(420px,calc(100vw - 32px));background:var(--card,#fff);color:inherit;border:1px solid var(--line,#ddd);border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}.atoast p{margin:0 0 10px}.atb{display:flex;gap:8px;justify-content:flex-end}
 .drl{display:grid;gap:6px;margin-top:6px}.drr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line,#ddd);border-radius:10px}
 .chint{display:block;margin-top:4px;font-size:12px;color:var(--acc,#c0562f)}
 .db label.off{opacity:.45}
@@ -631,12 +632,15 @@ async function doorHook(old,l){const lname=String(l.name||'').slice(0,30);
  const hit=D.deals.filter(d=>d.community_id===oc.id&&d.addr&&(()=>{const q=parseAddr(d.addr);return q&&q.road===p.road&&q.a!=null&&q.a<=p.b&&p.a<=q.b})());
  const keys=[...new Set(hit.map(keyOf).filter(Boolean))];const mv=D.deals.filter(d=>d.community_id===oc.id&&(hit.includes(d)||keys.includes(keyOf(d))));
  if(!mv.length)return;const to=nc?'「'+nc.name+'」':'（不歸入任何社區）';
- if(!confirm('舊社區「'+oc.name+'」有 '+mv.length+' 筆實價成交屬於「'+od+'」這棟。\n\n要把這些成交移到'+to+'嗎？\n\n按「取消」則留在舊社區。'))return;
+ askToast('舊社區「'+oc.name+'」有 '+mv.length+' 筆實價成交屬於「'+od+'」這棟，要一起移到'+to+'嗎？','移過去','留在舊社區',async()=>{
  const ids=mv.map(d=>d.id);for(let j=0;j<ids.length;j+=200){const {error}=await sb.from('deals').update({community_id:nc?nc.id:null}).in('id',ids.slice(j,j+200));if(error){toast('搬移成交失敗：'+error.message);return}}
  D.deals.forEach(d=>{if(ids.includes(d.id))d.community_id=nc?nc.id:null});
  const ok2=(oc.lvr_keys||[]).filter(k=>!keys.includes(k));await sb.from('communities').update({lvr_keys:ok2}).eq('id',oc.id);oc.lvr_keys=ok2;
  if(nc){const nk=[...new Set([...(nc.lvr_keys||[]),...keys])];await sb.from('communities').update({lvr_keys:nk}).eq('id',nc.id);nc.lvr_keys=nk}
- toast('已把 '+ids.length+' 筆成交移到'+to)}
+ toast('已把 '+ids.length+' 筆成交移到'+to);renderAll()})}
+function askToast(msg,yes,no,fn){const w=document.createElement('div');w.className='atoast';w.setAttribute('role','alertdialog');const p=document.createElement('p');p.textContent=msg;const r=document.createElement('div');r.className='atb';
+ const b1=document.createElement('button');b1.type='button';b1.className='btn sm pri';b1.textContent=yes;const b2=document.createElement('button');b2.type='button';b2.className='btn sm';b2.textContent=no;
+ b1.onclick=async()=>{b1.disabled=b2.disabled=true;await fn();w.remove()};b2.onclick=()=>w.remove();r.append(b2,b1);w.append(p,r);document.body.appendChild(w)}
 async function save(t,row,msg){const {id,...rest}=row;const old=t==='listings'&&id?{...byId('listings',id)}:null;
  if(typeof rest.client_id==='string'&&rest.client_id.startsWith('newc:')){const nm=rest.client_id.slice(5).trim();const ex=(D.clients||[]).find(x=>String(x.name).trim()===nm);
   if(ex)rest.client_id=ex.id;else{const {data:c,error:ce}=await sb.from('clients').insert({name:nm,phone:rest.owner_phone||null,status:'委託中',next_report:addDays(7)}).select().single();if(ce){toast('建立委託屋主失敗：'+ce.message);return null}D.clients.push(c);rest.client_id=c.id;toast('已建立委託屋主「'+nm+'」')}}

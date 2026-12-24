@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JIzHZY8OblRRzMOyglZptEopjfO3E9Jp3Ai8ms8J3xs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0TXSjpGHVWgT1HY6ooVvV/azRraimJUILqOG2bpdUko='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -896,9 +896,12 @@ const half=t=>String(t||'').replace(/[０-９]/g,c=>String.fromCharCode(c.charCo
 const CNN={'零':0,'一':1,'二':2,'兩':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
 const cnInt=t=>{t=half(t).replace(/[層樓F]/gi,'');if(/^\d+$/.test(t))return+t;if(!t)return null;if(t.includes('十')){const [a,b]=t.split('十');return(a?CNN[a]??0:1)*10+(b?CNN[b]??0:0)}return CNN[t]??null};
 // 門牌拆解：行政區（不含「區」）＋路段（含段、巷、弄）＋門牌號（或區間）
-function parseAddr(t,dist0){let a=half(t).replace(/^(台中市|台中縣)/,'');let d=(dist0||'').replace(/區$/,'');const m0=a.match(/^([^\d]{1,3}?區)/);if(m0){if(!d)d=m0[1].replace(/區$/,'');a=a.slice(m0[1].length)}
- const rm=a.match(/^(.*?(?:路|街|大道)(?:[一二三四五六七八九十\d]+段)?)(\d+巷)?(\d+弄)?/);if(!rm)return null;const road=d+'|'+rm[1]+(rm[2]||'')+(rm[3]||'');
- const rest=a.slice(rm[0].length);const nm=rest.match(/^(\d+)(?:~(\d+))?號/);return{road,a:nm?+nm[1]:null,b:nm?+(nm[2]||nm[1]):null}}
+const numCN=n=>{const c='〇一二三四五六七八九';if(n<=10)return n===10?'十':c[n];if(n<20)return'十'+c[n-10];return c[Math.floor(n/10)]+'十'+(n%10?c[n%10]:'')};
+// 地址解析：路名＝門牌數字前的所有文字（可處理「六路十二街」「美滿東三巷」「樂群新莊」），「3段」→「三段」，「6號之7」→「6之7號」，括號備註略過
+function parseAddr(t,dist0){let a=half(t).replace(/[（(][^）)]*[）)]/g,'').replace(/^(台中市|台中縣)/,'');let d=(dist0||'').replace(/區$/,'');const m0=a.match(/^([^\d]{1,3}?區)/);if(m0){if(!d)d=m0[1].replace(/區$/,'');a=a.slice(m0[1].length)}
+ a=a.replace(/(\d+)段/g,(m,n)=>numCN(+n)+'段').replace(/(\d+)號之(\d+)/,'$1之$2號');
+ const rm=a.match(/^([^\d~]+?)(\d+巷)?(\d+弄)?(?=\d|$)/);if(!rm||!rm[1])return null;const road=d+'|'+rm[1]+(rm[2]||'')+(rm[3]||'');
+ const rest=a.slice(rm[0].length);const nm=rest.match(/^(\d+)(?:之\d+)?(?:~(\d+)(?:之\d+)?)?號/);return{road,a:nm?+nm[1]:null,b:nm?+(nm[2]||nm[1]):null}}
 const fpOf=d=>d.floors_total&&d.built_ym?d.floors_total+'|'+d.built_ym:null;
 const keyOf=d=>d.road&&fpOf(d)?d.road+'|'+fpOf(d):null;
 // 會讓單價失真的備註：特殊關係、債務、瑕疵、法拍、合建、增建外推、預售屋交屋或讓渡等

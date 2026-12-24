@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-N8xNZNlyJEPAK5GlBbZBVy0mXOUBZRmWRY/8euJiNBs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-C2KqWzYbsUnJXZRf6q5HFkfGp4SN4aJFY5y87SlWwNM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -528,7 +528,7 @@ const photoUrl=p=>CFG.url+'/storage/v1/object/public/listing-photos/'+p.split('/
 /* ---------- 選項 ---------- */
 const O={
  DIST:['中區','東區','南區','西區','北區','西屯','南屯','北屯','太平','大里','霧峰','烏日','大雅','潭子','神岡','龍井','沙鹿','清水','梧棲','其他'],
- TYPE:['電梯大樓','華廈','公寓','透天/別墅','土地'],SALE:['待查證','待上架','銷售中','議價中','已成交','暫停'],HCHK:['待查證','已確認成屋','非成屋'],
+ TYPE:['電梯大樓','華廈','公寓','透天/別墅','店面','土地'],SALE:['待查證','待上架','銷售中','議價中','已成交','暫停'],HCHK:['待查證','已確認成屋','非成屋'],
  ZONE:['住宅區','商業區','工業區','農業區','特定農業區','一般農業區','山坡地保育區','鄉村區','特定專用區'],PARK:['無車位','平面','機械上','機械下'],ENTRY:['升降','坡道','門口'],YN3:['有','無','待查'],OTYPE:['自接委託','非自接委託','待確認'],LSRC:['自行開發','公件','配件','同業配件'],
  DCHK:['原始資料部分核對','歷史紀錄待原件','資料衝突待確認'],FBCHK:['截圖已核對','疑似對應待確認','廣告待對應物件','本次截圖未見'],LISTED:['FB','IG','小幫手'],PLAN:['待規劃','企劃中','執行中','復盤調整','已完成'],
  OBJ:['待開發','待上架','已委託','已出價','已簽約','已結案'],OCON:['待聯絡','需追蹤','已聯絡'],
@@ -1110,7 +1110,7 @@ function mktRef(d){const pr=+d.price,ar=+d.area_total,pp=+d.park_price||0,pa=+d.
  if(['平面','機械上','機械下'].includes(d.parking)&&!(pp>0&&pa>0))return`<div class="mk"><div class="pvk" style="margin-bottom:6px">行情參考</div>這間含車位約 <b>${esc(f1(pr/ar))}</b> 萬/坪<div class="small" style="margin-top:6px">車位價或車位坪數還沒填，算不出扣車位單價，所以先不跟實價成交（扣車位）比較。到「車位與設備」補齊就會出現。${(()=>{const n=dealsAtDoor(d.address,d.district).length;return n?'<br>這個門牌在實價登錄有 '+n+' 筆成交，補齊後會一起比較。':''})()}</div></div>`;
  const cut=addDays(-365),dist=String(d.district||'').replace(/區$/,'');const ok=x=>!x.special&&num(x.unit);
  const cid=typeof d.community_id==='string'&&!d.community_id.startsWith('new:')?d.community_id:null;
- const cm=cid?D.deals.filter(x=>x.community_id===cid&&ok(x)):[];const dm=D.deals.filter(x=>String(x.district||'').replace(/區$/,'')===dist&&(x.date||'')>=cut&&ok(x)&&(!d.type||!x.title||!/透天/.test(x.title)===(d.type!=='透天/別墅')));
+ const cm=cid?D.deals.filter(x=>x.community_id===cid&&ok(x)):[];const dm=D.deals.filter(x=>String(x.district||'').replace(/區$/,'')===dist&&(x.date||'')>=cut&&ok(x)&&(!d.type||!x.title||(d.type==='店面'?/店面|店鋪/.test(String(x.title||'').split('｜').pop()):!/透天/.test(x.title)===(d.type!=='透天/別墅'))));
  const lm=LS().filter(l=>l.id!==edit.id&&String(l.dist||'').replace(/區$/,'')===dist&&l.unit&&!l.uInc&&l.type===d.type&&['銷售中','議價中'].includes(l.status));
  const row=(lab,arr)=>{const m=med(arr);if(m==null)return'';const p=(u-m)/m*100;return`<div>${esc(lab)}：中位 <b>${esc(f1(m))}</b> 萬/坪（${arr.length} 筆）・這間 <span class="${p>0?'up':'dn'}">${p>0?'高':'低'} ${esc(Math.abs(p).toFixed(0))}%</span></div>`};
  const sd=dealsAtDoor(d.address,d.district).filter(x=>!cid||x.community_id!==cid).filter(ok);

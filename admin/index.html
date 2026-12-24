@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jZHCbjFdRISTfRrvVELVCDbajaScV9yWYU5rqEl67XA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-REpm3hlRRGA6t6YbYURJF8myMUgMR0hW9EzBm4yUofo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -575,10 +575,10 @@ const F={
 /* ---------- 資料 ---------- */
 const D={listings:[],buyers:[],owners:[],tasks:[],communities:[],deals:[],bl:[]};
 // 資料庫一次最多回傳 1000 筆，分批讀完
-async function fetchAll(t,ord){const out=[];for(let i=0;;i+=1000){let q=sb.from(t).select('*');if(ord)q=q.order(ord,{ascending:false});q=q.order('id').range(i,i+999);const {data,error}=await q;if(error)return{error};out.push(...(data||[]));if(!data||data.length<1000)return{data:out}}}
+async function fetchAll(t,ord,keys=['id']){const out=[];for(let i=0;;i+=1000){let q=sb.from(t).select('*');if(ord)q=q.order(ord,{ascending:false});keys.forEach(k=>{q=q.order(k)});q=q.range(i,i+999);const {data,error}=await q;if(error)return{error};out.push(...(data||[]));if(!data||data.length<1000)return{data:out}}}
 async function loadAll(){
  const tabs=['listings','buyers','owners','tasks','communities','deals','clients','client_reports'];
- const res=await Promise.all([...tabs.map(t=>fetchAll(t,'created_at')),fetchAll('buyer_listings')]);
+ const res=await Promise.all([...tabs.map(t=>fetchAll(t,'created_at')),fetchAll('buyer_listings',null,['buyer_id','listing_id','kind'])]);
  const bad=res.find(r=>r.error);if(bad){toast('讀取失敗：'+bad.error.message);return}
  tabs.forEach((t,i)=>D[t]=res[i].data||[]);D.bl=res[tabs.length].data||[];renderAll()}
 const byId=(t,id)=>D[t].find(r=>r.id===id);

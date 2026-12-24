@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-PeqbL+eh6sL+7fsOrG8cqI9Adsr3YFsjMCJBIuLBf4U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k/ABkfX0Ld6SVqeRYS2+HxUwCb+DUH8MODrIbCVH2P4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -578,11 +578,20 @@ async function loadAll(){
  tabs.forEach((t,i)=>D[t]=res[i].data||[]);D.bl=res[tabs.length].data||[];renderAll()}
 const byId=(t,id)=>D[t].find(r=>r.id===id);
 const nameOf=(t,id)=>{const r=id&&byId(t,id);return r?(r[F[t].name]||''):''};
+// 由物件資料建立新社區：帶入行政區、類型、大樓地址（去掉樓層）、完工年、總樓層、戶數、車位型態
+const CFL={district:'行政區',type:'類型',address:'地址',built_year:'完工年',floors:'總樓層',units:'總戶數',parking_types:'車位型態'};
+const bldAddr=a=>{a=String(a||'').trim();if(!a)return null;const m=a.match(/^(.*?\d+(?:之\d+)?號)/);return m?m[1]:a.replace(/\s*(地下)?[\d一二三四五六七八九十]+\s*樓.*$/,'')||null};
+function commFromListing(r,nm){const o={name:nm,updated_on:TODAY,source:'由物件「'+String(r.name||'').slice(0,30)+'」建立時帶入'};
+ if(r.district)o.district=r.district;if(O.HTYPE.includes(r.type))o.type=r.type;
+ if(r.type!=='土地'){const ad=bldAddr(r.address);if(ad)o.address=ad}
+ if(r.built_year)o.built_year=r.built_year;if(r.floors_total)o.floors=r.floors_total;if(r.units)o.units=r.units;
+ const pk={'平面':'平面','機械上':'機械','機械下':'機械','無車位':'無車位'}[r.parking];if(pk)o.parking_types=[pk];
+ return o}
 async function save(t,row,msg){const {id,...rest}=row;
  if(typeof rest.client_id==='string'&&rest.client_id.startsWith('newc:')){const nm=rest.client_id.slice(5).trim();const ex=(D.clients||[]).find(x=>String(x.name).trim()===nm);
   if(ex)rest.client_id=ex.id;else{const {data:c,error:ce}=await sb.from('clients').insert({name:nm,phone:rest.owner_phone||null,status:'委託中',next_report:addDays(7)}).select().single();if(ce){toast('建立委託屋主失敗：'+ce.message);return null}D.clients.push(c);rest.client_id=c.id;toast('已建立委託屋主「'+nm+'」')}}
  if(typeof rest.community_id==='string'&&rest.community_id.startsWith('new:')){const nm=rest.community_id.slice(4).trim();const ex=D.communities.find(x=>String(x.name).trim()===nm);
-  if(ex)rest.community_id=ex.id;else{const {data:c,error:ce}=await sb.from('communities').insert({name:nm,district:rest.district||null,type:rest.type||null}).select().single();if(ce){toast('建立社區失敗：'+ce.message);return null}D.communities.push(c);rest.community_id=c.id;toast('已建立新社區「'+nm+'」')}}
+  if(ex)rest.community_id=ex.id;else{const cd=commFromListing(rest,nm);const {data:c,error:ce}=await sb.from('communities').insert(cd).select().single();if(ce){toast('建立社區失敗：'+ce.message);return null}D.communities.push(c);rest.community_id=c.id;const got=Object.keys(cd).filter(k=>CFL[k]).map(k=>CFL[k]);toast('已建立新社區「'+nm+'」'+(got.length?'，並帶入'+got.join('、'):''))}}
  const q=id?sb.from(t).update(rest).eq('id',id).select().single():sb.from(t).insert(rest).select().single();
  const {data,error}=await q;if(error){toast('存檔失敗：'+error.message);return null}
  const i=D[t].findIndex(r=>r.id===data.id);if(i>=0)D[t][i]=data;else D[t].unshift(data);toast(msg||'已存檔');

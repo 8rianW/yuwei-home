@@ -679,3 +679,7 @@ body{font-size:17px;line-height:1.85}
 @media(max-width:760px){.top .brand{font-size:15px!important;letter-spacing:.02em!important}.top nav a{font-size:14.5px!important;padding:0 5px!important}header.top .bar{padding-inline:12px!important}
  .card .body span{white-space:normal!important}.tbar{font-size:15px}.tbar span:last-child{font-size:15px}}
 @media(max-width:365px){.top .brand .tx{display:none}}
+.card .body .ar{color:var(--gold)}
+.filters label[hidden]{display:none!important}
+.card .body .ar i{display:none;font-style:normal}.card .body .ar b{font-weight:400}.card .body .ar.ro{display:none}
+@media(max-width:760px){.card .body span.ar,.card .body span.ar.ro{display:block!important;flex-basis:100%;white-space:normal}.card .body .ar i{display:inline}.card .body .ar i+b::before{content:"・";opacity:.7}.card .body span:nth-last-child(2)::after{content:none}}

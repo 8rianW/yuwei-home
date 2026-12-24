@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Sr2X/Yz3HDNIuN1RxMSPwAUbLHsMeUl4OVyqgpHiM/Y='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BpaK7MYFR5arnnxCkWPggVuJT2tWEZY4Qt9odEFH50E='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -473,6 +473,7 @@ dialog::backdrop{background:#2b231dcc}
 .etabs button[aria-selected=true]{background:var(--walnut);color:var(--on);border-color:var(--walnut)}
 .db input.auto{background:transparent;border-style:dashed;color:var(--mute)}
 .db .hint{font-size:12px;color:var(--acc)}
+.chint{display:block;margin-top:4px;font-size:12px;color:var(--acc,#c0562f)}
 .db label.off{opacity:.45}
 .chip.feat{background:#c29a62;color:#1d241f;border-color:#c29a62}
 .db fieldset[hidden]{display:none}
@@ -587,6 +588,14 @@ function commFromListing(r,nm){const o={name:nm,updated_on:TODAY,source:'由物�
  if(r.built_year)o.built_year=r.built_year;if(r.floors_total)o.floors=r.floors_total;if(r.units)o.units=r.units;
  const pk={'平面':'平面','機械上':'機械','機械下':'機械','無車位':'無車位'}[r.parking];if(pk)o.parking_types=[pk];
  return o}
+// 社區 → 物件：只補空欄位；不同時標示
+const C2L=[['built_year','built_year','完工年'],['floors','floors_total','總樓層'],['units','units','社區戶數'],['type','type','類型'],['district','district','行政區']];
+const sameV=(a,b)=>String(a??'').trim().replace(/區$/,'')===String(b??'').trim().replace(/區$/,'');
+const c2lOk=(ck,cv)=>cv!=null&&cv!==''&&(ck!=='type'||O.TYPE.includes(cv));
+async function syncCommListings(c){let n=0,diff=0;for(const l of D.listings.filter(x=>x.community_id===c.id)){const u={};let d=0;
+  for(const [ck,lk] of C2L){const cv=c[ck];if(!c2lOk(ck,cv))continue;const lv=l[lk];if(lv==null||lv==='')u[lk]=cv;else if(!sameV(lv,cv))d++}
+  if(d)diff++;if(!Object.keys(u).length)continue;const {data,error}=await sb.from('listings').update(u).eq('id',l.id).select().single();if(!error&&data){Object.assign(l,data);n++}}
+ if(n||diff)toast((n?'同社區 '+n+' 間物件已補上空欄位':'')+(n&&diff?'；':'')+(diff?diff+' 間物件有欄位跟社區資料不同，打開物件時會標示':''))}
 async function save(t,row,msg){const {id,...rest}=row;
  if(typeof rest.client_id==='string'&&rest.client_id.startsWith('newc:')){const nm=rest.client_id.slice(5).trim();const ex=(D.clients||[]).find(x=>String(x.name).trim()===nm);
   if(ex)rest.client_id=ex.id;else{const {data:c,error:ce}=await sb.from('clients').insert({name:nm,phone:rest.owner_phone||null,status:'委託中',next_report:addDays(7)}).select().single();if(ce){toast('建立委託屋主失敗：'+ce.message);return null}D.clients.push(c);rest.client_id=c.id;toast('已建立委託屋主「'+nm+'」')}}
@@ -598,6 +607,7 @@ async function save(t,row,msg){const {id,...rest}=row;
  if(t==='listings'&&data.sale_status==='已成交'&&data.client_id){const c=byId('clients',data.client_id);if(c&&c.status==='委託中'&&D.listings.filter(l=>l.client_id===c.id).every(l=>l.sale_status==='已成交')){const {data:c2}=await sb.from('clients').update({status:'已成交',deal_date:c.deal_date||TODAY}).eq('id',c.id).select().single();if(c2){Object.assign(c,c2);toast('屋主「'+c.name+'」已改成「已成交」，記得成交後維繫')}}
   if(c&&c.source_owner_id){const o=byId('owners',c.source_owner_id);if(o&&o.status!=='已售出'){const {data:o2}=await sb.from('owners').update({status:'已售出'}).eq('id',o.id).select().single();if(o2)Object.assign(o,o2)}}}
  if(t==='owners'&&data.status==='取得委託'&&!(D.clients||[]).some(c=>c.source_owner_id===data.id)){const {data:c,error:ce}=await sb.from('clients').insert({name:data.owner_name||data.name,status:'委託中',next_report:addDays(7),source_owner_id:data.id,notes:'由開發案「'+data.name+'」轉入'+(data.public_contact?'；聯絡方式：'+data.public_contact:'')}).select().single();if(!ce){D.clients.push(c);toast('已取得委託，屋主已轉入「委託屋主」')}}
+ if(t==='communities'&&D.listings.some(l=>l.community_id===data.id))await syncCommListings(data);
  renderAll();return data}
 async function patch(t,id,obj,msg){return save(t,{id,...obj},msg)}
 
@@ -1051,6 +1061,12 @@ function openEdit(t,id,pre){const row=id?{...byId(t,id)}:{...(t==='listings'?{sa
   const lb=ti.closest('label');if(lb)lb.firstChild.textContent='公開標題（系統自動產生）';
   const upd=()=>{ti.value=genTitle({...row,...readForm('listings')})};upd();$('ef').addEventListener('input',upd);$('ef').addEventListener('change',upd);
   enhanceListing(row);
+  {const ci=$('f_community_id'),ef=$('ef');let last='';if(ci){const run=fill=>{ef.querySelectorAll('.chint').forEach(x=>x.remove());const nm=ci.value.trim();const c=nm&&D.communities.find(x=>String(x.name).trim()===nm);if(!c){last='';return}
+    const got=[];for(const [ck,lk,lab] of C2L){const e=$('f_'+lk);const cv=c[ck];if(!e||!c2lOk(ck,cv))continue;
+     if(e.value===''){if(fill&&last!==nm){e.value=String(cv);got.push(lab)}}
+     else if(!sameV(e.value,cv)){const lb=e.closest('label');if(lb){const h=document.createElement('span');h.className='chint';h.textContent='社區資料是「'+cv+'」，跟這裡不同';lb.appendChild(h)}}}
+    if(fill)last=nm;if(got.length){ef.dispatchEvent(new Event('input',{bubbles:true}));toast('已從社區「'+nm+'」帶入：'+got.join('、'))}};
+   ci.addEventListener('input',()=>run(true));ci.addEventListener('change',()=>run(true));ef.addEventListener('change',e=>{if(e.target!==ci)run(false)});run(false);last=ci.value.trim()}}
   {const ci=$('f_client_id'),hid=['f_owner_name','f_owner_phone'].map(k=>$(k)&&$(k).closest('label')).filter(Boolean);if(ci&&hid.length){const sync=()=>{const on=!!ci.value.trim();hid.forEach(lb=>lb.hidden=on)};sync();ci.addEventListener('input',sync);ci.addEventListener('change',sync)}}
   const ia=$('f_public_intro');if(ia){const b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent='整理內文（刪表情符號、#標籤、聯絡資訊）';b.style.marginTop='6px';
    b.onclick=()=>{const before=ia.value;const after=cleanIntro(before)||'';if(after===before){toast('內文已經是乾淨格式');return}ia.value=after;toast('已整理，確認沒問題再按存檔')};ia.parentNode.appendChild(b);

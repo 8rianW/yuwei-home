@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BpaK7MYFR5arnnxCkWPggVuJT2tWEZY4Qt9odEFH50E='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4kGc+rjXkKkQxmouISiEDhva+o+5KSfcYqmD3mBkacw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -473,6 +473,7 @@ dialog::backdrop{background:#2b231dcc}
 .etabs button[aria-selected=true]{background:var(--walnut);color:var(--on);border-color:var(--walnut)}
 .db input.auto{background:transparent;border-style:dashed;color:var(--mute)}
 .db .hint{font-size:12px;color:var(--acc)}
+.drl{display:grid;gap:6px;margin-top:6px}.drr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line,#ddd);border-radius:10px}
 .chint{display:block;margin-top:4px;font-size:12px;color:var(--acc,#c0562f)}
 .db label.off{opacity:.45}
 .chip.feat{background:#c29a62;color:#1d241f;border-color:#c29a62}
@@ -561,7 +562,7 @@ const F={
   ['關聯',[['buyer_id','相關買方','ref','buyers'],['listing_id','相關物件','ref','listings'],['owner_id','相關開發案','ref','owners'],['client_id','相關委託屋主','ref','clients']]],
   ['結果',[['result','結果／回饋','area'],['next_date','下次行動日','date'],['notes','備註','area']]]]},
  communities:{title:'社區',name:'name',sections:[
-  ['社區',[['name','社區名稱','text',1],['district','行政區','sel','DIST'],['type','建物類型','sel','HTYPE'],['address','地址','text',0,'wide'],['built_year','完工年','num'],['units','總戶數','num'],['floors','總樓層','num'],['builder','建商','text'],['fee_per_ping','管理費（元/坪）','num'],['parking_types','車位型態','multi','PTYPES'],['price_range','行情區間（萬/坪）','text'],['on_sale','目前在售戶數','num'],['updated_on','最後更新日','date']]],
+  ['社區',[['name','社區名稱','text',1],['district','行政區','sel','DIST'],['type','建物類型','sel','HTYPE'],['doors','門牌（可多筆；第一筆是代表門牌）','doors',0,'wide'],['built_year','完工年','num'],['units','總戶數','num'],['floors','總樓層','num'],['builder','建商','text'],['fee_per_ping','管理費（元/坪）','num'],['parking_types','車位型態','multi','PTYPES'],['price_range','行情區間（萬/坪）','text'],['on_sale','目前在售戶數','num'],['updated_on','最後更新日','date']]],
   ['環境',[['facilities','公設','area'],['school','學區','area'],['life','生活機能','area'],['transport','交通','area'],['pros','優點','area'],['cons','缺點／嫌惡設施','area'],['status_note','現況備註','area'],['source','資料來源','text',0,'wide']]]]},
  clients:{title:'委託屋主',name:'name',sections:[
   ['聯絡資料',[['name','屋主姓名','text',1],['phone','電話','text'],['line_id','LINE','text'],['contact_time','方便聯絡時段','text'],['birthday','生日','date'],['address','通訊地址','text',0,'wide']]],
@@ -584,7 +585,7 @@ const CFL={district:'行政區',type:'類型',address:'地址',built_year:'完�
 const bldAddr=a=>{a=String(a||'').trim();if(!a)return null;const m=a.match(/^(.*?\d+(?:之\d+)?號)/);return m?m[1]:a.replace(/\s*(地下)?[\d一二三四五六七八九十]+\s*樓.*$/,'')||null};
 function commFromListing(r,nm){const o={name:nm,updated_on:TODAY,source:'由物件「'+String(r.name||'').slice(0,30)+'」建立時帶入'};
  if(r.district)o.district=r.district;if(O.HTYPE.includes(r.type))o.type=r.type;
- if(r.type!=='土地'){const ad=bldAddr(r.address);if(ad)o.address=ad}
+ if(r.type!=='土地'){const ad=bldAddr(r.address);if(ad){o.address=ad;o.doors=[{addr:ad,src:'listing',lid:r.id||null,lname:String(r.name||'').slice(0,30)}]}}
  if(r.built_year)o.built_year=r.built_year;if(r.floors_total)o.floors=r.floors_total;if(r.units)o.units=r.units;
  const pk={'平面':'平面','機械上':'機械','機械下':'機械','無車位':'無車位'}[r.parking];if(pk)o.parking_types=[pk];
  return o}
@@ -596,7 +597,47 @@ async function syncCommListings(c){let n=0,diff=0;for(const l of D.listings.filt
   for(const [ck,lk] of C2L){const cv=c[ck];if(!c2lOk(ck,cv))continue;const lv=l[lk];if(lv==null||lv==='')u[lk]=cv;else if(!sameV(lv,cv))d++}
   if(d)diff++;if(!Object.keys(u).length)continue;const {data,error}=await sb.from('listings').update(u).eq('id',l.id).select().single();if(!error&&data){Object.assign(l,data);n++}}
  if(n||diff)toast((n?'同社區 '+n+' 間物件已補上空欄位':'')+(n&&diff?'；':'')+(diff?diff+' 間物件有欄位跟社區資料不同，打開物件時會標示':''))}
-async function save(t,row,msg){const {id,...rest}=row;
+// ---------- 社區門牌清單 ----------
+const doorKey=(a,dist)=>{const p=parseAddr(String(a||''),dist);return p&&p.a!=null?p.road+'|'+p.a+'~'+p.b:String(a||'').replace(/\s/g,'')};
+const hasDoor=(c,a)=>(c.doors||[]).some(x=>doorKey(x.addr,c.district)===doorKey(a,c.district));
+function splitDoors(txt){const out=[];let prev='';for(let p of String(txt).split(/[、,，;；\n]+/).map(x=>x.trim()).filter(Boolean)){
+  if(/^\d+(之\d+)?號?$/.test(p)&&prev){const m=prev.match(/^(.*?)\d+(之\d+)?號/);p=(m?m[1]:prev)+p.replace(/號?$/,'號')}
+  if(/\d(之\d+)?$/.test(p))p+='號';const a=bldAddr(p);if(a){out.push(a);prev=a}}return out}
+function renderDoors(){const box=$('drList');if(!box)return;const ds=edit.doors||[];
+ box.innerHTML=ds.length?ds.map((d,i)=>`<div class="drr"><b>${i?'':'★ '}${esc(d.addr)}</b><span class="small">${d.src==='listing'?'來自物件「'+esc(String(d.lname||'').slice(0,20))+'」':'手動新增'}</span><span style="margin-left:auto;display:flex;gap:6px">${i?`<button class="btn sm" type="button" data-drtop="${i}">設為代表</button>`:''}<button class="btn sm" type="button" data-drdel="${i}" aria-label="刪除這個門牌">✕</button></span></div>`).join(''):'<p class="small" style="margin:4px 0">還沒有門牌。可以在下面輸入，或在物件選這個社區時自動加入。</p>';
+ const h=$('f_doors');if(h){h.value=JSON.stringify(ds);h.dispatchEvent(new Event('input',{bubbles:true}))}}
+function addDoorsFromInput(){const inp=$('dr_in');const dist=($('f_district')||{}).value||'';const list=splitDoors(inp.value);let n=0;
+ for(const a of list){if((edit.doors||[]).some(x=>doorKey(x.addr,dist)===doorKey(a,dist)))continue;edit.doors.push({addr:a,src:'manual'});n++}
+ inp.value='';renderDoors();if(list.length&&!n)toast('這些門牌已經在清單裡了')}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-drdel],[data-drtop],#dr_add');if(!t||!edit)return;
+ if(t.id==='dr_add')return addDoorsFromInput();const i=+(t.dataset.drdel??t.dataset.drtop);
+ if(t.dataset.drdel!=null)edit.doors.splice(i,1);else edit.doors.unshift(...edit.doors.splice(i,1));renderDoors()});
+document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='dr_in'&&e.key==='Enter'){e.preventDefault();addDoorsFromInput()}});
+// 物件存檔後：門牌加入新社區；換社區時，只從舊社區刪掉「只由這間物件加入」的門牌，並詢問要不要一起搬這棟的實價成交
+async function doorHook(old,l){const lname=String(l.name||'').slice(0,30);
+ const nd=l.address&&l.type!=='土地'?bldAddr(l.address):null,od=old&&old.address&&old.type!=='土地'?bldAddr(old.address):null;
+ const nc=l.community_id&&byId('communities',l.community_id);
+ if(nc&&nd){const ds=[...(nc.doors||[])];const k=doorKey(nd,nc.district);const ex=ds.find(x=>doorKey(x.addr,nc.district)===k);let ch=false;
+  if(!ex){ds.push({addr:nd,src:'listing',lid:l.id,lname});ch=true}else if(ex.src==='listing'&&!ex.lid){ex.lid=l.id;ch=true}
+  if(ch){const {data}=await sb.from('communities').update({doors:ds,address:ds[0]?ds[0].addr:null}).eq('id',nc.id).select().single();if(data){Object.assign(nc,data);if(!ex)toast('已把「'+nd+'」加進社區「'+nc.name+'」的門牌')}}}
+ const oc=old&&old.community_id&&old.community_id!==l.community_id&&byId('communities',old.community_id);
+ if(!oc||!od)return;const ok=doorKey(od,oc.district);const ds=[...(oc.doors||[])];const i=ds.findIndex(x=>doorKey(x.addr,oc.district)===ok);
+ if(i<0||ds[i].src!=='listing'||(ds[i].lid&&ds[i].lid!==l.id))return;
+ const other=D.listings.find(x=>x.id!==l.id&&x.community_id===oc.id&&x.address&&doorKey(bldAddr(x.address),oc.district)===ok);
+ if(other)ds[i]={...ds[i],lid:other.id,lname:String(other.name||'').slice(0,30)};else ds.splice(i,1);
+ const {data}=await sb.from('communities').update({doors:ds,address:ds[0]?ds[0].addr:null}).eq('id',oc.id).select().single();if(data)Object.assign(oc,data);
+ if(other)return;toast('已把「'+od+'」從舊社區「'+oc.name+'」移除');
+ const p=parseAddr(od,oc.district);if(!p||p.a==null)return;
+ const hit=D.deals.filter(d=>d.community_id===oc.id&&d.addr&&(()=>{const q=parseAddr(d.addr);return q&&q.road===p.road&&q.a!=null&&q.a<=p.b&&p.a<=q.b})());
+ const keys=[...new Set(hit.map(keyOf).filter(Boolean))];const mv=D.deals.filter(d=>d.community_id===oc.id&&(hit.includes(d)||keys.includes(keyOf(d))));
+ if(!mv.length)return;const to=nc?'「'+nc.name+'」':'（不歸入任何社區）';
+ if(!confirm('舊社區「'+oc.name+'」有 '+mv.length+' 筆實價成交屬於「'+od+'」這棟。\n\n要把這些成交移到'+to+'嗎？\n\n按「取消」則留在舊社區。'))return;
+ const ids=mv.map(d=>d.id);for(let j=0;j<ids.length;j+=200){const {error}=await sb.from('deals').update({community_id:nc?nc.id:null}).in('id',ids.slice(j,j+200));if(error){toast('搬移成交失敗：'+error.message);return}}
+ D.deals.forEach(d=>{if(ids.includes(d.id))d.community_id=nc?nc.id:null});
+ const ok2=(oc.lvr_keys||[]).filter(k=>!keys.includes(k));await sb.from('communities').update({lvr_keys:ok2}).eq('id',oc.id);oc.lvr_keys=ok2;
+ if(nc){const nk=[...new Set([...(nc.lvr_keys||[]),...keys])];await sb.from('communities').update({lvr_keys:nk}).eq('id',nc.id);nc.lvr_keys=nk}
+ toast('已把 '+ids.length+' 筆成交移到'+to)}
+async function save(t,row,msg){const {id,...rest}=row;const old=t==='listings'&&id?{...byId('listings',id)}:null;
  if(typeof rest.client_id==='string'&&rest.client_id.startsWith('newc:')){const nm=rest.client_id.slice(5).trim();const ex=(D.clients||[]).find(x=>String(x.name).trim()===nm);
   if(ex)rest.client_id=ex.id;else{const {data:c,error:ce}=await sb.from('clients').insert({name:nm,phone:rest.owner_phone||null,status:'委託中',next_report:addDays(7)}).select().single();if(ce){toast('建立委託屋主失敗：'+ce.message);return null}D.clients.push(c);rest.client_id=c.id;toast('已建立委託屋主「'+nm+'」')}}
  if(typeof rest.community_id==='string'&&rest.community_id.startsWith('new:')){const nm=rest.community_id.slice(4).trim();const ex=D.communities.find(x=>String(x.name).trim()===nm);
@@ -608,6 +649,7 @@ async function save(t,row,msg){const {id,...rest}=row;
   if(c&&c.source_owner_id){const o=byId('owners',c.source_owner_id);if(o&&o.status!=='已售出'){const {data:o2}=await sb.from('owners').update({status:'已售出'}).eq('id',o.id).select().single();if(o2)Object.assign(o,o2)}}}
  if(t==='owners'&&data.status==='取得委託'&&!(D.clients||[]).some(c=>c.source_owner_id===data.id)){const {data:c,error:ce}=await sb.from('clients').insert({name:data.owner_name||data.name,status:'委託中',next_report:addDays(7),source_owner_id:data.id,notes:'由開發案「'+data.name+'」轉入'+(data.public_contact?'；聯絡方式：'+data.public_contact:'')}).select().single();if(!ce){D.clients.push(c);toast('已取得委託，屋主已轉入「委託屋主」')}}
  if(t==='communities'&&D.listings.some(l=>l.community_id===data.id))await syncCommListings(data);
+ if(t==='listings'&&(data.community_id||old&&old.community_id))await doorHook(old,data);
  renderAll();return data}
 async function patch(t,id,obj,msg){return save(t,{id,...obj},msg)}
 
@@ -902,7 +944,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#lvrImp'))return;
 
 /* ---------- 社區：一個地址帶入整個社區的實價 ---------- */
 function openLvr(cid){const c=byId('communities',cid);if(!c)return;
- const addrs=[c.address,...D.listings.filter(l=>l.community_id===cid).map(l=>l.address)].filter(Boolean);
+ const addrs=[...new Set([...(c.doors||[]).map(x=>x.addr),c.address,...D.listings.filter(l=>l.community_id===cid).map(l=>l.address)].filter(Boolean))];
  const ps=addrs.map(a=>parseAddr(a,c.district)).filter(Boolean);
  const rp=k=>String(k||'').split('|'),same=(d,p)=>{if(!d.road)return false;const [dd,dr]=rp(d.road),[pd,pr]=rp(p.road);return dr===pr&&(!pd||!dd||dd===pd)};
  const ov=(d,p)=>{const q=parseAddr(d.addr);if(!q||q.a==null||p.a==null)return false;return q.a<=p.b&&p.a<=q.b};
@@ -962,10 +1004,12 @@ function fieldHtml(t,[k,l,type,arg,wide],row){const v=row[k];const id='f_'+k;con
  if(type==='clref'){const nm=v?nameOf('clients',v):'';return`<label class="wide">${esc(l)}<input id="${id}" list="dl_cl" autocomplete="off" value="${esc(nm)}" placeholder="例如：王小明"><datalist id="dl_cl">${(D.clients||[]).map(c=>`<option value="${esc(c.name)}">${esc(c.phone||'')}</option>`).join('')}</datalist></label>`}
  if(type==='cref'){const nm=v?nameOf('communities',v):'';const ns=[...D.communities].map(c=>c.name).sort((a,b)=>String(a).localeCompare(String(b),'zh-Hant'));return`<label class="wide">${esc(l)}<input id="${id}" list="dl_comm" autocomplete="off" value="${esc(nm)}" placeholder="例如：親家景一方"><datalist id="dl_comm">${ns.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></label>`}
  if(type==='ref'){const rows=[...D[arg]].sort((a,b)=>String(a[F[arg].name]).localeCompare(String(b[F[arg].name]),'zh-Hant'));return`<label class="wide">${esc(l)}<select id="${id}"><option value="">—</option>${rows.map(r=>`<option value="${r.id}"${r.id===v?' selected':''}>${esc(String(r[F[arg].name]).slice(0,60))}</option>`).join('')}</select></label>`}
+ if(type==='doors')return`<div class="wide" style="grid-column:1/-1"><span class="small">${esc(l)}</span><div id="drList" class="drl"></div><div style="display:flex;gap:8px;margin-top:6px"><input id="dr_in" placeholder="輸入門牌，可一次貼多筆，例：太平區樹孝路2、4、6號" style="flex:1"><button class="btn sm" type="button" id="dr_add">＋ 加入</button></div><input type="hidden" id="${id}"></div>`;
  if(type==='photos')return`<div class="photos" id="ph"></div><label class="wide phdrop" id="phDrop">把照片從資料夾拖到這裡，或點這裡選擇（可多選；會自動縮到長邊 1800px）<input id="phIn" type="file" accept="image/*" multiple></label>`;
  return''}
 const tidyLines=t=>String(t??'').replace(/\r/g,'').split('\n').map(l=>l.replace(/[ \t\u3000]+$/,'')).filter(l=>l.trim()).join('\n').trim();
 function readForm(t){const out={};for(const [,fs] of F[t].sections)for(const [k,,type,arg] of fs){const e=$('f_'+k);if(type==='photos'){out.photos=edit.photos;continue}if(!e)continue;
+ if(type==='doors'){out.doors=(edit.doors||[]).map(x=>({...x}));out.address=out.doors[0]?out.doors[0].addr:null;continue}
  if(type==='clref'){const nm=e.value.trim();const c=nm&&(D.clients||[]).find(x=>String(x.name).trim()===nm);out[k]=!nm?null:c?c.id:'newc:'+nm;continue}
  if(type==='cref'){const nm=e.value.trim();const c=nm&&D.communities.find(x=>String(x.name).trim()===nm);out[k]=!nm?null:c?c.id:'new:'+nm;continue}
  if(type==='num')out[k]=e.value===''?null:+e.value;else if(type==='bool')out[k]=e.checked;else if(type==='multi')out[k]=[...e.querySelectorAll('input:checked')].map(x=>x.value);else if(type==='date'||type==='time'||type==='ref'||type==='sel')out[k]=e.value||null;else out[k]=e.value.trim()===''?null:(k==='public_intro'?tidyLines(e.value):e.value)}
@@ -1049,7 +1093,7 @@ function mktRef(d){const pr=+d.price,ar=+d.area_total,pp=+d.park_price||0,pa=+d.
  const row=(lab,arr)=>{const m=med(arr);if(m==null)return'';const p=(u-m)/m*100;return`<div>${esc(lab)}：中位 <b>${esc(f1(m))}</b> 萬/坪（${arr.length} 筆）・這間 <span class="${p>0?'up':'dn'}">${p>0?'高':'低'} ${esc(Math.abs(p).toFixed(0))}%</span></div>`};
  const rows=[row('同社區實價成交',cm.map(x=>num(x.unit))),row((d.district||'同區')+' 近 12 個月成交',dm.map(x=>num(x.unit))),row((d.district||'同區')+' 同類型在售開價',lm.map(l=>l.unit))].filter(Boolean);
  return`<div class="mk"><div class="pvk" style="margin-bottom:6px">行情參考（扣車位）</div>這間約 <b>${esc(f1(u))}</b> 萬/坪${rows.length?rows.join(''):'<div class="small">還沒有可比較的成交或在售資料。到「社區實價」匯入實價登錄後就會出現。</div>'}</div>`}
-function openEdit(t,id,pre){const row=id?{...byId(t,id)}:{...(t==='listings'?{sale_status:'待上架'}:{}),...(pre||{})};if(id&&!row.id)return;if(t==='listings')Object.assign(row,splitLayout(row));edit={t,id,photos:[...(row.photos||[])]};
+function openEdit(t,id,pre){const row=id?{...byId(t,id)}:{...(t==='listings'?{sale_status:'待上架'}:{}),...(pre||{})};if(id&&!row.id)return;if(t==='listings')Object.assign(row,splitLayout(row));edit={t,id,photos:[...(row.photos||[])],doors:(row.doors&&row.doors.length?row.doors:row.address?[{addr:row.address,src:'manual'}]:[]).map(x=>({...x}))};
  $('dT').textContent=(id?'編輯':'新增')+F[t].title+(id?'：'+String(row[F[t].name]||'').slice(0,30):'');
  $('dlg').classList.toggle('xl',t==='listings');
  $('dB').innerHTML=t==='listings'
@@ -1057,6 +1101,7 @@ function openEdit(t,id,pre){const row=id?{...byId(t,id)}:{...(t==='listings'?{sa
   :`<form id="ef">${F[t].sections.map(([n,fs])=>`<fieldset><legend>${esc(n)}</legend>${fs.map(f=>fieldHtml(t,f,row)).join('')}</fieldset>`).join('')}</form>`;
  $('dF').innerHTML=`<span>${id?`<button class="btn danger" type="button" id="e_del">刪除</button>`:''}</span><span style="display:flex;gap:8px">${t==='listings'&&id?`<a class="btn" href="${esc(SITE+'#l-'+sid(id))}" target="_blank" rel="noopener">前台頁面</a>`:''}${t==='communities'&&id?'<button class="btn" type="button" id="e_lvr">帶入實價</button>':''}${t==='owners'&&id?'<button class="btn" type="button" id="e_mkl">用這筆建立物件</button>':''}<button class="btn pri" type="button" id="e_save">存檔</button></span>`;
  if($('ph'))renderPhotos();
+ if($('drList'))renderDoors();
  if(t==='listings'&&$('f_public_title')){const ti=$('f_public_title');ti.readOnly=true;ti.title='由系統依行政區、社區（或地址路段）、樓層與格局自動產生';
   const lb=ti.closest('label');if(lb)lb.firstChild.textContent='公開標題（系統自動產生）';
   const upd=()=>{ti.value=genTitle({...row,...readForm('listings')})};upd();$('ef').addEventListener('input',upd);$('ef').addEventListener('change',upd);
@@ -1076,7 +1121,7 @@ function openEdit(t,id,pre){const row=id?{...byId(t,id)}:{...(t==='listings'?{sa
  if($('phDrop')){const z=$('phDrop'),isF=e=>[...(e.dataTransfer?.types||[])].includes('Files');
   z.ondragover=e=>{if(!isF(e))return;e.preventDefault();z.classList.add('over')};z.ondragleave=()=>z.classList.remove('over');
   z.ondrop=e=>{if(!isF(e))return;e.preventDefault();z.classList.remove('over');uploadPhotos([...e.dataTransfer.files])}}
- $('e_save').onclick=async()=>{const f=$('ef');const bad=f.querySelector(':invalid');if(bad&&t==='listings'){const fs=bad.closest('fieldset[data-tab]');if(fs)showTab(+fs.dataset.tab)}if(!f.reportValidity())return;const data=readForm(t);if(t==='listings'){const lay=joinLayout(data);if(lay)data.layout=lay;for(const k of Object.keys(data))if(k[0]==='_')delete data[k];data.public_title=genTitle({...row,...data})}if(id)data.id=id;$('e_save').disabled=true;const r=await save(t,data);$('e_save').disabled=false;if(r){if(!id&&t==='listings'){toast('已新增，可以上傳照片了');openEdit(t,r.id)}else if(t==='communities'&&r.address&&(!id||r.address!==row.address))openLvr(r.id);else $('dlg').close()}};
+ $('e_save').onclick=async()=>{const f=$('ef');const bad=f.querySelector(':invalid');if(bad&&t==='listings'){const fs=bad.closest('fieldset[data-tab]');if(fs)showTab(+fs.dataset.tab)}if(!f.reportValidity())return;const data=readForm(t);if(t==='listings'){const lay=joinLayout(data);if(lay)data.layout=lay;for(const k of Object.keys(data))if(k[0]==='_')delete data[k];data.public_title=genTitle({...row,...data})}if(id)data.id=id;$('e_save').disabled=true;const r=await save(t,data);$('e_save').disabled=false;if(r){if(!id&&t==='listings'){toast('已新增，可以上傳照片了');openEdit(t,r.id)}else if(t==='communities'&&(r.doors||[]).length&&JSON.stringify((r.doors||[]).map(x=>x.addr))!==JSON.stringify((row.doors||[]).map(x=>x.addr)))openLvr(r.id);else $('dlg').close()}};
  if($('e_mkl'))$('e_mkl').onclick=()=>{const o=byId('owners',id);if(!o)return;const c=(D.clients||[]).find(x=>x.source_owner_id===o.id);openEdit('listings',null,{name:o.name,district:o.district,price:o.price,house_check:o.house_check||null,owner_type:'自接委託',source:'自行開發',owner_name:o.owner_name||null,client_id:c?c.id:null});toast('已帶入開發案資料，補齊後存檔')};
  if($('e_lvr'))$('e_lvr').onclick=async()=>{if(isDirty()){const d=readForm(t);d.id=id;const r=await save(t,d,'已存檔');if(!r)return}openLvr(id)};
  if($('e_del'))$('e_del').onclick=async()=>{if(!confirm('確定刪除這筆'+F[t].title+'？刪除後無法復原。'))return;const {error}=await sb.from(t).delete().eq('id',id);if(error){toast('刪除失敗：'+error.message);return}D[t]=D[t].filter(r=>r.id!==id);$('dlg').close();toast('已刪除');renderAll()};

@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0TXSjpGHVWgT1HY6ooVvV/azRraimJUILqOG2bpdUko='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8uN3M2H44zQ4M/GFeQYUBHLlvk++xlw4CLMDu/WOkho='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -237,7 +237,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sand)}
 </div></section>
 
 <section id="market"><div class="wrap">
- <div class="h2row"><h2>社區與實價</h2><div class="acts"><button class="btn" type="button" data-new="communities">＋ 新增社區</button><button class="btn" type="button" id="lvrImp">匯入實價登錄 CSV</button><button class="btn pri" type="button" data-new="deals">＋ 新增成交</button></div></div>
+ <div class="h2row"><h2>社區與實價</h2><div class="acts"><button class="btn" type="button" data-new="communities">＋ 新增社區</button><button class="btn" type="button" id="lvrImp">匯入實價登錄 CSV</button><button class="btn" type="button" id="lvrAuto" title="把門牌和社區門牌清單完全相同的成交，自動歸入該社區">重新比對所有社區</button><button class="btn pri" type="button" data-new="deals">＋ 新增成交</button></div></div>
  <p class="small" style="margin-top:-6px">綠條＝在售物件的開價單價中位數，橘線＝實價成交單價中位數（都扣車位、排除特殊交易）。<span id="mSkip"></span></p>
  <div class="cols">
   <div><h3>各區單價（萬／坪）</h3><div class="dist" id="mDist"></div>
@@ -946,7 +946,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('#lvrImp'))return;
   for(const set of [withC,plain])for(let i=0;i<set.length;i+=300){const part=set.slice(i,i+300);b.textContent='處理中 '+(ok+part.length)+'/'+parsed.length;
    const {data,error}=await sb.from('deals').upsert(part,{onConflict:'notion_id'}).select();if(error){toast('匯入失敗：'+error.message);break}ok+=(data||[]).length;
    (data||[]).forEach(d=>{const k=D.deals.findIndex(x=>x.id===d.id);if(k>=0)D.deals[k]=d;else D.deals.push(d)})}
-  $('dlg').close();renderAll();toast('已處理 '+ok+' 筆成交紀錄'+(auto?'，其中 '+auto+' 筆自動歸入社區':''))};
+  const nid=new Set(parsed.map(x=>x.notion_id));const aa=await autoAssign(D.deals.filter(x=>nid.has(x.notion_id)));
+  $('dlg').close();renderAll();toast('已處理 '+ok+' 筆成交紀錄'+(auto?'，其中 '+auto+' 筆依同一棟設定歸入社區':'')+(aa.n?'；'+aaMsg(aa):''))};
  $('dlg').showModal()});
 
 /* ---------- 社區：一個地址帶入整個社區的實價 ---------- */
@@ -1091,14 +1092,26 @@ function enhanceListing(row){
   <div class="pvs ${live?'on':''}">${live?'會出現在前台':'還不會出現在前台'}</div><ul class="pvl">${chk.map(([k,ok])=>`<li class="${ok?'ok':''}">${ok?'✓':'○'} ${esc(k)}</li>`).join('')}</ul><p class="small" style="margin:8px 0 0">前三項都打勾才會上架；後三項建議補齊。</p>${mktRef(d)}`}
  $('ef').addEventListener('input',sync);$('ef').addEventListener('change',sync);window.__pv=preview;sync()}
 // 行情參考：同社區成交、同區近 12 個月成交、同區在售開價（都扣車位、排除特殊交易）
+// ---------- 同門牌比對 ----------
+const DPC=new Map();const dParse=d=>{const k=d.id+'|'+(d.addr||'');if(!DPC.has(k))DPC.set(k,d.addr?parseAddr(d.addr,d.district):null);return DPC.get(k)};
+const sameDoor=(q,p)=>!!(q&&p&&q.road===p.road&&q.a!=null&&p.a!=null&&q.a<=p.b&&p.a<=q.b);
+function dealsAtDoor(addr,dist){const p=addr&&parseAddr(addr,dist);if(!p||p.a==null)return[];return D.deals.filter(x=>sameDoor(dParse(x),p))}
+async function autoAssign(pool){const cs=D.communities.map(c=>({c,ps:[...(c.doors||[]).map(x=>x.addr),c.address,...D.listings.filter(l=>l.community_id===c.id&&l.type!=='土地').map(l=>l.address)].filter(Boolean).map(a=>parseAddr(a,c.district)).filter(p=>p&&p.a!=null)})).filter(x=>x.ps.length);
+ const by={};let amb=0;for(const d of pool){if(d.community_id)continue;const q=dParse(d);if(!q)continue;const hit=cs.filter(x=>x.ps.some(p=>sameDoor(q,p)));if(hit.length===1)(by[hit[0].c.id]=by[hit[0].c.id]||[]).push(d.id);else if(hit.length>1)amb++}
+ let n=0;const names=[];for(const [cid,ids] of Object.entries(by)){for(let i=0;i<ids.length;i+=200){const {error}=await sb.from('deals').update({community_id:cid}).in('id',ids.slice(i,i+200));if(error){toast('自動歸入失敗：'+error.message);return{n,names,amb}}}
+  const set=new Set(ids);D.deals.forEach(d=>{if(set.has(d.id))d.community_id=cid});n+=ids.length;names.push(nameOf('communities',cid)+' '+ids.length+' 筆')}
+ return{n,names,amb}}
+const aaMsg=r=>r.n?'同門牌 '+r.n+' 筆自動歸入社區（'+r.names.slice(0,4).join('、')+(r.names.length>4?' 等':'')+'）'+(r.amb?'；'+r.amb+' 筆同時符合兩個社區，沒有歸入':''):'沒有找到可以自動歸入的同門牌成交'+(r.amb?'（'+r.amb+' 筆同時符合兩個社區）':'');
+document.addEventListener('click',async e=>{const b=e.target.closest('#lvrAuto');if(!b)return;b.disabled=true;b.textContent='比對中…';try{const r=await autoAssign(D.deals);renderAll();toast(aaMsg(r))}finally{b.disabled=false;b.textContent='重新比對所有社區'}});
 function mktRef(d){const pr=+d.price,ar=+d.area_total,pp=+d.park_price||0,pa=+d.park_area||0;if(!pr||!ar||ar-pa<=0)return'';const u=(pr-pp)/(ar-pa);
- if(['平面','機械上','機械下'].includes(d.parking)&&!(pp>0&&pa>0))return`<div class="mk"><div class="pvk" style="margin-bottom:6px">行情參考</div>這間含車位約 <b>${esc(f1(pr/ar))}</b> 萬/坪<div class="small" style="margin-top:6px">車位價或車位坪數還沒填，算不出扣車位單價，所以先不跟實價成交（扣車位）比較。到「車位與設備」補齊就會出現。</div></div>`;
+ if(['平面','機械上','機械下'].includes(d.parking)&&!(pp>0&&pa>0))return`<div class="mk"><div class="pvk" style="margin-bottom:6px">行情參考</div>這間含車位約 <b>${esc(f1(pr/ar))}</b> 萬/坪<div class="small" style="margin-top:6px">車位價或車位坪數還沒填，算不出扣車位單價，所以先不跟實價成交（扣車位）比較。到「車位與設備」補齊就會出現。${(()=>{const n=dealsAtDoor(d.address,d.district).length;return n?'<br>這個門牌在實價登錄有 '+n+' 筆成交，補齊後會一起比較。':''})()}</div></div>`;
  const cut=addDays(-365),dist=String(d.district||'').replace(/區$/,'');const ok=x=>!x.special&&num(x.unit);
  const cid=typeof d.community_id==='string'&&!d.community_id.startsWith('new:')?d.community_id:null;
  const cm=cid?D.deals.filter(x=>x.community_id===cid&&ok(x)):[];const dm=D.deals.filter(x=>String(x.district||'').replace(/區$/,'')===dist&&(x.date||'')>=cut&&ok(x)&&(!d.type||!x.title||!/透天/.test(x.title)===(d.type!=='透天/別墅')));
  const lm=LS().filter(l=>l.id!==edit.id&&String(l.dist||'').replace(/區$/,'')===dist&&l.unit&&!l.uInc&&l.type===d.type&&['銷售中','議價中'].includes(l.status));
  const row=(lab,arr)=>{const m=med(arr);if(m==null)return'';const p=(u-m)/m*100;return`<div>${esc(lab)}：中位 <b>${esc(f1(m))}</b> 萬/坪（${arr.length} 筆）・這間 <span class="${p>0?'up':'dn'}">${p>0?'高':'低'} ${esc(Math.abs(p).toFixed(0))}%</span></div>`};
- const rows=[row('同社區實價成交',cm.map(x=>num(x.unit))),row((d.district||'同區')+' 近 12 個月成交',dm.map(x=>num(x.unit))),row((d.district||'同區')+' 同類型在售開價',lm.map(l=>l.unit))].filter(Boolean);
+ const sd=dealsAtDoor(d.address,d.district).filter(x=>!cid||x.community_id!==cid).filter(ok);
+ const rows=[row('同門牌實價成交',sd.map(x=>num(x.unit))),row('同社區實價成交',cm.map(x=>num(x.unit))),row((d.district||'同區')+' 近 12 個月成交',dm.map(x=>num(x.unit))),row((d.district||'同區')+' 同類型在售開價',lm.map(l=>l.unit))].filter(Boolean);
  return`<div class="mk"><div class="pvk" style="margin-bottom:6px">行情參考（扣車位）</div>這間約 <b>${esc(f1(u))}</b> 萬/坪${rows.length?rows.join(''):'<div class="small">還沒有可比較的成交或在售資料。到「社區實價」匯入實價登錄後就會出現。</div>'}</div>`}
 function openEdit(t,id,pre){const row=id?{...byId(t,id)}:{...(t==='listings'?{sale_status:'待上架'}:{}),...(pre||{})};if(id&&!row.id)return;if(t==='listings')Object.assign(row,splitLayout(row));edit={t,id,photos:[...(row.photos||[])],doors:(row.doors&&row.doors.length?row.doors:row.address?[{addr:row.address,src:'manual'}]:[]).map(x=>({...x}))};
  $('dT').textContent=(id?'編輯':'新增')+F[t].title+(id?'：'+String(row[F[t].name]||'').slice(0,30):'');

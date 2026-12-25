@@ -52,12 +52,12 @@ button{cursor:pointer}
 @property --lp{syntax:'<length>';inherits:true;initial-value:0px}
 html.intro-on,html.intro-on body{overflow:hidden}
 html.nointro #intro{display:none}
-#intro{position:fixed;inset:0;z-index:9999;background:#000;perspective:1600px;--lw:clamp(92px,15vw,150px);--lp:0px;cursor:pointer;transition:--lp 3.2s cubic-bezier(.3,.1,.2,1)}
+#intro{position:fixed;inset:0;z-index:9999;background:#000;perspective:1600px;--lw:clamp(92px,15vw,150px);--lp:1px;cursor:pointer;transition:--lp 3.2s cubic-bezier(.3,.1,.2,1)}
 #intro.lit{--lp:max(34vw,34vh)}
-#intro.go{--lp:max(140vw,140vh);transition:--lp .9s ease-out}
-#intro .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fff3d6 0,#ffd58e 18%,#c98a3e 42%,#2a1a08 80%);opacity:0}
+#intro.go{--lp:max(105vw,105vh);transition:--lp .9s ease-out}
+#intro .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fffdf7 0,#fff0d4 22%,rgba(255,226,180,.78) 48%,rgba(255,206,150,.35) 75%,rgba(255,196,140,.12) 100%);opacity:0}
 #intro .dr{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;backface-visibility:hidden;transition:transform 1.25s cubic-bezier(.55,.05,.25,1)}
-#intro .dl{left:0;transform-origin:0 50%}#intro .drr{right:0;transform-origin:100% 50%}
+#intro .dl{left:0;width:calc(50% + 1px);transform-origin:0 50%}#intro .drr{right:0;transform-origin:100% 50%}
 #intro .tx{position:absolute;top:0;bottom:0;width:100vw;background:#141a15 url(bg.jpg) center/cover}
 #intro .dl .tx{left:0}#intro .drr .tx{right:0}
 #intro .fr{position:absolute;inset:7vh 4vw;border:1px solid rgba(214,170,110,.32);box-shadow:inset 0 0 0 10px rgba(0,0,0,.18),inset 0 0 0 11px rgba(214,170,110,.16)}

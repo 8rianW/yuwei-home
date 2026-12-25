@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-b2XDCJgKI4KQnV+C6hs3kxHyNR60vDa9QOvkKgoaEAk=' 'sha256-+NU3DEF5TstRoiwYahLw9jftTkH2mNUiEt2lQKrw0fA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-Pj6wJwBflXiKYw37RhaRKutjjqwoWFXu1LkAQc4YPRE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script src="move.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="Z0wZ3dnpp9iqy6g8tvXCI0tqU-umo2nPbLDPZs9Coe0">
@@ -45,9 +45,6 @@ button{cursor:pointer}
 .chip{display:inline-block;font-size:12px;padding:1px 10px;background:var(--sand);margin:2px 4px 2px 0;white-space:nowrap}
 .kick{font:700 11px/1 "Archivo",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
 .q{font:800 54px/.6 Georgia,serif;color:var(--ink);display:block;height:26px}
-.dots{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.dots li{position:relative;padding-left:26px;color:var(--mute);font-size:14px}
-.dots li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border:1px solid var(--mute);border-radius:50%;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 6px var(--mute)}
 
 </style>
 <link rel="preload" as="image" href="logo-l.png"><link rel="preload" as="image" href="logo-r.png"><link rel="preload" as="image" href="logo-halo.png" crossorigin><link rel="preload" as="image" href="wall-lit.jpg"><link rel="preload" as="image" href="wall-seam.jpg"><link rel="preload" as="image" href="logo-spread.png" crossorigin><link rel="preload" as="image" href="logo-side-l.png"><link rel="preload" as="image" href="logo-side-r.png"><link rel="preload" as="image" href="bg.jpg">
@@ -114,8 +111,7 @@ html.nointro #intro{display:none}
  const ready=(async()=>{while(!(typeof DATA!=='undefined'&&DATA.loaded)&&!skip)await wait(80);if(skip)return;await wait(100);
   const vh=innerHeight,vis=e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<vh&&r.width>0};
   const imgs=[...document.querySelectorAll('img')].filter(i=>!el.contains(i)&&vis(i)).slice(0,6).map(i=>i.complete?null:new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})}));
-  const bgs=[...document.querySelectorAll('[data-bg]')].filter(vis).slice(0,4).map(e=>e.dataset.bg&&imgReady(e.dataset.bg));
-  await Promise.all([...imgs,...bgs].filter(Boolean))})();
+  await Promise.all(imgs.filter(Boolean))})();
  const CAP=4500,gate=Promise.race([ready,wait(Math.max(0,CAP-(performance.now()-t0))),new Promise(r=>{el._sk=r})]);
  const end=()=>{try{sessionStorage.setItem('i8w','1')}catch(e){}el.remove();document.documentElement.classList.remove('intro-on')};
  const hf=$$('.ix-lg'),lh=$$('.ix-lh,.ix-lf'),hg=$$('.ix-hg'),blk=$$('.ix-blk'),dk=$$('.ix-dk'),ls=$$('.ix-ls'),ct=$$('.ix-ct'),cb=$$('.ix-cb'),crack=$('.ix-crack'),spill=$('.ix-spill'),beam=$('.ix-beam'),D=$('.ix-dl'),R=$('.ix-drr');
@@ -167,38 +163,20 @@ html.nointro #intro{display:none}
 .top .brand small{display:block;font:500 11px "Archivo",sans-serif;letter-spacing:.24em;color:var(--mute);text-transform:uppercase;margin-top:4px}
 .top nav{display:flex;gap:2px;flex-wrap:wrap}
 .top nav a{color:var(--mute);text-decoration:none;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-size:14px;letter-spacing:.06em}
-.top nav a i{font:700 11px "Archivo",sans-serif;font-style:normal;opacity:.7}
 .top nav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);margin-block:28px 8px;background:var(--paper);box-shadow:0 30px 60px -30px #0008}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
-.hero .lead{padding:42px 40px 36px;display:flex;flex-direction:column;gap:22px;position:relative}
-.hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:900;font-family:var(--sans);letter-spacing:.01em;max-width:12ch}
-.hero .tag{background:var(--deep);padding:18px 22px;max-width:30ch;margin-left:-40px;padding-left:40px;color:var(--ink);font-size:15px;line-height:1.7}
-@media(max-width:860px){.hero .lead{padding:30px 24px}.hero .tag{margin-left:-24px;padding-left:24px}}
-.hero .toc{background:var(--deep);padding:40px 40px 36px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;background-image:radial-gradient(120% 70% at 85% 0%,#d9a45c22,transparent 60%)}
-.hero .toc h2{font-size:clamp(26px,3vw,34px)}
-.hero .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.hero .toc a{display:grid;grid-template-columns:56px 1fr;align-items:baseline;gap:10px;color:var(--ink);text-decoration:none;padding:8px 0;border-bottom:1px solid #ffffff14}
-.hero .toc a b{font:800 26px/1 "Archivo",sans-serif}
-.hero .toc a span{font-size:14px;color:var(--mute)}
-.hero .toc a span strong{display:block;color:var(--ink);font-size:15px;font-weight:700}
-.hero .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #ffffff14;padding-top:18px}
-.hero .meta b{display:block;font:800 30px/1 "Archivo",sans-serif}
-.hero .meta span{font-size:12px;color:var(--mute);letter-spacing:.08em}
 </style>
 <header class="top">
  <div class="wrap bar"><a class="brand" href="#top">昱韋嚴選好宅<small>8W Home</small></a>
-  <nav aria-label="網站導覽"><a href="#home"><i>01</i>精選物件</a><a href="#tools"><i>02</i>買房試算</a><a href="#contact"><i>03</i>聯絡我</a><a class="navtel" href="tel:0970819815">0970-819815</a></nav></div>
+  <nav aria-label="網站導覽"><a href="#home">精選物件</a><a href="#tools">買房試算</a><a href="#contact">聯絡我</a><a class="navtel" href="tel:0970819815">0970-819815</a></nav></div>
 </header>
 <div id="hero">
  <div class="stage">
-  <div class="stage-bg" data-depth="-.22" aria-hidden="true"><i id="sbA"></i><i id="sbB"></i></div>
-  <div class="wrap stage-head">
-   <div><span class="kick">Vol. 01 — Featured homes</span><h1>好的、不好的，<br>都先跟你說清楚。</h1>
-    <div class="who"><img src="me.jpg" alt="王昱韋" width="720" height="899"><div><b>王昱韋</b><span>不動產顧問</span><span>住商不動產 台中屯區加盟店</span><span>主要服務：<em class="nb">太平、北屯、東區、大里</em></span></div></div></div>
-   <div class="stage-side"><p class="sub">在售好宅，資料逐筆查核後才上架。<br>看到喜歡的，直接傳訊息給我。</p>
-    <div class="hero-act"><button class="btn pri" type="button" id="goList">看在售物件</button><a class="btn" href="#tools" data-tool="selltax">想賣房？先算稅費</a></div>
-    <div class="meta"><div><b id="mN" class="skel"></b><span>在售物件</span></div><div><b id="mD" class="skel"></b><span>行政區</span></div><div><b id="mU" class="skel"></b><span>最近更新</span></div></div></div>
+  <div class="wash" aria-hidden="true"></div>
+  <div class="wrap hero-top">
+   <div class="hero-l"><h1>好的、不好的，<br>都先跟你說清楚。</h1>
+    <p class="hero-sub"><span>在售 <b id="mN" class="skel"></b> 間，分布在 <b id="mD" class="skel"></b> 個行政區，<b id="mU" class="skel"></b> 更新。</span><span>每一間都逐筆查核資料後才上架。</span></p>
+    <div class="hero-act"><button class="btn pri" type="button" id="goList">看在售物件</button><a class="btn" href="#tools" data-tool="selltax">想賣房？先算稅費</a></div></div>
+   <div class="hero-me"><img src="me.jpg" alt="王昱韋" width="720" height="899"><div><b>王昱韋</b><span>不動產顧問</span><span>住商不動產 台中屯區加盟店</span><span>主要服務：<em class="nb">太平、北屯、東區、大里</em></span></div></div>
   </div>
   <div class="reel-wrap">
    <div class="reel" id="reel" role="region" aria-label="精選物件，可用左右鍵或拖動下方的人物瀏覽" tabindex="0"><div class="reel-track" id="reelTrack"></div></div>
@@ -236,7 +214,6 @@ main>section.on{display:block}
 .card .ph{aspect-ratio:4/3;background:var(--deep) center/cover no-repeat}
 .card .ph.none{display:grid;place-items:center;background:var(--deep) radial-gradient(90% 80% at 70% 10%,#d9a45c1f,transparent 60%);font:800 44px var(--sans);color:#ffffff14;letter-spacing:.1em}
 .card .band{padding:18px 20px 6px;position:relative}
-.card .no{font:700 11px "Archivo",sans-serif;letter-spacing:.2em;color:var(--mute)}
 .card .dist{font-size:12px;color:var(--mute);letter-spacing:.08em;margin-top:6px}
 .card .nm{font-weight:900;font-size:18px;line-height:1.4;margin-top:4px}
 .card .price{font:800 30px/1 "Archivo",sans-serif;margin-top:14px}
@@ -251,7 +228,7 @@ main>section.on{display:block}
 <main>
 <section id="home">
  <div class="wrap">
-  <div class="h2row"><div><span class="kick">01 — Collection</span><h2 style="margin-top:8px">在售精選</h2></div><p class="small" id="cnt"></p></div>
+  <div class="h2row"><div><h2>在售精選</h2></div><p class="small" id="cnt"></p></div>
   <div class="sbar" role="search"><label for="pq">找社區、路名、商圈</label><div class="sbox"><input id="pq" type="search" autocomplete="off" enterkeyhint="search" placeholder="例如 樹孝路、慶吉公園、東海"><button class="btn" type="button" id="pclr" hidden>清除全部條件</button></div></div>
   <div class="mfil"><div class="qchips" id="qchips" role="group" aria-label="快速選行政區"></div><button type="button" class="btn ftog" id="ftog" aria-expanded="false" aria-controls="pf">篩選</button></div>
   <form class="filters" id="pf">
@@ -265,7 +242,7 @@ main>section.on{display:block}
   <div class="grid" id="grid"></div>
   <div class="morebox"><button class="btn more" type="button" id="more" hidden></button></div>
   <div class="promise">
-   <div class="pr-head"><span class="kick">Why 8W Home</span><h2>把你的家，<br>當成自己的事。</h2>
+   <div class="pr-head"><h2>把你的家，<br>當成自己的事。</h2>
     <p>我是王昱韋，住商不動產的不動產顧問。買一間房、賣一間房，常常是一個家庭最重要的決定。我想做的，是把每個細節替你顧好：說真話、不催促，從第一次看屋陪你走到交屋那一天。</p>
     <div class="pr-act"><a class="btn pri" href="#contact">跟我聊聊</a><a class="btn" href="#tools" data-tool="selltax">想賣房？先算稅費</a></div></div>
    <ol class="pr-list">
@@ -510,11 +487,10 @@ main>section.on{display:block}
 </style>
 <section id="contact">
  <div class="wrap">
-  <div class="h2row"><div><span class="kick">03 — About me</span><h2 style="margin-top:8px">聯絡我</h2></div></div>
+  <div class="h2row"><div><h2>聯絡我</h2></div></div>
   <article class="cv">
-   <figure class="cv-photo"><img id="cvImg" src="me.jpg" alt="王昱韋"><span class="cv-mono" aria-hidden="true">昱韋</span><figcaption>WANG YU-WEI · 8W HOME</figcaption></figure>
+   <figure class="cv-photo"><img id="cvImg" src="me.jpg" alt="王昱韋"><span class="cv-mono" aria-hidden="true">昱韋</span></figure>
    <div class="cv-body">
-    <span class="kick">Real estate consultant</span>
     <h2 class="cv-name">王昱韋</h2>
     <p class="cv-role"><span class="nb">不動產顧問｜</span><span class="nb">住商不動產 台中屯區加盟店</span></p>
     <p class="cv-motto">聊房市、聊生活、說真話。</p>
@@ -537,7 +513,7 @@ footer .wrap{white-space:pre-line;opacity:.85}
 .toast.on{opacity:1}
 </style>
 <footer><div class="wrap" id="foot"></div></footer>
-<link rel="stylesheet" href="theme.css?v=20261225b">
+<link rel="stylesheet" href="theme.css?v=20261225c">
 <div class="cbar" id="cbar"><a class="btn pri" id="cbLine" href="#" target="_blank" rel="noopener">加 LINE 好友</a><a class="btn" href="tel:0970819815">撥電話</a></div>
 <dialog class="askd" id="askd" aria-labelledby="askT"><h2 id="askT">帶這間去問昱韋</h2><p class="askst" id="askS"></p><textarea id="askM" rows="7" readonly aria-label="詢問內容"></textarea>
  <div class="askact"><a class="btn pri" id="askL" href="#" target="_blank" rel="noopener">打開 LINE</a><button class="btn" type="button" id="askC">再複製一次</button></div>
@@ -602,7 +578,7 @@ const said=(l,x)=>dispT(l).replace(/\s/g,'').includes(String(x).replace(/\s/g,''
 // 格局：標題已寫「3房2廳2衛」時，卡片只補上沒寫到的部分（例如 2陽台）
 const restLay=l=>{const t=dispT(l).replace(/\s/g,''),x=String(l.layout||'').replace(/\s/g,''),m=x.match(/^\d+房(\d+廳)?(\d+衛)?/);return m&&t.includes(m[0])?x.slice(m[0].length).split(/[＋+、]/).filter(y=>y&&!t.includes(y)).join('、'):l.layout};
 function card(l,i){const facts=(LAND(l)?[lp(l)?'地坪 '+f1(lp(l))+' 坪':'',l.zoning,l.roadWidth?'臨路 '+f1u(l.roadWidth)+' 米':'',l.frontage?'面寬 '+f1u(l.frontage)+' 米':'',unit(l)?(uInc(l)?'含車位單價 ':'單價 ')+f1(unit(l))+' 萬/坪':'']:[restLay(l),l.ping?f1(l.ping)+' 坪':'',l.floorLabel,l.age!=null?'屋齡 '+l.age+' 年':'',l.parking]).filter(Boolean).filter(x=>!said(l,x));
- const cv=(l.photos||[])[0];return`<article class="card"><a class="cardlink" href="house/${esc(l.id)}/" aria-label="${esc(dispT(l))}，看詳情"></a>${cv?phBox(cv,dispT(l),(i||0)>5):`<div class="ph none" aria-hidden="true">${esc(DD(l.district).replace('區',''))}</div>`}<div class="band"><div class="no">No. ${pad((i||0)+1)}</div><div class="dist">${esc([dispT(l).includes((DD(l.district)||'@@').replace(/區$/,''))?'':DD(l.district),roadT(l),l.type].filter(Boolean).join(' · '))}</div><div class="nm">${segT(dispT(l))}</div><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div></div><div class="body">${facts.map(x=>'<span>'+esc(x)+'</span>').join('')}${areaT(l)||roadT(l)?`<span class="ar${areaT(l)?'':' ro'}">${[roadT(l)?'<i>'+esc(roadT(l))+'</i>':'',areaT(l)?'<b>'+esc(areaT(l))+'</b>':''].join('')}</span>`:''}</div><div class="cardact"><span class="go">看詳情 →</span><button class="askb" type="button" data-ask="${esc(l.id)}">帶這間問我</button></div></article>`}
+ const cv=(l.photos||[])[0];return`<article class="card"><a class="cardlink" href="house/${esc(l.id)}/" aria-label="${esc(dispT(l))}，看詳情"></a>${cv?phBox(cv,dispT(l),(i||0)>5):`<div class="ph none" aria-hidden="true">${esc(DD(l.district).replace('區',''))}</div>`}<div class="band"><div class="dist">${esc([dispT(l).includes((DD(l.district)||'@@').replace(/區$/,''))?'':DD(l.district),roadT(l),l.type].filter(Boolean).join(' · '))}</div><div class="nm">${segT(dispT(l))}</div><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div></div><div class="body">${facts.map(x=>'<span>'+esc(x)+'</span>').join('')}${areaT(l)||roadT(l)?`<span class="ar${areaT(l)?'':' ro'}">${[roadT(l)?'<i>'+esc(roadT(l))+'</i>':'',areaT(l)?'<b>'+esc(areaT(l))+'</b>':''].join('')}</span>`:''}</div><div class="cardact"><span class="go">看詳情 →</span><button class="askb" type="button" data-ask="${esc(l.id)}">帶這間問我</button></div></article>`}
 let SHOW=12;const SHOW_STEP=12;
 function syncChips(){const c=$('qchips');if(!c||!DATA.loaded)return;const ds=[...$('pd').options].map(o=>o.value);c.innerHTML=ds.map(d=>`<button type="button" data-d="${esc(d)}" aria-pressed="${$('pd').value===d}">${esc(d||'全部')}${d?`<small>${DATA.cnt[d]||0}</small>`:''}</button>`).join('');const n=['pa','pt','pmax','pr'].filter(i=>$(i).value).length;$('ftog').textContent=n?`篩選（${n}）`:'篩選'}
 const NORM=t=>String(t||'').toLowerCase().replace(/臺/g,'台').replace(/\s+/g,' ').trim();
@@ -646,7 +622,7 @@ function renderDetail(id){const l=DATA.listings.find(x=>x.id===id);const box=$('
 async function renderPick(tok){const box=$('pickBox');box.innerHTML='<p class="empty">讀取中…</p>';let p=null;if(sb){const {data}=await sb.rpc('get_pick',{p_token:tok});p=data}
  if(!p){box.innerHTML='<p class="empty">這份精選清單已更新或失效，請跟我要最新的連結。</p>';return}
  const ls=p.ids.map(i=>DATA.listings.find(l=>l.id===i)).filter(Boolean);
- box.innerHTML=`<div class="pickhead"><div><span class="kick">${esc(p.updated||'')} · Selected for you</span><h2>${p.name?esc(p.name)+'，這幾間很適合你':'為你挑的幾間好房子'}</h2></div><div><span class="q">“</span>${p.note?`<p>${esc(p.note)}</p>`:'<p>依你的需求挑出來的物件，有想看的直接告訴我。</p>'}</div></div><div class="grid">${ls.map((l,i)=>card(l,i)).join('')||'<p class="empty">清單裡的物件剛好都已下架，我再幫你找新的。</p>'}</div><p class="note">${esc(NOTE)}</p>`}
+ box.innerHTML=`<div class="pickhead"><div>${p.updated?`<span class="kick">${esc(p.updated)} 整理</span>`:''}<h2>${p.name?esc(p.name)+'，這幾間很適合你':'為你挑的幾間好房子'}</h2></div><div><span class="q">“</span>${p.note?`<p>${esc(p.note)}</p>`:'<p>依你的需求挑出來的物件，有想看的直接告訴我。</p>'}</div></div><div class="grid">${ls.map((l,i)=>card(l,i)).join('')||'<p class="empty">清單裡的物件剛好都已下架，我再幫你找新的。</p>'}</div><p class="note">${esc(NOTE)}</p>`}
 
 /* ---------- 試算工具 ---------- */
 const V=i=>{const x=$(i).value;return x===''||!isFinite(+x)?null:Math.max(0,+x)};
@@ -777,22 +753,21 @@ function buildReel(){const all=DATA.listings.filter(l=>(l.photos||[]).length);le
  if(!fs.length)fs=[...all].sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at))).slice(0,8);
  const n=fs.length;if(!n){$('hero').classList.add('noreel');return}
  const tr=$('reelTrack'),reel=$('reel'),walker=$('walker'),path=$('walkPath'),tip=$('reelTip');
- const slide=(l,k,c)=>`<a class="slide" href="house/${esc(l.id)}/" data-k="${k}" data-tip="${esc(DD(l.district)+(l.type?(DD(l.district)?'・':'')+l.type:''))}" data-bg="${esc(photoUrl(l.photos[0]))}"${c?' aria-hidden="true" tabindex="-1"':''}>${phBox(l.photos[0],dispT(l),c!==0||k>2)}<div class="cap"><span class="d">${esc(DD(l.district))}${l.type?(DD(l.district)?'・':'')+esc(l.type):''}</span><em>${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</em></div></a>`;
+ const slide=(l,k,c)=>`<a class="slide" href="house/${esc(l.id)}/" data-k="${k}" data-tip="${esc(DD(l.district)+(l.type?(DD(l.district)?'・':'')+l.type:''))}"${c?' aria-hidden="true" tabindex="-1"':''}>${phBox(l.photos[0],dispT(l),c!==0||k>2)}<div class="cap"><span class="d">${esc(DD(l.district))}${l.type?(DD(l.district)?'・':'')+esc(l.type):''}</span><em>${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</em></div></a>`;
  const copies=n>1?3:1;tr.innerHTML=[...Array(copies)].map((_,c)=>fs.map((l,k)=>slide(l,k,c===1||copies===1?0:1)).join('')).join('');
  const els=[...tr.children],base=copies===3?n:0;walker.setAttribute('aria-valuemax',n);
  const reduce=false; // 依需求：一律自動播放
- let pos=0,target=0,from=0,t0=0,phase='hold',holdUntil=performance.now()+1200,paused=0,drag=null,last=0,curBg=-1,flip=0;
+ let pos=0,target=0,from=0,t0=0,phase='hold',holdUntil=performance.now()+1200,paused=0,drag=null,last=0;
  const MOVE=1500,HOLD=520;const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
  const step=()=>(els[0]?els[0].offsetWidth:400)+18;
  const wrap=p=>((p%n)+n)%n;
  const go=d=>{from=pos;target=pos+d;t0=performance.now();phase='move'};
  const pause=ms=>{paused=Math.max(paused,performance.now()+ms)};
- const setBg=k=>{if(k===curBg)return;curBg=k;flip^=1;const a=flip?$('sbA'):$('sbB'),b=flip?$('sbB'):$('sbA');a.style.backgroundImage=`url('${els[k].dataset.bg}')`;a.classList.add('on');b.classList.remove('on')};
  const render=()=>{const s=step(),cx=reel.clientWidth/2,w=els[0].offsetWidth;
   const p=copies===3?pos:Math.max(0,Math.min(n-1,pos));
   tr.style.transform=`translate3d(${(cx-w/2-(p+base)*s).toFixed(1)}px,0,0)`;
   els.forEach((e,i)=>{const d=Math.abs(i-(p+base)),f=Math.max(0,1-d);e.style.transform=`translateY(${(-14*f).toFixed(1)}px) scale(${(.9+.14*f).toFixed(3)})`;e.style.opacity=(d>2.6?0:Math.max(.35,1-d*.32)).toFixed(2);e.style.zIndex=String(10-Math.round(d));e.classList.toggle('on',d<.5)});
-  const k=Math.round(wrap(p))%n;setBg(base+k);
+  const k=Math.round(wrap(p))%n;
   let q=wrap(p);if(q>n-.5)q-=n;const x=(q+.5)/n,pw=path.clientWidth;
   walker.style.left=(path.offsetLeft+x*pw).toFixed(1)+'px';walker.style.opacity=(q>n-1?Math.max(0,1-(q-(n-1))*2):q<0?Math.max(0,1+q*2):1).toFixed(2);
   $('walkDone').style.width=(Math.max(0,Math.min(1,x))*100).toFixed(1)+'%';
@@ -925,6 +900,6 @@ renderHome();route();
  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);document.addEventListener('input',()=>setTimeout(upd,50));document.addEventListener('click',()=>setTimeout(upd,80));addEventListener('hashchange',()=>setTimeout(upd,300))}
 }
 </script>
-<script src="theme.js?v=20261222d"></script>
+<script src="theme.js?v=20261225a"></script>
 </body>
 </html>

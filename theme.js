@@ -1,4 +1,4 @@
-// 前台質感細節：LOGO、跑馬燈、區塊外框字、捲動淡入。只做畫面，不動資料。
+// 前台質感細節：LOGO、跑馬燈、捲動淡入。只做畫面，不動資料。
 (function(){
   var LOGO = 'logo.png?v=20261222';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,11 +23,6 @@
     r.innerHTML = '<div class="rt">' + line + '</div><div class="rt" aria-hidden="true">' + line.replace(/<button /g, '<button tabindex="-1" ') + '</div>';
     r.onclick = function(e){ var b = e.target.closest('button[data-d]'); if (b) pick(b.getAttribute('data-d')); };
   };
-  // 區塊標題外框英文字
-  var map = { home: 'Collection', tools: 'Calculator', contact: 'Contact' };
-  document.querySelectorAll('main>section').forEach(function(s){
-    var h = s.querySelector('.h2row'); if (h && map[s.id]) h.setAttribute('data-en', map[s.id]);
-  });
   // 頁尾 LOGO
   var foot = document.getElementById('foot');
   if (foot && !foot.querySelector('.fmark')) {
@@ -35,13 +30,12 @@
     f.innerHTML = (LOGO ? '<img src="' + LOGO + '" alt="">' : '') + '<span>8W HOME　昱韋嚴選好宅</span>';
     foot.insertBefore(f, foot.firstChild);
   }
-  // 景深：每個區塊放一個前景大編號、一道金線，捲動時跟內容用不同速度移動
-  var nums = { home: '01', tools: '02', contact: '03' };
+  // 景深：每個區塊放一道金線，捲動時跟內容用不同速度移動
+  var secs = { home: 1, tools: 1, contact: 1 };
   document.querySelectorAll('main>section').forEach(function(s){
-    if (!nums[s.id] || s.querySelector('.dnum')) return;
-    var n = document.createElement('span'); n.className = 'dlayer dnum'; n.setAttribute('aria-hidden','true'); n.dataset.depth = '.16'; n.textContent = nums[s.id];
+    if (!secs[s.id] || s.querySelector('.dline')) return;
     var l = document.createElement('span'); l.className = 'dlayer dline'; l.setAttribute('aria-hidden','true'); l.dataset.depth = '.32'; l.style.top = '120px';
-    s.insertBefore(l, s.firstChild); s.insertBefore(n, s.firstChild);
+    s.insertBefore(l, s.firstChild);
   });
   if (!reduce) {
     var ticking = false, small = matchMedia('(max-width: 760px)');
@@ -65,7 +59,7 @@
   }, { rootMargin: '0px 0px -8% 0px' });
   var seen = new WeakSet();
   function scan(){
-    document.querySelectorAll('.stage-head>div, .promise>*, .h2row, .card, .grid .lead, .det>div, .pickhead>div, .contact>div, .tool, .tnav').forEach(function(el, i){
+    document.querySelectorAll('.promise>*, .h2row, .card, .grid .lead, .det>div, .pickhead>div, .contact>div, .tool, .tnav').forEach(function(el, i){
       if (seen.has(el)) return; seen.add(el);
       el.classList.add('rv'); el.style.transitionDelay = (el.classList.contains('card') ? (i % 3) * 90 : 0) + 'ms';
       io.observe(el);

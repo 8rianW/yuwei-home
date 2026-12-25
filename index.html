@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XzZjNedgVFMDMMr39acyKOZfOGRLclbTeCX2/BOVyaw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-R8mldmt4af5j0BpK1+lKvmqi7Hv3SrhQLnEop1OUnzY=' 'sha256-XzZjNedgVFMDMMr39acyKOZfOGRLclbTeCX2/BOVyaw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>昱韋嚴選好宅｜8W HOME</title>
 <meta name="description" content="在售好宅，資料逐筆查核後才上架，全台服務。王昱韋｜住商不動產台中屯區加盟店。">
@@ -45,8 +45,112 @@ button{cursor:pointer}
 .dots li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border:1px solid var(--mute);border-radius:50%;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 6px var(--mute)}
 
 </style>
+<link rel="preload" as="image" href="logo-l.png"><link rel="preload" as="image" href="logo-r.png"><link rel="preload" as="image" href="logo-halo.png"><link rel="preload" as="image" href="logo-side-l.png"><link rel="preload" as="image" href="logo-side-r.png"><link rel="preload" as="image" href="bg.jpg">
+<script>try{if(sessionStorage.getItem('i8w')&&!/[?&]intro=1/.test(location.search))document.documentElement.classList.add('nointro');else document.documentElement.classList.add('intro-on')}catch(e){document.documentElement.classList.add('nointro')}</script>
+<style>
+/* ---------- 進場過場：黑 → 標誌像牆上的間接燈亮起（光暈貼著六角形外框） → 門縫透光＝進度條，由中央往上下延伸、只照亮門縫兩側 → 有厚度的對開門朝觀看者拉開 → 首頁 ---------- */
+html.intro-on,html.intro-on body{overflow:hidden}
+html.nointro #intro{display:none}
+#intro{position:fixed;inset:0;z-index:9999;background:#000;perspective:max(1200px,130vmax);perspective-origin:50% 50%;overflow:hidden;cursor:pointer;--lw:clamp(92px,15vw,150px);--T:max(18px,3vh);--sw:clamp(44px,8vw,130px);--S:max(100vw,100vh)}
+#intro .ix-back{position:absolute;inset:0;background:radial-gradient(ellipse 62% 72% at 50% 50%,#fffaf0 0,#ffe9c4 24%,#e8b878 52%,#6b4a24 82%,#24190c 100%)}
+#intro .ix-dr{position:absolute;top:0;bottom:0;transform-style:preserve-3d;will-change:transform}
+#intro .ix-dl{left:0;width:calc(50% + 1px);transform-origin:0 50%}#intro .ix-drr{right:0;width:50%;transform-origin:100% 50%}
+#intro .ix-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;background:#000}
+#intro .ix-tx{position:absolute;top:0;bottom:0;width:100vw;background:#141a15 url(bg.jpg) center/cover}
+#intro .ix-dl .ix-tx{left:0}#intro .ix-drr .ix-tx{right:0}
+#intro .ix-fr{position:absolute;inset:7vh 4vw;border:1px solid rgba(214,170,110,.34);box-shadow:inset 0 0 0 10px rgba(0,0,0,.18),inset 0 0 0 11px rgba(214,170,110,.16)}
+#intro .ix-dl .ix-fr{right:3vw}#intro .ix-drr .ix-fr{left:3vw}
+#intro .ix-fr::before{content:"";position:absolute;left:12%;right:12%;top:8%;height:36%;border:1px solid rgba(214,170,110,.18)}
+#intro .ix-fr::after{content:"";position:absolute;left:12%;right:12%;top:52%;bottom:8%;border:1px solid rgba(214,170,110,.18)}
+#intro .ix-blk,#intro .ix-dk{position:absolute;inset:0;background:#000}#intro .ix-dk{opacity:0}
+/* 被燈照亮的石牆：同一張石紋，只露出光照到的地方 */
+#intro .ix-lit{position:absolute;opacity:0;will-change:opacity;background-image:linear-gradient(rgba(255,180,105,.26),rgba(255,180,105,.26)),url(bg.jpg);background-repeat:no-repeat;background-size:100% 100%,var(--S) var(--S)}
+#intro .ix-lh{top:calc(50% - var(--lw)*1.1745);width:calc(var(--lw)*2.198);height:calc(var(--lw)*2.349);-webkit-mask:url(logo-halo.png) 0 0/100% 100% no-repeat;mask:url(logo-halo.png) 0 0/100% 100% no-repeat;background-position:0 0,calc((100vw - var(--S))/2 - 50vw + var(--lw)*1.099) calc((100vh - var(--S))/2 - 50vh + var(--lw)*1.1745)}
+#intro .ix-dl .ix-lh{left:calc(50vw - var(--lw)*1.099)}#intro .ix-drr .ix-lh{left:calc(var(--lw)*-1.099)}
+#intro .ix-hg{position:absolute;top:calc(50% - var(--lw)*1.1745);width:calc(var(--lw)*2.198);height:calc(var(--lw)*2.349);opacity:0;will-change:opacity;background:rgba(255,198,128,.78);-webkit-mask:url(logo-halo.png) 0 0/100% 100% no-repeat;mask:url(logo-halo.png) 0 0/100% 100% no-repeat}
+#intro .ix-dl .ix-hg{left:calc(50vw - var(--lw)*1.099)}#intro .ix-drr .ix-hg{left:calc(var(--lw)*-1.099)}
+/* 門縫透光照到的石牆：只有門縫兩側一小段，往外漸暗；上下用兩片黑幕依進度往外退開 */
+#intro .ix-ls{position:absolute;top:0;bottom:0;width:var(--sw);overflow:hidden}
+#intro .ix-dl .ix-ls{right:0}#intro .ix-drr .ix-ls{left:0}
+#intro .ix-ls .ix-lit{inset:0;opacity:1}
+#intro .ix-dl .ix-ls .ix-lit{background-position:0 0,calc((100vw - var(--S))/2 - 50vw + var(--sw)) calc((100vh - var(--S))/2);-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.22) 50%,rgba(0,0,0,.75) 88%,#000);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.22) 50%,rgba(0,0,0,.75) 88%,#000)}
+#intro .ix-drr .ix-ls .ix-lit{background-position:0 0,calc((100vw - var(--S))/2 - 50vw) calc((100vh - var(--S))/2);-webkit-mask-image:linear-gradient(270deg,transparent,rgba(0,0,0,.22) 50%,rgba(0,0,0,.75) 88%,#000);mask-image:linear-gradient(270deg,transparent,rgba(0,0,0,.22) 50%,rgba(0,0,0,.75) 88%,#000)}
+#intro .ix-ct,#intro .ix-cb{position:absolute;left:0;right:0;height:62vh;will-change:transform}
+#intro .ix-ct{top:-12vh;background:linear-gradient(#000 80%,transparent);transform:translateY(12vh)}
+#intro .ix-cb{bottom:-12vh;background:linear-gradient(transparent,#000 20%);transform:translateY(-12vh)}
+/* 立體壁燈（也是門把）：同一張標誌疊成有厚度的實體，從門板往外凸出 */
+#intro .ix-lg{position:absolute;top:50%;height:calc(var(--lw)*1.25);width:calc(var(--lw)/2);margin-top:calc(var(--lw)*-.625);opacity:0}
+#intro .ix-dl .ix-lg{right:0}#intro .ix-drr .ix-lg{left:0}
+#intro .ix-sl{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+#intro .ix-edge{position:absolute;top:0;bottom:0;width:var(--T);backface-visibility:hidden}
+#intro .ix-dl .ix-edge{left:100%;transform-origin:0 50%;transform:rotateY(90deg);background:linear-gradient(90deg,#11150f,#262c24 40%,#6b4c2a 78%,#e0a764)}
+#intro .ix-drr .ix-edge{right:100%;transform-origin:100% 50%;transform:rotateY(-90deg);background:linear-gradient(270deg,#11150f,#262c24 40%,#6b4c2a 78%,#e0a764)}
+#intro .ix-spill{position:absolute;left:50%;top:0;height:100vh;width:14vw;margin-left:-7vw;opacity:0;pointer-events:none;will-change:transform,opacity;transform:scaleY(.01);background:linear-gradient(90deg,transparent,rgba(255,200,130,.10) 35%,rgba(255,225,170,.30) 49.5%,rgba(255,225,170,.30) 50.5%,rgba(255,200,130,.10) 65%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+#intro .ix-crack{position:absolute;left:50%;top:0;height:100vh;width:1.5px;margin-left:-.75px;opacity:0;will-change:transform,opacity;transform:scaleY(.01);background:linear-gradient(transparent,#fff1d6 6%,#fffcf3 50%,#fff1d6 94%,transparent)}
+#intro .ix-beam{position:absolute;inset:0;opacity:0;pointer-events:none;will-change:transform,opacity;background:radial-gradient(ellipse 30% 62% at 50% 50%,rgba(255,238,205,.6),rgba(255,200,140,.16) 60%,transparent 76%)}
+</style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="ix-back"></div><div class="ix-beam"></div><div class="ix-dr ix-dl"><div class="ix-face"><div class="ix-tx"></div><div class="ix-fr"></div><div class="ix-blk"></div><div class="ix-ls"><div class="ix-lit"></div><div class="ix-ct"></div><div class="ix-cb"></div></div><div class="ix-lit ix-lh"></div><div class="ix-hg"></div><div class="ix-lg"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.55)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.56)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.58)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.59)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.61)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.62)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.63)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.65)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.66)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.68)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.69)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.70)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.72)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.73)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.75)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.76)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.77)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.79)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.80)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.82)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.83)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.84)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.86)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.87)"><img class="ix-sl" src="logo-side-l.png" alt="" style="filter:brightness(0.89)"><img class="ix-sl" src="logo-l.png" alt=""></div><div class="ix-dk"></div></div><div class="ix-edge"></div></div><div class="ix-dr ix-drr"><div class="ix-face"><div class="ix-tx"></div><div class="ix-fr"></div><div class="ix-blk"></div><div class="ix-ls"><div class="ix-lit"></div><div class="ix-ct"></div><div class="ix-cb"></div></div><div class="ix-lit ix-lh"></div><div class="ix-hg"></div><div class="ix-lg"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.55)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.56)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.58)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.59)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.61)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.62)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.63)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.65)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.66)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.68)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.69)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.70)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.72)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.73)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.75)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.76)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.77)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.79)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.80)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.82)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.83)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.84)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.86)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.87)"><img class="ix-sl" src="logo-side-r.png" alt="" style="filter:brightness(0.89)"><img class="ix-sl" src="logo-r.png" alt=""></div><div class="ix-dk"></div></div><div class="ix-edge"></div></div><div class="ix-spill"></div><div class="ix-crack"></div></div>
+<script>
+// 進場過場：連續時間軸（Web Animations，只動透明度與位置）。標誌的燈先亮；門縫光＝進度條，依載入進度由中央往上下延伸；滿了才開門，每段都完整播放
+(function(){const el=document.getElementById('intro');if(!el||document.documentElement.classList.contains('nointro'))return;
+ if(!el.animate){el.remove();document.documentElement.classList.remove('intro-on');return}
+ const q=location.search,$=s=>el.querySelector(s),$$=s=>[...el.querySelectorAll(s)],wait=ms=>new Promise(r=>setTimeout(r,ms)),t0=performance.now();
+ const full=/[?&]full=1/.test(q),reduce=!full&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const lite=/[?&]lite=1/.test(q)||(!full&&matchMedia('(max-width:760px)').matches&&((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3));
+ let skip=false,rate=1;const A=(t,kf,o)=>{const a=t.animate(kf,Object.assign({fill:'both',easing:'cubic-bezier(.45,0,.25,1)'},o));a.playbackRate=rate;return a};
+ const fin=as=>Promise.all(as.map(a=>a.finished.catch(()=>{})));
+ const imgReady=src=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=src;if(i.complete)r()});
+ const ready=(async()=>{while(!(typeof DATA!=='undefined'&&DATA.loaded)&&!skip)await wait(80);if(skip)return;await wait(100);
+  const vh=innerHeight,vis=e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<vh&&r.width>0};
+  const imgs=[...document.querySelectorAll('img')].filter(i=>!el.contains(i)&&vis(i)).slice(0,6).map(i=>i.complete?null:new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})}));
+  const bgs=[...document.querySelectorAll('[data-bg]')].filter(vis).slice(0,4).map(e=>e.dataset.bg&&imgReady(e.dataset.bg));
+  await Promise.all([...imgs,...bgs].filter(Boolean))})();
+ const CAP=4500,gate=Promise.race([ready,wait(Math.max(0,CAP-(performance.now()-t0))),new Promise(r=>{el._sk=r})]);
+ const end=()=>{try{sessionStorage.setItem('i8w','1')}catch(e){}el.remove();document.documentElement.classList.remove('intro-on')};
+ const hf=$$('.ix-lg'),lh=$$('.ix-lh'),hg=$$('.ix-hg'),blk=$$('.ix-blk'),dk=$$('.ix-dk'),ls=$$('.ix-ls'),ct=$$('.ix-ct'),cb=$$('.ix-cb'),crack=$('.ix-crack'),spill=$('.ix-spill'),beam=$('.ix-beam'),D=$('.ix-dl'),R=$('.ix-drr');
+ if(lite){beam.remove();hf.forEach(g=>[...g.children].forEach((c,i,arr)=>{if(i%2&&i<arr.length-1)c.remove()}))}// 手機簡化版：壁燈厚度疊層減半
+ // 1) 標誌的燈亮起：0.3–1.8 秒，像暖燈慢慢亮
+ const lgA=hf.map(h=>A(h,[{opacity:0},{opacity:1}],{delay:300,duration:1500,easing:'cubic-bezier(.35,0,.25,1)'}));
+ fin(lgA).then(()=>hf.forEach((h,i)=>{h.style.opacity='1';lgA[i].cancel()}));// 透明度動畫結束後拿掉，立體層才不會被壓平
+ const lamp=[...lgA,
+  ...lh.map(x=>A(x,[{opacity:0},{opacity:1}],{delay:350,duration:1500,easing:'cubic-bezier(.5,0,.3,1)'})),
+  ...hg.map(x=>A(x,[{opacity:0},{opacity:1}],{delay:350,duration:1500,easing:'cubic-bezier(.5,0,.3,1)'}))];
+ if(reduce){Promise.all([gate,fin(lamp)]).then(async()=>{await fin([A(el,[{opacity:1},{opacity:0}],{duration:900,easing:'ease-in-out'})]);end()});el.addEventListener('click',()=>{skip=true;el._sk&&el._sk()});return}
+ // 開門：門轉動角度與壁燈每一層的錯位用同一組取樣關鍵影格，任何瀏覽器結果一致（不靠 3D 前後排序）
+ const ANG=62;
+ // 鏡頭推進倍率依螢幕寬度計算：門開到約 58 度時，標誌剛好被推出畫面（手機窄、門短，需要推得更近）
+ const pushScale=()=>{const w=innerWidth/2,p=parseFloat(getComputedStyle(el).perspective)||1200,a=58*Math.PI/180,x=(w-w*Math.cos(a))*p/(p-w*Math.sin(a));return Math.min(2.6,Math.max(1.6,w/x*1.3))};
+ const doorAnims=()=>{const K=14,ang=ANG,o={delay:80,duration:2100,easing:'cubic-bezier(.5,0,.2,1)'},ks=[...Array(K+1)].map((_,i)=>i/K);
+  const h=(hf[0].getBoundingClientRect().width*2||120)*.1,out=[];
+  out.push(A(D,ks.map(k=>({offset:k,transform:`rotateY(${-ang*k}deg)`})),o),A(R,ks.map(k=>({offset:k,transform:`rotateY(${ang*k}deg)`})),o));
+  hf.forEach((g,gi)=>{const sg=gi===0?-1:1,L=[...g.children],n=L.length;L.forEach((im,i)=>{const z=n>1?i/(n-1):1;
+   out.push(A(im,ks.map(k=>({offset:k,transform:`translateX(${(sg*z*h*Math.tan(ang*k*Math.PI/180)).toFixed(2)}px)`})),o))})});return out};
+ // 2) 門縫光＝進度條（0 → 1）：門縫、溢光、門縫兩側被照亮的石牆一起延伸
+ const P=(p)=>[[crack,{transform:`scaleY(${Math.max(.01,p)})`}],[spill,{transform:`scaleY(${Math.max(.01,p)})`}],...ct.map(c=>[c,{transform:`translateY(${12-p*62}vh)`}]),...cb.map(c=>[c,{transform:`translateY(${-12+p*62}vh)`}])];
+ let prog=[];const runP=(from,to,dur,ease)=>{prog.forEach(a=>a.cancel());const a0=P(from),a1=P(to);prog=a0.map(([t,k],i)=>A(t,[k,a1[i][1]],{duration:dur,easing:ease}));return prog};
+ const curP=()=>{const m=getComputedStyle(crack).transform;return m&&m.startsWith('matrix')?Math.max(0,+m.split(',')[3]):0};
+ let p0;
+ fin(lamp).then(()=>{if(skip)return;A(crack,[{opacity:0},{opacity:1}],{duration:500});A(spill,[{opacity:0},{opacity:1}],{duration:700});
+  p0=performance.now();runP(0,.9,Math.max(1800,CAP-(p0-t0)),'cubic-bezier(.25,.6,.35,1)')});
+ Promise.all([gate,fin(lamp)]).then(async()=>{
+  if(!skip){while(!p0)await wait(30);const ran=performance.now()-p0;if(ran<1300)await wait(1300-ran)}
+  const cp=skip?Math.min(curP(),.9):curP();await fin(runP(cp,1,skip?300:Math.max(500,900*(1-cp)/.25),'cubic-bezier(.4,0,.2,1)'));
+  // 3) 開門：門縫光淡出、對開門朝觀看者拉開、背光灑入
+  const open=[A(crack,[{opacity:1},{opacity:0}],{delay:150,duration:450}),A(spill,[{opacity:1},{opacity:0}],{delay:150,duration:700}),
+   ...doorAnims(),
+   ...blk.map(b=>A(b,[{opacity:1},{opacity:.55}],{delay:80,duration:1500})),
+   ...dk.map(d=>A(d,[{opacity:0},{opacity:.3}],{delay:80,duration:2100})),
+   ...ls.map(x=>A(x,[{opacity:1},{opacity:0}],{delay:200,duration:900})),
+   ...(lite?[]:[A(beam,[{opacity:0,transform:'scaleX(.04)'},{opacity:1,transform:'scaleX(.6)',offset:.4},{opacity:.7,transform:'scaleX(1.25)'}],{delay:80,duration:1400,easing:'cubic-bezier(.3,0,.2,1)'})]),
+   A(el,[{transform:'scale(1)'},{transform:`scale(${pushScale().toFixed(3)})`}],{delay:80,duration:2250,easing:'cubic-bezier(.42,0,.7,.9)'}),
+   A(el,[{opacity:1},{opacity:0}],{delay:1650,duration:700,easing:'cubic-bezier(.4,0,.2,1)'})];
+  await fin(open);end()});
+ const sk=()=>{if(skip)return;skip=true;rate=3;el.getAnimations({subtree:true}).forEach(a=>a.playbackRate=3);el._sk&&el._sk()};
+ el.addEventListener('click',sk);addEventListener('keydown',sk,{once:true});
+})();
+</script>
 
 <style>
 .top{background:var(--bg)}

@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-XzZjNedgVFMDMMr39acyKOZfOGRLclbTeCX2/BOVyaw=' 'sha256-uBWSzhhq/pEJzMI03ITaN6ISUHRbJ9zge7PssizDyVI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-XzZjNedgVFMDMMr39acyKOZfOGRLclbTeCX2/BOVyaw=' 'sha256-PJSYVU0SEkDJOFxGqqn/gWGiHuhu4HLQEm4nPttUMAQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>昱韋嚴選好宅｜8W HOME</title>
 <meta name="description" content="在售好宅，資料逐筆查核後才上架，全台服務。王昱韋｜住商不動產台中屯區加盟店。">
@@ -48,40 +48,35 @@ button{cursor:pointer}
 <link rel="preload" as="image" href="logo-l.png"><link rel="preload" as="image" href="logo-r.png"><link rel="preload" as="image" href="bg.jpg">
 <script>try{if(sessionStorage.getItem('i8w')&&!/[?&]intro=1/.test(location.search))document.documentElement.classList.add('nointro');else document.documentElement.classList.add('intro-on')}catch(e){document.documentElement.classList.add('nointro')}</script>
 <style>
-/* ---------- 進場過場：黑畫面 → 標誌浮現 → 中縫點亮照出石紋與門 → 光延伸成門縫 → 對開門打開 ---------- */
-@property --lp{syntax:'<length>';inherits:true;initial-value:0px}
+/* ---------- 進場過場（連續時間軸）：黑 → 標誌浮現 → 中縫點亮、光照出石紋與門 → 光延伸成門縫 → 對開門朝觀看者拉開 → 門後光線淡出 ---------- */
 html.intro-on,html.intro-on body{overflow:hidden}
 html.nointro #intro{display:none}
-#intro{position:fixed;inset:0;z-index:9999;background:#000;perspective:1600px;--lw:clamp(92px,15vw,150px);--lp:1px;cursor:pointer;transition:--lp 3.2s cubic-bezier(.3,.1,.2,1)}
-#intro.lit{--lp:max(34vw,34vh)}
-#intro.go{--lp:max(105vw,105vh);transition:--lp .9s ease-out}
-#intro .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fffdf7 0,#fff0d4 22%,rgba(255,226,180,.78) 48%,rgba(255,206,150,.35) 75%,rgba(255,196,140,.12) 100%);opacity:0}
-#intro .dr{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;backface-visibility:hidden;transition:transform 1.25s cubic-bezier(.55,.05,.25,1)}
-#intro .dl{left:0;width:calc(50% + 1px);transform-origin:0 50%}#intro .drr{right:0;transform-origin:100% 50%}
+#intro{position:fixed;inset:0;z-index:9999;background:#000;perspective:1500px;perspective-origin:50% 50%;--lw:clamp(92px,15vw,150px);cursor:pointer;overflow:hidden}
+#intro .glow{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 50%,#fffdf7 0,#fff0d4 22%,rgba(255,226,180,.78) 48%,rgba(255,206,150,.35) 75%,rgba(255,196,140,.12) 100%)}
+#intro .dr{position:absolute;top:0;bottom:0;overflow:hidden;will-change:transform}
+#intro .dl{left:0;width:calc(50% + 1px);transform-origin:0 50%}#intro .drr{right:0;width:50%;transform-origin:100% 50%}
 #intro .tx{position:absolute;top:0;bottom:0;width:100vw;background:#141a15 url(bg.jpg) center/cover}
 #intro .dl .tx{left:0}#intro .drr .tx{right:0}
-#intro .fr{position:absolute;inset:7vh 4vw;border:1px solid rgba(214,170,110,.32);box-shadow:inset 0 0 0 10px rgba(0,0,0,.18),inset 0 0 0 11px rgba(214,170,110,.16)}
+#intro .fr{position:absolute;inset:7vh 4vw;opacity:0;border:1px solid rgba(214,170,110,.34);box-shadow:inset 0 0 0 10px rgba(0,0,0,.18),inset 0 0 0 11px rgba(214,170,110,.16)}
 #intro .dl .fr{right:3vw}#intro .drr .fr{left:3vw}
-#intro .fr::after{content:"";position:absolute;left:12%;right:12%;top:52%;bottom:8%;border:1px solid rgba(214,170,110,.18)}
 #intro .fr::before{content:"";position:absolute;left:12%;right:12%;top:8%;height:36%;border:1px solid rgba(214,170,110,.18)}
-#intro .sh{position:absolute;inset:0;background:radial-gradient(circle var(--lp) at var(--cx) 50%,rgba(255,196,120,.16) 0,rgba(0,0,0,.35) 45%,#000 100%)}
-#intro .dl .sh{--cx:100%}#intro .drr .sh{--cx:0%}
-#intro .hf{position:absolute;top:50%;height:calc(var(--lw)*1.25);width:calc(var(--lw)/2);margin-top:calc(var(--lw)*-.625);opacity:0;filter:brightness(.35) drop-shadow(0 10px 18px rgba(0,0,0,.6));transition:opacity 1.1s ease,filter 3.2s ease}
+#intro .fr::after{content:"";position:absolute;left:12%;right:12%;top:52%;bottom:8%;border:1px solid rgba(214,170,110,.18)}
+#intro .dk{position:absolute;inset:0;background:#000;opacity:0}
+#intro .hf{position:absolute;top:50%;height:calc(var(--lw)*1.25);width:calc(var(--lw)/2);margin-top:calc(var(--lw)*-.625);opacity:0;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
 #intro .dl .hf{right:0}#intro .drr .hf{left:0}
-#intro.in .hf{opacity:1}#intro.lit .hf{filter:brightness(.8) drop-shadow(0 10px 18px rgba(0,0,0,.6))}#intro.go .hf{filter:brightness(1.05) drop-shadow(0 10px 18px rgba(0,0,0,.6))}
-#intro .seam{position:absolute;left:50%;top:50%;width:calc(var(--lw)*.06);height:calc(var(--lw)*1.0);transform:translate(-50%,-50%);background:linear-gradient(#ffd99a,#fff6e2 50%,#ffd99a);border-radius:2px;opacity:0;box-shadow:0 0 14px 3px rgba(255,190,100,.55),0 0 60px 14px rgba(255,170,80,.25);transition:opacity 3.2s ease,height .55s cubic-bezier(.6,0,.3,1),width .55s ease}
-#intro.lit .seam{opacity:.75}#intro.go .seam{opacity:1}
-#intro.ray .seam{height:100vh;width:calc(var(--lw)*.035);border-radius:0}
-#intro.open .dl{transform:rotateY(82deg)}#intro.open .drr{transform:rotateY(-82deg)}
-#intro.open .seam{opacity:0;transition:opacity .4s}
-#intro.open .glow{opacity:1;transition:opacity .5s ease}
-#intro.out{opacity:0;transition:opacity .7s ease}
-#intro.out .glow{opacity:0;transition:opacity .7s ease}
-@media (prefers-reduced-motion:reduce){#intro,#intro *{transition-duration:.01s!important}#intro .hf{opacity:1;filter:none}#intro.out{opacity:0;transition:opacity .4s!important}}
+#intro .sh{position:absolute;left:50%;top:50%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;pointer-events:none;will-change:opacity,transform}
+#intro .s1{background:radial-gradient(circle,transparent 0,transparent 2vmax,rgba(0,0,0,.7) 5vmax,#000 8vmax)}
+#intro .s2{background:radial-gradient(circle,transparent 0,transparent 7vmax,rgba(0,0,0,.7) 14vmax,#000 20vmax)}
+#intro .s3{background:radial-gradient(circle,transparent 0,transparent 16vmax,rgba(0,0,0,.7) 30vmax,#000 42vmax)}
+#intro .s4{background:radial-gradient(circle,transparent 0,transparent 34vmax,rgba(0,0,0,.65) 60vmax,#000 80vmax)}
+#intro .s5{background:radial-gradient(circle,transparent 0,transparent 45vmax,rgba(0,0,0,.55) 95vmax,#000 120vmax)}
+#intro .warm{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(255,200,120,.22) 0,rgba(255,180,100,.08) 30%,transparent 60%);pointer-events:none}
+#intro .seam{position:absolute;left:50%;top:50%;width:calc(var(--lw)*.045);height:100vh;margin:-50vh 0 0 calc(var(--lw)*-.0225);opacity:0;transform:scaleY(.15);background:linear-gradient(#ffd99a,#fff6e2 50%,#ffd99a);box-shadow:0 0 14px 3px rgba(255,190,100,.55),0 0 60px 14px rgba(255,170,80,.25);will-change:opacity,transform}
+@media (prefers-reduced-motion:reduce){#intro .hf{opacity:1}#intro .sh{display:none}#intro .fr{opacity:1}}
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><div class="glow"></div><div class="dr dl"><div class="tx"></div><div class="fr"></div><div class="sh"></div><img class="hf" src="logo-l.png" alt=""></div><div class="dr drr"><div class="tx"></div><div class="fr"></div><div class="sh"></div><img class="hf" src="logo-r.png" alt=""></div><div class="seam"></div></div>
+<div id="intro" aria-hidden="true"><div class="glow"></div><div class="dr dl"><div class="tx"></div><div class="fr"></div><img class="hf" src="logo-l.png" alt=""><div class="dk"></div></div><div class="dr drr"><div class="tx"></div><div class="fr"></div><img class="hf" src="logo-r.png" alt=""><div class="dk"></div></div><div class="warm"></div><div class="sh s5"></div><div class="sh s4"></div><div class="sh s3"></div><div class="sh s2"></div><div class="sh s1"></div><div class="seam"></div></div>
 
 <style>
 .top{background:var(--bg)}
@@ -831,23 +826,54 @@ renderHome();route();
 </script>
 <script src="theme.js?v=20261222d"></script>
 <script>
-// 進場過場控制：資料＋畫面內前幾張照片載好（最多 6 秒）才開門；同一次瀏覽只播一次；點一下或按鍵可跳過
+// 進場過場：用一條連續時間軸播放（Web Animations），等資料時光持續呼吸；資料＋畫面內照片好了（最多 5 秒）就接著開門
 (function(){const el=document.getElementById('intro');if(!el||document.documentElement.classList.contains('nointro'))return;
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),wait=ms=>new Promise(r=>setTimeout(r,ms));let skip=false,done=false;
+ const $=s=>el.querySelector(s),$$=s=>[...el.querySelectorAll(s)],wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||!el.animate;let skip=false,started=false,rate=1;
+ const A=(t,kf,o)=>{const a=t.animate(kf,Object.assign({fill:'both',easing:'cubic-bezier(.45,0,.25,1)'},o));a.playbackRate=rate;return a};
+ const fin=as=>Promise.all(as.map(a=>a.finished.catch(()=>{})));
  const imgReady=src=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=src;if(i.complete)r()});
- requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add('in');setTimeout(()=>el.classList.add('lit'),700)}));
- const ready=(async()=>{while(!(typeof DATA!=='undefined'&&DATA.loaded)&&!skip)await wait(80);if(skip)return;await wait(120);
+ const ready=(async()=>{while(!(typeof DATA!=='undefined'&&DATA.loaded)&&!skip)await wait(80);if(skip)return;await wait(100);
   const vh=innerHeight,vis=e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<vh&&r.width>0};
   const imgs=[...document.querySelectorAll('img')].filter(i=>!el.contains(i)&&vis(i)).slice(0,6).map(i=>i.complete?null:new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})}));
   const bgs=[...document.querySelectorAll('[data-bg]')].filter(vis).slice(0,4).map(e=>e.dataset.bg&&imgReady(e.dataset.bg));
-  await Promise.race([Promise.all([...imgs,...bgs].filter(Boolean)),new Promise(r=>{const k=setInterval(()=>{if(skip){clearInterval(k);r()}},80)})])})();
- const play=async()=>{if(done)return;done=true;try{sessionStorage.setItem('i8w','1')}catch(e){}
-  if(reduce){el.classList.add('out');await wait(450)}else{
-   const left=Math.max(0,(skip?0:1700)-(performance.now()-t0));await wait(left);
-   el.classList.add('lit','go');await wait(skip?150:650);el.classList.add('ray');await wait(skip?250:560);el.classList.add('open');await wait(850);el.classList.add('out');await wait(750)}
-  el.remove();document.documentElement.classList.remove('intro-on')};
- Promise.race([ready,wait(6000)]).then(play);
- const sk=()=>{skip=true;play()};el.addEventListener('click',sk);addEventListener('keydown',sk,{once:true});
+  await Promise.all([...imgs,...bgs].filter(Boolean))})();
+ const gate=Promise.race([ready,wait(5000),new Promise(r=>{el._sk=r})]);
+ const end=()=>{try{sessionStorage.setItem('i8w','1')}catch(e){}el.remove();document.documentElement.classList.remove('intro-on')};
+ if(reduce){gate.then(async()=>{el.style.transition='opacity .45s';el.style.opacity=0;await wait(460);end()});el.addEventListener('click',()=>el._sk());return}
+ const hf=$$('.hf'),seam=$('.seam'),warm=$('.warm'),fr=$$('.fr'),dk=$$('.dk'),s=n=>$('.s'+n),vh=innerHeight,lw=hf[0].getBoundingClientRect().width*2||120,sy0=lw/vh;
+ // 1) 建立：0–2.2 秒，各段重疊
+ const build=[
+  ...hf.map(h=>A(h,[{opacity:0,transform:'scale(.965)'},{opacity:1,transform:'scale(1)'}],{delay:250,duration:1300,easing:'cubic-bezier(.2,.6,.3,1)'})),
+  A(seam,[{opacity:0,transform:`scaleY(${sy0})`},{opacity:.82,transform:`scaleY(${sy0})`}],{delay:800,duration:1300}),
+  A(warm,[{opacity:0},{opacity:.6}],{delay:1000,duration:1200}),
+  A(s(1),[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.25)'}],{delay:1050,duration:1000}),
+  A(s(2),[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.2)'}],{delay:1500,duration:1100}),
+  ...fr.map(f=>A(f,[{opacity:0},{opacity:.55}],{delay:1700,duration:900}))];
+ // 2) 等待：光持續呼吸
+ let breath=[];
+ fin(build).then(()=>{if(started)return;breath=[A(seam,[{opacity:.82},{opacity:1}],{duration:1500,iterations:Infinity,direction:'alternate',easing:'ease-in-out',fill:'none'}),
+  A(warm,[{opacity:.6},{opacity:.85}],{duration:1500,iterations:Infinity,direction:'alternate',easing:'ease-in-out',fill:'none'}),
+  A(s(3),[{transform:'scale(1)'},{transform:'scale(1.06)'}],{duration:1500,iterations:Infinity,direction:'alternate',easing:'ease-in-out',fill:'none'})]});
+ // 3) 開門：從當下狀態接著播
+ Promise.all([gate,fin(build)]).then(async()=>{if(started)return;started=true;
+  const cs=e=>getComputedStyle(e),so=+cs(seam).opacity,wo=+cs(warm).opacity,t3=cs(s(3)).transform;breath.forEach(a=>a.cancel());
+  const D=document.querySelectorAll('#intro .dl'),R=document.querySelectorAll('#intro .drr');
+  const open=[
+   A(seam,[{opacity:so,transform:`scaleY(${sy0})`,offset:0},{opacity:1,transform:`scaleY(${sy0})`,offset:.32},{opacity:1,transform:'scaleY(1)',offset:.72},{opacity:1,transform:'scaleY(1)',offset:.86},{opacity:0,transform:'scaleY(1)',offset:1}],{duration:2100}),
+   A(warm,[{opacity:wo},{opacity:1}],{duration:900}),
+   A(s(3),[{opacity:1,transform:t3==='none'?'scale(1)':t3},{opacity:0,transform:'scale(1.3)'}],{duration:800}),
+   A(s(4),[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.2)'}],{delay:250,duration:900}),
+   A(s(5),[{opacity:1},{opacity:.45,offset:.6},{opacity:0}],{delay:500,duration:1600}),
+   ...fr.map(f=>A(f,[{opacity:.55},{opacity:1}],{duration:900})),
+   ...[...D].map(d=>A(d,[{transform:'rotateY(0deg)'},{transform:'rotateY(-74deg)'}],{delay:1500,duration:1450,easing:'cubic-bezier(.5,0,.18,1)'})),
+   ...[...R].map(d=>A(d,[{transform:'rotateY(0deg)'},{transform:'rotateY(74deg)'}],{delay:1500,duration:1450,easing:'cubic-bezier(.5,0,.18,1)'})),
+   ...dk.map(d=>A(d,[{opacity:0},{opacity:.6}],{delay:1500,duration:1450})),
+   A($('.glow'),[{opacity:0},{opacity:1,offset:.45},{opacity:1}],{delay:1550,duration:900}),
+   A(el,[{opacity:1},{opacity:0}],{delay:2350,duration:850,easing:'cubic-bezier(.4,0,.2,1)'})];
+  await fin(open);end()});
+ const sk=()=>{if(skip)return;skip=true;rate=3;el.getAnimations({subtree:true}).forEach(a=>a.playbackRate=3);el._sk&&el._sk()};
+ el.addEventListener('click',sk);addEventListener('keydown',sk,{once:true});
 })();
 </script>
 </body>

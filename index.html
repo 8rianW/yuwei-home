@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-Pj6wJwBflXiKYw37RhaRKutjjqwoWFXu1LkAQc4YPRE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-0kcEpzJshK9cnmaPLmcD5tf5ZiKeYo9toDbbkVKnsEs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script src="move.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="Z0wZ3dnpp9iqy6g8tvXCI0tqU-umo2nPbLDPZs9Coe0">
@@ -513,7 +513,7 @@ footer .wrap{white-space:pre-line;opacity:.85}
 .toast.on{opacity:1}
 </style>
 <footer><div class="wrap" id="foot"></div></footer>
-<link rel="stylesheet" href="theme.css?v=20261225c">
+<link rel="stylesheet" href="theme.css?v=20261225d">
 <div class="cbar" id="cbar"><a class="btn pri" id="cbLine" href="#" target="_blank" rel="noopener">加 LINE 好友</a><a class="btn" href="tel:0970819815">撥電話</a></div>
 <dialog class="askd" id="askd" aria-labelledby="askT"><h2 id="askT">帶這間去問昱韋</h2><p class="askst" id="askS"></p><textarea id="askM" rows="7" readonly aria-label="詢問內容"></textarea>
  <div class="askact"><a class="btn pri" id="askL" href="#" target="_blank" rel="noopener">打開 LINE</a><button class="btn" type="button" id="askC">再複製一次</button></div>
@@ -555,7 +555,7 @@ $('foot').innerHTML=`<div class="fx">
  <nav class="fx-nav" aria-label="頁尾導覽"><a href="house/">全部在售物件</a><a href="./#tools">買房試算</a><a href="./#contact">關於昱韋</a></nav>
  <div class="fx-ct"><a class="fx-tel" href="tel:0970819815">0970-819815</a><span>LINE ID：brian541</span></div>
 </div>
-<div class="fx-lic"><p><span>住商不動產 台中屯區加盟店</span><span>經紀業：凱安不動產開發有限公司</span><span>中市地價二字第1110027908號</span></p><p><span>經紀人：（107）中市經紀字第01220號</span><span>營業員：（115）登字第505876號</span></p><p><span>${esc(NOTE)}</span><span>© ${new Date().getFullYear()} 8W HOME</span></p></div>`;
+<div class="fx-lic"><p><span>住商不動產 台中屯區加盟店</span><span>經紀業：凱安不動產開發有限公司</span><span>中市地價二字第1110027908號</span></p><p><span>經紀人：（107）中市經紀字第01220號</span><span>營業員：（115）登字第505876號</span></p><p><span>${esc(NOTE)}</span><span>© ${new Date().getFullYear()} 8W HOME</span><span><a class="fx-by" href="web/">網站規劃設計：王昱韋</a></span></p></div>`;
 {const setH=()=>{const h=document.querySelector('header.top');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};setH();addEventListener('resize',setH)}
 
 const fitPh=im=>{const p=im.parentNode;p.classList.toggle('fit',Math.abs(im.naturalWidth/im.naturalHeight-p.clientWidth/p.clientHeight)<.04)};window.fitPh=fitPh;

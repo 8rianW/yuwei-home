@@ -170,3 +170,15 @@ body .rel h2{font-size:20px;letter-spacing:.06em!important;margin:0 0 18px}
 .dnav a small{color:var(--gold2)}
 .dnav a:hover{border-color:var(--gold)}
 #all .rel{scroll-margin-top:100px}
+#all .card[hidden],#all .rel[hidden],.dnav a[hidden],#lf0[hidden],#lfx[hidden]{display:none!important}
+.lfil{display:grid;grid-template-columns:minmax(0,15em) minmax(0,15em) auto 1fr;gap:12px 16px;align-items:end;margin:0 0 20px}
+.lfil label{display:grid;gap:6px;font-size:15px;color:var(--mute)}
+.lfil select{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:3px;background:var(--deep);color:var(--ink);font-size:17px}
+.lfil select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lfil p{margin:0;min-height:48px;display:flex;align-items:center;font-size:17px}
+.lfil p:empty{min-height:0}
+.lfil .btn{justify-self:start;min-height:48px;font-size:16px}
+#lf0{margin-top:20px;font-size:17px}
+#lf0 p{margin:0 0 14px}
+.lmore{display:flex;width:100%;margin-top:12px;min-height:52px;font-size:17px}
+@media(max-width:760px){.lfil{grid-template-columns:1fr 1fr}.lfil .btn{justify-self:end}}

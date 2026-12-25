@@ -2,14 +2,16 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-zsyeyhMZMYlKED0JdtlrLz8VfnZpAZGgxmGtNosbwwg=' 'sha256-WUMOpEb6sYD7Gg56JFcKMfInoJQ6vdeG14SMZmkAXC4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-zsyeyhMZMYlKED0JdtlrLz8VfnZpAZGgxmGtNosbwwg=' 'sha256-32Yq7aU9USxuutf2848dd/kYQCEj4zrO0qrIV+t/zJQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>昱韋嚴選好宅｜8W HOME</title>
-<meta name="description" content="在售好宅，資料逐筆查核後才上架，全台服務。王昱韋｜住商不動產台中屯區加盟店。">
+<title>台中買房賣房｜昱韋嚴選好宅 8W HOME｜王昱韋</title>
+<meta name="description" content="台中太平、北屯、東區、大里等地在售好宅，資料逐筆查核後才上架，附實拍照片、房貸與新青安試算。王昱韋｜住商不動產台中屯區加盟店，0970-819815。">
 <meta property="og:title" content="昱韋嚴選好宅｜8W HOME">
 <meta property="og:description" content="嚴選在售好宅，附房貸、新青安與稅費試算。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://8rianw.github.io/yuwei-home/">
+<link rel="canonical" href="https://8rianw.github.io/yuwei-home/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://8rianw.github.io/yuwei-home/#site", "url": "https://8rianw.github.io/yuwei-home/", "name": "昱韋嚴選好宅", "alternateName": "8W HOME", "inLanguage": "zh-Hant"}, {"@type": "RealEstateAgent", "@id": "https://8rianw.github.io/yuwei-home/#agent", "name": "昱韋嚴選好宅｜王昱韋", "url": "https://8rianw.github.io/yuwei-home/", "image": "https://8rianw.github.io/yuwei-home/me.jpg", "logo": "https://8rianw.github.io/yuwei-home/logo.png", "telephone": "+886-970-819-815", "areaServed": {"@type": "City", "name": "台中市"}, "parentOrganization": {"@type": "Organization", "name": "住商不動產 台中屯區加盟店（凱安不動產開發有限公司）"}}]}</script>
 <meta name="theme-color" content="#232724">
 <meta property="og:image" content="https://8rianw.github.io/yuwei-home/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -528,6 +530,7 @@ main>section.on{display:block}
 <style>
 footer{background:var(--deep);color:var(--mute);padding:30px 0 36px;font-size:12px;line-height:1.9}
 footer .wrap{white-space:pre-line;opacity:.85}
+.ft-all{margin:14px 0 0;text-align:center}.ft-all a{display:inline-block;padding:10px 14px;color:var(--gold2);font-size:15px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--deep);padding:10px 18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 .toast.on{opacity:1}
 </style>
@@ -572,7 +575,7 @@ $('foot').innerHTML=`<div class="ft-bar">
  <i class="ft-sep" aria-hidden="true"></i>
  <p class="ft-info"><span>王昱韋｜不動產顧問</span><span>0970-819815</span><span>LINE brian541</span><span>住商不動產 台中屯區加盟店</span><br><span>經紀業 凱安不動產開發有限公司</span><span>中市地價二字第1110027908號</span><span>經紀人（107）中市經紀字第01220號</span><span>營業員（115）登字第505876號</span></p>
  <p class="ft-copy" title="${esc(NOTE)}物件以實際委託與現況為準。">© ${new Date().getFullYear()} 8W HOME<br>資料以現況為準</p>
-</div>`;
+</div><p class="ft-all"><a href="house/">全部在售物件清單</a></p>`;
 {const setH=()=>{const h=document.querySelector('header.top');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};setH();addEventListener('resize',setH)}
 
 const fitPh=im=>{const p=im.parentNode;p.classList.toggle('fit',Math.abs(im.naturalWidth/im.naturalHeight-p.clientWidth/p.clientHeight)<.04)};window.fitPh=fitPh;
@@ -592,7 +595,7 @@ const LAND=l=>l.type==='土地';const lp=l=>l.landPing||l.ping;const f1u=x=>x!=n
 const uInc=l=>!LAND(l)&&!!l.parking&&l.parking!=='無車位'&&!(l.parkPrice>0&&l.parkPing>0);
 const unit=l=>LAND(l)?(l.price&&lp(l)?l.price/lp(l):null):l.price&&l.ping?(l.price-(l.parkPrice||0))/(l.ping-(l.parkPing||0)):null;
 function card(l,i){const facts=(LAND(l)?[lp(l)?'地坪 '+f1(lp(l))+' 坪':'',l.zoning,l.roadWidth?'臨路 '+f1u(l.roadWidth)+' 米':'',l.frontage?'面寬 '+f1u(l.frontage)+' 米':'',unit(l)?(uInc(l)?'含車位單價 ':'單價 ')+f1(unit(l))+' 萬/坪':'']:[l.layout,l.ping?f1(l.ping)+' 坪':'',l.floorLabel,l.age!=null?'屋齡 '+l.age+' 年':'',l.parking]).filter(Boolean);
- const cv=(l.photos||[])[0];return`<article class="card"><a class="cardlink" href="#l-${esc(l.id)}" aria-label="${esc(dispT(l))}，看詳情"></a>${cv?phBox(cv,dispT(l),(i||0)>5):`<div class="ph none" aria-hidden="true">${esc(DD(l.district).replace('區',''))}</div>`}<div class="band"><div class="no">No. ${pad((i||0)+1)}</div><div class="dist">${esc([dispT(l).includes((DD(l.district)||'@@').replace(/區$/,''))?'':DD(l.district),roadT(l),l.type].filter(Boolean).join(' · '))}</div><div class="nm">${segT(dispT(l))}</div><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div></div><div class="body">${facts.map(x=>'<span>'+esc(x)+'</span>').join('')}${areaT(l)||roadT(l)?`<span class="ar${areaT(l)?'':' ro'}">${[roadT(l)?'<i>'+esc(roadT(l))+'</i>':'',areaT(l)?'<b>'+esc(areaT(l))+'</b>':''].join('')}</span>`:''}</div><div class="cardact"><span class="go">看詳情 →</span><button class="askb" type="button" data-ask="${esc(l.id)}">帶這間問我</button></div></article>`}
+ const cv=(l.photos||[])[0];return`<article class="card"><a class="cardlink" href="house/${esc(l.id)}/" aria-label="${esc(dispT(l))}，看詳情"></a>${cv?phBox(cv,dispT(l),(i||0)>5):`<div class="ph none" aria-hidden="true">${esc(DD(l.district).replace('區',''))}</div>`}<div class="band"><div class="no">No. ${pad((i||0)+1)}</div><div class="dist">${esc([dispT(l).includes((DD(l.district)||'@@').replace(/區$/,''))?'':DD(l.district),roadT(l),l.type].filter(Boolean).join(' · '))}</div><div class="nm">${segT(dispT(l))}</div><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div></div><div class="body">${facts.map(x=>'<span>'+esc(x)+'</span>').join('')}${areaT(l)||roadT(l)?`<span class="ar${areaT(l)?'':' ro'}">${[roadT(l)?'<i>'+esc(roadT(l))+'</i>':'',areaT(l)?'<b>'+esc(areaT(l))+'</b>':''].join('')}</span>`:''}</div><div class="cardact"><span class="go">看詳情 →</span><button class="askb" type="button" data-ask="${esc(l.id)}">帶這間問我</button></div></article>`}
 let SHOW=12;const SHOW_STEP=12;
 function syncChips(){const c=$('qchips');if(!c||!DATA.loaded)return;const ds=[...$('pd').options].map(o=>o.value);c.innerHTML=ds.map(d=>`<button type="button" data-d="${esc(d)}" aria-pressed="${$('pd').value===d}">${esc(d||'全部')}</button>`).join('');const n=['pa','pt','pmax','pr'].filter(i=>$(i).value).length;$('ftog').textContent=n?`篩選（${n}）`:'篩選'}
 const NORM=t=>String(t||'').toLowerCase().replace(/臺/g,'台').replace(/\s+/g,' ').trim();
@@ -619,7 +622,7 @@ const introHTML=t=>String(t).split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x
 function related(l){const o=DATA.order&&DATA.order.length?DATA.order:DATA.listings.map(x=>x.id),k=o.indexOf(l.id),prv=k>0?DATA.listings.find(x=>x.id===o[k-1]):null,nxt=k>=0&&k<o.length-1?DATA.listings.find(x=>x.id===o[k+1]):null;
  const others=DATA.listings.filter(x=>x.id!==l.id),same=others.filter(x=>DD(x.district)&&x.district===l.district),near=l.price?others.filter(x=>!same.includes(x)&&x.price&&Math.abs(x.price-l.price)/l.price<.3&&INAREA(x)):[];
  const pick=[...same,...near].slice(0,4);
- const pn=(x,t)=>x?`<a class="pn" href="#l-${esc(x.id)}"><small>${t}</small><span>${esc(dispT(x))}</span></a>`:'<span></span>';
+ const pn=(x,t)=>x?`<a class="pn" href="house/${esc(x.id)}/"><small>${t}</small><span>${esc(dispT(x))}</span></a>`:'<span></span>';
  return `<nav class="pnav" aria-label="上一間／下一間">${pn(prv,'← 上一間')}${pn(nxt,'下一間 →')}</nav>`+(pick.length?`<section class="rel"><h3>${same.length?esc(DD(l.district))+'的其他物件':'價位相近的物件'}</h3><div class="grid">${pick.map((x,i)=>card(x,i+9)).join('')}</div></section>`:'')}
 function renderDetail(id){const l=DATA.listings.find(x=>x.id===id);const box=$('detBox');
  if(!l){box.innerHTML='<a class="back" href="#home">← 回到所有物件</a><p class="empty">這間物件已下架或已成交。看看其他在售物件，或直接聯絡我。</p>';return}
@@ -632,7 +635,7 @@ function renderDetail(id){const l=DATA.listings.find(x=>x.id===id);const box=$('
  <div class="mbar"><button class="btn pri" type="button" data-ask="${esc(l.id)}">帶這間問我</button><a class="btn" href="tel:0970819815">撥電話</a></div>`;
  $('gal')&&($('gal').onclick=e=>{const b=e.target.closest('.gi');if(b)openLB(ph.map(p=>photoUrl(p)),+b.dataset.i,dispT(l))});
  if($('gn')){const g=$('gal'),its=[...g.children],idx=()=>{const x=g.scrollLeft+4;let k=0;its.forEach((e,i)=>{if(e.offsetLeft-g.offsetLeft<=x)k=i});return k},to=k=>{k=Math.max(0,Math.min(its.length-1,k));g.scrollTo({left:its[k].offsetLeft-g.offsetLeft,behavior:'smooth'})};$('gn').onclick=()=>to(idx()+1);$('gp').onclick=()=>to(idx()-1);g.addEventListener('scroll',()=>{$('gcur').textContent=idx()+1},{passive:true})}
- $('share').onclick=()=>{const url=location.href;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('連結已複製'),()=>toast('請從網址列複製連結'))}}
+ $('share').onclick=()=>{const url=new URL('house/'+l.id+'/',location.href.split(/[?#]/)[0]).href;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('連結已複製'),()=>toast('請從網址列複製連結'))}}
 async function renderPick(tok){const box=$('pickBox');box.innerHTML='<p class="empty">讀取中…</p>';let p=null;if(sb){const {data}=await sb.rpc('get_pick',{p_token:tok});p=data}
  if(!p){box.innerHTML='<p class="empty">這份精選清單已更新或失效，請跟我要最新的連結。</p>';return}
  const ls=p.ids.map(i=>DATA.listings.find(l=>l.id===i)).filter(Boolean);
@@ -767,7 +770,7 @@ function buildReel(){const all=DATA.listings.filter(l=>(l.photos||[]).length);le
  if(!fs.length)fs=[...all].sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at))).slice(0,8);
  const n=fs.length;if(!n){$('hero').classList.add('noreel');return}
  const tr=$('reelTrack'),reel=$('reel'),walker=$('walker'),path=$('walkPath'),tip=$('reelTip');
- const slide=(l,k,c)=>`<a class="slide" href="#l-${esc(l.id)}" data-k="${k}" data-tip="${esc(DD(l.district)+(l.type?(DD(l.district)?'・':'')+l.type:''))}" data-bg="${esc(photoUrl(l.photos[0]))}"${c?' aria-hidden="true" tabindex="-1"':''}>${phBox(l.photos[0],dispT(l),c!==0||k>2)}<div class="cap"><span class="d">${esc(DD(l.district))}${l.type?(DD(l.district)?'・':'')+esc(l.type):''}</span><em>${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</em></div></a>`;
+ const slide=(l,k,c)=>`<a class="slide" href="house/${esc(l.id)}/" data-k="${k}" data-tip="${esc(DD(l.district)+(l.type?(DD(l.district)?'・':'')+l.type:''))}" data-bg="${esc(photoUrl(l.photos[0]))}"${c?' aria-hidden="true" tabindex="-1"':''}>${phBox(l.photos[0],dispT(l),c!==0||k>2)}<div class="cap"><span class="d">${esc(DD(l.district))}${l.type?(DD(l.district)?'・':'')+esc(l.type):''}</span><em>${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</em></div></a>`;
  const copies=n>1?3:1;tr.innerHTML=[...Array(copies)].map((_,c)=>fs.map((l,k)=>slide(l,k,c===1||copies===1?0:1)).join('')).join('');
  const els=[...tr.children],base=copies===3?n:0;walker.setAttribute('aria-valuemax',n);
  const reduce=false; // 依需求：一律自動播放
@@ -868,7 +871,7 @@ st_hold:'持有期間與身分會決定房地合一稅的稅率。',st_fee:'賣�
 {const SITE='https://8rianw.github.io/yuwei-home/';$('cbLine').href=$('askL').href=LINE_URL;
  const copy=async()=>{const m=$('askM');try{await navigator.clipboard.writeText(m.value);$('askS').textContent='已經幫你複製好，打開 LINE 後貼上送出就可以。'}catch(e){m.focus();m.select();$('askS').textContent='請長按下面的文字複製，再到 LINE 貼上。'}};
  document.addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(!b)return;e.preventDefault();const l=DATA.listings.find(x=>x.id===b.dataset.ask);if(!l)return;
-  $('askM').value='你好，我想問這間：\n'+dispT(l)+(l.price!=null?'，'+l.price.toLocaleString('zh-Hant')+' 萬':'')+'\n'+SITE+'#l-'+l.id;$('askd').showModal();copy().then(()=>{$('askM').scrollTop=0})});
+  $('askM').value='你好，我想問這間：\n'+dispT(l)+(l.price!=null?'，'+l.price.toLocaleString('zh-Hant')+' 萬':'')+'\n'+SITE+'house/'+l.id+'/';$('askd').showModal();copy().then(()=>{$('askM').scrollTop=0})});
  $('askC').onclick=copy;$('askX').onclick=()=>$('askd').close();$('askd').addEventListener('click',e=>{if(e.target===$('askd'))$('askd').close()})}
 // 分享出去的 #home 連結也從首屏開始看
 if(location.hash==='#home'){history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0)}
@@ -881,6 +884,10 @@ function route(){const h=(location.hash||'#home').slice(1);let sec='home';
  document.querySelectorAll('.top nav a').forEach(a=>{if(a.getAttribute('href')==='#'+sec)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(sec!=='home')scrollTo(0,0)}
 addEventListener('hashchange',route);
+// 物件連結指向獨立網頁（給搜尋引擎與分享用）；在站內一般點擊時直接切換畫面，不重新載入
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="house/"]'),m=a&&/^house\/([0-9a-f]+)\/$/i.exec(a.getAttribute('href'));if(m){e.preventDefault();location.hash='#l-'+m[1]}});
+// 從物件獨立網頁帶總價過來試算：?p=總價
+{const p=/[?&]p=(\d+(?:\.\d+)?)/.exec(location.search);if(p&&location.hash==='#tools')addEventListener('load',()=>{$('fs_p').value=p[1];$('ln_p').value=p[1];document.querySelector('[data-tk="first"]').click();calcAll()})}
 $('pf').addEventListener('input',()=>{SHOW=12;renderHome()});
 $('pq').addEventListener('input',()=>{SHOW=12;renderHome()});$('pclr').onclick=()=>{clearFilters();toast('已清除全部條件');$('pq').focus({preventScroll:true})};
 $('goList').onclick=()=>document.querySelector('#home .h2row').scrollIntoView({behavior:'smooth',block:'start'});

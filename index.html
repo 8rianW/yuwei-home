@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-zsyeyhMZMYlKED0JdtlrLz8VfnZpAZGgxmGtNosbwwg=' 'sha256-XzZjNedgVFMDMMr39acyKOZfOGRLclbTeCX2/BOVyaw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-zsyeyhMZMYlKED0JdtlrLz8VfnZpAZGgxmGtNosbwwg=' 'sha256-WUMOpEb6sYD7Gg56JFcKMfInoJQ6vdeG14SMZmkAXC4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>昱韋嚴選好宅｜8W HOME</title>
 <meta name="description" content="在售好宅，資料逐筆查核後才上架，全台服務。王昱韋｜住商不動產台中屯區加盟店。">
@@ -201,13 +201,12 @@ html.nointro #intro{display:none}
     <div class="walk-path" id="walkPath"><i id="walkDone"></i></div>
     <div class="walker" id="walker" role="slider" tabindex="0" aria-label="拖動人物瀏覽精選物件" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1">
      <svg viewBox="0 0 48 88" aria-hidden="true">
-      <ellipse class="wk-sh" cx="24" cy="85.5" rx="12" ry="1.8" fill="#000" opacity=".35"/>
-      <g class="wk-arm wk-ab"><path d="M21 25 L19 47" stroke-width="5" stroke-linecap="round"/></g>
-      <g class="wk-leg wk-lb"><path d="M21 50 L19 81 L15 82.5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <path d="M16 24 Q16 19 24 18.5 Q31 19 32 24 L33 52 Q24 55 15 52 Z"/>
-      <g class="wk-leg wk-lf"><path d="M27 50 L29 81 L34 82.5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <g class="wk-arm wk-af"><path d="M28 25 L30 47" stroke-width="5" stroke-linecap="round"/></g>
-      <circle cx="25" cy="10.5" r="7"/>
+      <ellipse class="wk-sh" cx="24" cy="85" rx="13" ry="1.7"/>
+      <use class="wk-rim" href="#wkFig"/>
+      <g id="wkFig"><g data-j="body"><g class="wk-far" data-j="arfar"><path d="M21.6 24.5Q24.3 21.6 27 24.5L26.4 36.6Q24.2 38 22.3 36.6Z"/><g data-j="fafar"><path d="M22.3 35.6Q24.2 34.4 26.4 35.6L25.7 46.5H22.9Z"/><circle class="wk-skin" cx="24.4" cy="48" r="1.9"/></g></g><g class="wk-far" data-j="thfar"><path d="M20.4 45.5Q24 43.5 27.8 45.5L26.7 65.5Q24 67.2 21.7 65.5Z"/><g data-j="shfar"><path d="M21.6 64Q24 62.4 26.8 64L25.7 82H22.6Z"/><g data-j="ftfar"><path class="wk-shoe" d="M21.9 80.6H26.2Q27.6 82 31 82.7Q32.2 83.2 32 84.6H21.9Z"/></g></g></g><g class="wk-near" data-j="thnear"><path d="M20.4 45.5Q24 43.5 27.8 45.5L26.7 65.5Q24 67.2 21.7 65.5Z"/><g data-j="shnear"><path d="M21.6 64Q24 62.4 26.8 64L25.7 82H22.6Z"/><g data-j="ftnear"><path class="wk-shoe" d="M21.9 80.6H26.2Q27.6 82 31 82.7Q32.2 83.2 32 84.6H21.9Z"/></g></g></g>
+       <path class="wk-coat" d="M23.2 18.6Q19 19.6 18.6 24.5L17.9 50.5Q23.5 52.8 30.2 50.5L29.9 36Q31 29 29.6 23Q28.6 19.4 26.4 18.6Z"/><path class="wk-shirt" d="M25.6 18.4L28 19.4L29.6 27.2Z"/>
+       <path class="wk-skin" d="M22.8 13.5H27V19.6Q24.8 20.6 22.8 19.2Z"/><path class="wk-skin" d="M21 9Q21 4.4 25.6 4.4Q29.6 4.6 29.8 8.4L30.8 10.9L29.8 11.6L29.7 13.8Q29.2 15.6 26.6 15.4Q21.4 15 21 9Z"/><path class="wk-hair" d="M29.9 8Q28 8 26.6 7.2Q25.6 8.6 25.3 10.8Q24 10 23.8 11.4Q23.6 13.4 22.6 14.6Q19.2 11.8 19.8 7.4Q20.8 2.6 25.6 2.6Q30.4 2.8 29.9 8Z"/>
+       <g class="wk-near" data-j="arnear"><path d="M21.6 24.5Q24.3 21.6 27 24.5L26.4 36.6Q24.2 38 22.3 36.6Z"/><g data-j="fanear"><path d="M22.3 35.6Q24.2 34.4 26.4 35.6L25.7 46.5H22.9Z"/><circle class="wk-skin" cx="24.4" cy="48" r="1.9"/><g data-j="bag"><path class="wk-bag" d="M22.2 51.5V49.6H26.6V51.5H31.6Q32.4 51.5 32.4 52.4V61.2Q32.4 62 31.6 62H17.2Q16.4 62 16.4 61.2V52.4Q16.4 51.5 17.2 51.5Z"/><path class="wk-trim" d="M16.4 55.4H32.4V56.1H16.4ZM23.5 54.7H25.3V57H23.5Z"/></g></g></g></g></g>
      </svg>
      <span class="walker-tag" id="walkerTag"></span>
     </div>
@@ -533,7 +532,7 @@ footer .wrap{white-space:pre-line;opacity:.85}
 .toast.on{opacity:1}
 </style>
 <footer><div class="wrap" id="foot"></div></footer>
-<link rel="stylesheet" href="theme.css?v=20261224c">
+<link rel="stylesheet" href="theme.css?v=20261225a">
 <div class="cbar" id="cbar"><a class="btn pri" id="cbLine" href="#" target="_blank" rel="noopener">加 LINE 好友</a><a class="btn" href="tel:0970819815">撥電話</a></div>
 <dialog class="askd" id="askd" aria-labelledby="askT"><h2 id="askT">帶這間去問昱韋</h2><p class="askst" id="askS"></p><textarea id="askM" rows="7" readonly aria-label="詢問內容"></textarea>
  <div class="askact"><a class="btn pri" id="askL" href="#" target="_blank" rel="noopener">打開 LINE</a><button class="btn" type="button" id="askC">再複製一次</button></div>
@@ -788,11 +787,23 @@ function buildReel(){const all=DATA.listings.filter(l=>(l.photos||[]).length);le
   walker.style.left=(path.offsetLeft+x*pw).toFixed(1)+'px';walker.style.opacity=(q>n-1?Math.max(0,1-(q-(n-1))*2):q<0?Math.max(0,1+q*2):1).toFixed(2);
   $('walkDone').style.width=(Math.max(0,Math.min(1,x))*100).toFixed(1)+'%';
   walker.setAttribute('aria-valuenow',k+1);$('walkerTag').textContent=pad(k+1)+' / '+pad(n)};
- const tick=t=>{const dt=Math.min(64,t-(last||t));last=t;let moving=false;
-  if(drag){const before=pos;pos+=(target-pos)*Math.min(1,dt*.0035);moving=Math.abs(pos-before)>.0005;walker.classList.toggle('back',pos<before)}
-  else if(phase==='move'){const k=Math.min(1,(t-t0)/MOVE);pos=from+(target-from)*ease(k);moving=true;walker.classList.toggle('back',target<from);if(k>=1){pos=target;if(copies===3)pos=wrap(pos);phase='hold';holdUntil=t+HOLD}}
+ // 小人走路：步伐跟著實際移動距離走，停下時慢慢收腳站好
+ const J={};walker.querySelectorAll('[data-j]').forEach(e=>J[e.dataset.j]=e);
+ const rot=(k,d,x,y)=>J[k].setAttribute('transform',`rotate(${d.toFixed(2)} ${x} ${y})`);
+ let gait=.25,amp=0,posed=false;const rad=Math.PI/180;
+ const pose=(dt,d,moving)=>{amp+=((moving?1:0)-amp)*Math.min(1,dt*.009);if(!moving&&amp<.004){if(posed)return;amp=0;posed=true}else posed=false;
+  gait+=Math.min(Math.abs(d)*path.clientWidth/n/58,dt*.0017);let low=0;
+  [['near',0],['far',Math.PI]].forEach(([k,o],i)=>{const a=gait*2*Math.PI+o,c=Math.cos(a);
+   const th=(23*Math.sin(a)+2)*amp+(i?-3:3)*(1-amp),kn=(5+48*Math.pow(Math.max(0,Math.cos(a+.45)),1.4))*amp;
+   rot('th'+k,-th,24,47);rot('sh'+k,kn,24,65);rot('ft'+k,(th-kn)*(1-(.33+.23*c)*amp),24,82);
+   low=Math.max(low,18*Math.cos(th*rad)+17*Math.cos((th-kn)*rad));
+   const ar=-(i?22:13)*Math.sin(a)*amp;rot('ar'+k,-ar,24.3,24.5);const fa=(i?16:7)*amp+4;rot('fa'+k,-fa,24.3,36);if(!i)rot('bag',(ar+fa)*.85,24.4,49)});
+  J.body.setAttribute('transform',`translate(0 ${(35-low).toFixed(2)})`)};
+ const tick=t=>{const dt=Math.min(64,t-(last||t));last=t;let moving=false;const p0=pos;
+  if(drag){const before=pos;pos+=(target-pos)*Math.min(1,dt*.0035);moving=Math.abs(pos-before)>.0005;walker.classList.toggle('rev',pos<before)}
+  else if(phase==='move'){const k=Math.min(1,(t-t0)/MOVE);pos=from+(target-from)*ease(k);moving=true;walker.classList.toggle('rev',target<from);if(k>=1){pos=target;if(copies===3)pos=wrap(pos);phase='hold';holdUntil=t+HOLD}}
   else if(!reduce&&n>1&&t>holdUntil&&t>paused&&document.visibilityState==='visible'&&!$('hero').hidden)go(1);
-  walker.classList.toggle('walking',moving);render();requestAnimationFrame(tick)};
+  let dp=pos-p0;if(Math.abs(dp)>n/2)dp-=Math.sign(dp)*n;pose(dt,dp,moving);render();requestAnimationFrame(tick)};
  // 滑鼠懸停：暫停，並在游標旁浮出區域
  reel.addEventListener('pointermove',e=>{const a=e.target.closest('.slide');pause(2500);if(!a||!a.dataset.tip){tip.classList.remove('on');return}tip.textContent=a.dataset.tip;tip.style.transform=`translate(${e.clientX+16}px,${e.clientY+18}px)`;tip.classList.add('on')});
  reel.addEventListener('pointerleave',()=>{tip.classList.remove('on');paused=performance.now()+1500});

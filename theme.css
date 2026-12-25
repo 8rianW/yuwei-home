@@ -267,20 +267,15 @@ main>section{position:relative}
 @media (hover:none){.reel-tip{display:none}}
 /* 人行道 */
 .walk{position:relative;height:132px;margin-top:6px;overflow:hidden}
-.walk-scene{position:absolute;inset:0;background:url(street.svg) center bottom/auto 100% repeat-x;opacity:.9;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.walk-scene{position:absolute;inset:0;background:url(street.svg?v=2) center bottom/auto 100% repeat-x;opacity:.9;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .walk-path{position:absolute;left:12%;right:12%;bottom:21px;height:2px;background:#ffffff14;cursor:pointer}
 .walk-path::before{content:"";position:absolute;left:0;right:0;top:-14px;bottom:-14px}
 .walk-path i{position:absolute;left:0;top:0;height:2px;background:linear-gradient(90deg,#c9a46c00,#c9a46c)}
 .walker{position:absolute;bottom:4px;width:46px;height:84px;margin-left:-23px;cursor:grab;touch-action:none;outline:0}
 .walker.grab{cursor:grabbing}
 .walker svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 6px #0008)}
-.walker.back svg{transform:scaleX(-1)}
+.walker.rev svg{transform:scaleX(-1)}
 .walker:focus-visible svg{filter:drop-shadow(0 0 6px #c9a46c)}
-.wk-leg,.wk-arm{transform-box:fill-box}
-.wk-leg{transform-origin:50% 0}.wk-arm{transform-origin:50% 0}
-.walker.walking .wk-lf,.walker.walking .wk-ab{animation:swing .6s ease-in-out infinite alternate}
-.walker.walking .wk-lb,.walker.walking .wk-af{animation:swing .6s ease-in-out infinite alternate-reverse}
-@keyframes swing{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
 .walker-tag{position:absolute;left:50%;top:-20px;transform:translateX(-50%);font:300 10px var(--lab);letter-spacing:.2em;color:var(--mute);white-space:nowrap}
 @media(max-width:860px){.slide{width:72vw}.walk{height:104px}.walk-path{left:8%;right:8%}}
 
@@ -396,12 +391,18 @@ footer{padding:0!important}
 .ftip{position:fixed;z-index:70;max-width:290px;padding:10px 14px;background:#1c221dF2;border:1px solid #c9a46c66;color:#e6e1d6;font:300 12.5px/1.8 "Noto Sans TC",sans-serif;letter-spacing:.04em;box-shadow:0 16px 30px -14px #000;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s;pointer-events:none}
 .ftip.on{opacity:1;transform:none}
 
-/* 人物：平面剪影 */
+/* 人物：有關節的平面剪影，外緣一圈路燈暖光 */
 .walker svg{filter:none}
-.walker path,.walker circle{fill:#151b17;stroke:#151b17}
-.walker .wk-leg path,.walker .wk-arm path{fill:none}
-.walker:hover path,.walker:hover circle,.walker.grab path,.walker.grab circle{fill:#0e1310;stroke:#0e1310}
-.walker-tag{color:var(--gold2)}
+.wk-sh{fill:#000;opacity:.4}
+.wk-near path,.wk-coat{fill:var(--c,#1d2a22)}.wk-far path{fill:var(--c,#111814)}
+.walker .wk-shoe,.walker .wk-hair{fill:var(--c,#0d1210)}
+.walker .wk-skin{fill:var(--c,#b98f63)}.wk-far .wk-skin{fill:var(--c,#86684a)}
+.walker .wk-shirt{fill:var(--c,#e9dfca)}
+.walker .wk-bag{fill:var(--c,#6d4a2b)}.walker .wk-trim{fill:var(--c,#d9b67c)}
+.wk-rim{--c:#e6c48c;stroke:#e6c48c;stroke-width:1.5;stroke-linejoin:round;opacity:.85;transition:opacity .2s}
+.walker:hover .wk-rim,.walker.grab .wk-rim{opacity:1;stroke-width:2.1}
+.walker-tag{color:var(--gold2);top:-23px;padding:3px 8px 3px 10px;line-height:1;background:#141a16d9;border-radius:9px}
+@media(max-width:860px){.walker{width:39px;height:72px;margin-left:-19.5px}}
 .walker{transition:opacity .2s}
 .stage-head .sub{text-wrap:pretty}
 /* 立體古銅 LOGO：深色投影＋背後暖光暈，讓輪廓從背景分出來 */

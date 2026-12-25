@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4，固定版本避免被掉包
       - run: python3 tools/build_pages.py
       - name: 有變動才存檔並重新發布
         env:

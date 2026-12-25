@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """讀取後台公開的物件資料，產生每間物件的獨立網頁、全部物件清單、網站地圖與 404 頁。
 用法：在網站根目錄執行  python3 tools/build_pages.py
-換網址時只要改下面的 SITE（以及 index.html 裡同名的 SITE）。"""
+換網址時要改：下面的 SITE、index.html 與 card.html 裡的網址、move.js（舊網址轉址）、robots.txt。
+404.html 用 /yuwei-home/move.js 載入轉址程式，新網址靠 _redirects 對應過去。"""
 import datetime, html, json, math, re, shutil, sys, urllib.parse, urllib.request
 from pathlib import Path
 
-SITE = 'https://8rianw.github.io/yuwei-home/'
+SITE = 'https://8whome.pages.dev/'
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'house'
 VER = '1'
@@ -144,6 +145,7 @@ def page(base, sec, path, title, desc, body, img=None, ld=None, robots=None, ext
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <base href="{base}">
+<script src="{'/yuwei-home/' if robots else ''}move.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">

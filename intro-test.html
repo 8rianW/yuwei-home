@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-XzZjNedgVFMDMMr39acyKOZfOGRLclbTeCX2/BOVyaw=' 'sha256-/0K4aQ/v7gk+hQnBJOgF9mLm185RjuGbxghZeWfEt0A='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-/0K4aQ/v7gk+hQnBJOgF9mLm185RjuGbxghZeWfEt0A=' 'sha256-XzZjNedgVFMDMMr39acyKOZfOGRLclbTeCX2/BOVyaw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>昱韋嚴選好宅｜8W HOME</title>
 <meta name="description" content="在售好宅，資料逐筆查核後才上架，全台服務。王昱韋｜住商不動產台中屯區加盟店。">
@@ -76,6 +76,63 @@ html.nointro #intro{display:none}
 </head>
 <body>
 <div id="intro" aria-hidden="true"><div class="glow"></div><div class="dr dl"><div class="tx"></div><div class="fr"></div><img class="hf" src="logo-l.png" alt=""><div class="dk"></div></div><div class="dr drr"><div class="tx"></div><div class="fr"></div><img class="hf" src="logo-r.png" alt=""><div class="dk"></div></div><div class="warm"></div><div class="sh s5"></div><div class="sh s4"></div><div class="sh s3"></div><div class="sh s2"></div><div class="sh s1"></div><div class="seam"></div></div>
+<script>
+// 進場過場：用一條連續時間軸播放（Web Animations），等資料時光持續呼吸；資料＋畫面內照片好了（最多 5 秒）就接著開門
+(function(){const el=document.getElementById('intro');if(!el||document.documentElement.classList.contains('nointro'))return;
+ const $=s=>el.querySelector(s),$$=s=>[...el.querySelectorAll(s)],wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const full=/[?&]full=1/.test(location.search),reduce=!full&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!el.animate){el.remove();document.documentElement.classList.remove('intro-on');return}let skip=false,started=false,rate=1;
+ const A=(t,kf,o)=>{const a=t.animate(kf,Object.assign({fill:'both',easing:'cubic-bezier(.45,0,.25,1)'},o));a.playbackRate=rate;return a};
+ const fin=as=>Promise.all(as.map(a=>a.finished.catch(()=>{})));
+ const imgReady=src=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=src;if(i.complete)r()});
+ const ready=(async()=>{while(!(typeof DATA!=='undefined'&&DATA.loaded)&&!skip)await wait(80);if(skip)return;await wait(100);
+  const vh=innerHeight,vis=e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<vh&&r.width>0};
+  const imgs=[...document.querySelectorAll('img')].filter(i=>!el.contains(i)&&vis(i)).slice(0,6).map(i=>i.complete?null:new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})}));
+  const bgs=[...document.querySelectorAll('[data-bg]')].filter(vis).slice(0,4).map(e=>e.dataset.bg&&imgReady(e.dataset.bg));
+  await Promise.all([...imgs,...bgs].filter(Boolean))})();
+ const gate=Promise.race([ready,wait(4500),new Promise(r=>{el._sk=r})]);
+ const end=()=>{try{sessionStorage.setItem('i8w','1')}catch(e){}el.remove();document.documentElement.classList.remove('intro-on')};
+ const hf=$$('.hf'),seam=$('.seam'),warm=$('.warm'),fr=$$('.fr'),dk=$$('.dk'),s=n=>$('.s'+n),vh=innerHeight,lw=hf[0].getBoundingClientRect().width*2||120,sy0=lw/vh;
+ if(reduce){// 柔和版：只有淡入淡出，沒有縮放、移動、轉動
+  [...$$('.sh')].forEach(x=>x.style.display='none');const tx=$$('.tx'),dkk=$$('.dk');dkk.forEach(d=>d.style.opacity=1);
+  const b=[...hf.map(h=>A(h,[{opacity:0},{opacity:1}],{delay:250,duration:1300})),A(seam,[{opacity:0},{opacity:.85}],{delay:800,duration:1300}),
+   A(warm,[{opacity:0},{opacity:.7}],{delay:1000,duration:1300}),...dkk.map(d=>A(d,[{opacity:1},{opacity:.25}],{delay:1100,duration:1500})),...fr.map(f=>A(f,[{opacity:0},{opacity:.7}],{delay:1600,duration:1100}))];
+  Promise.all([gate,fin(b)]).then(async()=>{await fin([A(el,[{opacity:1},{opacity:0}],{duration:900,easing:'ease-in-out'})]);end()});
+  el.addEventListener('click',()=>{rate=3;el.getAnimations({subtree:true}).forEach(a=>a.playbackRate=3);el._sk&&el._sk()});return}
+ // 1) 建立：0–2.2 秒，各段重疊
+ const build=[
+  ...hf.map(h=>A(h,[{opacity:0,transform:'scale(.965)'},{opacity:1,transform:'scale(1)'}],{delay:250,duration:1300,easing:'cubic-bezier(.2,.6,.3,1)'})),
+  A(seam,[{opacity:0,transform:`scaleY(${sy0})`},{opacity:.82,transform:`scaleY(${sy0})`}],{delay:800,duration:1300}),
+  A(warm,[{opacity:0},{opacity:.6}],{delay:1000,duration:1200}),
+  A(s(1),[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.25)'}],{delay:1050,duration:1000}),
+  A(s(2),[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.2)'}],{delay:1500,duration:1100}),
+  ...fr.map(f=>A(f,[{opacity:0},{opacity:.55}],{delay:1700,duration:900}))];
+ // 2) 等待：光持續呼吸
+ let breath=[];
+ fin(build).then(()=>{if(started)return;breath=[A(seam,[{opacity:.82},{opacity:1}],{duration:1500,iterations:Infinity,direction:'alternate',easing:'ease-in-out',fill:'none'}),
+  A(warm,[{opacity:.6},{opacity:.85}],{duration:1500,iterations:Infinity,direction:'alternate',easing:'ease-in-out',fill:'none'}),
+  A(s(3),[{transform:'scale(1)'},{transform:'scale(1.06)'}],{duration:1500,iterations:Infinity,direction:'alternate',easing:'ease-in-out',fill:'none'})]});
+ // 3) 開門：從當下狀態接著播
+ Promise.all([gate,fin(build)]).then(async()=>{if(started)return;started=true;
+  const cs=e=>getComputedStyle(e),so=+cs(seam).opacity,wo=+cs(warm).opacity,t3=cs(s(3)).transform;breath.forEach(a=>a.cancel());
+  const D=document.querySelectorAll('#intro .dl'),R=document.querySelectorAll('#intro .drr');
+  const open=[
+   A(seam,[{opacity:so,transform:`scaleY(${sy0})`,offset:0},{opacity:1,transform:`scaleY(${sy0})`,offset:.2},{opacity:1,transform:'scaleY(1)',offset:.62},{opacity:1,transform:'scaleY(1)',offset:.8},{opacity:0,transform:'scaleY(1)',offset:1}],{duration:1700}),
+   A(warm,[{opacity:wo},{opacity:1}],{duration:900}),
+   A(s(3),[{opacity:1,transform:t3==='none'?'scale(1)':t3},{opacity:0,transform:'scale(1.3)'}],{duration:700}),
+   A(s(4),[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.2)'}],{delay:150,duration:800}),
+   A(s(5),[{opacity:1},{opacity:.45,offset:.6},{opacity:0}],{delay:300,duration:1300}),
+   ...fr.map(f=>A(f,[{opacity:.55},{opacity:1}],{duration:900})),
+   ...[...D].map(d=>A(d,[{transform:'rotateY(0deg)'},{transform:'rotateY(-74deg)'}],{delay:1050,duration:1300,easing:'cubic-bezier(.5,0,.18,1)'})),
+   ...[...R].map(d=>A(d,[{transform:'rotateY(0deg)'},{transform:'rotateY(74deg)'}],{delay:1050,duration:1300,easing:'cubic-bezier(.5,0,.18,1)'})),
+   ...dk.map(d=>A(d,[{opacity:0},{opacity:.6}],{delay:1050,duration:1300})),
+   A($('.glow'),[{opacity:0},{opacity:1,offset:.45},{opacity:1}],{delay:1100,duration:800}),
+   A(el,[{opacity:1},{opacity:0}],{delay:1750,duration:750,easing:'cubic-bezier(.4,0,.2,1)'})];
+  await fin(open);end()});
+ const sk=()=>{if(skip)return;skip=true;rate=3;el.getAnimations({subtree:true}).forEach(a=>a.playbackRate=3);el._sk&&el._sk()};
+ el.addEventListener('click',sk);addEventListener('keydown',sk,{once:true});
+})();
+</script>
 
 <style>
 .top{background:var(--bg)}
@@ -824,62 +881,5 @@ renderHome();route();
 }
 </script>
 <script src="theme.js?v=20261222d"></script>
-<script>
-// 進場過場：用一條連續時間軸播放（Web Animations），等資料時光持續呼吸；資料＋畫面內照片好了（最多 5 秒）就接著開門
-(function(){const el=document.getElementById('intro');if(!el||document.documentElement.classList.contains('nointro'))return;
- const $=s=>el.querySelector(s),$$=s=>[...el.querySelectorAll(s)],wait=ms=>new Promise(r=>setTimeout(r,ms));
- const full=/[?&]full=1/.test(location.search),reduce=!full&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(!el.animate){el.remove();document.documentElement.classList.remove('intro-on');return}let skip=false,started=false,rate=1;
- const A=(t,kf,o)=>{const a=t.animate(kf,Object.assign({fill:'both',easing:'cubic-bezier(.45,0,.25,1)'},o));a.playbackRate=rate;return a};
- const fin=as=>Promise.all(as.map(a=>a.finished.catch(()=>{})));
- const imgReady=src=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=src;if(i.complete)r()});
- const ready=(async()=>{while(!(typeof DATA!=='undefined'&&DATA.loaded)&&!skip)await wait(80);if(skip)return;await wait(100);
-  const vh=innerHeight,vis=e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<vh&&r.width>0};
-  const imgs=[...document.querySelectorAll('img')].filter(i=>!el.contains(i)&&vis(i)).slice(0,6).map(i=>i.complete?null:new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})}));
-  const bgs=[...document.querySelectorAll('[data-bg]')].filter(vis).slice(0,4).map(e=>e.dataset.bg&&imgReady(e.dataset.bg));
-  await Promise.all([...imgs,...bgs].filter(Boolean))})();
- const gate=Promise.race([ready,wait(4500),new Promise(r=>{el._sk=r})]);
- const end=()=>{try{sessionStorage.setItem('i8w','1')}catch(e){}el.remove();document.documentElement.classList.remove('intro-on')};
- const hf=$$('.hf'),seam=$('.seam'),warm=$('.warm'),fr=$$('.fr'),dk=$$('.dk'),s=n=>$('.s'+n),vh=innerHeight,lw=hf[0].getBoundingClientRect().width*2||120,sy0=lw/vh;
- if(reduce){// 柔和版：只有淡入淡出，沒有縮放、移動、轉動
-  [...$$('.sh')].forEach(x=>x.style.display='none');const tx=$$('.tx'),dkk=$$('.dk');dkk.forEach(d=>d.style.opacity=1);
-  const b=[...hf.map(h=>A(h,[{opacity:0},{opacity:1}],{delay:250,duration:1300})),A(seam,[{opacity:0},{opacity:.85}],{delay:800,duration:1300}),
-   A(warm,[{opacity:0},{opacity:.7}],{delay:1000,duration:1300}),...dkk.map(d=>A(d,[{opacity:1},{opacity:.25}],{delay:1100,duration:1500})),...fr.map(f=>A(f,[{opacity:0},{opacity:.7}],{delay:1600,duration:1100}))];
-  Promise.all([gate,fin(b)]).then(async()=>{await fin([A(el,[{opacity:1},{opacity:0}],{duration:900,easing:'ease-in-out'})]);end()});
-  el.addEventListener('click',()=>{rate=3;el.getAnimations({subtree:true}).forEach(a=>a.playbackRate=3);el._sk&&el._sk()});return}
- // 1) 建立：0–2.2 秒，各段重疊
- const build=[
-  ...hf.map(h=>A(h,[{opacity:0,transform:'scale(.965)'},{opacity:1,transform:'scale(1)'}],{delay:250,duration:1300,easing:'cubic-bezier(.2,.6,.3,1)'})),
-  A(seam,[{opacity:0,transform:`scaleY(${sy0})`},{opacity:.82,transform:`scaleY(${sy0})`}],{delay:800,duration:1300}),
-  A(warm,[{opacity:0},{opacity:.6}],{delay:1000,duration:1200}),
-  A(s(1),[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.25)'}],{delay:1050,duration:1000}),
-  A(s(2),[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.2)'}],{delay:1500,duration:1100}),
-  ...fr.map(f=>A(f,[{opacity:0},{opacity:.55}],{delay:1700,duration:900}))];
- // 2) 等待：光持續呼吸
- let breath=[];
- fin(build).then(()=>{if(started)return;breath=[A(seam,[{opacity:.82},{opacity:1}],{duration:1500,iterations:Infinity,direction:'alternate',easing:'ease-in-out',fill:'none'}),
-  A(warm,[{opacity:.6},{opacity:.85}],{duration:1500,iterations:Infinity,direction:'alternate',easing:'ease-in-out',fill:'none'}),
-  A(s(3),[{transform:'scale(1)'},{transform:'scale(1.06)'}],{duration:1500,iterations:Infinity,direction:'alternate',easing:'ease-in-out',fill:'none'})]});
- // 3) 開門：從當下狀態接著播
- Promise.all([gate,fin(build)]).then(async()=>{if(started)return;started=true;
-  const cs=e=>getComputedStyle(e),so=+cs(seam).opacity,wo=+cs(warm).opacity,t3=cs(s(3)).transform;breath.forEach(a=>a.cancel());
-  const D=document.querySelectorAll('#intro .dl'),R=document.querySelectorAll('#intro .drr');
-  const open=[
-   A(seam,[{opacity:so,transform:`scaleY(${sy0})`,offset:0},{opacity:1,transform:`scaleY(${sy0})`,offset:.2},{opacity:1,transform:'scaleY(1)',offset:.62},{opacity:1,transform:'scaleY(1)',offset:.8},{opacity:0,transform:'scaleY(1)',offset:1}],{duration:1700}),
-   A(warm,[{opacity:wo},{opacity:1}],{duration:900}),
-   A(s(3),[{opacity:1,transform:t3==='none'?'scale(1)':t3},{opacity:0,transform:'scale(1.3)'}],{duration:700}),
-   A(s(4),[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.2)'}],{delay:150,duration:800}),
-   A(s(5),[{opacity:1},{opacity:.45,offset:.6},{opacity:0}],{delay:300,duration:1300}),
-   ...fr.map(f=>A(f,[{opacity:.55},{opacity:1}],{duration:900})),
-   ...[...D].map(d=>A(d,[{transform:'rotateY(0deg)'},{transform:'rotateY(-74deg)'}],{delay:1050,duration:1300,easing:'cubic-bezier(.5,0,.18,1)'})),
-   ...[...R].map(d=>A(d,[{transform:'rotateY(0deg)'},{transform:'rotateY(74deg)'}],{delay:1050,duration:1300,easing:'cubic-bezier(.5,0,.18,1)'})),
-   ...dk.map(d=>A(d,[{opacity:0},{opacity:.6}],{delay:1050,duration:1300})),
-   A($('.glow'),[{opacity:0},{opacity:1,offset:.45},{opacity:1}],{delay:1100,duration:800}),
-   A(el,[{opacity:1},{opacity:0}],{delay:1750,duration:750,easing:'cubic-bezier(.4,0,.2,1)'})];
-  await fin(open);end()});
- const sk=()=>{if(skip)return;skip=true;rate=3;el.getAnimations({subtree:true}).forEach(a=>a.playbackRate=3);el._sk&&el._sk()};
- el.addEventListener('click',sk);addEventListener('keydown',sk,{once:true});
-})();
-</script>
 </body>
 </html>

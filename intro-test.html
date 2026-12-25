@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-XzZjNedgVFMDMMr39acyKOZfOGRLclbTeCX2/BOVyaw=' 'sha256-uBWSzhhq/pEJzMI03ITaN6ISUHRbJ9zge7PssizDyVI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>昱韋嚴選好宅｜8W HOME</title>
+<meta name="description" content="在售好宅，資料逐筆查核後才上架，全台服務。王昱韋｜住商不動產台中屯區加盟店。">
+<meta property="og:title" content="昱韋嚴選好宅｜8W HOME">
+<meta property="og:description" content="嚴選在售好宅，附房貸、新青安與稅費試算。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://8rianw.github.io/yuwei-home/">
+<meta name="theme-color" content="#232724">
+<meta property="og:image" content="https://8rianw.github.io/yuwei-home/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&text=0123456789&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3b413c;--paper:#2e332f;--deep:#1d201e;--ink:#ecebe6;--mute:#a4aaa2;--line:#4d544e;--walnut:#252926;--on:#ecebe6;--acc:#d9a45c;--sage:#8f9c8a;--sand:#444b45;--warn:#ff8a80}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;letter-spacing:.01em}
+h1,h2,h3{font-family:"Archivo","Noto Sans TC",sans-serif;font-weight:800;line-height:1.12;margin:0;letter-spacing:-.01em}
+.en{font-family:"Archivo",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.small{font-size:13px;color:var(--mute)}
+.empty{color:var(--mute);padding:28px;border:1px solid var(--line);text-align:center;background:var(--paper)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:transparent;padding:8px 18px;min-height:44px;text-decoration:none;color:var(--ink);border-radius:0;letter-spacing:.04em}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--deep);font-weight:700}
+.chip{display:inline-block;font-size:12px;padding:1px 10px;background:var(--sand);margin:2px 4px 2px 0;white-space:nowrap}
+.kick{font:700 11px/1 "Archivo",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.q{font:800 54px/.6 Georgia,serif;color:var(--ink);display:block;height:26px}
+.dots{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dots li{position:relative;padding-left:26px;color:var(--mute);font-size:14px}
+.dots li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border:1px solid var(--mute);border-radius:50%;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 6px var(--mute)}
+
+</style>
+<link rel="preload" as="image" href="logo-l.png"><link rel="preload" as="image" href="logo-r.png"><link rel="preload" as="image" href="bg.jpg">
+<script>try{if(sessionStorage.getItem('i8w')&&!/[?&]intro=1/.test(location.search))document.documentElement.classList.add('nointro');else document.documentElement.classList.add('intro-on')}catch(e){document.documentElement.classList.add('nointro')}</script>
+<style>
+/* ---------- 進場過場：黑畫面 → 標誌浮現 → 中縫點亮照出石紋與門 → 光延伸成門縫 → 對開門打開 ---------- */
+@property --lp{syntax:'<length>';inherits:true;initial-value:0px}
+html.intro-on,html.intro-on body{overflow:hidden}
+html.nointro #intro{display:none}
+#intro{position:fixed;inset:0;z-index:9999;background:#000;perspective:1600px;--lw:clamp(92px,15vw,150px);--lp:0px;cursor:pointer;transition:--lp 3.2s cubic-bezier(.3,.1,.2,1)}
+#intro.lit{--lp:max(34vw,34vh)}
+#intro.go{--lp:max(140vw,140vh);transition:--lp .9s ease-out}
+#intro .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fff3d6 0,#ffd58e 18%,#c98a3e 42%,#2a1a08 80%);opacity:0}
+#intro .dr{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;backface-visibility:hidden;transition:transform 1.25s cubic-bezier(.55,.05,.25,1)}
+#intro .dl{left:0;transform-origin:0 50%}#intro .drr{right:0;transform-origin:100% 50%}
+#intro .tx{position:absolute;top:0;bottom:0;width:100vw;background:#141a15 url(bg.jpg) center/cover}
+#intro .dl .tx{left:0}#intro .drr .tx{right:0}
+#intro .fr{position:absolute;inset:7vh 4vw;border:1px solid rgba(214,170,110,.32);box-shadow:inset 0 0 0 10px rgba(0,0,0,.18),inset 0 0 0 11px rgba(214,170,110,.16)}
+#intro .dl .fr{right:3vw}#intro .drr .fr{left:3vw}
+#intro .fr::after{content:"";position:absolute;left:12%;right:12%;top:52%;bottom:8%;border:1px solid rgba(214,170,110,.18)}
+#intro .fr::before{content:"";position:absolute;left:12%;right:12%;top:8%;height:36%;border:1px solid rgba(214,170,110,.18)}
+#intro .sh{position:absolute;inset:0;background:radial-gradient(circle var(--lp) at var(--cx) 50%,rgba(255,196,120,.16) 0,rgba(0,0,0,.35) 45%,#000 100%)}
+#intro .dl .sh{--cx:100%}#intro .drr .sh{--cx:0%}
+#intro .hf{position:absolute;top:50%;height:calc(var(--lw)*1.25);width:calc(var(--lw)/2);margin-top:calc(var(--lw)*-.625);opacity:0;filter:brightness(.35) drop-shadow(0 10px 18px rgba(0,0,0,.6));transition:opacity 1.1s ease,filter 3.2s ease}
+#intro .dl .hf{right:0}#intro .drr .hf{left:0}
+#intro.in .hf{opacity:1}#intro.lit .hf{filter:brightness(.8) drop-shadow(0 10px 18px rgba(0,0,0,.6))}#intro.go .hf{filter:brightness(1.05) drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+#intro .seam{position:absolute;left:50%;top:50%;width:calc(var(--lw)*.06);height:calc(var(--lw)*1.0);transform:translate(-50%,-50%);background:linear-gradient(#ffd99a,#fff6e2 50%,#ffd99a);border-radius:2px;opacity:0;box-shadow:0 0 14px 3px rgba(255,190,100,.55),0 0 60px 14px rgba(255,170,80,.25);transition:opacity 3.2s ease,height .55s cubic-bezier(.6,0,.3,1),width .55s ease}
+#intro.lit .seam{opacity:.75}#intro.go .seam{opacity:1}
+#intro.ray .seam{height:100vh;width:calc(var(--lw)*.035);border-radius:0}
+#intro.open .dl{transform:rotateY(82deg)}#intro.open .drr{transform:rotateY(-82deg)}
+#intro.open .seam{opacity:0;transition:opacity .4s}
+#intro.open .glow{opacity:1;transition:opacity .5s ease}
+#intro.out{opacity:0;transition:opacity .7s ease}
+#intro.out .glow{opacity:0;transition:opacity .7s ease}
+@media (prefers-reduced-motion:reduce){#intro,#intro *{transition-duration:.01s!important}#intro .hf{opacity:1;filter:none}#intro.out{opacity:0;transition:opacity .4s!important}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div class="glow"></div><div class="dr dl"><div class="tx"></div><div class="fr"></div><div class="sh"></div><img class="hf" src="logo-l.png" alt=""></div><div class="dr drr"><div class="tx"></div><div class="fr"></div><div class="sh"></div><img class="hf" src="logo-r.png" alt=""></div><div class="seam"></div></div>
+
+<style>
+.top{background:var(--bg)}
+.top .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:18px;border-bottom:1px solid var(--line)}
+.top .brand{font:900 19px/1.2 "Noto Sans TC",sans-serif;letter-spacing:.06em;text-decoration:none;color:var(--ink)}
+.top .brand small{display:block;font:500 11px "Archivo",sans-serif;letter-spacing:.24em;color:var(--mute);text-transform:uppercase;margin-top:4px}
+.top nav{display:flex;gap:2px;flex-wrap:wrap}
+.top nav a{color:var(--mute);text-decoration:none;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-size:14px;letter-spacing:.06em}
+.top nav a i{font:700 11px "Archivo",sans-serif;font-style:normal;opacity:.7}
+.top nav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);margin-block:28px 8px;background:var(--paper);box-shadow:0 30px 60px -30px #0008}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero .lead{padding:42px 40px 36px;display:flex;flex-direction:column;gap:22px;position:relative}
+.hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:900;font-family:"Noto Sans TC",sans-serif;letter-spacing:.01em;max-width:12ch}
+.hero .tag{background:var(--deep);padding:18px 22px;max-width:30ch;margin-left:-40px;padding-left:40px;color:var(--ink);font-size:15px;line-height:1.7}
+@media(max-width:860px){.hero .lead{padding:30px 24px}.hero .tag{margin-left:-24px;padding-left:24px}}
+.hero .toc{background:var(--deep);padding:40px 40px 36px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;background-image:radial-gradient(120% 70% at 85% 0%,#d9a45c22,transparent 60%)}
+.hero .toc h2{font-size:clamp(26px,3vw,34px)}
+.hero .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.hero .toc a{display:grid;grid-template-columns:56px 1fr;align-items:baseline;gap:10px;color:var(--ink);text-decoration:none;padding:8px 0;border-bottom:1px solid #ffffff14}
+.hero .toc a b{font:800 26px/1 "Archivo",sans-serif}
+.hero .toc a span{font-size:14px;color:var(--mute)}
+.hero .toc a span strong{display:block;color:var(--ink);font-size:15px;font-weight:700}
+.hero .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #ffffff14;padding-top:18px}
+.hero .meta b{display:block;font:800 30px/1 "Archivo",sans-serif}
+.hero .meta span{font-size:12px;color:var(--mute);letter-spacing:.08em}
+</style>
+<header class="top">
+ <div class="wrap bar"><a class="brand" href="#top">昱韋嚴選好宅<small>8W Home</small></a>
+  <nav aria-label="網站導覽"><a href="#home"><i>01</i>精選物件</a><a href="#tools"><i>02</i>買房試算</a><a href="#contact"><i>03</i>聯絡我</a><a class="navtel" href="tel:0970819815">0970-819815</a></nav></div>
+</header>
+<div id="hero">
+ <div class="stage">
+  <div class="stage-bg" data-depth="-.22" aria-hidden="true"><i id="sbA"></i><i id="sbB"></i></div>
+  <div class="wrap stage-head">
+   <div><span class="kick">Vol. 01 — Featured homes</span><h1>好的、不好的，<br>都先跟你說清楚。</h1>
+    <div class="who"><img src="me.jpg" alt="王昱韋" width="720" height="899"><div><b>王昱韋</b><span>不動產顧問</span><span>住商不動產 台中屯區加盟店</span><span>服務區域：台中屯區</span></div></div></div>
+   <div class="stage-side"><p class="sub">在售好宅，資料逐筆查核後才上架。<br>看到喜歡的，直接傳訊息給我。</p>
+    <div class="hero-act"><button class="btn pri" type="button" id="goList">看在售物件</button><a class="btn" href="#tools" data-tool="selltax">想賣房？先算稅費</a></div>
+    <div class="meta"><div><b id="mN" class="skel"></b><span>在售物件</span></div><div><b id="mD" class="skel"></b><span>行政區</span></div><div><b id="mU" class="skel"></b><span>最近更新</span></div></div></div>
+  </div>
+  <div class="reel-wrap">
+   <div class="reel" id="reel" role="region" aria-label="精選物件，可用左右鍵或拖動下方的人物瀏覽" tabindex="0"><div class="reel-track" id="reelTrack"></div></div>
+   <div class="walk" id="walk">
+    <div class="walk-scene" aria-hidden="true"></div>
+    <div class="walk-path" id="walkPath"><i id="walkDone"></i></div>
+    <div class="walker" id="walker" role="slider" tabindex="0" aria-label="拖動人物瀏覽精選物件" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1">
+     <svg viewBox="0 0 48 88" aria-hidden="true">
+      <ellipse class="wk-sh" cx="24" cy="85.5" rx="12" ry="1.8" fill="#000" opacity=".35"/>
+      <g class="wk-arm wk-ab"><path d="M21 25 L19 47" stroke-width="5" stroke-linecap="round"/></g>
+      <g class="wk-leg wk-lb"><path d="M21 50 L19 81 L15 82.5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <path d="M16 24 Q16 19 24 18.5 Q31 19 32 24 L33 52 Q24 55 15 52 Z"/>
+      <g class="wk-leg wk-lf"><path d="M27 50 L29 81 L34 82.5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g class="wk-arm wk-af"><path d="M28 25 L30 47" stroke-width="5" stroke-linecap="round"/></g>
+      <circle cx="25" cy="10.5" r="7"/>
+     </svg>
+     <span class="walker-tag" id="walkerTag"></span>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<style>
+main>section{display:none;padding:34px 0 60px}
+main>section.on{display:block}
+.h2row{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.h2row h2{font-size:clamp(26px,3.4vw,36px);font-family:"Noto Sans TC",sans-serif;font-weight:900}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:22px}
+.filters label{display:grid;gap:2px;font-size:11px;letter-spacing:.14em;color:var(--mute);background:var(--paper);padding:10px 14px}
+.filters input,.filters select{min-height:40px;font-size:16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:4px 0;color:var(--ink);letter-spacing:0}
+.filters select option{background:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px;background:var(--bg)}
+.card{background:var(--paper);text-decoration:none;color:var(--ink);display:flex;flex-direction:column;position:relative;transition:background .2s}
+.card:hover{background:#343a35}
+.card .ph{aspect-ratio:4/3;background:var(--deep) center/cover no-repeat}
+.card .ph.none{display:grid;place-items:center;background:var(--deep) radial-gradient(90% 80% at 70% 10%,#d9a45c1f,transparent 60%);font:800 44px "Noto Sans TC",sans-serif;color:#ffffff14;letter-spacing:.1em}
+.card .band{padding:18px 20px 6px;position:relative}
+.card .no{font:700 11px "Archivo",sans-serif;letter-spacing:.2em;color:var(--mute)}
+.card .dist{font-size:12px;color:var(--mute);letter-spacing:.08em;margin-top:6px}
+.card .nm{font-weight:900;font-size:18px;line-height:1.4;margin-top:4px}
+.card .price{font:800 30px/1 "Archivo",sans-serif;margin-top:14px}
+.card .price small{font:500 13px "Noto Sans TC",sans-serif;color:var(--mute);margin-left:6px}
+.card .body{padding:12px 20px 18px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 8px}
+.card .body span+span::before{content:"·";margin-right:8px;opacity:.6}
+.card .go{margin:auto 20px 18px;color:var(--ink);font:700 12px "Archivo",sans-serif;letter-spacing:.2em;text-transform:uppercase;padding-top:12px;border-top:1px solid var(--line)}
+.grid .lead{background:var(--deep);padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;min-height:260px}
+.grid .lead h3{font-size:30px;font-family:"Noto Sans TC",sans-serif;font-weight:900}
+.grid .lead p{margin:0;color:var(--mute);font-size:14px}
+</style>
+<main>
+<section id="home">
+ <div class="wrap">
+  <div class="h2row"><div><span class="kick">01 — Collection</span><h2 style="margin-top:8px">在售精選</h2></div><p class="small" id="cnt"></p></div>
+  <div class="sbar" role="search"><label for="pq">找社區、路名、商圈</label><div class="sbox"><input id="pq" type="search" autocomplete="off" enterkeyhint="search" placeholder="例如 樹孝路、慶吉公園、東海"><button class="btn" type="button" id="pclr" hidden>清除全部條件</button></div></div>
+  <div class="mfil"><div class="qchips" id="qchips" role="group" aria-label="快速選行政區"></div><button type="button" class="btn ftog" id="ftog" aria-expanded="false" aria-controls="pf">篩選</button></div>
+  <form class="filters" id="pf">
+   <label>行政區<select id="pd"><option value="">全部</option></select></label>
+   <label id="paL" hidden>商圈<select id="pa"><option value="">全部</option></select></label>
+   <label>類型<select id="pt"><option value="">全部</option></select></label>
+   <label>預算上限（萬）<input id="pmax" type="number" inputmode="numeric" placeholder="例如 1500"></label>
+   <label>最少房數<select id="pr"><option value="">不限</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+   <label>排序<select id="ps"><option value="rec">推薦排序</option><option value="new">最近更新</option><option value="lo">總價低 → 高</option><option value="hi">總價高 → 低</option></select></label>
+  </form>
+  <div class="grid" id="grid"></div>
+  <div class="morebox"><button class="btn more" type="button" id="more" hidden></button></div>
+  <div class="promise">
+   <div class="pr-head"><span class="kick">Why 8W Home</span><h2>把你的家，<br>當成自己的事。</h2>
+    <p>我是王昱韋，住商不動產的不動產顧問。買一間房、賣一間房，常常是一個家庭最重要的決定。我想做的，是把每個細節替你顧好：說真話、不催促，從第一次看屋陪你走到交屋那一天。</p>
+    <div class="pr-act"><a class="btn pri" href="#contact">跟我聊聊</a><a class="btn" href="#tools" data-tool="selltax">想賣房？先算稅費</a></div></div>
+   <ol class="pr-list">
+    <li><b>01</b><div><strong>說真話</strong><span>好的、不好的，都直接告訴你。不包裝、不話術，讓你看清楚再決定。</span></div></li>
+    <li><b>02</b><div><strong>有溫度的服務</strong><span>每一通電話、每一次帶看都認真對待；你的時間和心情，我都放在心上。</span></div></li>
+    <li><b>03</b><div><strong>一份使命</strong><span>讓每個家庭都能安心、明白地找到屬於自己的家，這是我做房仲的初衷。</span></div></li>
+   </ol>
+  </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.det{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2px;background:var(--bg)}
+@media(max-width:880px){.det{grid-template-columns:minmax(0,1fr)}}
+.det>div{background:var(--paper);padding:0 0 26px}
+.det .head{background:var(--deep);color:var(--ink);padding:30px 30px 26px;position:relative}
+.det .head .price{font:800 clamp(40px,6vw,60px)/1 "Archivo",sans-serif;margin-top:16px}
+.det .head .price small{font:500 16px "Noto Sans TC",sans-serif;color:var(--mute);margin-left:8px}
+.det .head h2{font-size:clamp(24px,3.4vw,34px);margin-top:8px;font-family:"Noto Sans TC",sans-serif;font-weight:900}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0}
+.specs div{padding:14px 30px;border-bottom:1px solid var(--line)}
+.specs span{display:block;font-size:11px;letter-spacing:.14em;color:var(--mute)}
+.specs b{font-size:17px}
+.intro{white-space:pre-line;margin:22px 30px 0;padding-left:18px;border-left:2px solid var(--ink);color:#d6d6d0}
+.side{display:grid;gap:2px;align-content:start;background:var(--bg)!important;padding:0!important}
+.side .box{background:var(--paper);padding:24px 26px}
+.side .box:first-child{background:var(--deep)}
+.side h3{font-size:20px;margin-bottom:10px;font-family:"Noto Sans TC",sans-serif;font-weight:900}
+.side .box p{color:var(--mute)}
+.back{display:inline-flex;gap:8px;margin-bottom:16px;color:var(--mute);text-decoration:none;font:400 13px "Jost","Noto Sans TC",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.gal{display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x mandatory;margin-bottom:2px}
+.gal img{flex:none;width:min(100%,820px);aspect-ratio:3/2;object-fit:cover;scroll-snap-align:start;background:var(--deep)}
+.galnav{display:flex;gap:2px;justify-content:flex-end;margin:0 0 14px}
+.note{font-size:12px;color:var(--mute);margin:18px 30px 0}
+.pickhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;margin-bottom:2px}
+.pickhead>div{background:var(--deep);padding:30px}
+.pickhead>div+div{background:var(--paper)}
+@media(max-width:760px){.pickhead{grid-template-columns:minmax(0,1fr)}}
+.pickhead h2{font-size:clamp(26px,4vw,40px);font-family:"Noto Sans TC",sans-serif;font-weight:900;margin-top:10px}
+.pickhead p{white-space:pre-line;margin:0;color:#d6d6d0}
+</style>
+<section id="detail"><div class="wrap" id="detBox"></div></section>
+<section id="pick"><div class="wrap" id="pickBox"></div></section>
+
+<style>
+.tnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tnav button{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:8px 16px;min-height:44px}
+.tnav button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.calc{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.calc.on{display:grid}
+@media(max-width:880px){.calc{grid-template-columns:minmax(0,1fr)}}
+.calc form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-content:start}
+.calc label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.calc input,.calc select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:6px 10px;color:var(--ink)}
+.calc .wide{grid-column:1/-1}
+.calc fieldset{grid-column:1/-1;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}
+.calc legend{font-weight:700;padding:0 6px;color:var(--ink)}
+.out{background:var(--walnut);color:var(--on);border-radius:18px;padding:20px 22px;align-self:start;position:sticky;top:64px}
+.out .big{font:800 clamp(32px,5vw,46px)/1.05 "Noto Serif TC",serif;color:#ffb48f;margin:4px 0 2px}
+.out .lab{font-size:13px;opacity:.8}
+.out dl{display:grid;grid-template-columns:auto auto;gap:6px 16px;margin:16px 0 0;font-size:15px}
+.out dt{opacity:.8}.out dd{margin:0;text-align:right;font-weight:700}
+.out dt.hd{opacity:1;font-weight:700;color:#ffb48f}.out dd.hd{color:#ffb48f}
+.out .sep{grid-column:1/-1;border-top:1px solid #ffffff2a;margin:4px 0}
+.out p{font-size:13px;opacity:.8;margin:14px 0 0}
+.out .stk{display:flex;height:14px;border-radius:99px;overflow:hidden;margin-top:14px;background:#ffffff22}
+.out .stk i{display:block;height:100%}
+#k_first .out{position:static}
+.cmp{grid-column:1/-1;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.cmp h3{font-size:20px;margin:0 0 4px}
+.cmp>p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.crow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 7em;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.crow .nm{font-weight:700;line-height:1.35}
+.crow .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.crow .tr{height:16px;background:var(--sand);border-radius:99px;overflow:hidden}
+.crow .tr i{display:block;height:100%;background:var(--walnut);border-radius:99px}
+.crow.best .tr i{background:var(--acc)}
+.crow .v{text-align:right;font:800 18px "Noto Serif TC",serif}
+.crow .v small{display:block;font:400 12px "Noto Sans TC",sans-serif;color:var(--mute)}
+@media(max-width:600px){.crow{grid-template-columns:minmax(0,1fr) 6.5em}.crow .tr{grid-column:1/-1;grid-row:2}}
+.ck{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important;font-size:15px!important}
+.ck input{min-height:auto!important}
+
+.calc form:not(.show-adv) .adv{display:none!important}
+.calc .lt{display:flex;align-items:center;gap:6px}
+.calc .q{flex:none;width:22px;height:22px;min-height:22px;padding:0;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;font:600 12px/1 "Noto Sans TC",sans-serif;cursor:pointer;opacity:.75}
+.calc .q:hover,.calc .q[aria-expanded=true]{opacity:1;color:var(--acc);border-color:var(--acc)}
+.calc .ck .q{margin-left:2px}
+.calc .tipbox{display:block;font-size:13px;line-height:1.65;color:var(--ink);background:#ffffff0d;border-left:2px solid var(--acc);border-radius:0 8px 8px 0;padding:8px 10px;margin:2px 0}
+.calc .ck .tipbox{flex-basis:100%}
+.calc .ck{flex-wrap:wrap;grid-column:1/-1}.calc .ck>span{flex:1 1 0;min-width:0}.calc .ck>.q{align-self:center}.advt span{font-size:12px}
+.advt{grid-column:1/-1;justify-self:start;min-height:44px;border:1px dashed var(--line);border-radius:99px;background:transparent;color:var(--ink);padding:8px 18px;font-size:14px;cursor:pointer}
+.advt span{display:inline-block;margin-left:6px;transition:transform .2s}
+.show-adv>.advt span{transform:rotate(180deg)}
+.calc .ex{font-size:13px;color:var(--mute);margin:0}
+.calc details.note{font-size:13px;color:var(--mute)}
+.calc details.note summary{cursor:pointer;color:var(--ink);min-height:32px}
+.out .vd{font-size:15px!important;line-height:1.7;opacity:1!important;margin:10px 0 0!important}
+.out.empty dl,.out.empty .stk,.out.empty>p:not(.vd),.out.empty .cta{display:none}
+.out .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.out .cta:empty{display:none}
+.out .cta a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid #ffffff40;color:inherit;text-decoration:none;font-size:14px}
+.out .cta a.pri{background:#ffb48f;color:#1d241f;border-color:#ffb48f}
+</style>
+<section id="tools">
+ <div class="wrap">
+  <div class="h2row"><h2>試算工具</h2><p>依 2026 年 12 月查得的現行規定設定；結果是估算，實際以稅捐機關與銀行核定為準。</p></div>
+  <div class="tnav" id="tnav"><button type="button" data-tk="first" aria-pressed="true">首購／新青安</button><button type="button" data-tk="loan" aria-pressed="false">貸款月繳</button><button type="button" data-tk="afford" aria-pressed="false">購屋能力</button><button type="button" data-tk="unit" aria-pressed="false">單價（扣車位）</button><button type="button" data-tk="buytax" aria-pressed="false">買方稅費</button><button type="button" data-tk="selltax" aria-pressed="false">賣方稅費</button></div>
+
+  <div class="calc on" id="k_first">
+   <form><p class="ex wide">已先放範例數字，改成你自己的，結果會馬上更新。</p>
+    <fieldset><legend>買方條件</legend>
+     <label><span class="lt">申貸人年齡<button type="button" class="q" aria-label="說明：申貸人年齡" data-t="借款人本人的年齡。青安要年滿 18、未滿 50 歲，且年齡加上貸款年數不能超過 80。">?</button></span><input id="fs_age" type="number" min="0" inputmode="decimal" value="32"></label>
+     <label><span class="lt">本人年所得（萬）<button type="button" class="q" aria-label="說明：本人年所得（萬）" data-t="去年報稅的綜合所得總額，看國稅局的所得清單。青安限 200 萬以下。">?</button></span><input id="fs_inc" type="number" min="0" inputmode="decimal" step="any" value="90"></label>
+     <label><span class="lt">家庭狀況<button type="button" class="q" aria-label="說明：家庭狀況" data-t="影響青安最多能貸多少：一般 1000 萬、新婚 2 年內 1200 萬、有未成年子女 1500 萬。">?</button></span><select id="fs_fam"><option value="1000">一般</option><option value="1200">新婚 2 年內</option><option value="1500">有未成年子女</option></select></label>
+     <label><span class="lt">房屋所在縣市<button type="button" class="q" aria-label="說明：房屋所在縣市" data-t="青安有房屋總價上限：台北 3500 萬、新北與新竹 2500 萬、其他縣市 2000 萬。">?</button></span><select id="fs_city"><option value="2000">台中市與其他縣市</option><option value="2500">新北市、新竹縣市</option><option value="3500">台北市</option></select></label>
+     <label class="ck"><input id="fs_home" type="checkbox" checked> <span>本人、配偶、未成年子女名下都沒有房子</span></label>
+     <label class="ck"><input id="fs_used" type="checkbox"> <span>曾經用過青安貸款</span><button type="button" class="q" aria-label="說明" data-t="青安一生只能用一次，用過就不能再申請。">?</button></label>
+     <label class="ck"><input id="fs_live" type="checkbox" checked> <span>買來自己住（不出租、不做營業用）</span><button type="button" class="q" aria-label="說明：自住" data-t="青安只能用在自住的房子，出租或做生意用都不行。">?</button></label>
+    </fieldset>
+    <fieldset><legend>房子與貸款</legend>
+     <label><span class="lt">房屋總價（萬）</span><input id="fs_p" type="number" min="0" inputmode="decimal" step="any" value="1480"></label>
+     <label><span class="lt">自備款／頭期款（萬）<button type="button" class="q" aria-label="說明：自備款" data-t="你自己付的頭期款。青安最多貸 8 成，所以至少要準備總價 2 成。">?</button></span><input id="fs_down" type="number" min="0" inputmode="decimal" step="any" value="296"></label>
+     <label class="adv"><span class="lt">年期<button type="button" class="q" aria-label="說明：年期" data-t="貸款分幾年還完。年數越長月付越輕，但總利息越多。">?</button></span><select id="fs_y"><option value="30">30</option><option value="40" selected>40</option></select></label>
+     <label class="adv"><span class="lt">寬限期（年）<button type="button" class="q" aria-label="說明：寬限期（年）" data-t="前幾年只繳利息、不還本金。這幾年月付很輕，但結束後月付會明顯變高，總利息也比較多。">?</button></span><select id="fs_g"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select></label>
+     <label class="adv"><span class="lt">一般首購房貸利率（%）<button type="button" class="q" aria-label="說明：一般首購房貸利率（%）" data-t="超過青安額度、或不符合青安時，用一般房貸的利率。請改成銀行實際報的數字。">?</button></span><input id="fs_r" type="number" min="0" inputmode="decimal" step="0.01" value="2.725"></label>
+     <label class="adv"><span class="lt">還款方式<button type="button" class="q" aria-label="說明：還款方式" data-t="本息平均：每月繳一樣多，最常見。本金平均：一開始繳比較多、之後越來越少，總利息比較少。">?</button></span><select id="fs_m"><option value="eq">本息平均攤還（月付較固定）</option><option value="pr">本金平均攤還（月付逐月遞減）</option></select></label>
+     <label class="adv"><span class="lt">裝修搬家預算（萬，可空白）<button type="button" class="q" aria-label="說明：裝修搬家" data-t="打算花在裝潢、家具、搬家的錢。填了會一起算進「一次要準備的現金」。">?</button></span><input id="fs_fix" type="number" min="0" inputmode="decimal" step="any"></label>
+    </fieldset>
+    <button type="button" class="advt wide" aria-expanded="false">進階設定（不確定可以不填）<span>▾</span></button>
+    <details class="note wide adv"><summary>青安 3.0 規定說明</summary><p>青安 3.0（2026/8/1–2029/7/31 受理）：未滿 50 歲，且申貸年齡＋貸款年限不超過 80；本人年所得 200 萬以下；本人、配偶及未成年子女無自有住宅；一生限貸一次。最高 8 成、最長 40 年、寬限期最長 5 年。利率前 3 年 1.9%（2026/12/18 央行升息半碼後調升），第 4–6 年推估 2.025%、2.15%、2.275%，第 7 年起約 2.4%（一段式機動，隨郵政儲金利率調整，以銀行公告為準）。超過青安額度的部分，假設用一般首購房貸補足；能不能搭配、利率多少，依銀行審核。</p></details>
+   </form>
+   <div class="out" aria-live="polite"><div class="lab" id="fo_lab">用青安，前 3 年每月還款</div><div class="big" id="fo_m">—</div><p class="vd" id="fo_v"></p><dl id="fo_ok"></dl><dl id="fo_dl"></dl><p id="fo_p"></p><div class="cta" data-k="fo"></div></div>
+   <div class="cmp" id="fo_cmp"></div>
+  </div>
+
+  <div class="calc" id="k_loan">
+   <form><p class="ex wide">已先放範例數字，改成你自己的，結果會馬上更新。</p>
+    <label><span class="lt">房屋總價（萬）</span><input id="ln_p" type="number" min="0" inputmode="decimal" step="any" value="1280"></label>
+    <label><span class="lt">貸款方案<button type="button" class="q" aria-label="說明：貸款方案" data-t="名下沒房子選首購；符合青安條件選青安；名下已經有房子，選第 2 戶或第 3 戶以上。選了會自動帶入成數。">?</button></span><select id="ln_plan"><option value="0.8">首購一般房貸（8 成）</option><option value="qa">青安 3.0（8 成，補貼利率）</option><option value="2nd">名下第 2 戶（無成數上限，無寬限期）</option><option value="0.4">第 3 戶以上／高價住宅（4 成）</option><option value="c">自訂成數</option></select></label>
+    <label><span class="lt">年期<button type="button" class="q" aria-label="說明：年期" data-t="貸款分幾年還完。年數越長月付越輕，但總利息越多。">?</button></span><select id="ln_y"><option value="20">20</option><option value="30" selected>30</option><option value="40">40</option></select></label>
+    <label class="adv"><span class="lt">貸款成數（%）<button type="button" class="q" aria-label="說明：貸款成數（%）" data-t="總價的幾成跟銀行借。選貸款方案會自動帶入，選「自訂成數」才能修改。">?</button></span><input id="ln_ltv" type="number" min="0" inputmode="decimal" step="1" value="80"></label>
+    <label class="adv"><span class="lt">年利率（%）<button type="button" class="q" aria-label="說明：年利率（%）" data-t="銀行報給你的房貸利率。選青安時，這個利率只用在超過青安額度、由一般房貸補足的部分。">?</button></span><input id="ln_r" type="number" min="0" inputmode="decimal" step="0.001" value="2.525"></label>
+    <label class="adv"><span class="lt">寬限期（年）<button type="button" class="q" aria-label="說明：寬限期（年）" data-t="前幾年只繳利息、不還本金。這幾年月付很輕，但結束後月付會明顯變高，總利息也比較多。第 2 戶以上不能用。">?</button></span><select id="ln_g"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select></label>
+    <label class="adv"><span class="lt">還款方式<button type="button" class="q" aria-label="說明：還款方式" data-t="本息平均：每月繳一樣多，最常見。本金平均：一開始繳比較多、之後越來越少，總利息比較少。">?</button></span><select id="ln_m"><option value="eq">本息平均攤還</option><option value="pr">本金平均攤還</option></select></label>
+    <label id="ln_capL" class="adv"><span class="lt">額度上限（萬，可空白）<button type="button" class="q" aria-label="說明：額度上限（萬，可空白）" data-t="銀行願意借你的最高金額。不知道就空白，會照成數計算。">?</button></span><input id="ln_cap" type="number" min="0" inputmode="decimal" step="any"></label>
+    <button type="button" class="advt wide" aria-expanded="false">進階設定（不確定可以不填）<span>▾</span></button>
+    <p class="small wide adv" id="ln_note"></p>
+   </form>
+   <div class="out" aria-live="polite"><div class="lab">寬限期後每月還款</div><div class="big" id="lo_m">—</div><p class="vd" id="lo_v"></p><dl id="lo_dl"></dl><div class="stk" id="lo_stk"></div><p id="lo_p"></p><div class="cta" data-k="lo"></div></div>
+  </div>
+
+  <div class="calc" id="k_afford">
+   <form><p class="ex wide">已先放範例數字，改成你自己的，結果會馬上更新。</p>
+    <label><span class="lt">家庭月收入（元）<button type="button" class="q" aria-label="說明：家庭月收入（元）" data-t="夫妻或一起還款的人，每月收入加起來（稅後實拿即可）。">?</button></span><input id="af_inc" type="number" min="0" inputmode="decimal" value="90000"></label>
+    <label><span class="lt">其他每月貸款（元）<button type="button" class="q" aria-label="說明：其他每月貸款（元）" data-t="車貸、信貸、學貸等每月要繳的金額。沒有就填 0。">?</button></span><input id="af_debt" type="number" min="0" inputmode="decimal" value="0"></label>
+    <label><span class="lt">可用自備款（萬）<button type="button" class="q" aria-label="說明：可用自備款（萬）" data-t="買房能拿出來的現金，包含頭期款和稅費。">?</button></span><input id="af_down" type="number" min="0" inputmode="decimal" step="any" value="300"></label>
+    <label class="adv"><span class="lt">月付占收入上限（%）<button type="button" class="q" aria-label="說明：月付占收入上限（%）" data-t="每月房貸加其他貸款，最多占收入幾成。一般建議 1/3（約 33%）比較輕鬆；銀行審核常抓 50%–60%。">?</button></span><input id="af_dti" type="number" min="0" inputmode="decimal" value="40"></label>
+    <label class="adv"><span class="lt">貸款成數（%）<button type="button" class="q" aria-label="說明：貸款成數（%）" data-t="總價的幾成跟銀行借。名下沒房子的首購通常 8 成。">?</button></span><input id="af_ltv" type="number" min="0" inputmode="decimal" value="80"></label>
+    <label class="adv"><span class="lt">年利率（%）<button type="button" class="q" aria-label="說明：年利率（%）" data-t="銀行報給你的房貸利率。">?</button></span><input id="af_r" type="number" min="0" inputmode="decimal" step="0.001" value="2.525"></label>
+    <label class="adv"><span class="lt">年期<button type="button" class="q" aria-label="說明：年期" data-t="貸款分幾年還完。">?</button></span><select id="af_y"><option value="20">20</option><option value="30" selected>30</option><option value="40">40</option></select></label>
+    <label class="adv"><span class="lt">購屋雜支（占總價 %）<button type="button" class="q" aria-label="說明：購屋雜支（占總價 %）" data-t="契稅、印花稅、規費、代書費、仲介費等，一般約總價 2%–3%。">?</button></span><input id="af_c" type="number" min="0" inputmode="decimal" step="0.1" value="2"></label>
+    <button type="button" class="advt wide" aria-expanded="false">進階設定（不確定可以不填）<span>▾</span></button>
+   </form>
+   <div class="out" aria-live="polite"><div class="lab">最高可負擔總價</div><div class="big" id="ao_p">—</div><p class="vd" id="ao_v"></p><dl id="ao_dl"></dl><p id="ao_p2"></p><div class="cta" data-k="ao"></div></div>
+  </div>
+
+  <div class="calc" id="k_unit">
+   <form><p class="ex wide">已先放範例數字，改成你自己的，結果會馬上更新。</p>
+    <label class="wide"><span class="lt">從物件帶入</span><select id="un_l"><option value="">（手動輸入）</option></select></label>
+    <label><span class="lt">總價（萬）</span><input id="un_p" type="number" min="0" inputmode="decimal" step="any" value="1588"></label>
+    <label><span class="lt">權狀總坪數（含車位）<button type="button" class="q" aria-label="說明：權狀總坪數（含車位）" data-t="廣告或權狀上的總坪數，通常包含車位。">?</button></span><input id="un_g" type="number" min="0" inputmode="decimal" step="any" value="52.3"></label>
+    <label><span class="lt">車位價（萬）<button type="button" class="q" aria-label="說明：車位價（萬）" data-t="總價裡車位占多少錢。沒有車位就填 0。">?</button></span><input id="un_cp" type="number" min="0" inputmode="decimal" step="any" value="200"></label>
+    <label><span class="lt">車位坪數<button type="button" class="q" aria-label="說明：車位坪數" data-t="權狀「共有部分」裡車位的坪數。沒有車位就填 0。">?</button></span><input id="un_cg" type="number" min="0" inputmode="decimal" step="any" value="10.5"></label>
+    <label class="adv"><span class="lt">主建物坪數（算公設比）<button type="button" class="q" aria-label="說明：主建物坪數（算公設比）" data-t="權狀上「主建物」的坪數，就是室內實際使用的面積。">?</button></span><input id="un_m" type="number" min="0" inputmode="decimal" step="any"></label>
+    <label class="adv"><span class="lt">附屬建物坪數<button type="button" class="q" aria-label="說明：附屬建物坪數" data-t="權狀上的陽台、雨遮等附屬建物坪數。">?</button></span><input id="un_a" type="number" min="0" inputmode="decimal" step="any"></label>
+    <button type="button" class="advt wide" aria-expanded="false">進階設定（不確定可以不填）<span>▾</span></button>
+   </form>
+   <div class="out" aria-live="polite"><div class="lab">扣除車位後的建物單價</div><div class="big" id="uo_u">—</div><p class="vd" id="uo_v"></p><dl id="uo_dl"></dl><p id="uo_p"></p><div class="cta" data-k="uo"></div></div>
+  </div>
+
+  <div class="calc" id="k_buytax">
+   <form><p class="ex wide">已先放範例數字，改成你自己的，結果會馬上更新。</p>
+    <label><span class="lt">成交總價（萬）</span><input id="bt_p" type="number" min="0" inputmode="decimal" step="any" value="1280"></label>
+    <label><span class="lt">房貸金額（萬）<button type="button" class="q" aria-label="說明：房貸金額（萬）" data-t="跟銀行借多少，用來算抵押權設定的規費。空白就用總價 8 成估算。">?</button></span><input id="bt_loan" type="number" min="0" inputmode="decimal" step="any" placeholder="空白＝總價 8 成"></label>
+    <label class="adv"><span class="lt">房屋評定現值（萬）<button type="button" class="q" aria-label="說明：房屋評定現值（萬）" data-t="看房屋稅單上的「課稅現值」，契稅就是用它算的。不知道可以空白，會依總價概估。">?</button></span><input id="bt_h" type="number" min="0" inputmode="decimal" step="any" placeholder="空白＝依總價概估"></label>
+    <label class="adv"><span class="lt">公告土地現值總額（萬）<button type="button" class="q" aria-label="說明：公告土地現值總額（萬）" data-t="看地價稅單或請代書查詢。不知道可以空白，會依總價概估。">?</button></span><input id="bt_l" type="number" min="0" inputmode="decimal" step="any" placeholder="空白＝依總價概估"></label>
+    <label class="adv"><span class="lt">土地申報地價總額（萬）<button type="button" class="q" aria-label="說明：土地申報地價總額（萬）" data-t="看地價稅單上的「申報地價」。不知道可以空白，會依總價概估。">?</button></span><input id="bt_d" type="number" min="0" inputmode="decimal" step="any" placeholder="空白＝依總價概估"></label>
+    <label class="adv"><span class="lt">買方仲介服務費（%）<button type="button" class="q" aria-label="說明：買方仲介服務費（%）" data-t="買方付給仲介的服務費，法規上限買賣雙方合計 6%，買方常見 1%–2%。">?</button></span><input id="bt_fee" type="number" min="0" inputmode="decimal" step="0.1" value="2"></label>
+    <label class="adv"><span class="lt">代書費（元）<button type="button" class="q" aria-label="說明：代書費（元）" data-t="地政士辦過戶、貸款手續的費用，一般 1.5 萬–2 萬。">?</button></span><input id="bt_sc" type="number" min="0" inputmode="decimal" value="18000"></label>
+    <label class="adv"><span class="lt">履約保證費（買方負擔，%）<button type="button" class="q" aria-label="說明：履約保證費（買方負擔，%）" data-t="由第三方保管價金，確保一手交錢一手交屋。通常總價的 0.06%，買賣雙方各付一半。">?</button></span><input id="bt_esc" type="number" min="0" inputmode="decimal" step="0.001" value="0.03"></label>
+    <button type="button" class="advt wide" aria-expanded="false">進階設定（不確定可以不填）<span>▾</span></button>
+    <details class="note wide adv"><summary>計算方式</summary><p>房屋部分：契稅＝評定現值×6%、印花稅＝評定現值×0.1%、移轉登記費＝評定現值×0.1%。土地部分：已開徵土地增值稅的土地免契稅；印花稅＝公告現值×0.1%、移轉登記費＝申報地價×0.1%。每張權狀書狀費 80 元。房貸設定登記費＝房貸×1.2×0.1%。現值空白時，以台中常見比例概估：房屋評定現值約總價 6%、公告土地現值約 25%、申報地價約 5.5%。</p></details>
+   </form>
+   <div class="out" aria-live="polite"><div class="lab">買方稅費合計</div><div class="big" id="bo_t">—</div><p class="vd" id="bo_v"></p><dl id="bo_dl"></dl><p>另外要準備的自備款、裝潢與搬家費不在這裡。</p><div class="cta" data-k="bo"></div></div>
+  </div>
+
+  <div class="calc" id="k_selltax">
+   <form><p class="ex wide">已先放範例數字，改成你自己的，結果會馬上更新。</p>
+    <fieldset><legend>房子</legend>
+     <label><span class="lt">成交價（萬）<button type="button" class="q" aria-label="說明：成交價（萬）" data-t="這次賣出的價格。">?</button></span><input id="st_sale" type="number" min="0" inputmode="decimal" step="any" value="1680"></label>
+     <label><span class="lt">當初買進價格（萬）<button type="button" class="q" aria-label="說明：當初買進價格（萬）" data-t="當初買進的總價，加上當時的契稅、代書費等取得費用。">?</button></span><input id="st_cost" type="number" min="0" inputmode="decimal" step="any" value="1200"></label>
+     <label><span class="lt">取得年份（西元）<button type="button" class="q" aria-label="說明：取得年份（西元）" data-t="當初買進（過戶）的年份。填了會自動判斷持有年數、稅率，以及是不是 2016 年前的舊制。">?</button></span><input id="st_buy" type="number" min="0" inputmode="decimal" value="2019" placeholder="例如 2018"></label>
+     <label><span class="lt">持有情形<button type="button" class="q" aria-label="說明：持有情形" data-t="房地合一稅依持有多久決定稅率，填了取得年份會自動選。本人、配偶或未成年子女設籍並自住滿 6 年，可選自住優惠。">?</button></span><select id="st_hold"><option value="0.45">2 年以內（45%）</option><option value="0.35">2–5 年（35%）</option><option value="0.2" selected>5–10 年（20%）</option><option value="0.15">超過 10 年（15%）</option><option value="self">自住設籍滿 6 年（400 萬免稅＋10%）</option><option value="0.2nv">非自願出售 5 年內（20%）</option></select></label>
+     <label class="ck"><input id="st_old" type="checkbox"> <span>2016 年前取得（舊制，不適用房地合一）</span><button type="button" class="q" aria-label="說明" data-t="2016 年以前買的房子不課房地合一稅，改把房屋的財產交易所得併入綜合所得稅。">?</button></label>
+     <label class="st-old"><span class="lt">房屋評定現值（萬）<button type="button" class="q" aria-label="說明：房屋評定現值（萬）" data-t="看房屋稅單上的「課稅現值」。">?</button></span><input id="st_hv" type="number" min="0" inputmode="decimal" step="any"></label>
+     <label class="st-old"><span class="lt">房屋交易所得標準（%）<button type="button" class="q" aria-label="說明：房屋交易所得標準（%）" data-t="國稅局每年公告各區的比例，例如 30%。可以問國稅局或代書。">?</button></span><input id="st_std" type="number" min="0" inputmode="decimal" step="0.1" placeholder="依所在區域填"></label>
+     <label class="st-old"><span class="lt">綜所稅適用稅率<button type="button" class="q" aria-label="說明：綜所稅適用稅率" data-t="看去年報稅時的級距；不確定可以先選 12%。">?</button></span><select id="st_mtr"><option value="0.05">5%</option><option value="0.12" selected>12%</option><option value="0.2">20%</option><option value="0.3">30%</option><option value="0.4">40%</option></select></label>
+    </fieldset>
+    <fieldset class="adv"><legend>土地增值稅（要有地價資料）</legend>
+     <label><span class="lt">本次申報移轉現值（萬）<button type="button" class="q" aria-label="說明：本次申報移轉現值（萬）" data-t="賣出時的土地公告現值 × 你的土地持分，代書會算；可以看地價稅單或請代書查。">?</button></span><input id="st_now" type="number" min="0" inputmode="decimal" step="any" placeholder="空白＝先不算"></label>
+     <label><span class="lt">前次移轉現值（萬）<button type="button" class="q" aria-label="說明：前次移轉現值（萬）" data-t="上次買進時申報的土地移轉現值，看當時的土增稅繳款書或過戶資料。">?</button></span><input id="st_prev" type="number" min="0" inputmode="decimal" step="any" placeholder="空白＝先不算"></label>
+     <label><span class="lt">物價指數（%）<button type="button" class="q" aria-label="說明：物價指數（%）" data-t="財政部每月公告，用來扣掉通膨。買進越久數字越大；不確定時填 100，算出的稅會偏高。">?</button></span><input id="st_cpi" type="number" min="0" inputmode="decimal" step="0.1" value="105"></label>
+     <label><span class="lt">改良土地費用等（萬）<button type="button" class="q" aria-label="說明：改良土地費用等（萬）" data-t="整地、工程受益費等可以扣除的費用，一般住宅大多是 0。">?</button></span><input id="st_imp" type="number" min="0" inputmode="decimal" step="any" value="0"></label>
+     <label><span class="lt">土地持有年數<button type="button" class="q" aria-label="說明：土地持有年數" data-t="持有 20 年以上有減徵，填了取得年份會自動帶入。">?</button></span><input id="st_yrs" type="number" min="0" inputmode="decimal" value="7"></label>
+     <label class="ck"><input id="st_self" type="checkbox"> <span>適用自用住宅 10%</span><button type="button" class="q" aria-label="說明" data-t="本人、配偶或直系親屬在這裡設籍，沒有出租或營業，都市土地 3 公畝內。一生一次，或符合一生一屋條件。">?</button></label>
+    </fieldset>
+    <fieldset class="adv"><legend>費用</legend>
+     <label><span class="lt">可減除費用（萬，空白自動帶）<button type="button" class="q" aria-label="說明：可減除費用（萬，空白自動帶）" data-t="仲介費、代書費等有單據的費用。空白就用下面的仲介費和其他費用自動帶入。">?</button></span><input id="st_exp" type="number" min="0" inputmode="decimal" step="any"></label>
+     <label><span class="lt">賣方仲介服務費（%）<button type="button" class="q" aria-label="說明：賣方仲介服務費（%）" data-t="賣方付給仲介的服務費，法規上限買賣雙方合計 6%，賣方常見 4%。">?</button></span><input id="st_fee" type="number" min="0" inputmode="decimal" step="0.1" value="4"></label>
+     <label><span class="lt">代書、塗銷等其他費用（元）<button type="button" class="q" aria-label="說明：代書、塗銷等其他費用（元）" data-t="代書費、塗銷抵押權等費用。">?</button></span><input id="st_oth" type="number" min="0" inputmode="decimal" value="0"></label>
+    </fieldset>
+    <button type="button" class="advt wide" aria-expanded="false">進階設定（不確定可以不填）<span>▾</span></button>
+    <details class="note wide adv"><summary>計算方式</summary><p>房地合一所得＝成交價－成本－費用－土地漲價總數額。完全沒有單據時，費用按成交價 3% 計、上限 30 萬。土增稅的長期持有減徵：20、30、40 年以上，就超過 20% 稅率的部分分別減 20%、30%、40%。</p></details>
+   </form>
+   <div class="out" aria-live="polite"><div class="lab">賣方稅費合計（含仲介費）</div><div class="big" id="so_t">—</div><p class="vd" id="so_v"></p><dl id="so_dl"></dl><p id="so_p"></p><div class="cta" data-k="so"></div></div>
+  </div>
+ </div>
+</section>
+<style>#tools :is(.btn,input,select,.out,.card,.tnav button,section,div){border-radius:0!important}#tools .tnav button[aria-pressed=true],#tools .tnav button[aria-selected=true]{background:var(--ink);color:var(--deep)}</style>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px}
+@media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
+.contact .big{background:var(--deep);padding:36px 34px}
+.contact .big h2{font-size:clamp(30px,4vw,44px);font-family:"Noto Sans TC",sans-serif;font-weight:900;margin:10px 0 12px}
+.contact .big p{color:var(--mute)}
+.contact .big .line{font:800 30px "Archivo",sans-serif;margin:4px 0 18px}
+.contact .big .line a{color:inherit;text-decoration:none}
+.lic{white-space:pre-line;background:var(--paper);padding:36px 34px;font-size:14px;color:var(--mute);line-height:1.9}
+</style>
+<section id="contact">
+ <div class="wrap">
+  <div class="h2row"><div><span class="kick">03 — About me</span><h2 style="margin-top:8px">聯絡我</h2></div></div>
+  <article class="cv">
+   <figure class="cv-photo"><img id="cvImg" src="me.jpg" alt="王昱韋"><span class="cv-mono" aria-hidden="true">昱韋</span><figcaption>WANG YU-WEI · 8W HOME</figcaption></figure>
+   <div class="cv-body">
+    <span class="kick">Real estate consultant</span>
+    <h2 class="cv-name">王昱韋</h2>
+    <p class="cv-role">不動產顧問｜住商不動產 台中屯區加盟店</p>
+    <p class="cv-motto">聊房市、聊生活、說真話。</p>
+    <ul class="cv-points"><li>一個懂生活，也懂房子的房仲。</li><li>用房仲的視角，認識這座城市。</li></ul>
+    <dl class="cv-contact"><dt>Phone</dt><dd>0970-819815</dd><dt>LINE ID</dt><dd>brian541</dd></dl>
+    <div class="cv-act"><a class="btn pri" href="tel:0970819815">撥電話給我</a><a class="btn" id="cvLine2" href="#" target="_blank" rel="noopener">加 LINE 好友</a><button class="btn" type="button" id="shareCard" aria-expanded="false" aria-controls="sharePop">分享我的名片</button></div>
+    <div class="share-pop" id="sharePop" hidden>
+     <button type="button" data-sh="native">手機分享</button><button type="button" data-sh="line">LINE</button><button type="button" data-sh="fb">Facebook</button><button type="button" data-sh="copy">複製連結</button>
+    </div>
+    <p class="small cv-note">若點電話沒有反應，請直接撥打 0970-819815。</p>
+   </div>
+  </article>
+ </div>
+</section>
+</main>
+
+<style>
+footer{background:var(--deep);color:var(--mute);padding:30px 0 36px;font-size:12px;line-height:1.9}
+footer .wrap{white-space:pre-line;opacity:.85}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--deep);padding:10px 18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast.on{opacity:1}
+</style>
+<footer><div class="wrap" id="foot"></div></footer>
+<link rel="stylesheet" href="theme.css?v=20261224c">
+<div class="cbar" id="cbar"><a class="btn pri" id="cbLine" href="#" target="_blank" rel="noopener">加 LINE 好友</a><a class="btn" href="tel:0970819815">撥電話</a></div>
+<dialog class="askd" id="askd" aria-labelledby="askT"><h2 id="askT">帶這間去問昱韋</h2><p class="askst" id="askS"></p><textarea id="askM" rows="7" readonly aria-label="詢問內容"></textarea>
+ <div class="askact"><a class="btn pri" id="askL" href="#" target="_blank" rel="noopener">打開 LINE</a><button class="btn" type="button" id="askC">再複製一次</button></div>
+ <p class="small">還不是好友的話，先按加入，再把內容貼到聊天室。LINE ID：brian541</p><button class="askx" type="button" id="askX" aria-label="關閉">✕</button></dialog>
+<div class="toast" id="toast" role="status"></div>
+<div class="reel-tip" id="reelTip" aria-hidden="true"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="照片放大檢視" hidden><div class="lbstage"><img id="lbi" alt=""></div>
+ <button class="lbb" id="lbx" type="button" aria-label="關閉">✕</button><button class="lbb" id="lbp" type="button" aria-label="上一張">←</button><button class="lbb" id="lbn" type="button" aria-label="下一張">→</button><span class="lbc" id="lbc"></span></div>
+
+<script src="vendor/supabase-2.45.4.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o"></script>
+<script src="config.js"></script>
+<script>
+{
+const AGENT='王昱韋｜不動產顧問\n住商不動產｜台中屯區加盟店\n電話：0970-819815\nLINE ID：brian541\n經紀業：凱安不動產開發有限公司\n經紀業特許字號：中市地價二字第1110027908號\n營業員：（115）登字第505876號\n經紀人：（107）中市經紀字第01220號';
+const LINE_URL='https://line.me/ti/p/dfRQJMRHyG';
+const CARD_URL=new URL('card.html',location.href.split('#')[0].split('?')[0]).href;
+const NOTE='房屋坪數、格局及設備依實際現況與權狀資料為準。';
+const $=i=>document.getElementById(i);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f1=x=>x==null||!isFinite(x)?'—':(Math.round(x*10)/10).toLocaleString('zh-Hant');
+const num=v=>typeof v==='number'?v:(v==null||v===''?null:(isNaN(+v)?null:+v));
+const yes=v=>v===true||v==='__YES__';
+const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+const pad=n=>String(n).padStart(2,'0');
+const NOW=new Date(),TODAY=NOW.getFullYear()+'-'+pad(NOW.getMonth()+1)+'-'+pad(NOW.getDate());
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)};
+const DATA={listings:[],picks:[],updated:''};
+const CFG=window.SITE_CONFIG||{};const sb=window.supabase&&CFG.url?window.supabase.createClient(CFG.url,CFG.anonKey):null;
+const photoUrl=p=>CFG.url+'/storage/v1/object/public/listing-photos/'+String(p).split('/').map(encodeURIComponent).join('/');
+// 列表與轉盤用 800px 縮圖（後台產生，檔名前加 t_）；還沒有縮圖時自動改用原圖
+const thumbUrl=p=>photoUrl(String(p).replace(/([^/]+)$/,'t_$1'));
+window.phFb=im=>{im.onerror=null;const o=im.dataset.o;if(!o)return;im.dataset.o='';im.src=o;const i=im.previousElementSibling;if(i)i.style.backgroundImage="url('"+o+"')"};
+const D={P:[]};
+const LS=()=>DATA.listings.map(l=>({...l,name:l.title,dist:l.district}));
+$('foot').innerHTML=`<div class="ft-bar">
+ <div class="ft-brand"><img class="fmark" src="logo.png?v=20261222" alt=""><div><b>昱韋嚴選好宅</b><small>8W HOME</small></div></div>
+ <i class="ft-sep" aria-hidden="true"></i>
+ <p class="ft-info"><span>王昱韋｜不動產顧問</span><span>0970-819815</span><span>LINE brian541</span><span>住商不動產 台中屯區加盟店</span><br><span>經紀業 凱安不動產開發有限公司</span><span>中市地價二字第1110027908號</span><span>經紀人（107）中市經紀字第01220號</span><span>營業員（115）登字第505876號</span></p>
+ <p class="ft-copy" title="${esc(NOTE)}物件以實際委託與現況為準。">© ${new Date().getFullYear()} 8W HOME<br>資料以現況為準</p>
+</div>`;
+{const setH=()=>{const h=document.querySelector('header.top');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};setH();addEventListener('resize',setH)}
+
+const fitPh=im=>{const p=im.parentNode;p.classList.toggle('fit',Math.abs(im.naturalWidth/im.naturalHeight-p.clientWidth/p.clientHeight)<.04)};window.fitPh=fitPh;
+const phBox=(p,alt,lazy)=>{const u=esc(thumbUrl(p)),o=esc(photoUrl(p));return`<div class="ph"><i style="background-image:url('${u}')"></i><img src="${u}" data-o="${o}" alt="${esc(alt)}" loading="${lazy?'lazy':'eager'}" decoding="async"></div>`};
+// 安全規則不允許 HTML 內嵌事件，改用全域監聽
+document.addEventListener('load',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.parentNode&&t.parentNode.classList&&t.parentNode.classList.contains('ph'))fitPh(t)},true);
+document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG')return;if(t.id==='cvImg'){t.remove();return}if(t.parentNode&&t.parentNode.classList&&t.parentNode.classList.contains('ph'))phFb(t)},true);
+{const im=document.getElementById('cvImg');if(im&&im.complete&&!im.naturalWidth)im.remove()}
+// 標題若是社群貼文格式（含表情符號或太長），改用行政區＋社區／類型＋格局組成乾淨標題
+const EMO=/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u;
+const dispT=l=>{const t=String(l.title||'').trim();if(!EMO.test(t)&&t.length<=34)return dedupe(t);return[DD(l.district),l.community||l.type,l.layout].filter(Boolean).join('｜')||t.replace(EMO,'').slice(0,30)};
+const DD=d=>d&&d!=='其他'?d:'';
+const INAREA=l=>!/[縣市]/.test(l.district||'')||/^(台|臺)中/.test(l.district||'');
+const dedupe=t=>{const a=String(t).split('｜');for(let i=1;i<a.length;i++){const m=a[i].match(/^(\S{1,3}?[市區鄉鎮])/);if(m&&a[0].includes(m[1])&&a[i].length>m[1].length)a[i]=a[i].slice(m[1].length)}return a.filter(x=>x&&x!=='其他').join('｜')};
+const segT=t=>String(t).split('｜').map((x,i,a)=>'<span class="seg">'+esc(x)+(i<a.length-1?'｜':'')+'</span>').join('');
+const LAND=l=>l.type==='土地';const lp=l=>l.landPing||l.ping;const f1u=x=>x!=null&&x!==''?(+x).toLocaleString('zh-Hant',{maximumFractionDigits:1}):'';
+const uInc=l=>!LAND(l)&&!!l.parking&&l.parking!=='無車位'&&!(l.parkPrice>0&&l.parkPing>0);
+const unit=l=>LAND(l)?(l.price&&lp(l)?l.price/lp(l):null):l.price&&l.ping?(l.price-(l.parkPrice||0))/(l.ping-(l.parkPing||0)):null;
+function card(l,i){const facts=(LAND(l)?[lp(l)?'地坪 '+f1(lp(l))+' 坪':'',l.zoning,l.roadWidth?'臨路 '+f1u(l.roadWidth)+' 米':'',l.frontage?'面寬 '+f1u(l.frontage)+' 米':'',unit(l)?(uInc(l)?'含車位單價 ':'單價 ')+f1(unit(l))+' 萬/坪':'']:[l.layout,l.ping?f1(l.ping)+' 坪':'',l.floorLabel,l.age!=null?'屋齡 '+l.age+' 年':'',l.parking]).filter(Boolean);
+ const cv=(l.photos||[])[0];return`<article class="card"><a class="cardlink" href="#l-${esc(l.id)}" aria-label="${esc(dispT(l))}，看詳情"></a>${cv?phBox(cv,dispT(l),(i||0)>5):`<div class="ph none" aria-hidden="true">${esc(DD(l.district).replace('區',''))}</div>`}<div class="band"><div class="no">No. ${pad((i||0)+1)}</div><div class="dist">${esc([dispT(l).includes((DD(l.district)||'@@').replace(/區$/,''))?'':DD(l.district),roadT(l),l.type].filter(Boolean).join(' · '))}</div><div class="nm">${segT(dispT(l))}</div><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div></div><div class="body">${facts.map(x=>'<span>'+esc(x)+'</span>').join('')}${areaT(l)||roadT(l)?`<span class="ar${areaT(l)?'':' ro'}">${[roadT(l)?'<i>'+esc(roadT(l))+'</i>':'',areaT(l)?'<b>'+esc(areaT(l))+'</b>':''].join('')}</span>`:''}</div><div class="cardact"><span class="go">看詳情 →</span><button class="askb" type="button" data-ask="${esc(l.id)}">帶這間問我</button></div></article>`}
+let SHOW=12;const SHOW_STEP=12;
+function syncChips(){const c=$('qchips');if(!c||!DATA.loaded)return;const ds=[...$('pd').options].map(o=>o.value);c.innerHTML=ds.map(d=>`<button type="button" data-d="${esc(d)}" aria-pressed="${$('pd').value===d}">${esc(d||'全部')}</button>`).join('');const n=['pa','pt','pmax','pr'].filter(i=>$(i).value).length;$('ftog').textContent=n?`篩選（${n}）`:'篩選'}
+const NORM=t=>String(t||'').toLowerCase().replace(/臺/g,'台').replace(/\s+/g,' ').trim();
+const HAY=l=>l._hay||(l._hay=NORM([l.title,l.road,l.area,l.area&&AREAS(l).map(a=>a+'商圈').join(' '),l.community,l.district,l.type,l.layout,l.zoning,l.intro].filter(Boolean).join(' ')));
+// 路名與商圈：路名由資料庫去掉門牌後才公開，商圈在後台填
+const AREAS=l=>String(l.area||'').split(/[、,，\/／;；]+/).map(x=>x.trim().replace(/商圈$/,'')).filter(Boolean);
+const roadT=l=>l.road&&!dispT(l).includes(l.road)?l.road:'';
+const areaT=l=>AREAS(l).length?'商圈：'+AREAS(l).join('、'):'';
+const FIDS=['pq','pd','pa','pt','pmax','pr'];
+function clearFilters(){FIDS.forEach(i=>{$(i).value=''});SHOW=12;renderHome()}
+function renderHome(){const v=i=>$(i).value;syncChips();$('pclr').hidden=!FIDS.some(i=>v(i));const qs=NORM(v('pq')).split(' ').filter(Boolean);let ls=DATA.listings.filter(l=>qs.every(q=>HAY(l).includes(q))&&(!v('pd')||l.district===v('pd'))&&(!v('pa')||AREAS(l).includes(v('pa')))&&(!v('pt')||l.type===v('pt'))&&(!v('pmax')||l.price<=+v('pmax'))&&(!v('pr')||l.rooms>=+v('pr')));
+ const so=v('ps')||'rec',up=l=>String(l.updated_at||'');
+ if(so==='lo')ls.sort((a,b)=>(a.price??1e9)-(b.price??1e9));
+ else if(so==='hi')ls.sort((a,b)=>(b.price??-1)-(a.price??-1));
+ else if(so==='new')ls.sort((a,b)=>up(b).localeCompare(up(a)));
+ else ls.sort((a,b)=>(INAREA(b)-INAREA(a))||(!!b.featured-!!a.featured)||(!!(b.photos||[]).length-!!(a.photos||[]).length)||up(b).localeCompare(up(a)));
+ $('cnt').textContent=DATA.listings.length?ls.length+' 間':'';
+ DATA.order=ls.map(l=>l.id);const sh=ls.slice(0,SHOW),left=ls.length-sh.length;
+ $('more').hidden=left<=0;$('more').textContent='再看 '+Math.min(left,SHOW_STEP)+' 間（還有 '+left+' 間）';
+ if(!DATA.loaded){$('more').hidden=true;$('cnt').textContent='';$('grid').innerHTML=Array(6).fill('<div class="card sk" aria-hidden="true"><div class="ph"></div><div class="band"><i></i><i></i><i></i></div></div>').join('');return}
+ $('grid').innerHTML=ls.length?sh.map((l,i)=>card(l,i)).join(''):`<p class="empty">${DATA.listings.length?'沒有符合條件的物件。按「清除全部條件」重新找，或直接告訴我你的需求。':'物件整理上架中。想先聊需求，歡迎到「聯絡我」找我。'}</p>`}
+function specs(l){const u=unit(l);if(LAND(l))return[['總價',l.price!=null?l.price.toLocaleString('zh-Hant')+' 萬':''],['土地單價',u?f1(u)+' 萬/坪':''],['地坪',lp(l)?f1(lp(l))+' 坪':''],['路段',l.road],['商圈',AREAS(l).join('、')],['使用分區',l.zoning],['臨路寬度',l.roadWidth?f1u(l.roadWidth)+' 米':''],['面寬',l.frontage?f1u(l.frontage)+' 米':'']].filter(([,x])=>x).map(([k,x])=>`<div><span>${esc(k)}</span><b>${esc(x)}</b></div>`).join('');return[['總價',l.price!=null?l.price.toLocaleString('zh-Hant')+' 萬':''],[uInc(l)?'單價（含車位）':'單價（扣車位）',u?f1(u)+' 萬/坪':''],['權狀坪數',l.ping?f1(l.ping)+' 坪':''],['主建物',l.mainPing?f1(l.mainPing)+' 坪':''],['路段',l.road],['商圈',AREAS(l).join('、')],['格局',l.layout],['樓層',l.floorLabel],['屋齡',l.age!=null?l.age+' 年':''],['車位',l.parking],['管理費',l.fee?Math.round(l.fee).toLocaleString('zh-Hant')+' 元/月':''],['社區戶數',l.units>0?l.units+' 戶':'']].filter(([,x])=>x).map(([k,x])=>`<div><span>${esc(k)}</span><b>${esc(x)}</b></div>`).join('')}
+const introHTML=t=>String(t).split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>/^【[^】]{1,12}】$/.test(x)?`<span class="ih">${esc(x.slice(1,-1))}</span>`:`<span>${esc(x)}</span>`).join('');
+function related(l){const o=DATA.order&&DATA.order.length?DATA.order:DATA.listings.map(x=>x.id),k=o.indexOf(l.id),prv=k>0?DATA.listings.find(x=>x.id===o[k-1]):null,nxt=k>=0&&k<o.length-1?DATA.listings.find(x=>x.id===o[k+1]):null;
+ const others=DATA.listings.filter(x=>x.id!==l.id),same=others.filter(x=>DD(x.district)&&x.district===l.district),near=l.price?others.filter(x=>!same.includes(x)&&x.price&&Math.abs(x.price-l.price)/l.price<.3&&INAREA(x)):[];
+ const pick=[...same,...near].slice(0,4);
+ const pn=(x,t)=>x?`<a class="pn" href="#l-${esc(x.id)}"><small>${t}</small><span>${esc(dispT(x))}</span></a>`:'<span></span>';
+ return `<nav class="pnav" aria-label="上一間／下一間">${pn(prv,'← 上一間')}${pn(nxt,'下一間 →')}</nav>`+(pick.length?`<section class="rel"><h3>${same.length?esc(DD(l.district))+'的其他物件':'價位相近的物件'}</h3><div class="grid">${pick.map((x,i)=>card(x,i+9)).join('')}</div></section>`:'')}
+function renderDetail(id){const l=DATA.listings.find(x=>x.id===id);const box=$('detBox');
+ if(!l){box.innerHTML='<a class="back" href="#home">← 回到所有物件</a><p class="empty">這間物件已下架或已成交。看看其他在售物件，或直接聯絡我。</p>';return}
+ const ph=l.photos||[];box.innerHTML=`<a class="back" href="#home">← 回到所有物件</a>${ph.length?`<div class="galw"><div class="gal" id="gal">${ph.map((p,i)=>`<button class="gi" type="button" data-i="${i}" aria-label="放大看第 ${i+1} 張"><img src="${esc(photoUrl(p))}" alt="${esc(dispT(l))} 照片 ${i+1}" loading="${i?'lazy':'eager'}" decoding="async"></button>`).join('')}</div><p class="galcount small"><span id="gcur">1</span> / ${ph.length}・點照片可放大</p>${ph.length>1?`<div class="galnav"><button class="btn" type="button" id="gp" aria-label="上一張">←</button><button class="btn" type="button" id="gn" aria-label="下一張">→</button></div>`:''}</div>`:''}<div class="det"><div><div class="head"><div class="kick">${esc([DD(l.district),l.community&&!dispT(l).includes(l.community)?l.community:'',l.type].filter(Boolean).join(' · '))}</div><h2>${segT(dispT(l))}</h2><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div></div>
+ <div class="specs">${specs(l)}</div>${l.intro?`<div class="intro">${introHTML(l.intro)}</div>`:''}<p class="note">${esc(NOTE)}</p></div>
+ <div class="side"><div class="box ask"><h3>想看這間？</h3><p style="margin:0 0 14px">按下面的按鈕，會自動複製這間的名稱和連結，到 LINE 貼上就能問。</p><div class="askbtn"><button class="btn pri" type="button" data-ask="${esc(l.id)}">帶這間問我（LINE）</button><a class="btn" href="tel:0970819815">撥電話 0970-819815</a></div><button class="linkbtn" type="button" id="share">複製這間的連結</button></div>
+ <div class="box"><h3>算算月付</h3><p style="margin:0 0 10px">用這間的總價，看首購或新青安每月要繳多少。</p><a class="btn" href="#tools" data-loan="${esc(l.price??'')}">帶入首購／新青安試算</a></div>
+ <div class="box small" style="white-space:pre-line">${esc(AGENT)}</div></div></div>
+ ${related(l)}
+ <div class="mbar"><button class="btn pri" type="button" data-ask="${esc(l.id)}">帶這間問我</button><a class="btn" href="tel:0970819815">撥電話</a></div>`;
+ $('gal')&&($('gal').onclick=e=>{const b=e.target.closest('.gi');if(b)openLB(ph.map(p=>photoUrl(p)),+b.dataset.i,dispT(l))});
+ if($('gn')){const g=$('gal'),its=[...g.children],idx=()=>{const x=g.scrollLeft+4;let k=0;its.forEach((e,i)=>{if(e.offsetLeft-g.offsetLeft<=x)k=i});return k},to=k=>{k=Math.max(0,Math.min(its.length-1,k));g.scrollTo({left:its[k].offsetLeft-g.offsetLeft,behavior:'smooth'})};$('gn').onclick=()=>to(idx()+1);$('gp').onclick=()=>to(idx()-1);g.addEventListener('scroll',()=>{$('gcur').textContent=idx()+1},{passive:true})}
+ $('share').onclick=()=>{const url=location.href;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('連結已複製'),()=>toast('請從網址列複製連結'))}}
+async function renderPick(tok){const box=$('pickBox');box.innerHTML='<p class="empty">讀取中…</p>';let p=null;if(sb){const {data}=await sb.rpc('get_pick',{p_token:tok});p=data}
+ if(!p){box.innerHTML='<p class="empty">這份精選清單已更新或失效，請跟我要最新的連結。</p>';return}
+ const ls=p.ids.map(i=>DATA.listings.find(l=>l.id===i)).filter(Boolean);
+ box.innerHTML=`<div class="pickhead"><div><span class="kick">${esc(p.updated||'')} · Selected for you</span><h2>${p.name?esc(p.name)+'，這幾間很適合你':'為你挑的幾間好房子'}</h2></div><div><span class="q">“</span>${p.note?`<p>${esc(p.note)}</p>`:'<p>依你的需求挑出來的物件，有想看的直接告訴我。</p>'}</div></div><div class="grid">${ls.map((l,i)=>card(l,i)).join('')||'<p class="empty">清單裡的物件剛好都已下架，我再幫你找新的。</p>'}</div><p class="note">${esc(NOTE)}</p>`}
+
+/* ---------- 試算工具 ---------- */
+const V=i=>{const x=$(i).value;return x===''||!isFinite(+x)?null:Math.max(0,+x)};
+const W=n=>n==null||!isFinite(n)?'—':Math.round(n).toLocaleString('zh-Hant')+' 元';
+const WW=n=>n==null||!isFinite(n)?'—':f1(n/1e4)+' 萬';
+const dl=(id,rows)=>{$(id).innerHTML=rows.map(r=>r==='-'?'<div class="sep"></div>':r[0]==='#'?`<div class="sep"></div><dt class="hd">${esc(r[1])}</dt><dd class="hd">${esc(r[2]||'')}</dd>`:`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')};
+const QA=y=>y<3?1.9:y===3?2.025:y===4?2.15:y===5?2.275:2.4;
+const lbl=i=>{const l=$(i).closest('label');return(l.querySelector('.lt')||l).firstChild.textContent.replace(/（.*?）/g,'').trim()};
+const need=(k,ids)=>{const miss=ids.filter(i=>$(i).value==='').map(lbl),o=$('k_'+k).querySelector('.out');o.classList.toggle('empty',miss.length>0);if(miss.length){o.querySelector('.big').textContent='—';o.querySelector('.vd').textContent='請先填：'+miss.join('、')+'。'}return miss.length>0};
+const VD=(i,t)=>{$(i).textContent=t};
+const sumS=(a,b)=>{const n=Math.max(a.length,b.length);return Array.from({length:n},(_,i)=>(a[i]||0)+(b[i]||0))};
+function amort(P,N,G,rateAt,method){let bal=P,pmt=0,lastR=null,totI=0,first=null,graceP=null,maxP=0,prin=null;
+ for(let m=0;m<N;m++){const r=rateAt(m)/1200,it=bal*r;let pay;
+  if(m<G){pay=it}else{if(method==='pr'){if(prin==null)prin=bal/(N-G);pay=prin+it}else{if(m===G||r!==lastR){const k=N-m;pmt=r?bal*r/(1-Math.pow(1+r,-k)):bal/k}pay=pmt}bal-=pay-it}
+  lastR=r;totI+=it;if(m<G&&graceP==null)graceP=pay;if(m>=G&&first==null)first=pay;if(pay>maxP)maxP=pay}
+ return{totI,first,graceP,maxP}}
+function calcLoan(){const plan=$('ln_plan').value,qa=plan==='qa';if(need('loan',qa?['ln_p']:['ln_p','ln_r','ln_ltv']))return;
+ const P=(V('ln_p')||0)*1e4,ltv=(V('ln_ltv')||0)/100,y=+$('ln_y').value,g=+$('ln_g').value;
+ const cap=V('ln_cap');let L=P*ltv;if(cap)L=Math.min(L,cap*1e4);
+ const rate=V('ln_r')||0,rateAt=qa?(m=>QA(Math.floor(m/12))):(()=>rate);
+ let a,qPart=0,gPart=0;
+ if(qa){L=P*ltv;qPart=Math.min(L,(cap||1000)*1e4);gPart=L-qPart;const N=y*12,G=g*12;
+  const mth=$('ln_m').value,pays=sumS(sched(qPart,N,G,m=>QA(Math.floor(m/12)),mth),gPart?sched(gPart,N,G,()=>rate,mth):[]);
+  a={first:pays[G]||pays[0],graceP:G?pays[0]:null,maxP:Math.max(...pays),totI:pays.reduce((s,x)=>s+x,0)-L}}
+ else a=amort(L,y*12,g*12,rateAt,$('ln_m').value);
+ $('lo_m').textContent=W(a.first);
+ dl('lo_dl',[['貸款金額',WW(L)],...(qa?[['青安額度',WW(qPart)+(gPart>0?'，一般房貸補 '+WW(gPart):'')]]:[]),['自備款（不含稅費）',WW(P-L)],'-',g?['寬限期每月（只繳息）',W(a.graceP)]:['第一期月繳',W(a.first)],['最高一期月繳',W(a.maxP)],'-',['總利息',WW(a.totI)],['本息合計',WW(L+a.totI)]]);
+ VD('lo_v',`總價 ${f1(P/1e4)} 萬、貸 ${f1(L/1e4)} 萬、分 ${y} 年還，${g?'寬限期後':''}每月大約繳 ${W(a.first)}。月收入建議至少 ${W(Math.ceil(a.first*3/1000)*1000)}，月付不超過收入 1/3 會比較輕鬆。`);
+ const tot=L+a.totI||1;$('lo_stk').innerHTML=`<i style="width:${L/tot*100}%;background:#f7eee2"></i><i style="width:${a.totI/tot*100}%;background:#ffb48f"></i>`;
+ $('lo_p').textContent='淺色＝本金，橘色＝利息。'+(qa?'青安利率前 3 年 1.9%（2026/12/18 升息半碼後），第 4–6 年推估 2.025%／2.15%／2.275%，之後 2.4%（機動利率，以銀行實際公告為準）。超過青安額度的部分，以「年利率」欄位的一般房貸利率計算。':'')}
+function planSync(){const p=$('ln_plan').value,n=$('ln_note');if(p==='c')$('k_loan').querySelector('form').classList.add('show-adv');if(p!=='qa'&&window.__qaCap){$('ln_cap').value='';$('ln_y').value='30';window.__qaCap=false}$('ln_g').disabled=false;$('ln_ltv').readOnly=p!=='c'&&p!=='2nd';
+ $('ln_capL').querySelector('.lt').firstChild.textContent=p==='qa'?'青安額度（萬：一般 1000／新婚 1200／有未成年子女 1500）':'額度上限（萬，可空白）';
+ if(p==='qa'){window.__qaCap=true;$('ln_ltv').value=80;$('ln_y').value='40';if(!$('ln_cap').value)$('ln_cap').value=1000;$('ln_r').disabled=false;n.textContent='青安 3.0（2026/8/1 起）：無自有住宅、未滿 50 歲、本人年所得 200 萬以下；額度一般 1000 萬，新婚 1200 萬、有未成年子女 1500 萬；台中購屋總價上限 2000 萬；最長 40 年、寬限期最長 5 年。超過額度的部分以一般房貸補足，利率填在「年利率」。'}
+ else{$('ln_r').disabled=false;if(p!=='c'&&p!=='2nd')$('ln_ltv').value=Math.round(+p*100);
+  if(p==='2nd'){$('ln_ltv').readOnly=false;$('ln_ltv').value=80}
+  
+  if(p==='2nd'||p==='0.4'){$('ln_g').value='0';$('ln_g').disabled=true}
+  n.textContent=p==='2nd'?'名下已有房的第 2 戶：央行自 2026/12/18 起取消成數上限，實際可貸成數由銀行依鑑價與個人條件核定（預設帶 8 成，可自行修改）；仍不能有寬限期。':p==='0.4'?'第 3 戶以上、高價住宅、公司法人購屋：自 2026/12/18 起成數上限 4 成，不能有寬限期。高價住宅門檻：台北市 8000 萬、新北市 7000 萬、其他地區 5000 萬以上。':p==='0.8'?'名下無房的首購通常最高 8 成，實際依銀行鑑價與個人條件。名下已有房者即使貸第 1 戶也不能有寬限期。':''}
+ calcLoan();ctas()}
+function pmtOf(L,r,y){const k=y*12,i=r/1200;return i?L*i/(1-Math.pow(1+i,-k)):L/k}
+function calcAfford(){if(need('afford',['af_inc','af_down']))return;const inc=V('af_inc')||0,debt=V('af_debt')||0,down=(V('af_down')||0)*1e4,dti=(V('af_dti')||0)/100,ltv=(V('af_ltv')||0)/100,r=V('af_r')||0,y=+$('af_y').value,c=(V('af_c')||0)/100;
+ const maxPay=Math.max(0,inc*dti-debt),unitPay=pmtOf(1,r,y),maxLoan=unitPay?maxPay/unitPay:0;
+ const pDown=down/Math.max(1e-9,1-ltv+c),pInc=(down+maxLoan)/(1+c),P=Math.max(0,Math.min(pDown,pInc));
+ const loan=Math.min(ltv*P,maxLoan),pay=pmtOf(loan,r,y);
+ $('ao_p').textContent=WW(P);
+ dl('ao_dl',[['每月最多可繳房貸',W(maxPay)],['收入可支撐的貸款',WW(maxLoan)],'-',['這個總價要貸',WW(loan)],['每月月繳',W(pay)],['月付占收入',inc?Math.round((pay+debt)/inc*100)+'%':'—'],['自備款＋雜支',WW(P*(1+c)-loan)]]);
+ VD('ao_v',`以月收入 ${W(inc)}、自備款 ${f1(down/1e4)} 萬來算，大約可以買 ${f1(Math.floor(P/1e3)/10)} 萬以內的房子，每月房貸約 ${W(pay)}。`);
+ $('ao_p2').textContent=pDown<pInc?'卡在自備款：多存自備款最能拉高總價。':'卡在收入：月收入或年期是上限，自備款還有餘裕。'}
+function calcUnit(){if(need('unit',['un_p','un_g']))return;const p=V('un_p'),g=V('un_g'),cp=V('un_cp')||0,cg=V('un_cg')||0,m=V('un_m'),a=V('un_a');
+ const u=p&&g&&g-cg>0?(p-cp)/(g-cg):null;$('uo_u').textContent=u?f1(u)+' 萬/坪':'—';
+ const rows=[['含車位單價（總價÷總坪）',p&&g?f1(p/g)+' 萬/坪':'—'],['建物價（扣車位）',p!=null?f1(p-cp)+' 萬':'—'],['建物坪數（扣車位）',g?f1(g-cg)+' 坪':'—']];
+ if(m&&g){const pub=g-cg-m-(a||0);rows.push('-',['公設坪數（不含車位）',f1(pub)+' 坪'],['公設比（扣車位）',Math.round(pub/(g-cg)*1000)/10+'%'],['主建物單價',p?f1((p-cp)/m)+' 萬/坪':'—'])}
+ dl('uo_dl',rows);VD('uo_v',u?`扣掉車位後，這間每坪大約 ${f1(u)} 萬。跟同社區或附近物件比價時，用這個數字比較公平。`:'車位坪數要小於總坪數。');
+ const d=$('un_l').value?LS().find(l=>l.id===$('un_l').value)?.dist:null;const ds=d?D.P.filter(x=>x['行政區']===d&&!yes(x['特殊交易'])).map(x=>num(x['單價（萬/坪，扣車位）'])):[];const mm=med(ds);
+ $('uo_p').textContent='同社區比價時，用扣車位單價才公平。'}
+function calcBuy(){if(need('buytax',['bt_p']))return;const p=(V('bt_p')||0)*1e4,est=['bt_h','bt_l','bt_d'].some(i=>$(i).value===''),pick=(i,r)=>V(i)!=null?V(i)*1e4:p*r,h=pick('bt_h',0.06),l=pick('bt_l',0.25),ld=pick('bt_d',0.055),loan=pick('bt_loan',0.8);
+ const hDeed=h*0.06,hStamp=h*0.001,hReg=h*0.001,hBook=h?80:0,lStamp=l*0.001,lReg=ld*0.001,lBook=(l||ld)?80:0;
+ const hT=hDeed+hStamp+hReg+hBook,lT=lStamp+lReg+lBook,mort=loan*1.2*0.001+(loan?80:0),fee=p*(V('bt_fee')||0)/100,sc=V('bt_sc')||0,esc_=p*(V('bt_esc')||0)/100,cT=mort+fee+sc+esc_,t=hT+lT+cT;
+ $('bo_t').textContent=W(t);VD('bo_v',`買這間除了頭期款，還要再準備約 ${f1(t/1e4)} 萬的稅費和規費（約總價 ${p?(t/p*100).toFixed(1):'—'}%）。`+(est?'房屋、土地現值是依總價概估，有稅單可以在進階設定填實際數字。':''));dl('bo_dl',[['#','房屋部分',W(hT)],['契稅（評定現值×6%）',W(hDeed)],['印花稅（評定現值×0.1%）',W(hStamp)],['移轉登記費（評定現值×0.1%）',W(hReg)],['建物權狀書狀費',W(hBook)],['#','土地部分',W(lT)],['契稅','免'],['印花稅（公告現值×0.1%）',W(lStamp)],['移轉登記費（申報地價×0.1%）',W(lReg)],['土地權狀書狀費',W(lBook)],['#','房地合併',W(cT)],['房貸設定登記費',W(mort)],['仲介服務費',W(fee)],['代書費',W(sc)],['履約保證費',W(esc_)],'-',['占總價',p?(t/p*100).toFixed(2)+'%':'—']])}
+function calcSell(){if(need('selltax',['st_sale','st_cost']))return;const noL=$('st_now').value===''||$('st_prev').value==='',now=(V('st_now')||0)*1e4,prev=(V('st_prev')||0)*1e4,cpi=(V('st_cpi')||100)/100,imp=(V('st_imp')||0)*1e4,yrs=V('st_yrs')||0;
+ const base=prev*cpi+imp,gain=Math.max(0,now-base),ratio=base?gain/base:0;let lvt;
+ if($('st_self').checked)lvt=gain*0.1;else{const gen=ratio<1?gain*0.2:ratio<2?gain*0.3-base*0.1:gain*0.4-base*0.3;const red=yrs>=40?0.4:yrs>=30?0.3:yrs>=20?0.2:0;lvt=gen-red*(gen-gain*0.2)}
+ lvt=noL?0:Math.max(0,lvt);
+ const sale=(V('st_sale')||0)*1e4,cost=(V('st_cost')||0)*1e4,fee=sale*(V('st_fee')||0)/100,oth=V('st_oth')||0,expAuto=fee+oth>0?fee+oth:Math.min(sale*0.03,300000),exp=V('st_exp')!=null?V('st_exp')*1e4:expAuto;
+ const inc=sale-cost-exp-gain,h=$('st_hold').value,old=$('st_old').checked;let it=0,rn='';
+ document.querySelectorAll('#k_selltax .st-old').forEach(x=>x.style.display=old?'':'none');
+ let oldInc=0;if(old){const hv=(V('st_hv')||0)*1e4,std=V('st_std');oldInc=std!=null?hv*std/100:0;it=oldInc*(+$('st_mtr').value);
+  rn=std==null||!hv?'舊制：請填房屋評定現值和所得標準，就能概估要併入綜所稅的財產交易所得。':'舊制概估：財產交易所得 '+WW(oldInc)+' 併入綜所稅，以 '+Math.round(+$('st_mtr').value*100)+'% 估算約 '+W(it)+'（實際以申報結果為準；土地部分只課土增稅）。'}
+ else if(inc<=0){it=0;rn='沒有應稅所得。'}
+ else if(h==='self'){it=Math.max(0,inc-4e6)*0.1;rn='自住優惠：所得 400 萬內免稅，超過部分 10%；6 年內限用一次。'}
+ else{const r=parseFloat(h);it=inc*r;rn='稅率 '+Math.round(r*100)+'%。'}
+ $('so_t').textContent=WW(lvt+it+fee+oth);
+ dl('so_dl',noL?[['#','土地增值稅','未計'],['原因','進階設定還沒填地價資料'],'-',['#','房地合併',WW(it+fee+oth)],...(old?[['舊制財產交易所得（概估）',WW(oldInc)],['併入綜所稅（概估）',W(it)]]:[['可減除費用',WW(exp)],['房地合一課稅所得',WW(Math.max(0,inc))],['房地合一稅',W(it)]]),['仲介服務費',W(fee)],['其他費用',W(oth)],'-',['稅費合計（不含土增稅）',WW(it+fee+oth)],['扣完後實拿',WW(sale-it-fee-oth)]]:[['#','土地部分',W(lvt)],['土地漲價總數額',WW(gain)],['漲價倍數',base?(ratio*100).toFixed(0)+'%':'—'],['土地增值稅',W(lvt)],['#','房屋部分','0 元'],['移轉稅','無'],['房屋稅、地價稅','依持有天數分算，未列入'],['#','房地合併',WW(it+fee+oth)],['可減除費用',WW(exp)],...(old?[['舊制財產交易所得（概估）',WW(oldInc)],['併入綜所稅（概估）',W(it)]]:[['房地合一課稅所得',WW(Math.max(0,inc))],['房地合一稅（房屋＋土地合併課）',W(it)]]),['仲介服務費',W(fee)],['其他費用',W(oth)],'-',['稅費合計',WW(lvt+it+fee+oth)],['扣完後實拿',WW(sale-lvt-it-fee-oth)]]);
+ VD('so_v',`賣 ${f1(sale/1e4)} 萬，扣掉稅費和仲介費，大約可以拿到 ${f1((sale-lvt-it-fee-oth)/1e4)} 萬。`+(noL?'這還沒算土地增值稅：打開進階設定填地價資料，或請代書幫你查。':''));
+ $('so_p').textContent=rn+(!$('st_self').checked?' 若符合自用住宅用地（一生一次或一生一屋），勾選後土增稅改按 10%。':'')}
+function sched(P,N,G,rateAt,method){const out=[];let bal=P,pmt=0,lastR=null,prin=null;for(let m=0;m<N;m++){const r=rateAt(m)/1200,it=bal*r;let pay;if(m<G)pay=it;else if(method==='pr'){if(prin==null)prin=bal/(N-G);pay=prin+it;bal-=prin}else{if(m===G||r!==lastR){const k=N-m;pmt=r?bal*r/(1-Math.pow(1+r,-k)):bal/k}pay=pmt;bal-=pay-it}lastR=r;out.push(pay)}return out}
+function cashRows(P,L){const fix=(V('fs_fix')||0)*1e4,h=P*0.06,tax=h*0.062+80+P*0.25*0.001+P*0.055*0.001+80+L*1.2*0.001+80,fee=P*0.02,sc=18000+P*0.0003,dn=P-L,t=dn+tax+fee+sc+fix;
+ return{t,rows:[['#','一次要準備的現金',WW(t)],['頭期款',WW(dn)],['契稅、印花稅、規費（概估）',W(tax)],['仲介服務費（2%）',W(fee)],['代書費、履約保證',W(sc)],...(fix?[['裝修搬家',WW(fix)]]:[])]}}
+function calcFirst(){if(need('first',['fs_age','fs_inc','fs_p','fs_down'])){$('fo_cmp').innerHTML='';return}const age=V('fs_age')||0,inc=V('fs_inc')||0,cap=+$('fs_fam').value,ceil=+$('fs_city').value,P=(V('fs_p')||0)*1e4,down=(V('fs_down')||0)*1e4,ltvIn=P?Math.max(0,P-down)/P:0,ltv=Math.min(ltvIn,0.8),mth=$('fs_m').value,g=+$('fs_g').value,rg=V('fs_r')||0;
+ let y=+$('fs_y').value;const yMax=Math.min(40,80-age);
+ const chk=[['年滿 18、未滿 50 歲',age>=18&&age<50],['本人年所得 200 萬以下',inc<=200],['本人、配偶、未成年子女無自有住宅',$('fs_home').checked],['沒用過青安（一生一次）',!$('fs_used').checked],['買來自住',$('fs_live').checked],['總價不超過 '+ceil+' 萬（所在縣市上限）',P<=ceil*1e4],['年齡＋年期不超過 80',age+y<=80]];
+ const ok=chk.slice(0,6).every(c=>c[1]);/* 第 6 項只影響年期，不影響資格 */if(ok&&age+y>80)y=Math.max(1,yMax);
+ const N=y*12,G=g*12,L=P*ltv,qa=ok?Math.min(L,cap*1e4):0,gen=L-qa;
+ cmpFirst(ok,cap*1e4,L,rg,age,mth);
+ const sQ=qa?sched(qa,N,G,m=>QA(Math.floor(m/12)),mth):[],sG=gen?sched(gen,N,G,()=>rg,mth):[],sB=sched(L,N,G,()=>rg,mth);
+ const at=(s,m)=>s[m]||0,tot=(s,P0)=>s.reduce((a,b)=>a+b,0)-P0;
+ dl('fo_ok',chk.map(([k,v],i)=>[k,v?'✓ 符合':i===6&&age<50?'→ 年期自動改為 '+Math.max(1,yMax)+' 年':'✗ 不符']));
+ if(!ok){$('fo_lab').textContent='不符合青安，一般首購每月還款';$('fo_m').textContent=W(at(sB,G));
+  const cr=cashRows(P,L);dl('fo_dl',['-',['貸款金額',WW(L)],['年期',y+' 年'],g?['寬限期每月（只繳息）',W(at(sB,0))]:['每月還款',W(at(sB,0))],['總利息',WW(tot(sB,L))],...cr.rows]);
+  $('fo_p').textContent='有任何一項「不符」就不能申請青安，上面改用一般首購房貸利率計算。';VD('fo_v',`目前不符合青安（${chk.filter(c=>!c[1]).map(c=>c[0]).join('、')}）。用一般首購房貸，總價 ${f1(P/1e4)} 萬每月大約繳 ${W(at(sB,G))}。`);return}
+ $('fo_lab').textContent=g?'用青安，寬限期每月只繳息':'用青安，前 3 年每月還款';$('fo_m').textContent=W(at(sQ,0)+at(sG,0));
+ const marks=[[0,'第 1–3 年'],[36,'第 4 年'],[48,'第 5 年'],[60,'第 6 年'],[72,'第 7 年起']];if(G&&!marks.some(x=>x[0]===G))marks.push([G,'寬限期結束後']);marks.sort((a,b)=>a[0]-b[0]);
+ const rows=['-',['青安額度',WW(qa)+(gen>0?'，一般房貸補 '+WW(gen):'')],['年期',y+' 年'+(age+(+$('fs_y').value)>80?'（受 80 條款限制）':'')],'-',['#','各階段每月還款','青安利率'],...marks.filter(([m])=>m<N).map(([m,l])=>[l+'・'+QA(Math.floor(m/12))+'%'+(m<G?'（只繳息）':''),W(at(sQ,m)+at(sG,m))]),'-',['只用一般首購，第 1 期',W(at(sB,0))],['前 3 年每月省',W(at(sB,0)-at(sQ,0)-at(sG,0))],['全期利息少付',WW(tot(sB,L)-tot(sQ,qa)-tot(sG,gen))],...cashRows(P,L).rows];
+ dl('fo_dl',rows);VD('fo_v',`符合新青安！總價 ${f1(P/1e4)} 萬、可貸 ${f1(L/1e4)} 萬，${g?'寬限期每月只繳息 ':mth==='pr'?'第一個月繳 ':'前 3 年每月大約繳 '}${W(at(sQ,0)+at(sG,0))}，比一般首購少繳 ${W(at(sB,0)-at(sQ,0)-at(sG,0))}。買的時候一次要準備約 ${f1(cashRows(P,L).t/1e4)} 萬現金。`);
+ $('fo_p').textContent=(ltvIn>0.8?'⚠ 自備款不到總價 2 成：青安最高貸 8 成，至少要準備 '+WW(P*0.2)+'頭期款，上面已改以 8 成計算。':'')+(gen>0?'超過青安額度的部分以一般房貸利率 '+rg+'% 計算。':'')+(g?'⚠ 寬限期結束後開始還本，月付會明顯變高。':'')+'青安補貼後的利率逐年調升，上表是各階段的月付。';}
+function cmpFirst(ok,qaCap,L,rg,age,mth){if(!(L>0)){$('fo_cmp').innerHTML='';return}const yq=n=>Math.max(1,Math.min(n,80-age));
+ const plan=(label,useQ,yrs,gr)=>{const N=yrs*12,G=gr*12,q=useQ?Math.min(L,qaCap):0,gen=L-q;const a=q?sched(q,N,G,m=>QA(Math.floor(m/12)),mth):[],b=gen?sched(gen,N,G,()=>rg,mth):[];const pay=Array.from({length:N},(_,m)=>(a[m]||0)+(b[m]||0));return{label,yrs,gr,first:pay[0],peak:Math.max(...pay),I:pay.reduce((s,x)=>s+x,0)-L}};
+ const ps=[];if(ok){ps.push(plan('新青安',1,yq(30),0),plan('新青安',1,yq(40),0),plan('新青安',1,yq(40),5))}
+ ps.push(plan('一般首購',0,30,0),plan('一般首購',0,40,0));
+ const mx=Math.max(...ps.map(p=>p.I)),minI=Math.min(...ps.map(p=>p.I)),minF=Math.min(...ps.map(p=>p.first));
+ $('fo_cmp').innerHTML=`<h3>總利息比較：月繳最低，不等於總成本最低</h3><p>同樣貸 ${esc(WW(L))}，一般首購利率 ${esc(rg)}%；新青安超過額度的部分以一般首購利率計算。年期越長、用寬限期，月繳越輕，但利息越多。</p>`+ps.map(p=>`<div class="crow${p.I===minI?' best':''}"><div class="nm">${esc(p.label)} ${p.yrs} 年${p.gr?'（寬限 '+p.gr+' 年）':''}<small>第一期 ${esc(W(p.first))}${p.gr?'，之後最高 '+esc(W(p.peak)):''}${p.first===minF?' · 月繳最低':''}</small></div><div class="tr"><i style="width:${p.I/mx*100}%"></i></div><div class="v">${esc(WW(p.I))}<small>總利息${p.I===minI?' · 最省':''}</small></div></div>`).join('')+`<p style="margin:12px 0 0">假設利率在整段期間維持現在的水準、${mth==='pr'?'本金':'本息'}平均攤還；實際利率會隨基準利率調整。新青安的年期已依「年齡＋年期不超過 80」自動縮短。</p>`}
+function ctas(){if(!document.getElementById('pmax'))return;const bud={fo:V('fs_p'),lo:V('ln_p'),ao:$('k_afford').querySelector('.out.empty')?null:Math.floor(+$('ao_p').textContent.replace(/[^\d.]/g,''))};
+ document.querySelectorAll('#tools .cta').forEach(c=>{const b=bud[c.dataset.k];c.innerHTML=(b?`<a href="#home" class="pri" data-bud="${b}">看 ${b} 萬內的物件</a>`:'')+'<a href="#contact">找昱韋免費幫你試算</a>'})}
+function calcAll(){calcFirst();calcLoan();calcAfford();calcUnit();calcBuy();calcSell();ctas()}
+$('tools').addEventListener('click',e=>{const q=e.target.closest('.q');if(q){e.preventDefault();const l=q.closest('label');let b=l.querySelector('.tipbox');const on=q.getAttribute('aria-expanded')==='true';if(b)b.remove();if(!on){b=document.createElement('span');b.className='tipbox';b.textContent=q.dataset.t;(q.closest('.lt')||q).after(b)}q.setAttribute('aria-expanded',!on);return}
+ const a=e.target.closest('.advt');if(a){const f=a.closest('form'),on=f.classList.toggle('show-adv');a.setAttribute('aria-expanded',on);a.firstChild.textContent=on?'收起進階設定':'進階設定（不確定可以不填）';return}
+ const c=e.target.closest('[data-bud]');if(c&&document.getElementById('pmax')){$('pmax').value=c.dataset.bud;$('pmax').dispatchEvent(new Event('input',{bubbles:true}))}});
+function fillUnitOpts(){const cur=$('un_l').value;$('un_l').innerHTML='<option value="">（手動輸入）</option>'+LS().filter(l=>l.price&&l.ping).map(l=>`<option value="${esc(l.id)}">${esc(l.name.slice(0,40))}</option>`).join('');$('un_l').value=cur}
+$('tnav').addEventListener('click',e=>{const b=e.target.closest('[data-tk]');if(!b)return;document.querySelectorAll('#tnav button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.calc').forEach(c=>c.classList.toggle('on',c.id==='k_'+b.dataset.tk))});
+$('tools').addEventListener('input',e=>{if(e.target.id==='ln_plan'){planSync();return}
+ if(e.target.id==='st_buy'){const by=V('st_buy'),ny=new Date().getFullYear();if(by&&by>1900&&by<=ny){const yrs=ny-by;$('st_yrs').value=yrs;$('st_old').checked=by<2016;const h=$('st_hold');if(!['self','0.2nv'].includes(h.value))h.value=yrs<2?'0.45':yrs<5?'0.35':yrs<10?'0.2':'0.15'}}if(e.target.id==='un_l'){const l=LS().find(x=>x.id===e.target.value);if(l){$('un_p').value=l.price;$('un_g').value=l.ping;$('un_cp').value=l.parkPrice??'';$('un_cg').value=l.parkPing??'';$('un_m').value=l.mainPing??'';$('un_a').value=l.accPing??''}}calcAll()});
+$('tools').addEventListener('submit',e=>e.preventDefault());
+planSync();calcAll();
+
+
+// 燈箱：全螢幕看整張照片
+let LB={u:[],i:0};
+function openLB(urls,i,t){LB={u:urls,i,t};$('lb').hidden=false;document.body.style.overflow='hidden';showLB();$('lbx').focus()}
+function showLB(){const n=LB.u.length;LB.i=(LB.i+n)%n;$('lbi').src=LB.u[LB.i];$('lbi').alt=(LB.t||'')+' 照片 '+(LB.i+1);$('lbc').textContent=(LB.i+1)+' / '+n}
+function closeLB(){$('lb').hidden=true;document.body.style.overflow=''}
+$('lbx').onclick=closeLB;$('lbp').onclick=()=>{LB.i--;showLB()};$('lbn').onclick=()=>{LB.i++;showLB()};
+$('lb').addEventListener('click',e=>{if(e.target.id==='lb'||e.target.classList.contains('lbstage'))closeLB()});
+addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')closeLB();if(e.key==='ArrowLeft'){LB.i--;showLB()}if(e.key==='ArrowRight'){LB.i++;showLB()}});
+{let x0=null;$('lb').addEventListener('pointerdown',e=>x0=e.clientX);$('lb').addEventListener('pointerup',e=>{if(x0==null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>50){LB.i+=d<0?1:-1;showLB()}})}
+// 首頁精選轉盤：後台勾「首頁精選」的物件；還沒勾任何一筆時，先用最近更新的 8 筆。
+// 每間轉到正中央會停一下並微微放大浮出；下方人行道上的人物可以拖動（靈敏度刻意調低）。
+function buildReel(){const all=DATA.listings.filter(l=>(l.photos||[]).length);let fs=all.filter(l=>l.featured);
+ if(!fs.length)fs=[...all].sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at))).slice(0,8);
+ const n=fs.length;if(!n){$('hero').classList.add('noreel');return}
+ const tr=$('reelTrack'),reel=$('reel'),walker=$('walker'),path=$('walkPath'),tip=$('reelTip');
+ const slide=(l,k,c)=>`<a class="slide" href="#l-${esc(l.id)}" data-k="${k}" data-tip="${esc(DD(l.district)+(l.type?(DD(l.district)?'・':'')+l.type:''))}" data-bg="${esc(photoUrl(l.photos[0]))}"${c?' aria-hidden="true" tabindex="-1"':''}>${phBox(l.photos[0],dispT(l),c!==0||k>2)}<div class="cap"><span class="d">${esc(DD(l.district))}${l.type?(DD(l.district)?'・':'')+esc(l.type):''}</span><em>${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</em></div></a>`;
+ const copies=n>1?3:1;tr.innerHTML=[...Array(copies)].map((_,c)=>fs.map((l,k)=>slide(l,k,c===1||copies===1?0:1)).join('')).join('');
+ const els=[...tr.children],base=copies===3?n:0;walker.setAttribute('aria-valuemax',n);
+ const reduce=false; // 依需求：一律自動播放
+ let pos=0,target=0,from=0,t0=0,phase='hold',holdUntil=performance.now()+1200,paused=0,drag=null,last=0,curBg=-1,flip=0;
+ const MOVE=1500,HOLD=520;const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+ const step=()=>(els[0]?els[0].offsetWidth:400)+18;
+ const wrap=p=>((p%n)+n)%n;
+ const go=d=>{from=pos;target=pos+d;t0=performance.now();phase='move'};
+ const pause=ms=>{paused=Math.max(paused,performance.now()+ms)};
+ const setBg=k=>{if(k===curBg)return;curBg=k;flip^=1;const a=flip?$('sbA'):$('sbB'),b=flip?$('sbB'):$('sbA');a.style.backgroundImage=`url('${els[k].dataset.bg}')`;a.classList.add('on');b.classList.remove('on')};
+ const render=()=>{const s=step(),cx=reel.clientWidth/2,w=els[0].offsetWidth;
+  const p=copies===3?pos:Math.max(0,Math.min(n-1,pos));
+  tr.style.transform=`translate3d(${(cx-w/2-(p+base)*s).toFixed(1)}px,0,0)`;
+  els.forEach((e,i)=>{const d=Math.abs(i-(p+base)),f=Math.max(0,1-d);e.style.transform=`translateY(${(-14*f).toFixed(1)}px) scale(${(.9+.14*f).toFixed(3)})`;e.style.opacity=(d>2.6?0:Math.max(.35,1-d*.32)).toFixed(2);e.style.zIndex=String(10-Math.round(d));e.classList.toggle('on',d<.5)});
+  const k=Math.round(wrap(p))%n;setBg(base+k);
+  let q=wrap(p);if(q>n-.5)q-=n;const x=(q+.5)/n,pw=path.clientWidth;
+  walker.style.left=(path.offsetLeft+x*pw).toFixed(1)+'px';walker.style.opacity=(q>n-1?Math.max(0,1-(q-(n-1))*2):q<0?Math.max(0,1+q*2):1).toFixed(2);
+  $('walkDone').style.width=(Math.max(0,Math.min(1,x))*100).toFixed(1)+'%';
+  walker.setAttribute('aria-valuenow',k+1);$('walkerTag').textContent=pad(k+1)+' / '+pad(n)};
+ const tick=t=>{const dt=Math.min(64,t-(last||t));last=t;let moving=false;
+  if(drag){const before=pos;pos+=(target-pos)*Math.min(1,dt*.0035);moving=Math.abs(pos-before)>.0005;walker.classList.toggle('back',pos<before)}
+  else if(phase==='move'){const k=Math.min(1,(t-t0)/MOVE);pos=from+(target-from)*ease(k);moving=true;walker.classList.toggle('back',target<from);if(k>=1){pos=target;if(copies===3)pos=wrap(pos);phase='hold';holdUntil=t+HOLD}}
+  else if(!reduce&&n>1&&t>holdUntil&&t>paused&&document.visibilityState==='visible'&&!$('hero').hidden)go(1);
+  walker.classList.toggle('walking',moving);render();requestAnimationFrame(tick)};
+ // 滑鼠懸停：暫停，並在游標旁浮出區域
+ reel.addEventListener('pointermove',e=>{const a=e.target.closest('.slide');pause(2500);if(!a||!a.dataset.tip){tip.classList.remove('on');return}tip.textContent=a.dataset.tip;tip.style.transform=`translate(${e.clientX+16}px,${e.clientY+18}px)`;tip.classList.add('on')});
+ reel.addEventListener('pointerleave',()=>{tip.classList.remove('on');paused=performance.now()+1500});
+ // 在照片上左右拖（手機滑動），靈敏度也調低
+ let sx=null,moved=0,dFrom=0;reel.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button)return;sx=e.clientX;moved=0;dFrom=pos});
+ addEventListener('pointerup',()=>{if(sx!=null&&moved>8){go(Math.round(pos)-pos)}sx=null});
+ reel.addEventListener('pointermove',e=>{if(sx==null)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));if(moved>8){phase='drag';pos=dFrom-dx/(step()*1.6);pause(3000)}});
+ reel.addEventListener('click',e=>{if(moved>8){e.preventDefault();moved=0}},true);
+ reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);pause(4000)}if(e.key==='ArrowLeft'){go(-1);pause(4000)}});
+ // 人行道上的人物滑桿
+ const toTarget=cx=>{const r=path.getBoundingClientRect();return Math.max(0,Math.min(n-1,(cx-r.left)/r.width*n-.5))};
+ walker.addEventListener('pointerdown',e=>{e.preventDefault();walker.setPointerCapture(e.pointerId);drag=true;target=pos=wrap(pos);phase='drag';walker.classList.add('grab')});
+ walker.addEventListener('pointermove',e=>{if(drag)target=toTarget(e.clientX)});
+ const end=()=>{if(!drag)return;drag=null;walker.classList.remove('grab');from=pos;target=Math.round(pos);t0=performance.now();phase='move';pause(3500)};
+ walker.addEventListener('pointerup',end);walker.addEventListener('pointercancel',end);
+ path.addEventListener('pointerdown',e=>{if(e.target===walker||walker.contains(e.target))return;const tg=Math.round(toTarget(e.clientX));from=pos=wrap(pos);target=tg;t0=performance.now();phase='move';pause(4000)});
+ walker.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);pause(4000)}if(e.key==='ArrowLeft'){go(-1);pause(4000)}});
+ addEventListener('resize',render);render();requestAnimationFrame(tick)}
+// 聯絡我：LINE 與分享名片
+$('cvLine2').href=LINE_URL;
+if(!navigator.share)document.querySelector('[data-sh=native]').remove();
+$('shareCard').onclick=()=>{const p=$('sharePop'),o=p.hidden;p.hidden=!o;$('shareCard').setAttribute('aria-expanded',String(o))};
+$('sharePop').onclick=e=>{const b=e.target.closest('[data-sh]');if(!b)return;const u=CARD_URL,t='王昱韋｜不動產顧問・8W HOME';
+ if(b.dataset.sh==='native')navigator.share({title:t,text:'聊房市、聊生活、說真話。',url:u}).catch(()=>{});
+ if(b.dataset.sh==='line')open('https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(u),'_blank','noopener');
+ if(b.dataset.sh==='fb')open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u),'_blank','noopener');
+ if(b.dataset.sh==='copy')(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('名片連結已複製'),()=>toast(u))};
+// 試算欄位：滑鼠停在欄位上約 0.7 秒，浮出說明
+{const TIPS={fs_age:'申貸時的年齡。青安 3.0 需未滿 50 歲，且「年齡＋貸款年限」不超過 80。',
+fs_inc:'借款人本人的年所得。青安 3.0 限 200 萬元以下。',
+fs_fam:'青安額度：一般 1000 萬；新婚 2 年內 1200 萬；有未成年子女 1500 萬。',
+fs_city:'青安 3.0 依房屋所在縣市設有房屋總價上限。',
+fs_home:'本人、配偶及未成年子女名下都沒有房子，才符合青安資格。',
+fs_used:'青安一生限貸一次，申請過就不能再用。',
+fs_p:'房屋買賣總價（含車位），單位為萬元。',ln_p:'房屋買賣總價（含車位），單位為萬元。',bt_p:'買賣成交總價，單位為萬元。',
+fs_ltv:'可貸金額占房價的比例；銀行會以總價或鑑價較低者計算。',ln_ltv:'可貸金額占房價的比例；銀行會以總價或鑑價較低者計算。',af_ltv:'預計可貸的成數；第 2 戶已無成數上限，實際依銀行核定。',
+fs_y:'還款年數。年期越長月付越低，但總利息越多。',ln_y:'還款年數。年期越長月付越低，但總利息越多。',af_y:'還款年數。年期越長月付越低，但總利息越多。',
+fs_g:'寬限期內每月只繳利息、不還本金；期滿後月付會明顯提高。',ln_g:'寬限期內只繳利息、不還本金。名下已有房（第 2 戶以上）不能有寬限期。',
+fs_r:'超出青安額度部分的一般房貸利率，請填銀行實際報價。',
+ln_plan:'依你的身分選方案，會自動帶入成數與寬限期限制（已依央行 2026/12/18 新制）。',
+ln_r:'銀行核給的年利率。機動利率會隨牌告利率調整。',af_r:'銀行核給的年利率。機動利率會隨牌告利率調整。',
+ln_m:'本息平均攤還：每月金額固定。本金平均攤還：前期較高，之後逐月減少。',
+ln_cap:'方案有額度上限時填寫（例如青安 1000 萬），空白代表不限。',
+af_inc:'全家每月可穩定運用的收入合計。',af_debt:'車貸、信貸等其他每月固定還款。',af_down:'可用來付頭期款和雜支的現金。',
+af_dti:'月付占收入的上限。一般建議 1/3 以內，銀行審核常看 50%–60%。',af_c:'契稅、印花稅、規費、代書與仲介費等，約占總價 2%–4%。',
+un_l:'從網站上的物件直接帶入數字。',un_p:'物件總價（含車位），單位為萬元。',un_g:'權狀上的總坪數，含車位坪數。',
+un_cp:'車位價格。算單價時會先從總價扣掉。',un_cg:'車位登記坪數。算單價時會先從總坪數扣掉。',un_m:'主建物坪數，用來計算公設比。',un_a:'陽台、雨遮等附屬建物坪數。',
+bt_h:'房屋評定現值，可在房屋稅單上找到，用來算契稅與印花稅。',bt_l:'公告土地現值總額，可在地價稅單或地政網站查詢。',bt_d:'申報地價總額，用來計算移轉登記規費。',
+bt_loan:'房貸金額，用來計算抵押權設定規費（房貸 × 1.2 × 0.1%）。',bt_fee:'買方支付的仲介服務費比例；依規定買賣雙方合計不超過 6%。',bt_sc:'地政士（代書）費用，依案件與地區不同。',
+st_now:'這次移轉的土地公告現值總額。',st_prev:'上次取得時的土地移轉現值總額。',st_cpi:'取得時至今的物價指數調整比例。',st_imp:'改良土地、工程受益費等可減除的費用。',
+st_yrs:'土地持有年數；持有越久，土地增值稅可減徵越多。',st_self:'符合自用住宅條件時，土地增值稅可適用 10% 優惠稅率。',
+st_sale:'賣出的成交價，單位為萬元。',st_cost:'當初買進的取得成本，單位為萬元。',st_exp:'出售時的必要費用；空白時會自動估算。',
+st_hold:'持有期間與身分會決定房地合一稅的稅率。',st_fee:'賣方支付的仲介服務費比例；依規定買賣雙方合計不超過 6%。',st_oth:'代書費、塗銷抵押等其他費用。'};const tipEl=document.createElement('div');tipEl.className='ftip';tipEl.setAttribute('role','tooltip');document.body.appendChild(tipEl);
+ let tm=null,cur=null;const fieldOf=t=>{const lb=t&&t.closest&&t.closest('#tools label');if(!lb||lb.querySelector('.q'))return null;const f=lb.querySelector('input,select');return f&&TIPS[f.id]?{lb,f}:null};
+ const show=({lb,f})=>{tipEl.textContent=TIPS[f.id];const r=lb.getBoundingClientRect();tipEl.style.left=Math.max(8,Math.min(innerWidth-300,r.left))+'px';tipEl.style.top=(r.bottom+8)+'px';tipEl.classList.add('on');cur=lb};
+ const hide=()=>{clearTimeout(tm);tm=null;tipEl.classList.remove('on');cur=null};
+ const tools=document.getElementById('tools');
+ tools.addEventListener('mouseover',e=>{const x=fieldOf(e.target);if(!x){if(!e.target.closest('.ftip'))hide();return}if(x.lb===cur)return;clearTimeout(tm);tipEl.classList.remove('on');cur=x.lb;tm=setTimeout(()=>show(x),700)});
+ tools.addEventListener('mouseleave',hide);tools.addEventListener('focusin',e=>{const x=fieldOf(e.target);clearTimeout(tm);if(x)tm=setTimeout(()=>show(x),700)});
+ tools.addEventListener('focusout',hide);tools.addEventListener('input',hide);addEventListener('scroll',hide,{passive:true})}
+// 帶這間問我：複製物件名稱與連結，再打開 LINE（個人帳號連結無法預先填字，所以用貼上）
+{const SITE='https://8rianw.github.io/yuwei-home/';$('cbLine').href=$('askL').href=LINE_URL;
+ const copy=async()=>{const m=$('askM');try{await navigator.clipboard.writeText(m.value);$('askS').textContent='已經幫你複製好，打開 LINE 後貼上送出就可以。'}catch(e){m.focus();m.select();$('askS').textContent='請長按下面的文字複製，再到 LINE 貼上。'}};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(!b)return;e.preventDefault();const l=DATA.listings.find(x=>x.id===b.dataset.ask);if(!l)return;
+  $('askM').value='你好，我想問這間：\n'+dispT(l)+(l.price!=null?'，'+l.price.toLocaleString('zh-Hant')+' 萬':'')+'\n'+SITE+'#l-'+l.id;$('askd').showModal();copy().then(()=>{$('askM').scrollTop=0})});
+ $('askC').onclick=copy;$('askX').onclick=()=>$('askd').close();$('askd').addEventListener('click',e=>{if(e.target===$('askd'))$('askd').close()})}
+// 分享出去的 #home 連結也從首屏開始看
+if(location.hash==='#home'){history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0)}
+function route(){const h=(location.hash||'#home').slice(1);let sec='home';
+ if(/^l-[0-9a-f]+$/i.test(h)){sec='detail';renderDetail(h.slice(2))}
+ else if(/^p-[0-9a-z]+$/i.test(h)){sec='pick';renderPick(h.slice(2))}
+ else if(['tools','contact'].includes(h))sec=h;
+ document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('on',s.id===sec));
+ $('hero').style.display=sec==='home'?'':'none';$('hero').hidden=sec!=='home';document.body.dataset.sec=sec;
+ document.querySelectorAll('.top nav a').forEach(a=>{if(a.getAttribute('href')==='#'+sec)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(sec!=='home')scrollTo(0,0)}
+addEventListener('hashchange',route);
+$('pf').addEventListener('input',()=>{SHOW=12;renderHome()});
+$('pq').addEventListener('input',()=>{SHOW=12;renderHome()});$('pclr').onclick=()=>{clearFilters();toast('已清除全部條件');$('pq').focus({preventScroll:true})};
+$('goList').onclick=()=>document.querySelector('#home .h2row').scrollIntoView({behavior:'smooth',block:'start'});
+$('qchips').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;$('pd').value=b.dataset.d;SHOW=12;renderHome()});
+$('ftog').onclick=()=>{const o=$('pf').classList.toggle('open');$('ftog').setAttribute('aria-expanded',o)};$('more').onclick=()=>{SHOW+=SHOW_STEP;renderHome()};$('pf').addEventListener('submit',e=>e.preventDefault());
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tool]');if(t)setTimeout(()=>{const b=document.querySelector(`[data-tk="${t.dataset.tool}"]`);b&&b.click()},50)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-loan]');if(!a||!a.dataset.loan)return;$('fs_p').value=a.dataset.loan;$('ln_p').value=a.dataset.loan;document.querySelector('[data-tk="first"]').click();calcAll()});
+(sb?Promise.all([sb.from('public_listings').select('*'),sb.from('public_places').select('*').then(r=>r,()=>({}))]):Promise.resolve([{data:[]},{}])).then(([{data,error},pl])=>{
+ {const m=new Map(((pl&&pl.data)||[]).map(x=>[String(x.id).replace(/-/g,''),x]));(data||[]).forEach(l=>{const x=l&&m.get(String(l.id).replace(/-/g,''));if(x){l.road=x.road||'';l.area=x.trade_area||''}})}
+ if(error)console.warn(error.message);
+ DATA.loaded=true;const d=data||[];DATA.listings=d.filter(l=>l&&/^[0-9a-f]+$/i.test(l.id||'')&&l.title);DATA.updated=d.reduce((m,l)=>l.updated_at>m?l.updated_at:m,'');
+ if(DATA.updated){const t=new Date(DATA.updated);DATA.updated=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())}
+ const ds=[...new Set(DATA.listings.map(l=>DD(l.district)).filter(Boolean))],ts=[...new Set(DATA.listings.map(l=>l.type).filter(Boolean))];
+ $('pd').innerHTML='<option value="">全部</option>'+ds.map(x=>`<option>${esc(x)}</option>`).join('');$('pt').innerHTML='<option value="">全部</option>'+ts.map(x=>`<option>${esc(x)}</option>`).join('');
+ {const n={};DATA.listings.forEach(l=>AREAS(l).forEach(a=>{n[a]=(n[a]||0)+1}));const as=Object.entries(n).sort((a,b)=>b[1]-a[1]);$('paL').hidden=!as.length;$('pa').innerHTML='<option value="">全部</option>'+as.map(([a,c])=>`<option value="${esc(a)}">${esc(a)}（${c}）</option>`).join('')}
+ ['mN','mD','mU'].forEach(i=>$(i).classList.remove('skel'));$('mN').textContent=DATA.listings.length;$('mD').textContent=ds.length;$('mU').textContent=DATA.updated?DATA.updated.slice(5,10).replace('-','/'):'—';
+ fillUnitOpts();renderHome();buildReel();route();
+ const cnt={};DATA.listings.forEach(l=>{if(DD(l.district))cnt[l.district]=(cnt[l.district]||0)+1});
+ window.fillRibbon&&fillRibbon(Object.entries(cnt).sort((a,b)=>b[1]-a[1]),d=>{if(location.hash&&location.hash!=='#home')location.hash='#home';$('pd').value=d;SHOW=12;renderHome();toast('已篩選：'+d);setTimeout(()=>$('pf').scrollIntoView({behavior:'smooth',block:'start'}),60)})});
+renderHome();route();
+// 試算（手機）：結果在畫面外時，底部顯示目前結果，點了就跳過去
+{const bar=document.createElement('button');bar.type='button';bar.className='tbar';bar.innerHTML='<span><span class="tl"></span><br><b class="tv"></b></span><span>看完整結果 ↓</span>';document.body.appendChild(bar);
+ const cur=()=>[...document.querySelectorAll('#tools .out')].find(o=>o.offsetParent);
+ const upd=()=>{const o=cur();const show=document.body.dataset.sec==='tools'&&innerWidth<=760&&o&&o.getBoundingClientRect().top>innerHeight-40;
+  if(show){bar.querySelector('.tl').textContent=(o.querySelector('.lab')||{}).textContent||'試算結果';bar.querySelector('.tv').textContent=(o.querySelector('.big')||{}).textContent||'—'}
+  bar.classList.toggle('on',!!show)};
+ bar.onclick=()=>{const o=cur();o&&o.scrollIntoView({behavior:'smooth',block:'start'})};
+ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);document.addEventListener('input',()=>setTimeout(upd,50));document.addEventListener('click',()=>setTimeout(upd,80));addEventListener('hashchange',()=>setTimeout(upd,300))}
+}
+</script>
+<script src="theme.js?v=20261222d"></script>
+<script>
+// 進場過場控制：資料＋畫面內前幾張照片載好（最多 6 秒）才開門；同一次瀏覽只播一次；點一下或按鍵可跳過
+(function(){const el=document.getElementById('intro');if(!el||document.documentElement.classList.contains('nointro'))return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),wait=ms=>new Promise(r=>setTimeout(r,ms));let skip=false,done=false;
+ const imgReady=src=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=src;if(i.complete)r()});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add('in');setTimeout(()=>el.classList.add('lit'),700)}));
+ const ready=(async()=>{while(!(typeof DATA!=='undefined'&&DATA.loaded)&&!skip)await wait(80);if(skip)return;await wait(120);
+  const vh=innerHeight,vis=e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<vh&&r.width>0};
+  const imgs=[...document.querySelectorAll('img')].filter(i=>!el.contains(i)&&vis(i)).slice(0,6).map(i=>i.complete?null:new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})}));
+  const bgs=[...document.querySelectorAll('[data-bg]')].filter(vis).slice(0,4).map(e=>e.dataset.bg&&imgReady(e.dataset.bg));
+  await Promise.race([Promise.all([...imgs,...bgs].filter(Boolean)),new Promise(r=>{const k=setInterval(()=>{if(skip){clearInterval(k);r()}},80)})])})();
+ const play=async()=>{if(done)return;done=true;try{sessionStorage.setItem('i8w','1')}catch(e){}
+  if(reduce){el.classList.add('out');await wait(450)}else{
+   const left=Math.max(0,(skip?0:1700)-(performance.now()-t0));await wait(left);
+   el.classList.add('lit','go');await wait(skip?150:650);el.classList.add('ray');await wait(skip?250:560);el.classList.add('open');await wait(850);el.classList.add('out');await wait(750)}
+  el.remove();document.documentElement.classList.remove('intro-on')};
+ Promise.race([ready,wait(6000)]).then(play);
+ const sk=()=>{skip=true;play()};el.addEventListener('click',sk);addEventListener('keydown',sk,{once:true});
+})();
+</script>
+</body>
+</html>

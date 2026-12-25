@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-/0K4aQ/v7gk+hQnBJOgF9mLm185RjuGbxghZeWfEt0A=' 'sha256-XzZjNedgVFMDMMr39acyKOZfOGRLclbTeCX2/BOVyaw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-j/nNi6+BTXs6lCac0anqgFhV6wfcuPmEDDMS/xoYEIY=' 'sha256-XzZjNedgVFMDMMr39acyKOZfOGRLclbTeCX2/BOVyaw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>昱韋嚴選好宅｜8W HOME</title>
 <meta name="description" content="在售好宅，資料逐筆查核後才上架，全台服務。王昱韋｜住商不動產台中屯區加盟店。">
@@ -48,41 +48,43 @@ button{cursor:pointer}
 <link rel="preload" as="image" href="logo-l.png"><link rel="preload" as="image" href="logo-r.png"><link rel="preload" as="image" href="bg.jpg">
 <script>try{if(sessionStorage.getItem('i8w')&&!/[?&]intro=1/.test(location.search))document.documentElement.classList.add('nointro');else document.documentElement.classList.add('intro-on')}catch(e){document.documentElement.classList.add('nointro')}</script>
 <style>
-/* ---------- 進場過場（連續時間軸）：黑 → 標誌浮現 → 中縫點亮、光照出石紋與門 → 光延伸成門縫 → 對開門朝觀看者拉開 → 門後光線淡出 ---------- */
+/* ---------- 進場過場：黑 → 標誌浮現 → 只照亮中央 → 光從門縫溢出、由中央往上下延伸 → 有厚度的對開門朝觀看者拉開、背光灑入 → 首頁 ---------- */
 html.intro-on,html.intro-on body{overflow:hidden}
 html.nointro #intro{display:none}
-#intro{position:fixed;inset:0;z-index:9999;background:#000;perspective:1500px;perspective-origin:50% 50%;--lw:clamp(92px,15vw,150px);cursor:pointer;overflow:hidden}
-#intro .glow{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 50%,#fffdf7 0,#fff0d4 22%,rgba(255,226,180,.78) 48%,rgba(255,206,150,.35) 75%,rgba(255,196,140,.12) 100%)}
-#intro .dr{position:absolute;top:0;bottom:0;overflow:hidden;will-change:transform}
+#intro{position:fixed;inset:0;z-index:9999;background:#000;perspective:max(1200px,130vmax);perspective-origin:50% 50%;overflow:hidden;cursor:pointer;--lw:clamp(92px,15vw,150px);--T:max(14px,2.4vh)}
+#intro .back{position:absolute;inset:0;background:radial-gradient(ellipse 62% 72% at 50% 50%,#fffaf0 0,#ffe9c4 24%,#e8b878 52%,#6b4a24 82%,#24190c 100%)}
+#intro .dr{position:absolute;top:0;bottom:0;transform-style:preserve-3d;will-change:transform}
 #intro .dl{left:0;width:calc(50% + 1px);transform-origin:0 50%}#intro .drr{right:0;width:50%;transform-origin:100% 50%}
+#intro .face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;background:#000}
 #intro .tx{position:absolute;top:0;bottom:0;width:100vw;background:#141a15 url(bg.jpg) center/cover}
 #intro .dl .tx{left:0}#intro .drr .tx{right:0}
-#intro .fr{position:absolute;inset:7vh 4vw;opacity:0;border:1px solid rgba(214,170,110,.34);box-shadow:inset 0 0 0 10px rgba(0,0,0,.18),inset 0 0 0 11px rgba(214,170,110,.16)}
+#intro .fr{position:absolute;inset:7vh 4vw;opacity:.6;border:1px solid rgba(214,170,110,.34);box-shadow:inset 0 0 0 10px rgba(0,0,0,.18),inset 0 0 0 11px rgba(214,170,110,.16)}
 #intro .dl .fr{right:3vw}#intro .drr .fr{left:3vw}
 #intro .fr::before{content:"";position:absolute;left:12%;right:12%;top:8%;height:36%;border:1px solid rgba(214,170,110,.18)}
 #intro .fr::after{content:"";position:absolute;left:12%;right:12%;top:52%;bottom:8%;border:1px solid rgba(214,170,110,.18)}
-#intro .dk{position:absolute;inset:0;background:#000;opacity:0}
-#intro .hf{position:absolute;top:50%;height:calc(var(--lw)*1.25);width:calc(var(--lw)/2);margin-top:calc(var(--lw)*-.625);opacity:0;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+#intro .pool{position:absolute;top:50%;width:200vmax;height:200vmax;margin-top:-100vmax;transform:scale(.55);will-change:transform;background:radial-gradient(circle closest-side,rgba(255,190,110,.10) 0,transparent 8%,rgba(0,0,0,.35) 22%,rgba(0,0,0,.86) 40%,#000 56%)}
+#intro .dl .pool{right:-100vmax}#intro .drr .pool{left:-100vmax}
+#intro .blk,#intro .dk{position:absolute;inset:0;background:#000}#intro .dk{opacity:0}
+#intro .hf{position:absolute;top:50%;height:calc(var(--lw)*1.25);width:calc(var(--lw)/2);margin-top:calc(var(--lw)*-.625);opacity:0;filter:drop-shadow(0 10px 16px rgba(0,0,0,.65))}
 #intro .dl .hf{right:0}#intro .drr .hf{left:0}
-#intro .sh{position:absolute;left:50%;top:50%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;pointer-events:none;will-change:opacity,transform}
-#intro .s1{background:radial-gradient(circle,transparent 0,transparent 2vmax,rgba(0,0,0,.7) 5vmax,#000 8vmax)}
-#intro .s2{background:radial-gradient(circle,transparent 0,transparent 7vmax,rgba(0,0,0,.7) 14vmax,#000 20vmax)}
-#intro .s3{background:radial-gradient(circle,transparent 0,transparent 16vmax,rgba(0,0,0,.7) 30vmax,#000 42vmax)}
-#intro .s4{background:radial-gradient(circle,transparent 0,transparent 34vmax,rgba(0,0,0,.65) 60vmax,#000 80vmax)}
-#intro .s5{background:radial-gradient(circle,transparent 0,transparent 45vmax,rgba(0,0,0,.55) 95vmax,#000 120vmax)}
-#intro .warm{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(255,200,120,.22) 0,rgba(255,180,100,.08) 30%,transparent 60%);pointer-events:none}
-#intro .seam{position:absolute;left:50%;top:50%;width:calc(var(--lw)*.045);height:100vh;margin:-50vh 0 0 calc(var(--lw)*-.0225);opacity:0;transform:scaleY(.15);background:linear-gradient(#ffd99a,#fff6e2 50%,#ffd99a);box-shadow:0 0 14px 3px rgba(255,190,100,.55),0 0 60px 14px rgba(255,170,80,.25);will-change:opacity,transform}
+#intro .edge{position:absolute;top:0;bottom:0;width:var(--T);backface-visibility:hidden}
+#intro .dl .edge{left:100%;transform-origin:0 50%;transform:rotateY(90deg);background:linear-gradient(90deg,#0b0e0c,#1c231d 45%,#4a3520 85%,#b98247)}
+#intro .drr .edge{right:100%;transform-origin:100% 50%;transform:rotateY(-90deg);background:linear-gradient(270deg,#0b0e0c,#1c231d 45%,#4a3520 85%,#b98247)}
+#intro .spill{position:absolute;left:50%;top:0;height:100vh;width:46vw;margin-left:-23vw;opacity:0;pointer-events:none;will-change:transform,opacity;background:linear-gradient(90deg,transparent 0,rgba(255,170,90,.05) 30%,rgba(255,196,120,.2) 45%,rgba(255,228,175,.42) 49.6%,rgba(255,228,175,.42) 50.4%,rgba(255,196,120,.2) 55%,rgba(255,170,90,.05) 70%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+#intro .crack{position:absolute;left:50%;top:0;height:100vh;width:2px;margin-left:-1px;opacity:0;will-change:transform,opacity;background:linear-gradient(transparent,#fff5e0 10%,#fffdf6 50%,#fff5e0 90%,transparent);box-shadow:0 0 6px 1px rgba(255,214,150,.75)}
+#intro .beam{position:absolute;inset:0;opacity:0;pointer-events:none;will-change:transform,opacity;background:radial-gradient(ellipse 30% 62% at 50% 50%,rgba(255,238,205,.6),rgba(255,200,140,.16) 60%,transparent 76%)}
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><div class="glow"></div><div class="dr dl"><div class="tx"></div><div class="fr"></div><img class="hf" src="logo-l.png" alt=""><div class="dk"></div></div><div class="dr drr"><div class="tx"></div><div class="fr"></div><img class="hf" src="logo-r.png" alt=""><div class="dk"></div></div><div class="warm"></div><div class="sh s5"></div><div class="sh s4"></div><div class="sh s3"></div><div class="sh s2"></div><div class="sh s1"></div><div class="seam"></div></div>
+<div id="intro" aria-hidden="true"><div class="back"></div><div class="beam"></div><div class="dr dl"><div class="face"><div class="tx"></div><div class="fr"></div><div class="pool"></div><div class="blk"></div><img class="hf" src="logo-l.png" alt=""><div class="dk"></div></div><div class="edge"></div></div><div class="dr drr"><div class="face"><div class="tx"></div><div class="fr"></div><div class="pool"></div><div class="blk"></div><img class="hf" src="logo-r.png" alt=""><div class="dk"></div></div><div class="edge"></div></div><div class="spill"></div><div class="crack"></div></div>
 <script>
-// 進場過場：用一條連續時間軸播放（Web Animations），等資料時光持續呼吸；資料＋畫面內照片好了（最多 5 秒）就接著開門
+// 進場過場：連續時間軸（Web Animations，只動透明度與位置，交給顯示卡）；每一段都完整播放，資料晚到就在中央光暈呼吸等待（最多 4.5 秒）
 (function(){const el=document.getElementById('intro');if(!el||document.documentElement.classList.contains('nointro'))return;
- const $=s=>el.querySelector(s),$$=s=>[...el.querySelectorAll(s)],wait=ms=>new Promise(r=>setTimeout(r,ms));
- const full=/[?&]full=1/.test(location.search),reduce=!full&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(!el.animate){el.remove();document.documentElement.classList.remove('intro-on');return}let skip=false,started=false,rate=1;
- const A=(t,kf,o)=>{const a=t.animate(kf,Object.assign({fill:'both',easing:'cubic-bezier(.45,0,.25,1)'},o));a.playbackRate=rate;return a};
+ if(!el.animate){el.remove();document.documentElement.classList.remove('intro-on');return}
+ const q=location.search,$=s=>el.querySelector(s),$$=s=>[...el.querySelectorAll(s)],wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const full=/[?&]full=1/.test(q),reduce=!full&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const lite=/[?&]lite=1/.test(q)||(!/[?&]full=1/.test(q)&&matchMedia('(max-width:760px)').matches&&((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3));
+ let skip=false,rate=1;const A=(t,kf,o)=>{const a=t.animate(kf,Object.assign({fill:'both',easing:'cubic-bezier(.45,0,.25,1)'},o));a.playbackRate=rate;return a};
  const fin=as=>Promise.all(as.map(a=>a.finished.catch(()=>{})));
  const imgReady=src=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=src;if(i.complete)r()});
  const ready=(async()=>{while(!(typeof DATA!=='undefined'&&DATA.loaded)&&!skip)await wait(80);if(skip)return;await wait(100);
@@ -92,42 +94,33 @@ html.nointro #intro{display:none}
   await Promise.all([...imgs,...bgs].filter(Boolean))})();
  const gate=Promise.race([ready,wait(4500),new Promise(r=>{el._sk=r})]);
  const end=()=>{try{sessionStorage.setItem('i8w','1')}catch(e){}el.remove();document.documentElement.classList.remove('intro-on')};
- const hf=$$('.hf'),seam=$('.seam'),warm=$('.warm'),fr=$$('.fr'),dk=$$('.dk'),s=n=>$('.s'+n),vh=innerHeight,lw=hf[0].getBoundingClientRect().width*2||120,sy0=lw/vh;
- if(reduce){// 柔和版：只有淡入淡出，沒有縮放、移動、轉動
-  [...$$('.sh')].forEach(x=>x.style.display='none');const tx=$$('.tx'),dkk=$$('.dk');dkk.forEach(d=>d.style.opacity=1);
-  const b=[...hf.map(h=>A(h,[{opacity:0},{opacity:1}],{delay:250,duration:1300})),A(seam,[{opacity:0},{opacity:.85}],{delay:800,duration:1300}),
-   A(warm,[{opacity:0},{opacity:.7}],{delay:1000,duration:1300}),...dkk.map(d=>A(d,[{opacity:1},{opacity:.25}],{delay:1100,duration:1500})),...fr.map(f=>A(f,[{opacity:0},{opacity:.7}],{delay:1600,duration:1100}))];
-  Promise.all([gate,fin(b)]).then(async()=>{await fin([A(el,[{opacity:1},{opacity:0}],{duration:900,easing:'ease-in-out'})]);end()});
-  el.addEventListener('click',()=>{rate=3;el.getAnimations({subtree:true}).forEach(a=>a.playbackRate=3);el._sk&&el._sk()});return}
- // 1) 建立：0–2.2 秒，各段重疊
- const build=[
-  ...hf.map(h=>A(h,[{opacity:0,transform:'scale(.965)'},{opacity:1,transform:'scale(1)'}],{delay:250,duration:1300,easing:'cubic-bezier(.2,.6,.3,1)'})),
-  A(seam,[{opacity:0,transform:`scaleY(${sy0})`},{opacity:.82,transform:`scaleY(${sy0})`}],{delay:800,duration:1300}),
-  A(warm,[{opacity:0},{opacity:.6}],{delay:1000,duration:1200}),
-  A(s(1),[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.25)'}],{delay:1050,duration:1000}),
-  A(s(2),[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.2)'}],{delay:1500,duration:1100}),
-  ...fr.map(f=>A(f,[{opacity:0},{opacity:.55}],{delay:1700,duration:900}))];
- // 2) 等待：光持續呼吸
- let breath=[];
- fin(build).then(()=>{if(started)return;breath=[A(seam,[{opacity:.82},{opacity:1}],{duration:1500,iterations:Infinity,direction:'alternate',easing:'ease-in-out',fill:'none'}),
-  A(warm,[{opacity:.6},{opacity:.85}],{duration:1500,iterations:Infinity,direction:'alternate',easing:'ease-in-out',fill:'none'}),
-  A(s(3),[{transform:'scale(1)'},{transform:'scale(1.06)'}],{duration:1500,iterations:Infinity,direction:'alternate',easing:'ease-in-out',fill:'none'})]});
- // 3) 開門：從當下狀態接著播
- Promise.all([gate,fin(build)]).then(async()=>{if(started)return;started=true;
-  const cs=e=>getComputedStyle(e),so=+cs(seam).opacity,wo=+cs(warm).opacity,t3=cs(s(3)).transform;breath.forEach(a=>a.cancel());
-  const D=document.querySelectorAll('#intro .dl'),R=document.querySelectorAll('#intro .drr');
+ const hf=$$('.hf'),blk=$$('.blk'),pool=$$('.pool'),dk=$$('.dk'),crack=$('.crack'),spill=$('.spill'),beam=$('.beam'),D=$('.dl'),R=$('.drr');
+ const s0=Math.max(.08,(hf[0].getBoundingClientRect().height||150)*.78/innerHeight),sp0=Math.min(1,s0*1.5);
+ if(lite){pool.forEach(p=>p.style.transform='scale(.8)');beam.remove();spill.style.webkitMaskImage=spill.style.maskImage='none'}
+ // 1) 標誌浮現、只照亮中央（約 2.2 秒）
+ const build=[...hf.map(h=>A(h,[{opacity:0,transform:'scale(.97)'},{opacity:1,transform:'scale(1)'}],{delay:250,duration:1100,easing:'cubic-bezier(.2,.6,.3,1)'})),
+  A(crack,[{opacity:0,transform:`scaleY(${s0})`},{opacity:.9,transform:`scaleY(${s0})`}],{delay:800,duration:1000}),
+  A(spill,[{opacity:0,transform:`scaleY(${sp0})`},{opacity:.55,transform:`scaleY(${sp0})`}],{delay:900,duration:1100}),
+  ...blk.map(b=>A(b,[{opacity:1},{opacity:reduce?.15:0}],{delay:1000,duration:1300})),
+  ...(lite||reduce?[]:pool.map(p=>A(p,[{transform:'scale(.55)'},{transform:'scale(.8)'}],{delay:1000,duration:1400})))];
+ if(reduce){// 柔和版：只有淡入淡出
+  Promise.all([gate,fin(build)]).then(async()=>{await fin([A(el,[{opacity:1},{opacity:0}],{duration:900,easing:'ease-in-out'})]);end()});
+  el.addEventListener('click',()=>{skip=true;el._sk&&el._sk()});return}
+ // 2) 等待：中央光暈緩慢呼吸
+ let breath=[],opened=false;
+ fin(build).then(()=>{if(opened)return;const o={duration:1800,iterations:Infinity,direction:'alternate',easing:'ease-in-out',fill:'none'};
+  breath=[A(crack,[{opacity:.9},{opacity:1}],o),A(spill,[{opacity:.55},{opacity:.72}],o),...(lite?[]:pool.map(p=>A(p,[{transform:'scale(.8)'},{transform:'scale(.84)'}],o)))]});
+ // 3) 光從門縫延伸 → 開門 → 背光灑入：從當下狀態接著播，每段都完整播放
+ Promise.all([gate,fin(build)]).then(async()=>{opened=true;const cs=e=>getComputedStyle(e),co=+cs(crack).opacity,so=+cs(spill).opacity,ps=pool.map(p=>cs(p).transform);breath.forEach(a=>a.cancel());
   const open=[
-   A(seam,[{opacity:so,transform:`scaleY(${sy0})`,offset:0},{opacity:1,transform:`scaleY(${sy0})`,offset:.2},{opacity:1,transform:'scaleY(1)',offset:.62},{opacity:1,transform:'scaleY(1)',offset:.8},{opacity:0,transform:'scaleY(1)',offset:1}],{duration:1700}),
-   A(warm,[{opacity:wo},{opacity:1}],{duration:900}),
-   A(s(3),[{opacity:1,transform:t3==='none'?'scale(1)':t3},{opacity:0,transform:'scale(1.3)'}],{duration:700}),
-   A(s(4),[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.2)'}],{delay:150,duration:800}),
-   A(s(5),[{opacity:1},{opacity:.45,offset:.6},{opacity:0}],{delay:300,duration:1300}),
-   ...fr.map(f=>A(f,[{opacity:.55},{opacity:1}],{duration:900})),
-   ...[...D].map(d=>A(d,[{transform:'rotateY(0deg)'},{transform:'rotateY(-74deg)'}],{delay:1050,duration:1300,easing:'cubic-bezier(.5,0,.18,1)'})),
-   ...[...R].map(d=>A(d,[{transform:'rotateY(0deg)'},{transform:'rotateY(74deg)'}],{delay:1050,duration:1300,easing:'cubic-bezier(.5,0,.18,1)'})),
-   ...dk.map(d=>A(d,[{opacity:0},{opacity:.6}],{delay:1050,duration:1300})),
-   A($('.glow'),[{opacity:0},{opacity:1,offset:.45},{opacity:1}],{delay:1100,duration:800}),
-   A(el,[{opacity:1},{opacity:0}],{delay:1750,duration:750,easing:'cubic-bezier(.4,0,.2,1)'})];
+   A(crack,[{opacity:co,transform:`scaleY(${s0})`},{opacity:1,transform:'scaleY(1)',offset:.5},{opacity:1,transform:'scaleY(1)',offset:.74},{opacity:0,transform:'scaleY(1)'}],{duration:2200}),
+   A(spill,[{opacity:so,transform:`scaleY(${sp0})`},{opacity:.95,transform:'scaleY(1)',offset:.5},{opacity:.95,transform:'scaleY(1)',offset:.72},{opacity:0,transform:'scaleY(1)'}],{duration:2200}),
+   ...(lite?[]:pool.map((p,i)=>A(p,[{transform:ps[i]==='none'?'scale(.8)':ps[i]},{transform:'scale(.92)'}],{duration:1100}))),
+   A(D,[{transform:'rotateY(0deg)'},{transform:'rotateY(-78deg)'}],{delay:1250,duration:1700,easing:'cubic-bezier(.55,0,.15,1)'}),
+   A(R,[{transform:'rotateY(0deg)'},{transform:'rotateY(78deg)'}],{delay:1250,duration:1700,easing:'cubic-bezier(.55,0,.15,1)'}),
+   ...dk.map(d=>A(d,[{opacity:0},{opacity:.6}],{delay:1250,duration:1700})),
+   ...(lite?[]:[A(beam,[{opacity:0,transform:'scaleX(.04)'},{opacity:1,transform:'scaleX(.6)',offset:.4},{opacity:.7,transform:'scaleX(1.25)'}],{delay:1250,duration:1400,easing:'cubic-bezier(.3,0,.2,1)'})]),
+   A(el,[{opacity:1},{opacity:0}],{delay:2600,duration:700,easing:'cubic-bezier(.4,0,.2,1)'})];
   await fin(open);end()});
  const sk=()=>{if(skip)return;skip=true;rate=3;el.getAnimations({subtree:true}).forEach(a=>a.playbackRate=3);el._sk&&el._sk()};
  el.addEventListener('click',sk);addEventListener('keydown',sk,{once:true});

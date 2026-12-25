@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-awxZh7KOZx+6bHNM1iaFWekVBLyi004XkqwKZjdPW60=' 'sha256-XzZjNedgVFMDMMr39acyKOZfOGRLclbTeCX2/BOVyaw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-PDyAGkxfCM+xfkdZv+22ybGWsZ8AYN9HfLuDi9zBdcI=' 'sha256-XzZjNedgVFMDMMr39acyKOZfOGRLclbTeCX2/BOVyaw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>昱韋嚴選好宅｜8W HOME</title>
 <meta name="description" content="在售好宅，資料逐筆查核後才上架，全台服務。王昱韋｜住商不動產台中屯區加盟店。">
@@ -110,7 +110,7 @@ html.nointro #intro{display:none}
  const CAP=4500,gate=Promise.race([ready,wait(Math.max(0,CAP-(performance.now()-t0))),new Promise(r=>{el._sk=r})]);
  const end=()=>{try{sessionStorage.setItem('i8w','1')}catch(e){}el.remove();document.documentElement.classList.remove('intro-on')};
  const hf=$$('.ix-lg'),lh=$$('.ix-lh'),hg=$$('.ix-hg'),blk=$$('.ix-blk'),dk=$$('.ix-dk'),ls=$$('.ix-ls'),ct=$$('.ix-ct'),cb=$$('.ix-cb'),crack=$('.ix-crack'),spill=$('.ix-spill'),beam=$('.ix-beam'),D=$('.ix-dl'),R=$('.ix-drr');
- if(lite){beam.remove()}
+ if(lite){beam.remove();hf.forEach(g=>[...g.children].forEach((c,i,arr)=>{if(i%2&&i<arr.length-1)c.remove()}))}// 手機簡化版：壁燈厚度疊層減半
  // 1) 標誌的燈亮起：0.3–1.8 秒，像暖燈慢慢亮
  const lgA=hf.map(h=>A(h,[{opacity:0},{opacity:1}],{delay:300,duration:1500,easing:'cubic-bezier(.35,0,.25,1)'}));
  fin(lgA).then(()=>hf.forEach((h,i)=>{h.style.opacity='1';lgA[i].cancel()}));// 透明度動畫結束後拿掉，立體層才不會被壓平

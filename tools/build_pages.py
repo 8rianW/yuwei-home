@@ -9,7 +9,7 @@ from pathlib import Path
 SITE = 'https://8whome.pages.dev/'
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'house'
-VER = '2'
+VER = '3'
 esc = lambda v: html.escape(str('' if v is None else v), quote=True)
 idx = (ROOT / 'index.html').read_text(encoding='utf-8')
 cfg = (ROOT / 'config.js').read_text(encoding='utf-8')
@@ -187,7 +187,7 @@ def page(base, sec, path, title, desc, body, img=None, ld=None, robots=None, ext
 <body data-sec="{sec}">
 <header class="top">
  <div class="wrap bar"><a class="brand" href="./">昱韋嚴選好宅<small>8W Home</small></a>
-  <nav aria-label="網站導覽"><a href="house/"><i>01</i>全部物件</a><a href="./#tools"><i>02</i>買房試算</a><a href="./#contact"><i>03</i>聯絡我</a><a class="navtel" href="tel:0970819815">0970-819815</a></nav></div>
+  <nav aria-label="網站導覽"><a href="house/">全部物件</a><a href="./#tools">買房試算</a><a href="./#contact">聯絡我</a><a class="navtel" href="tel:0970819815">0970-819815</a></nav></div>
 </header>
 <main><section id="{sec}" class="on"><div class="wrap">
 {body}
@@ -252,7 +252,7 @@ def main():
     for l in ls:
         groups.setdefault(place(l) or '其他', []).append(l)
     gs = sorted(groups.items(), key=lambda g: (not INAREA(g[1][0]), -len(g[1]), g[0]))
-    body = f'<div class="h2row"><div><span class="kick">All homes</span><h1 class="allh">全部在售物件，共 {len(ls)} 間</h1></div></div><nav class="dnav" aria-label="依行政區看物件">' + ''.join(f'<a href="house/#d{i}">{esc(g)}<small>{len(x)}</small></a>' for i, (g, x) in enumerate(gs)) + '</nav>'
+    body = f'<div class="h2row"><div><h1 class="allh">全部在售物件，共 {len(ls)} 間</h1></div></div><nav class="dnav" aria-label="依行政區看物件">' + ''.join(f'<a href="house/#d{i}">{esc(g)}<small>{len(x)}</small></a>' for i, (g, x) in enumerate(gs)) + '</nav>'
     body += ''.join(f'<section class="rel" id="d{i}"><h2>{esc(g)}（{len(x)} 間）</h2><div class="grid">{"".join(card(l, 0) for l in x)}</div></section>' for i, (g, x) in enumerate(gs))
     names = '、'.join(g.replace('台中市', '') for g, _ in gs[:5])
     pages['house/index.html'] = page('../', 'all', 'house/', f'台中買房｜{names}在售物件一覽｜昱韋嚴選好宅', f'{names}等地區在售物件共 {len(ls)} 間，附總價、坪數、格局、屋齡與實拍照片，資料逐筆查核後才上架。王昱韋｜住商不動產台中屯區加盟店。', body)

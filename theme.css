@@ -2,9 +2,9 @@
 :root{
  --bg:#363b37;--paper:#2c302d;--deep:#222623;--walnut:#262a27;--sand:#3d433e;
  --ink:#ece7dc;--on:#ece7dc;--mute:#a3a89c;--line:#ffffff17;--acc:#c9a46c;--gold:#c9a46c;--gold2:#e2c595;
- --serif:"Noto Serif TC","Cormorant Garamond",serif;--num:"Cormorant Garamond","Noto Serif TC",serif;--lab:"Jost","Noto Sans TC",sans-serif;
+ --serif:"Noto Serif TC","Cormorant Garamond",serif;--num:"Cormorant Garamond","Noto Serif TC",serif;--lab:"Jost",var(--sans);
 }
-body{font:300 15px/1.95 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.05em;
+body{font:300 15px/1.95 var(--sans);letter-spacing:.05em;
  background:var(--bg) radial-gradient(1200px 600px at 80% -10%,#c9a46c0d,transparent 60%) no-repeat;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--gold);color:var(--deep)}
 html{scroll-behavior:smooth}
@@ -84,7 +84,7 @@ main>section{padding:56px 0 88px}
 .filters{gap:0;background:transparent;border:1px solid var(--line);margin-bottom:34px}
 .filters label{padding:14px 18px;font:300 10.5px var(--lab);letter-spacing:.3em;background:transparent;border-right:1px solid var(--line)}
 .filters label:last-child{border-right:0}
-.filters input,.filters select{font:400 15px "Noto Sans TC",sans-serif;letter-spacing:.04em;border-bottom-color:#ffffff1f}
+.filters input,.filters select{font:400 15px var(--sans);letter-spacing:.04em;border-bottom-color:#ffffff1f}
 .filters input:focus,.filters select:focus{outline:0;border-bottom-color:var(--gold)}
 
 /* 物件卡片 */
@@ -101,7 +101,7 @@ main>section{padding:56px 0 88px}
 .card .dist{font:300 10.5px var(--lab);letter-spacing:.3em;margin-top:10px}
 .card .nm{font:400 16px/1.7 var(--serif);letter-spacing:.08em;margin-top:6px}
 .card .price{font:400 34px/1 var(--num);margin-top:18px;letter-spacing:.01em}
-.card .price small{font:300 12px "Noto Sans TC",sans-serif;letter-spacing:.14em}
+.card .price small{font:300 12px var(--sans);letter-spacing:.14em}
 .card .body{padding:14px 26px 22px;font-size:12px;line-height:1.9;letter-spacing:.06em}
 .card .go{margin:auto 26px 24px;padding-top:16px;border-top:1px solid var(--line);font:300 10.5px var(--lab);letter-spacing:.38em;display:flex;justify-content:space-between;align-items:center;transition:color .4s}
 .card:hover .go{color:var(--gold2)}
@@ -116,7 +116,7 @@ main>section{padding:56px 0 88px}
 .det .head::after{content:"";position:absolute;left:40px;bottom:0;width:40px;height:1px;background:var(--gold)}
 .det .head h2{font-size:clamp(20px,2.6vw,26px)}
 .det .head .price{font:400 clamp(40px,5.4vw,56px)/1 var(--num)}
-.det .head .price small{font:300 14px "Noto Sans TC",sans-serif;letter-spacing:.14em}
+.det .head .price small{font:300 14px var(--sans);letter-spacing:.14em}
 .specs div{padding:18px 40px;border-bottom-color:var(--line)}
 .specs span{font:300 10px var(--lab);letter-spacing:.32em;margin-bottom:4px}
 .specs b{font:400 16px var(--serif);letter-spacing:.06em}
@@ -261,7 +261,7 @@ main>section{position:relative}
 .slide .cap{display:flex;justify-content:space-between;align-items:end;gap:12px;padding:14px 18px 16px;border-top:1px solid var(--line)}
 .slide .cap .d{font:300 11px var(--lab);letter-spacing:.24em;color:var(--gold)}
 .slide .cap em{font:400 26px/1 var(--num);font-style:normal;white-space:nowrap}
-.slide .cap em small{font:300 12px "Noto Sans TC",sans-serif;margin-left:4px;color:var(--mute)}
+.slide .cap em small{font:300 12px var(--sans);margin-left:4px;color:var(--mute)}
 .reel-tip{position:fixed;left:0;top:0;z-index:60;pointer-events:none;padding:7px 12px;background:#1c1f1dee;border:1px solid #c9a46c66;color:var(--gold2);font:400 13px var(--serif);letter-spacing:.14em;opacity:0;transition:opacity .2s;white-space:nowrap}
 .reel-tip.on{opacity:1}
 @media (hover:none){.reel-tip{display:none}}
@@ -307,7 +307,7 @@ main>section{position:relative}
 .cv-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .share-pop{display:flex;flex-wrap:wrap;gap:2px;background:var(--line);border:1px solid var(--line);width:max-content;max-width:100%}
 .share-pop[hidden]{display:none}
-.share-pop button{background:var(--deep);border:0;color:var(--ink);padding:12px 18px;font:300 13px "Noto Sans TC",sans-serif;letter-spacing:.14em;cursor:pointer;transition:color .3s,background .3s}
+.share-pop button{background:var(--deep);border:0;color:var(--ink);padding:12px 18px;font:300 13px var(--sans);letter-spacing:.14em;cursor:pointer;transition:color .3s,background .3s}
 .share-pop button:hover{background:#2a2f2b;color:var(--gold2)}
 .cv-note{color:var(--mute);margin:4px 0 0}
 @media(max-width:860px){.cv{grid-template-columns:minmax(0,1fr)}.cv-photo{min-height:320px}.cv-body{padding:36px 24px}}
@@ -388,7 +388,7 @@ footer{padding:0!important}
 .ft-copy{flex:none;font:300 10px var(--lab);letter-spacing:.3em;color:var(--mute);text-align:right;line-height:1.7}
 @media(max-width:860px){.ft-bar{gap:10px 18px;padding:16px 0}.ft-sep{display:none}.ft-copy{text-align:left}.ft-info span{white-space:normal}.ft-info br{display:none}}
 /* 試算欄位說明 */
-.ftip{position:fixed;z-index:70;max-width:290px;padding:10px 14px;background:#1c221dF2;border:1px solid #c9a46c66;color:#e6e1d6;font:300 12.5px/1.8 "Noto Sans TC",sans-serif;letter-spacing:.04em;box-shadow:0 16px 30px -14px #000;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s;pointer-events:none}
+.ftip{position:fixed;z-index:70;max-width:290px;padding:10px 14px;background:#1c221dF2;border:1px solid #c9a46c66;color:#e6e1d6;font:300 12.5px/1.8 var(--sans);letter-spacing:.04em;box-shadow:0 16px 30px -14px #000;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s;pointer-events:none}
 .ftip.on{opacity:1;transform:none}
 
 /* 人物：有關節的平面剪影，外緣一圈路燈暖光 */
@@ -684,3 +684,93 @@ body{font-size:17px;line-height:1.85}
 .filters label[hidden]{display:none!important}
 .card .body .ar i{display:none;font-style:normal}.card .body .ar b{font-weight:400}.card .body .ar.ro{display:none}
 @media(max-width:760px){.card .body span.ar,.card .body span.ar.ro{display:block!important;flex-basis:100%;white-space:normal}.card .body .ar i{display:inline}.card .body .ar i+b::before{content:"・";opacity:.7}.card .body span:nth-last-child(2)::after{content:none}}
+
+
+/* ============ v13：完成度整理（字型瘦身、手機物件卡、試算、頁尾、配色收斂） ============ */
+/* 內文用裝置內建黑體（不必下載）；標題用只含常用字的思源宋體 */
+:root{--r:3px}
+/* 標題分隔線：換行時自動藏起來，不會孤零零掛在行尾 */
+.card .nm,.det .head h1,.det .head h2{margin-left:-1em;clip-path:inset(-4px 0 -4px 1em)}
+.seg{position:relative;padding-left:1em}
+.seg::before{content:"";position:absolute;left:.48em;top:.42em;bottom:.36em;width:1px;background:var(--gold);opacity:.75}
+.seg i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.card .price small,.slide .cap em small,.det .head .price small{font-size:16px;font-weight:400;color:var(--mute)}
+.cv-contact dt{font-weight:400;color:var(--gold2);font-size:15px!important}
+.out{background:var(--l1b)}
+.nb{font-style:normal;display:inline-block}
+/* 標題只留底線上的一段古銅線 */
+.h2row::before{content:none}
+.h2row::after{top:auto;right:auto}
+.tbar{border:0;border-top:1px solid #c29a6255}
+/* 觸控範圍 */
+.top .brand,.back{min-height:44px;align-items:center}
+.linkbtn{min-height:46px}
+/* 平板：右側大編號不再撐出畫面 */
+main>section{overflow-x:clip}
+/* 區域跑馬燈：改回深色調，跟整頁同一套材質 */
+.ribbon{background:#171d19e6!important;box-shadow:inset 0 1px 0 #c29a6240,inset 0 -1px 0 #c29a6240!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ribbon .rt,.ribbon .rt button{color:#e4e1d0!important}
+.ribbon .rt button small{color:var(--gold2)!important;font-size:15px}
+.ribbon .rt button:hover,.ribbon .rt button:focus-visible{color:var(--gold2)!important}
+.ribbon .rt i{color:var(--gold)!important}
+.qchips button small{margin-left:5px;font:400 14px var(--num);color:var(--gold2)}
+.qchips button[aria-pressed=true] small{color:inherit}
+/* 試算：圓角、勾選框、說明按鈕、配色都跟全站一致 */
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--gold2)}
+#tools .tnav button,.calc input,.calc select,.calc fieldset,.out,.cmp,.advt,.out .cta a,.qchips button{border-radius:var(--r)!important}
+#tools .tnav button[aria-pressed=true]{background:var(--gold2);border-color:var(--gold2);color:#1a201b;font-weight:500}
+.ck{min-height:48px;cursor:pointer}
+.ck input{width:24px;height:24px;flex:none;margin:0;cursor:pointer}
+.calc .q{position:relative;width:26px;height:26px;min-height:26px;font-size:15px;opacity:1;color:var(--gold2);border-color:#c29a6299}
+.calc .q::after{content:"";position:absolute;inset:-9px}
+.calc .q:hover,.calc .q[aria-expanded=true]{color:#1a201b;background:var(--gold2);border-color:var(--gold2)}
+.calc .lt{min-height:30px}
+.out .big,.out dt.hd,.out dd.hd{color:var(--gold2)}
+.kick,.det .head .kick{font-weight:400!important}
+/* 詢問視窗按鈕不折行 */
+.askact .btn{padding-inline:10px;white-space:nowrap}
+.cv-contact dd a{display:inline-flex;align-items:center;min-height:44px}
+.cv-contact{align-items:center!important}
+/* 頁尾 */
+.fx{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:24px 56px;align-items:center;padding:36px 0 28px}
+.fx-id{display:flex;align-items:center;gap:16px}
+.fx-id .fmark{height:58px!important;width:auto;margin:0}
+.fx-id b{display:block;font:400 20px/1.4 var(--serif);letter-spacing:.12em;color:var(--ink)}
+.fx-id span{display:block;font-size:15px;color:var(--mute)}
+.fx-nav{display:flex;gap:4px 28px;flex-wrap:wrap}
+.fx-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-size:16px;letter-spacing:.06em}
+.fx-nav a:hover{color:var(--gold2)}
+.fx-ct{text-align:right}
+.fx-ct .fx-tel{display:inline-flex;align-items:center;min-height:44px;font:400 26px/1 var(--num);color:var(--gold2);text-decoration:none}
+.fx-ct span{display:block;font-size:15px;color:var(--mute)}
+.fx-lic{padding:18px 0 30px;border-top:1px solid var(--line);font-size:15px;line-height:1.9;color:var(--mute);overflow:hidden}
+.fx-lic p{margin:0 0 0 -1.6em;clip-path:inset(0 0 0 1.6em)}
+.fx-lic span{position:relative;display:inline-block;padding-left:1.6em}
+.fx-lic span::before{content:"";position:absolute;left:.75em;top:.62em;bottom:.5em;width:1px;background:var(--gold);opacity:.6}
+@media(max-width:860px){
+ .fx{grid-template-columns:minmax(0,1fr);gap:16px;padding:32px 0 22px}
+ .fx-ct{text-align:left}
+}
+@media(max-width:760px){
+ .ribbon .rt button{min-height:48px}
+ /* 物件頁：標題、規格、說明對齊同一條左緣 */
+ .det .head{padding:26px 18px 24px}
+ .det .head::after{left:18px}
+ .det .intro,.det .note{margin-inline:18px}
+ .side .box{padding:26px 18px}
+ /* 手機物件卡：完整橫式照片，下面依序是名稱、規格、價格與詢問 */
+ .mfil{margin-top:12px}
+ .grid{gap:16px!important}
+ .card:not(.sk){grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"ph ph" "nm nm" "body body" "price ask"!important;align-items:center}
+ .card:not(.sk) .ph{aspect-ratio:3/2!important;height:auto;min-height:0}
+ .card:not(.sk) .band{display:contents}
+ .card .nm{grid-area:nm;margin:14px 16px 0 calc(16px - 1em)!important;font-size:19px!important}
+ .card .body{grid-area:body;margin:4px 16px 0 calc(16px - 1em)!important;padding:0!important;clip-path:inset(0 0 0 1em)}
+ .card .body span{position:relative;padding:0 0 0 1em!important}
+ .card .body span+span:not(.ar)::before{content:""!important;position:absolute;left:.48em;top:.5em;bottom:.42em;width:1px;margin:0;background:var(--gold);opacity:.6}
+ .card .body span:not(:last-child)::after{content:none}
+ .card .body span:nth-child(n+4){display:inline}
+ .card .price{grid-area:price;margin:12px 0 16px 16px!important;font-size:28px!important}
+ .cardact{grid-area:ask;margin:12px 16px 16px 0}
+ .askb{width:auto;min-height:48px}
+}

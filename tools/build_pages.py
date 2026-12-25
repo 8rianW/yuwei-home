@@ -150,6 +150,9 @@ def card(l, n):
 
 FOOT = re.search(r"\$\('foot'\)\.innerHTML=`([\s\S]*?)`;", idx).group(1)
 FOOT = FOOT.replace('${esc(NOTE)}', esc(NOTE)).replace('${new Date().getFullYear()}', str(datetime.date.today().year))
+# 網站規劃設計的署名只放首頁；物件頁只留房子與聯絡方式
+FOOT, _n = re.subn(r'<span><a class="fx-by"[^>]*>[^<]*</a></span>', '', FOOT)
+assert _n == 1, '首頁頁尾找不到署名'
 assert '${' not in FOOT, '頁尾有無法處理的內容'
 DIALOG = cut('<dialog class="askd"', '</dialog>').replace('id="askL" href="#"', f'id="askL" href="{LINE_URL}"')
 LB = cut('<div class="lb" id="lb"', '</div>\n <button') .rsplit('\n', 1)[0] + '\n' + idx[idx.index(' <button class="lbb" id="lbx"'):idx.index('</div>', idx.index('id="lbc"')) + 6]

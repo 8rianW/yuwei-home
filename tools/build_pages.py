@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""讀取後台公開的物件資料，產生每間物件的獨立網頁、全部物件清單、網站地圖與 404 頁。
+用法：在網站根目錄執行  python3 tools/build_pages.py
+換網址時只要改下面的 SITE（以及 index.html 裡同名的 SITE）。"""
+import datetime, html, json, math, re, shutil, sys, urllib.parse, urllib.request
+from pathlib import Path
+
+SITE = 'https://8rianw.github.io/yuwei-home/'
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / 'house'
+VER = '1'
+esc = lambda v: html.escape(str('' if v is None else v), quote=True)
+idx = (ROOT / 'index.html').read_text(encoding='utf-8')
+cfg = (ROOT / 'config.js').read_text(encoding='utf-8')
+API = re.search(r"url:\s*'([^']+)'", cfg).group(1)
+KEY = re.search(r"anonKey:\s*'([^']+)'", cfg).group(1)
+JS = lambda name: re.search(r"const %s='((?:[^'\\]|\\.)*)'" % name, idx).group(1).replace('\\n', '\n')
+AGENT, LINE_URL, NOTE = JS('AGENT'), JS('LINE_URL'), JS('NOTE')
+THEME = re.search(r'theme\.css\?v=\w+', idx).group(0)
+THEMEJS = re.search(r'theme\.js\?v=\w+', idx).group(0)
+FONTS = '\n'.join(re.findall(r'<link (?:rel="preconnect"[^>]*|href="https://fonts[^>]*)>', idx))
+
+
+def cut(a, b):
+    i = idx.index(a)
+    return idx[i:idx.index(b, i) + len(b)]
+
+
+def fetch(table):
+    r = urllib.request.Request(f'{API}/rest/v1/{table}?select=*', headers={'apikey': KEY, 'Authorization': 'Bearer ' + KEY})
+    with urllib.request.urlopen(r, timeout=30) as f:
+        return json.load(f)
+
+
+# ---- 與 index.html 相同的顯示規則 ----
+EMO = re.compile('[\U0001F300-\U0001FAFF\u2600-\u27BF]')
+
+
+def nf(x, d=1):
+    x = math.floor(x * 10 ** d + .5) / 10 ** d
+    s = f'{x:,.{d}f}'
+    return s.rstrip('0').rstrip('.') if '.' in s else s
+
+
+DD = lambda d: d if d and d != '其他' else ''
+INAREA = lambda l: not re.search('[縣市]', l['district'] or '') or bool(re.match('[台臺]中', l['district'] or ''))
+LAND = lambda l: l['type'] == '土地'
+LP = lambda l: l['landPing'] or l['ping']
+AREAS = lambda l: [re.sub('商圈$', '', x.strip()) for x in re.split('[、,，/／;；]+', l.get('area') or '') if x.strip()]
+
+
+def disp(l):
+    t = (l['title'] or '').strip()
+    if EMO.search(t) or len(t) > 34:
+        return '｜'.join(x for x in [DD(l['district']), l['community'] or l['type'], l['layout']] if x) or EMO.sub('', t)[:30]
+    a = t.split('｜')
+    for i in range(1, len(a)):
+        m = re.match(r'(\S{1,3}?[市區鄉鎮])', a[i])
+        if m and m.group(1) in a[0] and len(a[i]) > len(m.group(1)):
+            a[i] = a[i][len(m.group(1)):]
+    return '｜'.join(x for x in a if x and x != '其他')
+
+
+def place(l):
+    d = DD(l['district'])
+    if not d or re.search('[縣市]', d):
+        return d
+    return '台中市' + (d if re.search('[區鄉鎮]$', d) else d + '區')
+
+
+def uinc(l):
+    return not LAND(l) and bool(l['parking']) and l['parking'] != '無車位' and not ((l['parkPrice'] or 0) > 0 and (l['parkPing'] or 0) > 0)
+
+
+def unit(l):
+    if LAND(l):
+        return l['price'] / LP(l) if l['price'] and LP(l) else None
+    return (l['price'] - (l['parkPrice'] or 0)) / (l['ping'] - (l['parkPing'] or 0)) if l['price'] and l['ping'] else None
+
+
+price = lambda l: nf(l['price'], 2) + ' 萬' if l['price'] is not None else '價格洽詢'
+price_html = lambda l: nf(l['price'], 2) + '<small>萬</small>' if l['price'] is not None else '價格洽詢'
+seg = lambda t: ''.join(f'<span class="seg">{esc(x)}{"｜" if i < t.count("｜") else ""}</span>' for i, x in enumerate(t.split('｜')))
+photo = lambda p: API + '/storage/v1/object/public/listing-photos/' + '/'.join(urllib.parse.quote(x, safe='') for x in p.split('/'))
+thumb = lambda p: photo(re.sub(r'([^/]+)$', r't_\1', p))
+url = lambda l: f'house/{l["id"]}/'
+road = lambda l: l['road'] if l.get('road') and l['road'] not in disp(l) else ''
+
+
+def specs(l):
+    u = unit(l)
+    if LAND(l):
+        r = [('總價', price(l)), ('土地單價', u and nf(u) + ' 萬/坪'), ('地坪', LP(l) and nf(LP(l)) + ' 坪'), ('路段', l.get('road')), ('商圈', '、'.join(AREAS(l))),
+             ('使用分區', l['zoning']), ('臨路寬度', l['roadWidth'] and nf(l['roadWidth']) + ' 米'), ('面寬', l['frontage'] and nf(l['frontage']) + ' 米')]
+    else:
+        r = [('總價', price(l)), ('單價（含車位）' if uinc(l) else '單價（扣車位）', u and nf(u) + ' 萬/坪'), ('權狀坪數', l['ping'] and nf(l['ping']) + ' 坪'),
+             ('主建物', l['mainPing'] and nf(l['mainPing']) + ' 坪'), ('路段', l.get('road')), ('商圈', '、'.join(AREAS(l))), ('格局', l['layout']), ('樓層', l['floorLabel']),
+             ('屋齡', l['age'] is not None and nf(l['age']) + ' 年'), ('車位', l['parking']), ('管理費', l['fee'] and nf(l['fee'], 0) + ' 元/月'), ('社區戶數', l['units'] and nf(l['units'], 0) + ' 戶')]
+    return ''.join(f'<div><span>{esc(k)}</span><b>{esc(v)}</b></div>' for k, v in r if v)
+
+
+def intro(t):
+    o = []
+    for x in (x.strip() for x in re.split(r'\n+', t or '')):
+        if x:
+            o.append(f'<h2 class="ih">{esc(x[1:-1])}</h2>' if re.fullmatch('【[^】]{1,12}】', x) else f'<span>{esc(x)}</span>')
+    return ''.join(o)
+
+
+def summary(l):
+    a = [f'{place(l)}{l["type"] or "物件"}出售']
+    if l['community'] and l['community'] not in a[0]:
+        a.append(l['community'])
+    a += [x for x in [road(l), l['layout'], LAND(l) and LP(l) and f'地坪{nf(LP(l))}坪' or l['ping'] and f'權狀{nf(l["ping"])}坪',
+                      l['age'] is not None and f'屋齡{nf(l["age"])}年', l['parking'] and l['parking'] != '無車位' and l['parking']] if x]
+    s = '，'.join(a) + '，' + ('總價' + price(l).replace(' ', '') if l['price'] is not None else '價格洽詢') + '。'
+    body = [x.strip('・ ') for x in (l['intro'] or '').split('\n') if x.strip() and not x.strip().startswith('【')]
+    return (s + (body[0] if body else ''))[:150]
+
+
+def card(l, n):
+    cv = (l['photos'] or [None])[0]
+    facts = [LP(l) and '地坪 ' + nf(LP(l)) + ' 坪', l['zoning']] if LAND(l) else [l['layout'], l['ping'] and nf(l['ping']) + ' 坪', l['floorLabel'], l['age'] is not None and '屋齡 ' + nf(l['age']) + ' 年', l['parking']]
+    ph = f'<div class="ph"><img src="{esc(thumb(cv))}" data-o="{esc(photo(cv))}" alt="{esc(disp(l))}" loading="lazy" decoding="async"></div>' if cv else '<div class="ph none" aria-hidden="true"></div>'
+    return (f'<article class="card"><a class="cardlink" href="{url(l)}" aria-label="{esc(disp(l))}，看詳情"></a>{ph}<div class="band"><div class="dist">{esc(" · ".join(x for x in [place(l), l["type"]] if x))}</div>'
+            f'<div class="nm">{seg(disp(l))}</div><div class="price">{price_html(l)}</div></div><div class="body">{"".join("<span>" + esc(x) + "</span>" for x in facts if x)}</div><div class="cardact"><span class="go">看詳情 →</span></div></article>')
+
+
+FOOT = re.search(r"\$\('foot'\)\.innerHTML=`([\s\S]*?)`;", idx).group(1)
+FOOT = FOOT.replace('${esc(NOTE)}', esc(NOTE)).replace('${new Date().getFullYear()}', str(datetime.date.today().year))
+assert '${' not in FOOT, '頁尾有無法處理的內容'
+DIALOG = cut('<dialog class="askd"', '</dialog>').replace('id="askL" href="#"', f'id="askL" href="{LINE_URL}"')
+LB = cut('<div class="lb" id="lb"', '</div>\n <button') .rsplit('\n', 1)[0] + '\n' + idx[idx.index(' <button class="lbb" id="lbx"'):idx.index('</div>', idx.index('id="lbc"')) + 6]
+CSP = f"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: {API}; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+
+
+def page(base, sec, path, title, desc, body, img=None, ld=None, robots=None, extra=''):
+    img = img or SITE + 'og.jpg'
+    canon = '' if robots else f'<link rel="canonical" href="{SITE}{path}">\n<meta property="og:url" content="{SITE}{path}">\n'
+    ldj = ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace('<', '\\u003c') + '</script>\n' for x in ld or [])
+    return f'''<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<base href="{base}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+{f'<meta name="robots" content="{robots}">' if robots else ''}{canon}<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="{esc(img)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#232724">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+{FONTS}
+<link rel="stylesheet" href="house/site.css?v={VER}">
+<link rel="stylesheet" href="{THEME}">
+{ldj}</head>
+<body data-sec="{sec}">
+<header class="top">
+ <div class="wrap bar"><a class="brand" href="./">昱韋嚴選好宅<small>8W Home</small></a>
+  <nav aria-label="網站導覽"><a href="house/"><i>01</i>全部物件</a><a href="./#tools"><i>02</i>買房試算</a><a href="./#contact"><i>03</i>聯絡我</a><a class="navtel" href="tel:0970819815">0970-819815</a></nav></div>
+</header>
+<main><section id="{sec}" class="on"><div class="wrap">
+{body}
+</div></section></main>
+<footer><div class="wrap" id="foot">{FOOT}</div></footer>
+{extra}<div class="toast" id="toast" role="status"></div>
+<script src="house/house.js?v={VER}"></script>
+<script src="{THEMEJS}"></script>
+</body>
+</html>
+'''
+
+
+def detail(l, order):
+    t, ph = disp(l), l['photos'] or []
+    k = order.index(l)
+    pn = lambda x, s: f'<a class="pn" href="{url(x)}"><small>{s}</small><span>{esc(disp(x))}</span></a>' if x else '<span></span>'
+    others = [x for x in order if x is not l]
+    same = [x for x in others if DD(x['district']) and x['district'] == l['district']]
+    near = [x for x in others if x not in same and l['price'] and x['price'] and abs(x['price'] - l['price']) / l['price'] < .3 and INAREA(x)]
+    pick = (same + near)[:4]
+    ask = f'data-ask="{esc(t + ("，" + price(l) if l["price"] is not None else ""))}" data-url="{SITE}{url(l)}"'
+    gal = ''
+    if ph:
+        gal = ('<div class="galw"><div class="gal" id="gal">' + ''.join(f'<button class="gi" type="button" data-i="{i}" aria-label="放大看第 {i+1} 張"><img src="{esc(photo(p))}" alt="{esc(t)} 照片 {i+1}" loading="{"lazy" if i else "eager"}" decoding="async"></button>' for i, p in enumerate(ph))
+               + f'</div><p class="galcount small"><span id="gcur">1</span> / {len(ph)}・點照片可放大</p>'
+               + ('<div class="galnav"><button class="btn" type="button" id="gp" aria-label="上一張">←</button><button class="btn" type="button" id="gn" aria-label="下一張">→</button></div>' if len(ph) > 1 else '') + '</div>')
+    kick = ' · '.join(x for x in [place(l), l['community'] if l['community'] and l['community'] not in t else '', l['type']] if x)
+    loan = f'./?p={nf(l["price"], 2).replace(",", "")}#tools' if l['price'] is not None else './#tools'
+    body = f'''<a class="back" href="house/">← 回到全部物件</a>{gal}<div class="det"><div><div class="head"><div class="kick">{esc(kick)}</div><h1>{seg(t)}</h1><div class="price">{price_html(l)}</div></div>
+ <div class="specs">{specs(l)}</div>{f'<div class="intro">{intro(l["intro"])}</div>' if l['intro'] else ''}<p class="note">{esc(NOTE)}</p></div>
+ <div class="side"><div class="box ask"><h3>想看這間？</h3><p style="margin:0 0 14px">按下面的按鈕，會自動複製這間的名稱和連結，到 LINE 貼上就能問。</p><div class="askbtn"><button class="btn pri" type="button" {ask}>帶這間問我（LINE）</button><a class="btn" href="tel:0970819815">撥電話 0970-819815</a></div><button class="linkbtn" type="button" id="share" data-url="{SITE}{url(l)}">複製這間的連結</button></div>
+ <div class="box"><h3>算算月付</h3><p style="margin:0 0 10px">用這間的總價，看首購或新青安每月要繳多少。</p><a class="btn" href="{loan}">帶入首購／新青安試算</a></div>
+ <div class="box small" style="white-space:pre-line">{esc(AGENT)}</div></div></div>
+<nav class="pnav" aria-label="上一間／下一間">{pn(order[k-1] if k else None, '← 上一間')}{pn(order[k+1] if k + 1 < len(order) else None, '下一間 →')}</nav>
+{f'<section class="rel"><h2>{esc(place(l)) + "的其他物件" if same else "價位相近的物件"}</h2><div class="grid">{"".join(card(x, i) for i, x in enumerate(pick))}</div></section>' if pick else ''}
+<div class="mbar"><button class="btn pri" type="button" {ask}>帶這間問我</button><a class="btn" href="tel:0970819815">撥電話</a></div>'''
+    offer = {'@type': 'Offer', 'availability': 'https://schema.org/InStock', 'priceCurrency': 'TWD', 'price': round(l['price'] * 10000)} if l['price'] is not None else None
+    ld = [{'@context': 'https://schema.org', '@type': 'RealEstateListing', 'name': t, 'url': SITE + url(l), 'description': summary(l), 'image': [photo(p) for p in ph[:5]],
+           'dateModified': l['updated_at'], 'provider': {'@id': SITE + '#agent'}, **({'offers': offer} if offer else {})},
+          {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+              {'@type': 'ListItem', 'position': 1, 'name': '昱韋嚴選好宅', 'item': SITE}, {'@type': 'ListItem', 'position': 2, 'name': '全部物件', 'item': SITE + 'house/'}, {'@type': 'ListItem', 'position': 3, 'name': t}]}]
+    short = place(l).replace('台中市', '')
+    head = t if short in t or not INAREA(l) else short + '｜' + t
+    return page('../../', 'detail', url(l), f'{"台中" if INAREA(l) else ""}{head}｜{price(l).replace(" ", "")}｜昱韋嚴選好宅', summary(l), body, photo(ph[0]) if ph else None, ld, extra=DIALOG + '\n' + LB + '\n')
+
+
+def main():
+    ls = fetch('public_listings')
+    pl = {str(x['id']).replace('-', ''): x for x in fetch('public_places')}
+    ls = [l for l in ls if re.fullmatch('[0-9a-fA-F]+', l['id'] or '') and l['title']]
+    if not ls:
+        sys.exit('沒有讀到任何物件，為了安全不更動網頁')
+    for l in ls:
+        x = pl.get(l['id'].replace('-', ''), {})
+        l['road'], l['area'] = x.get('road') or '', x.get('trade_area') or ''
+    ls.sort(key=lambda l: l['id'])
+    ls.sort(key=lambda l: l['updated_at'] or '', reverse=True)
+    ls.sort(key=lambda l: (not INAREA(l), not l['featured'], not l['photos']))
+    pages = {f'house/{l["id"]}/index.html': detail(l, ls) for l in ls}
+    groups = {}
+    for l in ls:
+        groups.setdefault(place(l) or '其他', []).append(l)
+    gs = sorted(groups.items(), key=lambda g: (not INAREA(g[1][0]), -len(g[1]), g[0]))
+    body = f'<div class="h2row"><div><span class="kick">All homes</span><h1 class="allh">全部在售物件，共 {len(ls)} 間</h1></div></div><nav class="dnav" aria-label="依行政區看物件">' + ''.join(f'<a href="house/#d{i}">{esc(g)}<small>{len(x)}</small></a>' for i, (g, x) in enumerate(gs)) + '</nav>'
+    body += ''.join(f'<section class="rel" id="d{i}"><h2>{esc(g)}（{len(x)} 間）</h2><div class="grid">{"".join(card(l, 0) for l in x)}</div></section>' for i, (g, x) in enumerate(gs))
+    names = '、'.join(g.replace('台中市', '') for g, _ in gs[:5])
+    pages['house/index.html'] = page('../', 'all', 'house/', f'台中買房｜{names}在售物件一覽｜昱韋嚴選好宅', f'{names}等地區在售物件共 {len(ls)} 間，附總價、坪數、格局、屋齡與實拍照片，資料逐筆查核後才上架。王昱韋｜住商不動產台中屯區加盟店。', body)
+    base = urllib.parse.urlparse(SITE).path
+    pages['404.html'] = page(base, 'all', '404.html', '找不到這一頁｜昱韋嚴選好宅', '這一頁不存在，或物件已下架。', '<div class="h2row"><div><h1 class="allh">找不到這一頁</h1></div></div><p>這間物件可能已成交或下架。</p><p><a class="btn pri" href="house/">看全部在售物件</a></p>', robots='noindex')
+    last = max(l['updated_at'] or '' for l in ls)[:10]
+    row = lambda p, d: f'<url><loc>{SITE}{p}</loc><lastmod>{d}</lastmod></url>\n'
+    pages['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + row('', last) + row('house/', last) + ''.join(row(url(l), (l['updated_at'] or last)[:10]) for l in ls) + '</urlset>\n'
+    styles = re.findall(r'<style>([\s\S]*?)</style>', idx)
+    pages['house/site.css'] = '/* 由 tools/build_pages.py 從 index.html 產生，請勿直接修改 */\n' + '\n'.join(s for s in styles if '#intro' not in s) + '''
+body .det .head h1{font-size:clamp(20px,2.6vw,26px);margin-top:8px;text-wrap:balance}
+body .det .intro h2.ih{display:block;font-family:inherit!important;font-weight:400!important;line-height:inherit!important}
+body .rel h2{font-size:20px;letter-spacing:.06em!important;margin:0 0 18px}
+.allh{font-size:clamp(24px,3.4vw,36px);margin-top:8px}
+.dnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.dnav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:16px}
+.dnav a small{color:var(--gold2)}
+.dnav a:hover{border-color:var(--gold)}
+#all .rel{scroll-margin-top:100px}
+'''
+    keep = {l['id'] for l in ls}
+    if OUT.exists():
+        for d in OUT.iterdir():
+            if d.is_dir() and re.fullmatch('[0-9a-fA-F]{32}', d.name) and d.name not in keep:
+                shutil.rmtree(d)
+                print('移除已下架：', d.name)
+    n = 0
+    for p, s in pages.items():
+        f = ROOT / p
+        if not f.exists() or f.read_text(encoding='utf-8') != s:
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(s, encoding='utf-8')
+            n += 1
+    print(f'物件 {len(ls)} 間，更新 {n} 個檔案')
+
+
+if __name__ == '__main__':
+    main()

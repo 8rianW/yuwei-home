@@ -794,6 +794,7 @@ html.intro-on .wash{opacity:1;transform:scaleX(1.7)}
 .dg-two h3{font-size:23px}
 .dg-two article>p:not(.dg-st){grid-column:1/-1}
 .doing .dg-st{color:var(--gold2);white-space:nowrap}
+.dg-act{display:flex;flex-wrap:wrap;gap:10px}
 .dg-ask{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;padding-top:26px;border-top:1px solid var(--line)}
 @media(max-width:760px){
  .doing{margin-top:64px}
@@ -801,5 +802,6 @@ html.intro-on .wash{opacity:1;transform:scaleX(1.7)}
  .dg-two::before{display:none}
  .dg-two article{position:relative}
  .dg-two article::before{content:"";position:absolute;left:0;right:0;top:-36px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2) 22%,var(--gold2) 70%,transparent);box-shadow:0 0 18px 1px #e2bd8466}
+ .dg-act{width:100%}
  .dg-ask .btn{width:100%;min-height:54px}
 }

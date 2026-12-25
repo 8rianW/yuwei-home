@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-rJ6J6anc7diBp0jq78ZTHVacrPCSecOheGnAM5T5Z6E='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-/6Dc8JFOOUVBkZ91f4GhkfrK5LPe66P8RUaFBY1GGA4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script src="move.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="Z0wZ3dnpp9iqy6g8tvXCI0tqU-umo2nPbLDPZs9Coe0">
@@ -175,7 +175,7 @@ html.nointro #intro{display:none}
   <div class="wrap hero-top">
    <div class="hero-l"><h1>好的、不好的，<br>都先跟你說清楚。</h1>
     <p class="hero-sub"><span>在售 <b id="mN" class="skel"></b> 間，分布在 <b id="mD" class="skel"></b> 個行政區，<b id="mU" class="skel"></b> 更新。</span><span>每一間都逐筆查核資料後才上架。</span></p>
-    <div class="hero-act"><button class="btn pri" type="button" id="goList">看在售物件</button><a class="btn" href="#tools" data-tool="selltax">想賣房？先算稅費</a></div></div>
+    <div class="hero-act"><button class="btn pri" type="button" id="goList">看在售物件</button><a class="btn" href="sell/">想賣房？看怎麼進行</a></div></div>
    <div class="hero-me"><img src="me.jpg" alt="王昱韋" width="720" height="899"><div><b>王昱韋</b><span>不動產顧問</span><span>住商不動產 台中屯區加盟店</span><span>主要服務：<em class="nb">太平、北屯、東區、大里</em></span></div></div>
   </div>
   <div class="reel-wrap">
@@ -259,7 +259,7 @@ main>section.on{display:block}
      <p>跑市場時認識一位攤商，需要一間倉庫。我幫忙找，後來找到對方中意的那一間。</p>
      <p>你要找的，網站上不一定有。把條件告訴我，我去找。</p></article>
    </div>
-   <div class="dg-ask"><p>想賣、想找，或有卡住的地方，都可以先問我，不用急著委託。</p><a class="btn pri" href="https://line.me/ti/p/dfRQJMRHyG" target="_blank" rel="noopener">加 LINE 問問看</a></div>
+   <div class="dg-ask"><p>想賣、想找，或有卡住的地方，都可以先問我，不用急著委託。</p><div class="dg-act"><a class="btn" href="sell/">看賣房怎麼進行</a><a class="btn pri" href="https://line.me/ti/p/dfRQJMRHyG" target="_blank" rel="noopener">加 LINE 問問看</a></div></div>
   </section>
   </div>
  </div>
@@ -523,7 +523,7 @@ footer .wrap{white-space:pre-line;opacity:.85}
 .toast.on{opacity:1}
 </style>
 <footer><div class="wrap" id="foot"></div></footer>
-<link rel="stylesheet" href="theme.css?v=20261225f">
+<link rel="stylesheet" href="theme.css?v=20261225g">
 <div class="cbar" id="cbar"><a class="btn pri" id="cbLine" href="#" target="_blank" rel="noopener">加 LINE 好友</a><a class="btn" href="tel:0970819815">撥電話</a></div>
 <dialog class="askd" id="askd" aria-labelledby="askT"><h2 id="askT">帶這間去問昱韋</h2><p class="askst" id="askS"></p><textarea id="askM" rows="7" readonly aria-label="詢問內容"></textarea>
  <div class="askact"><a class="btn pri" id="askL" href="#" target="_blank" rel="noopener">打開 LINE</a><button class="btn" type="button" id="askC">再複製一次</button></div>
@@ -562,7 +562,7 @@ const addGlyphs=()=>{try{const a=document.querySelector('link[href*="Noto+Serif+
 const LS=()=>DATA.listings.map(l=>({...l,name:l.title,dist:l.district}));
 $('foot').innerHTML=`<div class="fx">
  <div class="fx-id"><img class="fmark" src="logo.png?v=20261222" alt=""><div><b>昱韋嚴選好宅</b><span>聊房市、聊生活、說真話。</span></div></div>
- <nav class="fx-nav" aria-label="頁尾導覽"><a href="house/">全部在售物件</a><a href="./#tools">買房試算</a><a href="./#contact">關於昱韋</a></nav>
+ <nav class="fx-nav" aria-label="頁尾導覽"><a href="house/">全部在售物件</a><a href="./#tools">買房試算</a><a href="sell/">賣房怎麼進行</a><a href="./#contact">關於昱韋</a></nav>
  <div class="fx-ct"><a class="fx-tel" href="tel:0970819815">0970-819815</a><span>LINE ID：brian541</span></div>
 </div>
 <div class="fx-lic"><p><span>住商不動產 台中屯區加盟店</span><span>經紀業：凱安不動產開發有限公司</span><span>中市地價二字第1110027908號</span></p><p><span>經紀人：（107）中市經紀字第01220號</span><span>營業員：（115）登字第505876號</span></p><p><span>${esc(NOTE)}</span><span>© ${new Date().getFullYear()} 8W HOME</span><span><a class="fx-by" href="web/">網站規劃設計：王昱韋</a></span></p></div>`;
@@ -879,7 +879,8 @@ addEventListener('hashchange',route);
 // 物件連結指向獨立網頁（給搜尋引擎與分享用）；在站內一般點擊時直接切換畫面，不重新載入
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="house/"]'),m=a&&/^house\/([0-9a-f]+)\/$/i.exec(a.getAttribute('href'));if(m){e.preventDefault();location.hash='#l-'+m[1]}});
 // 從物件獨立網頁帶總價過來試算：?p=總價
-{const p=/[?&]p=(\d+(?:\.\d+)?)/.exec(location.search);if(p&&location.hash==='#tools')addEventListener('load',()=>{$('fs_p').value=p[1];$('ln_p').value=p[1];document.querySelector('[data-tk="first"]').click();calcAll()})}
+{const p=/[?&]p=(\d+(?:\.\d+)?)/.exec(location.search);if(p&&location.hash==='#tools')addEventListener('load',()=>{$('fs_p').value=p[1];$('ln_p').value=p[1];document.querySelector('[data-tk="first"]').click();calcAll()});
+ if(/[?&]k=selltax\b/.test(location.search)&&location.hash==='#tools')addEventListener('load',()=>document.querySelector('[data-tk="selltax"]').click())}
 $('pf').addEventListener('input',()=>{SHOW=12;renderHome()});
 $('pq').addEventListener('input',()=>{SHOW=12;renderHome()});$('pclr').onclick=()=>{clearFilters();toast('已清除全部條件');$('pq').focus({preventScroll:true})};
 $('goList').onclick=()=>document.querySelector('#home .h2row').scrollIntoView({behavior:'smooth',block:'start'});

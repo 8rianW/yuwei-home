@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-Y8KT56w1CBc4hxr9C4k14rdgSafpV6oqTavrNX8olPM=' 'sha256-XzZjNedgVFMDMMr39acyKOZfOGRLclbTeCX2/BOVyaw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-+h/2Zuj7ZI6UMcay2eCodceZvt2m8dbhQEaZoPbQdAU=' 'sha256-XzZjNedgVFMDMMr39acyKOZfOGRLclbTeCX2/BOVyaw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>昱韋嚴選好宅｜8W HOME</title>
 <meta name="description" content="在售好宅，資料逐筆查核後才上架，全台服務。王昱韋｜住商不動產台中屯區加盟店。">
@@ -98,10 +98,10 @@ html.nointro #intro{display:none}
  const s0=Math.max(.08,(hf[0].getBoundingClientRect().height||150)*.78/innerHeight),sp0=Math.min(1,s0*1.5);
  if(lite){pool.forEach(p=>p.style.transform='scale(.8)');beam.remove();spill.style.webkitMaskImage=spill.style.maskImage='none'}
  // 1) 標誌浮現、只照亮中央（約 2.2 秒）
- const build=[...ix-hf.map(h=>A(h,[{opacity:0,transform:'scale(.97)'},{opacity:1,transform:'scale(1)'}],{delay:250,duration:1100,easing:'cubic-bezier(.2,.6,.3,1)'})),
+ const build=[...hf.map(h=>A(h,[{opacity:0,transform:'scale(.97)'},{opacity:1,transform:'scale(1)'}],{delay:250,duration:1100,easing:'cubic-bezier(.2,.6,.3,1)'})),
   A(crack,[{opacity:0,transform:`scaleY(${s0})`},{opacity:.9,transform:`scaleY(${s0})`}],{delay:800,duration:1000}),
   A(spill,[{opacity:0,transform:`scaleY(${sp0})`},{opacity:.55,transform:`scaleY(${sp0})`}],{delay:900,duration:1100}),
-  ...ix-blk.map(b=>A(b,[{opacity:1},{opacity:reduce?.15:0}],{delay:1000,duration:1300})),
+  ...blk.map(b=>A(b,[{opacity:1},{opacity:reduce?.15:0}],{delay:1000,duration:1300})),
   ...(lite||reduce?[]:pool.map(p=>A(p,[{transform:'scale(.55)'},{transform:'scale(.8)'}],{delay:1000,duration:1400})))];
  if(reduce){// 柔和版：只有淡入淡出
   Promise.all([gate,fin(build)]).then(async()=>{await fin([A(el,[{opacity:1},{opacity:0}],{duration:900,easing:'ease-in-out'})]);end()});
@@ -118,8 +118,8 @@ html.nointro #intro{display:none}
    ...(lite?[]:pool.map((p,i)=>A(p,[{transform:ps[i]==='none'?'scale(.8)':ps[i]},{transform:'scale(.92)'}],{duration:1100}))),
    A(D,[{transform:'rotateY(0deg)'},{transform:'rotateY(-78deg)'}],{delay:1250,duration:1700,easing:'cubic-bezier(.55,0,.15,1)'}),
    A(R,[{transform:'rotateY(0deg)'},{transform:'rotateY(78deg)'}],{delay:1250,duration:1700,easing:'cubic-bezier(.55,0,.15,1)'}),
-   ...ix-dk.map(d=>A(d,[{opacity:0},{opacity:.38}],{delay:1250,duration:1700})),
-   ...ix-pool.map(p=>A(p,[{opacity:1},{opacity:.45}],{delay:1150,duration:1500,composite:'replace'})),
+   ...dk.map(d=>A(d,[{opacity:0},{opacity:.38}],{delay:1250,duration:1700})),
+   ...pool.map(p=>A(p,[{opacity:1},{opacity:.45}],{delay:1150,duration:1500,composite:'replace'})),
    ...(lite?[]:[A(beam,[{opacity:0,transform:'scaleX(.04)'},{opacity:1,transform:'scaleX(.6)',offset:.4},{opacity:.7,transform:'scaleX(1.25)'}],{delay:1250,duration:1400,easing:'cubic-bezier(.3,0,.2,1)'})]),
    A(el,[{opacity:1},{opacity:0}],{delay:2600,duration:700,easing:'cubic-bezier(.4,0,.2,1)'})];
   await fin(open);end()});

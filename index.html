@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-zsyeyhMZMYlKED0JdtlrLz8VfnZpAZGgxmGtNosbwwg=' 'sha256-uLmD3upICygt9sR/ihWuRyydvtDBvIfIhDglGVydfcU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-b2XDCJgKI4KQnV+C6hs3kxHyNR60vDa9QOvkKgoaEAk=' 'sha256-uLmD3upICygt9sR/ihWuRyydvtDBvIfIhDglGVydfcU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script src="move.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="Z0wZ3dnpp9iqy6g8tvXCI0tqU-umo2nPbLDPZs9Coe0">
@@ -103,7 +103,7 @@ html.nointro #intro{display:none}
 (function(){const el=document.getElementById('intro');if(!el||document.documentElement.classList.contains('nointro'))return;
  if(!el.animate){el.remove();document.documentElement.classList.remove('intro-on');return}
  const q=location.search,$=s=>el.querySelector(s),$$=s=>[...el.querySelectorAll(s)],wait=ms=>new Promise(r=>setTimeout(r,ms)),t0=performance.now();
- const full=/[?&]full=1/.test(q),reduce=!full&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const full=/[?&]full=1/.test(q);// 依站主決定：開啟「減少動態效果」的裝置也播完整版（點一下或按任意鍵可快轉）
  const lite=/[?&]lite=1/.test(q)||(!full&&matchMedia('(max-width:760px)').matches&&((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3));
  let skip=false,rate=1;const A=(t,kf,o)=>{const a=t.animate(kf,Object.assign({fill:'both',easing:'cubic-bezier(.45,0,.25,1)'},o));a.playbackRate=rate;return a};
  const fin=as=>Promise.all(as.map(a=>a.finished.catch(()=>{})));
@@ -123,7 +123,6 @@ html.nointro #intro{display:none}
  const lamp=[...lgA,
   ...lh.map(x=>A(x,[{opacity:0},{opacity:1}],{delay:350,duration:1500,easing:'cubic-bezier(.5,0,.3,1)'})),
   ...hg.map(x=>A(x,[{opacity:0},{opacity:1}],{delay:350,duration:1500,easing:'cubic-bezier(.5,0,.3,1)'}))];
- if(reduce){Promise.all([gate,fin(lamp)]).then(async()=>{await fin([A(el,[{opacity:1},{opacity:0}],{duration:900,easing:'ease-in-out'})]);end()});el.addEventListener('click',()=>{skip=true;el._sk&&el._sk()});return}
  // 開門：門轉動角度與壁燈每一層的錯位用同一組取樣關鍵影格，任何瀏覽器結果一致（不靠 3D 前後排序）
  const ANG=62;
  // 鏡頭推進倍率依螢幕寬度計算：門開到約 58 度時，標誌剛好被推出畫面（手機窄、門短，需要推得更近）

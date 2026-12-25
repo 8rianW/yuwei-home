@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-XzZjNedgVFMDMMr39acyKOZfOGRLclbTeCX2/BOVyaw=' 'sha256-PJSYVU0SEkDJOFxGqqn/gWGiHuhu4HLQEm4nPttUMAQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-XzZjNedgVFMDMMr39acyKOZfOGRLclbTeCX2/BOVyaw=' 'sha256-hxQagug6kK/ihHTxqe8FRnNOP8yWBKYQ8ev9y8fOVcM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>昱韋嚴選好宅｜8W HOME</title>
 <meta name="description" content="在售好宅，資料逐筆查核後才上架，全台服務。王昱韋｜住商不動產台中屯區加盟店。">
@@ -72,7 +72,6 @@ html.nointro #intro{display:none}
 #intro .s5{background:radial-gradient(circle,transparent 0,transparent 45vmax,rgba(0,0,0,.55) 95vmax,#000 120vmax)}
 #intro .warm{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(255,200,120,.22) 0,rgba(255,180,100,.08) 30%,transparent 60%);pointer-events:none}
 #intro .seam{position:absolute;left:50%;top:50%;width:calc(var(--lw)*.045);height:100vh;margin:-50vh 0 0 calc(var(--lw)*-.0225);opacity:0;transform:scaleY(.15);background:linear-gradient(#ffd99a,#fff6e2 50%,#ffd99a);box-shadow:0 0 14px 3px rgba(255,190,100,.55),0 0 60px 14px rgba(255,170,80,.25);will-change:opacity,transform}
-@media (prefers-reduced-motion:reduce){#intro .hf{opacity:1}#intro .sh{display:none}#intro .fr{opacity:1}}
 </style>
 </head>
 <body>
@@ -829,7 +828,8 @@ renderHome();route();
 // 進場過場：用一條連續時間軸播放（Web Animations），等資料時光持續呼吸；資料＋畫面內照片好了（最多 5 秒）就接著開門
 (function(){const el=document.getElementById('intro');if(!el||document.documentElement.classList.contains('nointro'))return;
  const $=s=>el.querySelector(s),$$=s=>[...el.querySelectorAll(s)],wait=ms=>new Promise(r=>setTimeout(r,ms));
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||!el.animate;let skip=false,started=false,rate=1;
+ const full=/[?&]full=1/.test(location.search),reduce=!full&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!el.animate){el.remove();document.documentElement.classList.remove('intro-on');return}let skip=false,started=false,rate=1;
  const A=(t,kf,o)=>{const a=t.animate(kf,Object.assign({fill:'both',easing:'cubic-bezier(.45,0,.25,1)'},o));a.playbackRate=rate;return a};
  const fin=as=>Promise.all(as.map(a=>a.finished.catch(()=>{})));
  const imgReady=src=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=src;if(i.complete)r()});
@@ -840,8 +840,13 @@ renderHome();route();
   await Promise.all([...imgs,...bgs].filter(Boolean))})();
  const gate=Promise.race([ready,wait(5000),new Promise(r=>{el._sk=r})]);
  const end=()=>{try{sessionStorage.setItem('i8w','1')}catch(e){}el.remove();document.documentElement.classList.remove('intro-on')};
- if(reduce){gate.then(async()=>{el.style.transition='opacity .45s';el.style.opacity=0;await wait(460);end()});el.addEventListener('click',()=>el._sk());return}
  const hf=$$('.hf'),seam=$('.seam'),warm=$('.warm'),fr=$$('.fr'),dk=$$('.dk'),s=n=>$('.s'+n),vh=innerHeight,lw=hf[0].getBoundingClientRect().width*2||120,sy0=lw/vh;
+ if(reduce){// 柔和版：只有淡入淡出，沒有縮放、移動、轉動
+  [...$$('.sh')].forEach(x=>x.style.display='none');const tx=$$('.tx'),dkk=$$('.dk');dkk.forEach(d=>d.style.opacity=1);
+  const b=[...hf.map(h=>A(h,[{opacity:0},{opacity:1}],{delay:250,duration:1300})),A(seam,[{opacity:0},{opacity:.85}],{delay:800,duration:1300}),
+   A(warm,[{opacity:0},{opacity:.7}],{delay:1000,duration:1300}),...dkk.map(d=>A(d,[{opacity:1},{opacity:.25}],{delay:1100,duration:1500})),...fr.map(f=>A(f,[{opacity:0},{opacity:.7}],{delay:1600,duration:1100}))];
+  Promise.all([gate,fin(b)]).then(async()=>{await fin([A(el,[{opacity:1},{opacity:0}],{duration:900,easing:'ease-in-out'})]);end()});
+  el.addEventListener('click',()=>{rate=3;el.getAnimations({subtree:true}).forEach(a=>a.playbackRate=3);el._sk&&el._sk()});return}
  // 1) 建立：0–2.2 秒，各段重疊
  const build=[
   ...hf.map(h=>A(h,[{opacity:0,transform:'scale(.965)'},{opacity:1,transform:'scale(1)'}],{delay:250,duration:1300,easing:'cubic-bezier(.2,.6,.3,1)'})),

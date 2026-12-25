@@ -9,7 +9,7 @@ from pathlib import Path
 SITE = 'https://8whome.pages.dev/'
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'house'
-VER = '1'
+VER = '2'
 esc = lambda v: html.escape(str('' if v is None else v), quote=True)
 idx = (ROOT / 'index.html').read_text(encoding='utf-8')
 cfg = (ROOT / 'config.js').read_text(encoding='utf-8')
@@ -20,6 +20,16 @@ AGENT, LINE_URL, NOTE = JS('AGENT'), JS('LINE_URL'), JS('NOTE')
 THEME = re.search(r'theme\.css\?v=\w+', idx).group(0)
 THEMEJS = re.search(r'theme\.js\?v=\w+', idx).group(0)
 FONTS = '\n'.join(re.findall(r'<link (?:rel="preconnect"[^>]*|href="https://fonts[^>]*)>', idx))
+
+
+HAVE = set(urllib.parse.unquote(re.search(r'Noto\+Serif\+TC[^"]*?text=([^"&]+)', FONTS).group(1)))
+
+
+def glyphs(body):
+    """標題字型只含常用字；這一頁的標題若有沒準備的字，另外補抓"""
+    t = ''.join(re.findall(r'<(?:h[1-3]|b|strong|span class="seg")(?: [^>]*)?>([^<]+)', body))
+    m = ''.join(sorted({c for c in html.unescape(t) if '\u2fff' < c < '\ud800' and c not in HAVE}))
+    return f'\n<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400&display=swap&text={m}" rel="stylesheet">' if m else ''
 
 
 def cut(a, b):
@@ -81,7 +91,7 @@ def unit(l):
 
 price = lambda l: nf(l['price'], 2) + ' 萬' if l['price'] is not None else '價格洽詢'
 price_html = lambda l: nf(l['price'], 2) + '<small>萬</small>' if l['price'] is not None else '價格洽詢'
-seg = lambda t: ''.join(f'<span class="seg">{esc(x)}{"｜" if i < t.count("｜") else ""}</span>' for i, x in enumerate(t.split('｜')))
+seg = lambda t: ''.join(f'<span class="seg">{esc(x)}{"<i>｜</i>" if i < t.count("｜") else ""}</span>' for i, x in enumerate(t.split('｜')))
 photo = lambda p: API + '/storage/v1/object/public/listing-photos/' + '/'.join(urllib.parse.quote(x, safe='') for x in p.split('/'))
 thumb = lambda p: photo(re.sub(r'([^/]+)$', r't_\1', p))
 url = lambda l: f'house/{l["id"]}/'
@@ -119,12 +129,23 @@ def summary(l):
     return (s + (body[0] if body else ''))[:150]
 
 
+def rest_layout(l):
+    """標題已寫「3房2廳2衛」時，卡片只補上沒寫到的部分（例如 2陽台）"""
+    t, x = re.sub(r'\s', '', disp(l)), re.sub(r'\s', '', l['layout'] or '')
+    m = re.match(r'\d+房(\d+廳)?(\d+衛)?', x)
+    if not m or m.group(0) not in t:
+        return l['layout']
+    return '、'.join(y for y in re.split('[＋+、]', x[m.end():]) if y and y not in t)
+
+
 def card(l, n):
     cv = (l['photos'] or [None])[0]
-    facts = [LP(l) and '地坪 ' + nf(LP(l)) + ' 坪', l['zoning']] if LAND(l) else [l['layout'], l['ping'] and nf(l['ping']) + ' 坪', l['floorLabel'], l['age'] is not None and '屋齡 ' + nf(l['age']) + ' 年', l['parking']]
+    facts = [LP(l) and '地坪 ' + nf(LP(l)) + ' 坪', l['zoning']] if LAND(l) else [rest_layout(l), l['ping'] and nf(l['ping']) + ' 坪', l['floorLabel'], l['age'] is not None and '屋齡 ' + nf(l['age']) + ' 年', l['parking']]
+    said = re.sub(r'\s', '', disp(l))
+    facts = [x for x in facts if x and re.sub(r'\s', '', x) not in said]
     ph = f'<div class="ph"><img src="{esc(thumb(cv))}" data-o="{esc(photo(cv))}" alt="{esc(disp(l))}" loading="lazy" decoding="async"></div>' if cv else '<div class="ph none" aria-hidden="true"></div>'
     return (f'<article class="card"><a class="cardlink" href="{url(l)}" aria-label="{esc(disp(l))}，看詳情"></a>{ph}<div class="band"><div class="dist">{esc(" · ".join(x for x in [place(l), l["type"]] if x))}</div>'
-            f'<div class="nm">{seg(disp(l))}</div><div class="price">{price_html(l)}</div></div><div class="body">{"".join("<span>" + esc(x) + "</span>" for x in facts if x)}</div><div class="cardact"><span class="go">看詳情 →</span></div></article>')
+            f'<div class="nm">{seg(disp(l))}</div><div class="price">{price_html(l)}</div></div><div class="body">{"".join("<span>" + esc(x) + "</span>" for x in facts)}</div><div class="cardact"><span class="go">看詳情 →</span></div></article>')
 
 
 FOOT = re.search(r"\$\('foot'\)\.innerHTML=`([\s\S]*?)`;", idx).group(1)
@@ -159,7 +180,7 @@ def page(base, sec, path, title, desc, body, img=None, ld=None, robots=None, ext
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-{FONTS}
+{FONTS}{glyphs(body)}
 <link rel="stylesheet" href="house/site.css?v={VER}">
 <link rel="stylesheet" href="{THEME}">
 {ldj}</head>

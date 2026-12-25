@@ -269,7 +269,7 @@ def main():
     pages['404.html'] = page(base, 'all', '404.html', '找不到這一頁｜昱韋嚴選好宅', '這一頁不存在，或物件已下架。', '<div class="h2row"><div><h1 class="allh">找不到這一頁</h1></div></div><p>這間物件可能已成交或下架。</p><p><a class="btn pri" href="house/">看全部在售物件</a></p>', robots='noindex')
     last = max(l['updated_at'] or '' for l in ls)[:10]
     row = lambda p, d: f'<url><loc>{SITE}{p}</loc><lastmod>{d}</lastmod></url>\n'
-    pages['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + row('', last) + row('house/', last) + ''.join(row(url(l), (l['updated_at'] or last)[:10]) for l in ls) + '</urlset>\n'
+    pages['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + row('', last) + row('house/', last) + (row('sell/', '2026-12-25') if (ROOT / 'sell/index.html').exists() else '') + ''.join(row(url(l), (l['updated_at'] or last)[:10]) for l in ls) + '</urlset>\n'
     styles = re.findall(r'<style>([\s\S]*?)</style>', idx)
     pages['house/site.css'] = '/* 由 tools/build_pages.py 從 index.html 產生，請勿直接修改 */\n' + '\n'.join(s for s in styles if '#intro' not in s) + '''
 body .det .head h1{font-size:clamp(20px,2.6vw,26px);margin-top:8px;text-wrap:balance}

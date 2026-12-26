@@ -819,10 +819,8 @@ html.intro-on .wash{opacity:1;transform:scaleX(1.7)}
  .sm{display:inline}
  body::before{background:linear-gradient(180deg,#0a0d0bd9,#0a0d0bc7 40%,#0a0d0bd9),var(--l0) url(bg.jpg?v=20261222b) center/cover no-repeat}
  /* 第一個畫面 */
- .hero-top{min-height:calc(100svh - 60px - 84px);align-content:space-between;padding-block:clamp(26px,5svh,48px) 34px;row-gap:22px}
- .hero-top h1{font-size:min(17.6vw,10.6svh);line-height:1.24!important;letter-spacing:0!important}
- .hero-top h1 br{display:none}
- .hero-top h1 span{display:block}
+ .hero-top{min-height:min(58svh,500px);align-content:center;padding-block:44px 34px;row-gap:22px}
+ .hero-top h1{font-size:min(10.6vw,56px);line-height:1.42!important;letter-spacing:0!important;white-space:nowrap}
  .hero-sub{margin:22px 0 0;font-size:17px}
  .hero-top .hero-act{display:grid;gap:4px;margin-top:22px}
  .hero-top .hero-act .btn.pri{min-height:58px;font-size:18px!important}
@@ -845,7 +843,7 @@ html.intro-on .wash{opacity:1;transform:scaleX(1.7)}
  main>section{padding-block:72px 72px}
  #home .h2row{margin-bottom:22px;padding-bottom:0;border:0}
  #home .h2row::after{content:none}
- .h2row h2{font-size:32px!important}
+ .h2row h2{font-size:30px!important}
  .sbar{padding:0;background:none!important;box-shadow:none!important;border:0}
  .sbar label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .grid{gap:26px!important;margin-top:30px}
@@ -869,7 +867,7 @@ html.intro-on .wash{opacity:1;transform:scaleX(1.7)}
  .promise>*{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
  .pr-me{display:block;width:100%;height:auto;aspect-ratio:4/4.7;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
  .pr-head{position:relative;margin-top:-92px;padding:0 24px;gap:16px}
- .pr-head h2{font-size:min(10.4vw,46px)!important;line-height:1.36!important}
+ .pr-head h2{font-size:min(8.6vw,42px)!important;line-height:1.36!important}
  .pr-list{display:none!important}
  .pr-act{width:100%}
  .pr-act .btn{flex:1 1 auto;min-height:58px}
@@ -877,7 +875,7 @@ html.intro-on .wash{opacity:1;transform:scaleX(1.7)}
  /* 賣房 */
  .doing{margin-top:112px}
  .dg-two{gap:72px;margin-bottom:0}
- .dg-two h2{font-size:min(9.4vw,42px)}
+ .dg-two h2{font-size:min(8.2vw,40px)}
  .dg-ask{padding-top:28px;border:0}
  .dg-ask>p,.dg-act .btn.pri{display:none}
  /* 頁尾 */
@@ -890,7 +888,7 @@ html.intro-on .wash{opacity:1;transform:scaleX(1.7)}
  /* 全部物件 */
  #all .h2row{border:0;padding-bottom:0}
  #all .h2row::after{content:none}
- #all .allh{font-size:34px!important;line-height:1.4!important}
+ #all .allh{font-size:30px!important;line-height:1.4!important}
  .dnav{flex-wrap:nowrap;overflow-x:auto;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}
  .dnav::-webkit-scrollbar{display:none}
  .dnav a{flex:none;white-space:nowrap}
@@ -906,7 +904,8 @@ html.intro-on .wash{opacity:1;transform:scaleX(1.7)}
  .cv-photo{display:block;min-height:0;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
  .cv-photo img{position:static;display:block;height:auto;aspect-ratio:4/4.7;object-position:50% 0}
  .cv-body{position:relative;margin-top:-84px;padding:0 24px;gap:10px}
- .cv-name{font-size:48px!important;letter-spacing:.12em!important}
+ .cv-name{font-size:40px!important;letter-spacing:.12em!important}
+ .cv-role .nb{display:block}
  .cv-motto{margin-top:10px}
  .cv-points,.cv-act .btn:not(#shareCard){display:none}
  .cv-act .btn{width:100%;min-height:54px}

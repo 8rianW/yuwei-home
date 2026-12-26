@@ -805,3 +805,142 @@ html.intro-on .wash{opacity:1;transform:scaleX(1.7)}
  .dg-act{width:100%}
  .dg-ask .btn{width:100%;min-height:54px}
 }
+
+/* 物件介紹：每個小標一段。電腦版全部攤開，跟以前一樣；手機可以點開 */
+.det .intro details+details{margin-top:21px}
+.det .intro summary{list-style:none;cursor:default;pointer-events:none}
+.det .intro summary::-webkit-details-marker{display:none}
+.lg,.sm{font-style:normal}
+.sm,.pr-me{display:none}
+
+/* ============ v15：手機一個畫面只講一件事——字放大、話變少、照片滿版、拿掉一格一格的框 ============ */
+@media(max-width:760px){
+ body .lg{display:none}
+ .sm{display:inline}
+ body::before{background:linear-gradient(180deg,#0a0d0bd9,#0a0d0bc7 40%,#0a0d0bd9),var(--l0) url(bg.jpg?v=20261222b) center/cover no-repeat}
+ /* 第一個畫面 */
+ .hero-top{min-height:calc(100svh - 60px - 84px);align-content:space-between;padding-block:clamp(26px,5svh,48px) 34px;row-gap:22px}
+ .hero-top h1{font-size:min(17.6vw,10.6svh);line-height:1.24!important;letter-spacing:0!important}
+ .hero-top h1 br{display:none}
+ .hero-top h1 span{display:block}
+ .hero-sub{margin:22px 0 0;font-size:17px}
+ .hero-top .hero-act{display:grid;gap:4px;margin-top:22px}
+ .hero-top .hero-act .btn.pri{min-height:58px;font-size:18px!important}
+ .hero-top .hero-act .btn:not(.pri){justify-self:start;min-height:48px;padding:0;border:0;background:none;font-size:17px!important;letter-spacing:.04em!important;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.4em;text-decoration-thickness:1px}
+ .hero-me{display:none}
+ .stage{padding-bottom:0}
+ .stage::before{height:min(560px,70svh)}
+ .wash{height:680px;width:900px;margin-left:-450px;opacity:.8}
+ /* 跑馬燈：一次看一張大照片 */
+ .reel{padding:0 0 10px}
+ .slide{width:84vw;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .slide.on{box-shadow:none!important}
+ .slide .ph{aspect-ratio:1/1.04!important}
+ .slide .cap{padding:16px 2px 6px;border:0}
+ .slide .cap .d{font-size:17px!important;color:#e4e1d0!important}
+ .slide .cap em{font-size:32px}
+ .walk{margin-top:10px}
+ #hero .ribbon{display:none}
+ /* 在售清單：小照片、名稱、坪數、價格，沒有框 */
+ main>section{padding-block:72px 72px}
+ #home .h2row{margin-bottom:22px;padding-bottom:0;border:0}
+ #home .h2row::after{content:none}
+ .h2row h2{font-size:32px!important}
+ .sbar{padding:0;background:none!important;box-shadow:none!important;border:0}
+ .sbar label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .grid{gap:26px!important;margin-top:30px}
+ .card:not(.sk){grid-template-columns:128px minmax(0,1fr)!important;grid-template-rows:auto auto auto;grid-template-areas:"ph nm" "ph body" "ph price"!important;align-content:center;column-gap:18px;border:0;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .card:not(.sk) .ph{align-self:center;width:128px;height:118px!important;aspect-ratio:auto!important}
+ .card:not(.sk) .nm{align-self:end;display:flex;flex-wrap:wrap;gap:0 8px;margin:0!important;clip-path:none;font-size:20px!important;line-height:1.4}
+ .card:not(.sk) .nm .seg{padding-left:0}
+ .card:not(.sk) .nm .seg::before{content:none}
+ .card:not(.sk) .nm:has(.seg:nth-child(3)) .seg{font:400 16px/1.6 var(--sans);letter-spacing:.02em;color:#c9ccbf}
+ .card:not(.sk) .nm:has(.seg:nth-child(3)) .seg:nth-child(2){order:-1;flex:1 0 100%;font:400 20px/1.4 var(--serif);letter-spacing:.04em;color:var(--ink)}
+ .card:not(.sk) .body{margin:0!important;clip-path:none;color:#c9ccbf}
+ .card:not(.sk) .body span:not(.pg),.card:not(.sk) .body span.ar,.card:not(.sk) .body span.ar.ro{display:none!important}
+ .card:not(.sk) .body .pg{padding:0!important}
+ .card:not(.sk) .body .pg::before{content:none!important}
+ .card:not(.sk) .price{margin:4px 0 0!important;font-size:27px!important}
+ .cardact{display:none}
+ .morebox .btn{width:100%;min-height:58px;margin-top:6px}
+ /* 關於我：照片滿版，一句話 */
+ .promise{display:block;margin:96px -24px 0;background:none!important}
+ .promise::before,.promise::after{content:none!important}
+ .promise>*{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .pr-me{display:block;width:100%;height:auto;aspect-ratio:4/4.7;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+ .pr-head{position:relative;margin-top:-92px;padding:0 24px;gap:16px}
+ .pr-head h2{font-size:min(10.4vw,46px)!important;line-height:1.36!important}
+ .pr-list{display:none!important}
+ .pr-act{width:100%}
+ .pr-act .btn{flex:1 1 auto;min-height:58px}
+ .pr-act .btn:not(.pri){display:none}
+ /* 賣房 */
+ .doing{margin-top:112px}
+ .dg-two{gap:72px;margin-bottom:0}
+ .dg-two h2{font-size:min(9.4vw,42px)}
+ .dg-ask{padding-top:28px;border:0}
+ .dg-ask>p,.dg-act .btn.pri{display:none}
+ /* 頁尾 */
+ .fx-nav{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px}
+ /* 底部按鈕：第一個畫面先不擋，往下滑才出現（不支援的手機就一直顯示） */
+ .cbar .btn:not(.pri),.mbar .btn:not(.pri){background:#0a0d0b}
+ @supports(animation-timeline:scroll()){
+  body[data-sec=home] .cbar,.s-bar{animation:barin linear both;animation-timeline:scroll(root);animation-range:160px 320px}
+ }
+ /* 全部物件 */
+ #all .h2row{border:0;padding-bottom:0}
+ #all .h2row::after{content:none}
+ #all .allh{font-size:34px!important;line-height:1.4!important}
+ .dnav{flex-wrap:nowrap;overflow-x:auto;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}
+ .dnav::-webkit-scrollbar{display:none}
+ .dnav a{flex:none;white-space:nowrap}
+ #all .rel{margin-top:64px}
+ .rel h2{font-size:24px!important}
+ #all,#tools{padding-top:44px}
+ /* 聯絡我：照片滿版，名字壓在上面；加 LINE、撥電話就在畫面底部 */
+ #contact{padding-top:0}
+ #contact .h2row{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .cv{display:block;margin:0 -24px;background:none!important}
+ .cv::before,.cv::after,.cv-photo::after{content:none!important}
+ .cv>*{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .cv-photo{display:block;min-height:0;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+ .cv-photo img{position:static;display:block;height:auto;aspect-ratio:4/4.7;object-position:50% 0}
+ .cv-body{position:relative;margin-top:-84px;padding:0 24px;gap:10px}
+ .cv-name{font-size:48px!important;letter-spacing:.12em!important}
+ .cv-motto{margin-top:10px}
+ .cv-points,.cv-act .btn:not(#shareCard){display:none}
+ .cv-act .btn{width:100%;min-height:54px}
+ /* 物件內頁 */
+ #detail{padding-top:20px}
+ .galw{margin-inline:-24px}
+ .det,.det>div,.det .head,.side .box{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .det .head{padding:26px 0 18px}
+ .det .head::after,.det .head .kick{display:none}
+ .det .head h1{display:flex;flex-wrap:wrap;gap:0 10px;margin:0;clip-path:none;font-size:30px!important;line-height:1.36!important}
+ .det .head h1 .seg{padding-left:0}
+ .det .head h1 .seg::before{content:none}
+ .det .head h1:has(.seg:nth-child(3)) .seg{font:400 18px/1.7 var(--sans);color:#c9ccbf}
+ .det .head h1:has(.seg:nth-child(3)) .seg:nth-child(2){order:-1;flex:1 0 100%;font:400 32px/1.36 var(--serif);color:var(--ink)}
+ .det .head .price{margin-top:12px}
+ .specs{grid-template-columns:1fr 1fr!important;column-gap:20px}
+ .specs div{padding:12px 0!important}
+ .specs .tp{display:none}
+ .det .intro{margin:34px 0 0;padding:0;border:0}
+ .det .intro:has(details){display:flex;flex-direction:column}
+ .det .intro details+details{margin-top:0}
+ .det .intro details{order:2;border-top:1px solid var(--line);padding:18px 0}
+ .det .intro details:not(.tr,.fold){order:0;border:0;padding-top:0}
+ .det .intro .tr{order:1}
+ body .det .intro h2.ih{font:400 21px/1.5 var(--serif)!important;letter-spacing:.04em!important;color:var(--ink)!important}
+ .det .intro summary{margin-bottom:8px}
+ .det .intro .fold{padding:0}
+ .det .intro .fold summary{display:flex;justify-content:space-between;align-items:center;min-height:60px;margin:0;cursor:pointer;pointer-events:auto}
+ .det .intro .fold summary::after{content:"";flex:none;width:13px;height:13px;background:linear-gradient(var(--gold2),var(--gold2)) 50%/100% 1.5px no-repeat,linear-gradient(var(--gold2),var(--gold2)) 50%/1.5px 100% no-repeat}
+ .det .intro .fold[open] summary::after{background-size:100% 1.5px,0 0}
+ .det .intro .fold[open]{padding-bottom:20px}
+ .det .note{margin:18px 0 0}
+ .side .box{padding:22px 0;border-top:1px solid var(--line)}
+ .side .ask h3,.side .ask>p,.side .askbtn,.side .box:not(.ask,.small)>p{display:none}
+ .side .ask{padding-block:10px}
+}
+@keyframes barin{from{transform:translateY(110%);visibility:hidden}to{transform:none;visibility:visible}}

@@ -67,5 +67,4 @@
     addEventListener('pageshow',function(e){if(e.persisted)draw()});
     draw();
   }
-  if($('share'))$('share').onclick=function(){copy(this.dataset.url).then(function(){toast('連結已複製')},function(){toast('請從網址列複製連結')})};
 })();

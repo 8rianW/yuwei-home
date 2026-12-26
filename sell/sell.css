@@ -116,3 +116,11 @@
  .s-qa,.s-end{margin-top:112px}
  .s-end .btn:not(.pri){display:none}
 }
+
+/* 結尾不放框，跟全站同一套：一條線、大標題、按鈕 */
+#sell .s-end{padding:56px 0 0;background:none;border-top:1px solid #e2c59566}
+@media(min-width:761px){
+ #sell h2{font-size:clamp(36px,4vw,58px);line-height:1.36!important}
+ #sell .s-end h2{font-size:clamp(40px,4.4vw,64px)}
+ .s-lead .btn:not(.pri){padding:0!important;border:0;background:none!important;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:.4em}
+}

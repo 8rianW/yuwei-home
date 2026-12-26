@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4dFqqk4lTXNnmd5TD6X/ZlRqiFS3OzMHn4qVh/S2Ri8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ouwMOsWyTHhWiFh1V8jw9mu46xt9iCfov27DEuaC5pI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -481,19 +481,24 @@ dialog::backdrop{background:#2b231dcc}
 .db fieldset[hidden]{display:none}
 label[hidden]{display:none!important}
 .db label:has(#f_rooms),.db label:has(#f__lext){grid-column-start:1}
-.edp{position:sticky;top:0;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+.edp{position:sticky;top:0;max-height:calc(100vh - 270px);overflow:auto;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
 .pvk{font-size:12px;color:var(--mute);margin-bottom:8px;letter-spacing:.1em}
-.pvc{background:#1d2420;color:#ece7dc;border-radius:6px;overflow:hidden}
-.pvc img,.pvn{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.pvn{display:grid;place-items:center;color:#a7a892;font-size:13px;background:#26302a}
-.pvb{padding:14px 16px 16px}
-.pvd{font-size:12px;color:#a7a892;letter-spacing:.12em}
-.pvt{font:400 15px/1.6 "Noto Serif TC",serif;margin:4px 0 8px;text-wrap:balance}
-.pvp{font:400 26px "Cormorant Garamond",serif;color:#e3c38f}.pvp small{font-size:12px;margin-left:4px;color:#a7a892}
-.pvf{font-size:12px;color:#bdbba6;line-height:1.9;margin-top:6px}.pvf span{white-space:nowrap}.pvf span+span::before{content:"·";margin:0 6px;opacity:.6}
+.pvc{background:#101512;color:#f2ecdf;overflow:hidden}
+.pvc img,.pvn{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.pvn{display:grid;place-items:center;color:#a7a892;font-size:14px;background:#1c2420}
+.pvb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:14px 14px 16px}
+.pvt{font:400 18px/1.5 "Noto Serif TC","Songti TC",serif}
+.pvp{font:400 22px/1.3 "Playfair Display","Cormorant Garamond",serif;color:#e2c595;white-space:nowrap}.pvp small{font-size:13px;margin-left:4px}
+.pvf{grid-column:1/-1;font-size:14px;color:#c9c5b4;line-height:1.8}.pvf span{display:inline-block;margin-right:14px}
+.aib{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:10px}.aib p{margin:0;font-size:14px;line-height:1.6;color:var(--mute)}.aib details{grid-column:1/-1;font-size:14px}.aib summary{cursor:pointer;min-height:32px;display:flex;align-items:center;color:var(--mute)}.aib textarea{width:100%;font-size:14px;line-height:1.6}
+@media(max-width:640px){.aib{grid-template-columns:minmax(0,1fr)}}
+.pvs2{margin-top:20px}.pvw{margin:10px 0 0;padding:9px 12px;border-left:3px solid #c98a2b;background:#c98a2b1f;font-size:14px;line-height:1.6}
+.pvsec{list-style:none;margin:0;padding:0;font-size:14px}.pvsec li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line)}
+.pvsec b{font-weight:600}.pvsec span{color:var(--mute);line-height:1.6}.pvsec i{font-style:normal;display:block;font-size:12px}
+.pvg{background:#fff;color:#4d5156;border:1px solid var(--line);padding:12px 14px;font:14px/1.55 Arial,"PingFang TC",sans-serif}.pvg small{font-size:12px;color:#4d5156}.pvg b{display:block;margin:3px 0;font-weight:400;font-size:18px;line-height:1.35;color:#1a0dab}.pvg p{margin:0}
 .pvs{margin:12px 0 6px;font-weight:700;color:var(--mute)}.pvs.on{color:#2f8a4b}
 .pvl{list-style:none;margin:0;padding:0;font-size:13px;color:var(--mute);display:grid;gap:4px}.pvl li.ok{color:var(--ink)}
-@media(max-width:960px){.ed{grid-template-columns:minmax(0,1fr)}.edp{position:static;order:-1}}
+@media(max-width:960px){.ed{grid-template-columns:minmax(0,1fr)}.edp{position:static;max-height:none}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:92vw}
 .toast.on{opacity:1}
 </style>
@@ -503,6 +508,7 @@ label[hidden]{display:none!important}
 
 <script src="../vendor/supabase-2.45.4.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o"></script>
 <script src="../config.js"></script>
+<script src="../intro.js?v=1"></script>
 <script>
 // 防止別的網站把後台嵌在框架裡騙點擊
 if(window.top!==window.self){document.documentElement.innerHTML='';throw new Error('framed')}
@@ -524,7 +530,7 @@ let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');
 const CFG=window.SITE_CONFIG||{};
 if(!window.supabase||!CFG.url||!CFG.anonKey){$('lmsg').textContent='網站設定還沒完成（config.js），請聯絡管理者。';}
 const sb=window.supabase&&CFG.url?window.supabase.createClient(CFG.url,CFG.anonKey):null;
-const SITE=new URL('../',location.href).href;
+const SITE='https://8whome.pages.dev/'; // 給客人看的連結一律用正式網址
 const photoUrl=p=>CFG.url+'/storage/v1/object/public/listing-photos/'+p.split('/').map(encodeURIComponent).join('/');
 
 /* ---------- 選項 ---------- */
@@ -546,7 +552,7 @@ const F={
  listings:{title:'物件',name:'name',sections:[
   ['基本資料',[['name','物件名稱（內部）','text',1,'wide'],['district','行政區（可選台中各區，外縣市直接輸入，例：雲林斗六）','dl','DIST'],['type','類型','sel','TYPE'],['community_id','所屬社區（打字搜尋；新名稱存檔時自動建立）','cref'],['address','地址（前台只會顯示到路名，門牌不公開）','text',0,'wide'],['trade_area','商圈（前台可搜尋；多個用「、」分開，例：樹孝、東山）','dl','AREA','wide'],['price','開價（萬）','num'],['area_total','權狀坪數','num'],['area_main','主建物坪數','num'],['area_acc','附屬建物坪數','num'],['area_common','共有部分坪數','num'],['area_land','土地坪數','num'],['land_zoning','使用分區','dl','ZONE'],['road_width','臨路寬度（米）','num'],['frontage','面寬（米）','num'],['rooms','房','num'],['_halls','廳','num'],['baths','衛','num'],['_balc','陽台','num'],['_lext','其他空間（選填，例：儲藏室）','text'],['layout','格局（自動產生）','text'],['floor','所在樓層','num'],['floors_total','總樓層','num'],['floor_text','樓層/總樓層','text'],['built_year','完工年（西元）','num'],['mgmt_fee','管理費（月均元）','num'],['units','社區戶數','num']]],
   ['車位與設備',[['parking','車位','sel','PARK'],['parking_entry','入庫方式','sel','ENTRY'],['park_area','車位坪數','num'],['park_price','車位價（萬）','num'],['parking_no','車位編號','text'],['parking_rights','車位權利','text'],['moto','機車位','sel','YN3'],['kitchen_fire','廚房明火','sel','YN3'],['decor','裝潢收納','text',0,'wide']]],
-  ['前台公開（客戶看得到）',[['recommendable','可推薦（勾了才會上前台）','bool'],['featured','首頁精選（上首頁跑馬燈）','bool'],['public_title','公開標題','text',0,'wide'],['public_intro','公開介紹（不要寫門牌、屋主、底價）','area'],['photos','照片','photos']]],
+  ['前台公開（客戶看得到）',[['recommendable','可推薦（勾了才會上前台）','bool'],['featured','首頁精選（上首頁跑馬燈）','bool'],['public_title','公開標題','text',0,'wide'],['public_intro','公開介紹（AI 寫好的整段直接貼上，系統自動分段；不要寫門牌、屋主、底價）','area'],['photos','照片','photos']]],
   ['狀態與查核',[['sale_status','銷售狀態','sel','SALE'],['house_check','成屋查核','sel','HCHK'],['object_status','物件狀態','sel','OBJ'],['data_check','資料查核狀態','sel','DCHK'],['data_note','資料來源／查核備註','area']]],
   ['委託與屋主（不公開）',[['client_id','委託屋主（打字搜尋；新名字存檔時自動建立；聯絡資料以委託屋主為準）','clref'],['owner_type','委託歸屬','sel','OTYPE'],['source','來源','sel','LSRC'],['exclusive','專簽','bool'],['entrust_start','委託開始日','date'],['entrust_end','委託到期日','date'],['entrust_price','委託價（萬）','num'],['floor_price','底價（萬）','num'],['service_fee','服務費（%）','num'],['owner_name','屋主姓名','text'],['owner_phone','屋主電話','text'],['owner_demand','屋主訴求','area'],['owner_contact_status','屋主聯絡狀態','sel','OCON'],['owner_report_date','屋主回報日','date'],['last_contact','最後聯絡日','date'],['next_follow','下次追蹤日','date'],['agent','負責業務','text']]],
   ['行銷與廣告',[['target_audience','目標客群','area'],['price_strategy','價格策略','area'],['marketing_strategy','行銷策略','area'],['plan_progress','銷售企劃進度','sel','PLAN'],['listed_on','上架位置','multi','LISTED'],['listing_link','刊登連結','text'],['fb_price','FB 廣告價（萬）','num'],['fb_title','FB 廣告標題','text'],['fb_check','FB 刊登核對','sel','FBCHK'],['fb_date','FB 刊登日期','date'],['fb_note','FB 查核備註','area'],['notes','其他備註','area']]]]},
@@ -1042,12 +1048,60 @@ function genTitle(r){const mid=(typeof r.community_id==='string'&&r.community_id
  return[distTxt(r.district),mid,[featTxt(r),layoutTxt(r)].filter(Boolean).join(' ')].filter(Boolean).join('｜')}
 /* ---------- 公開介紹整理：刪表情符號、#標籤、聯絡與經紀業資訊，條列改「・」 ---------- */
 const DROPL=/0970|LINE|line\.me|經紀業|經紀人|營業員|字第|王昱韋|地價二字|住商不動產|凱安不動產|預約賞屋|歡迎來電|私訊|^【?不動產經紀資訊】?$|^[\s—\-─━_=~·•]+$/;
-const headL=p=>p.length<=10&&!/[，。、！？：:｜0-9]/.test(p);
-function cleanIntro(t){if(!t)return t;const out=[];for(let ln of String(t).split(/\n/)){ln=ln.replace(/#[^\s#]+/g,'').trim();if(!ln||DROPL.test(ln))continue;ln=ln.replace(EMO,'¤');const n=(ln.match(/¤/g)||[]).length;
- if(n>=2){const ps=ln.split('¤').map(x=>x.trim()).filter(Boolean);const m=[];for(const p of ps){if(m.length&&/｜$/.test(m[m.length-1]))m[m.length-1]+=' '+p;else m.push(p)}
-  const lead=ln.trim().startsWith('¤')?null:m.shift();if(lead)out.push(headL(lead)?'【'+lead+'】':lead);m.forEach(p=>out.push('・'+p))}
- else{ln=ln.replace(/¤/g,'').trim();if(ln)out.push(headL(ln)&&!/^【/.test(ln)?'【'+ln+'】':ln)}}
- return out.join('\n').replace(/[ \u3000]{2,}/g,' ').replace(/\s*▪\s*/g,'\n・').replace(/【【(.+?)】】/g,'【$1】').replace(/\n{2,}/g,'\n').trim()}
+// 刪掉不能公開的行，一行好幾個表情符號就拆成條列，最後由 intro.js 認標題、排成固定格式
+function cleanIntro(t){if(!t)return t;t=String(t);const at=t.search(/【一句話重點】(?![\s\S]*【一句話重點】)/);if(at>0&&/物件分析|待確認|價格定位|第一部分/.test(t.slice(0,at)))t=t.slice(at).split(/\n\s*```/)[0];const out=[];for(let ln of String(t).split(/\n/)){if(!/^\s*#{1,6}\s/.test(ln))ln=ln.replace(/#[^\s#]+/g,'').trim();if(!ln||DROPL.test(ln))continue;
+ if((ln.match(EMO)||[]).length>=2){const lead=!ln.trim().search(EMO)?null:1;ln.replace(/[0-9]\uFE0F?\u20E3/g,'').split(EMO).map(x=>x.trim()).filter(Boolean).forEach((x,k)=>out.push(lead&&!k?x:'・'+x));continue}
+ out.push(ln)}
+ return INTRO.text(out.join('\n').replace(/[ \u3000]{2,}/g,' ').replace(/\s*▪\s*/g,'\n・'))}
+/* ---------- 複製給 AI 的指令：只放下面列出的公開欄位；底價、屋主、完整門牌、確切樓層、委託與行銷備註一律不放 ---------- */
+function aiPrompt(d){const land=d.type==='土地',house=d.type==='透天/別墅',has=x=>x!=null&&x!=='',n1=x=>(+x).toLocaleString('zh-Hant',{maximumFractionDigits:2});
+ const cm=typeof d.community_id==='string'&&d.community_id.startsWith('new:')?d.community_id.slice(4):nameOf('communities',d.community_id);
+ const fl=+d.floor,tp=+d.floors_total,flo=land?'':house?(tp?'全棟 1-'+tp+' 樓':''):!fl?'':tp&&fl===tp?'頂樓':fl===1?'一樓':fl>=10?'高樓層':'9 樓以下（說明裡不要寫樓層）';
+ const pk=d.parking==='無車位'?'無車位':d.parking?(d.parking_entry||'')+d.parking+'車位':'';
+ const rows=[['類型',d.type],['地區',(O.DIST.includes(d.district)&&d.district!=='其他'?'台中市':'')+distTxt(d.district||'')],['社區',cm,house||land],['路段',roadOf(d.address)],['商圈',d.trade_area],['開價',has(d.price)&&n1(d.price)+' 萬'],
+  ['格局',joinLayout(d)||d.layout,land],['權狀坪數',has(d.area_total)&&n1(d.area_total)+' 坪',land],['主建物',has(d.area_main)&&n1(d.area_main)+' 坪',land],['附屬建物',has(d.area_acc)&&n1(d.area_acc)+' 坪',1],['共有部分',has(d.area_common)&&n1(d.area_common)+' 坪',1],['土地坪數',has(d.area_land)&&n1(d.area_land)+' 坪',!(land||house)],
+  ['使用分區',land&&d.land_zoning,!land],['臨路寬度',land&&has(d.road_width)&&n1(d.road_width)+' 米',!land],['面寬',land&&has(d.frontage)&&n1(d.frontage)+' 米',!land],
+  ['樓層',flo,land],['總樓層',!house&&tp&&tp+' 樓',1],['屋齡',+d.built_year>1900&&(NOW.getFullYear()-d.built_year)+' 年',land],['車位',pk,land],['車位坪數',pk&&pk!=='無車位'&&has(d.park_area)&&n1(d.park_area)+' 坪',1],['車位價',pk&&pk!=='無車位'&&has(d.park_price)&&n1(d.park_price)+' 萬',1],
+  ['管理費',has(d.mgmt_fee)&&n1(d.mgmt_fee)+' 元／月',land||house],['社區戶數',has(d.units)&&n1(d.units)+' 戶',land||house],['機車位',d.moto!=='待查'&&d.moto,1],['廚房明火',d.kitchen_fire!=='待查'&&d.kitchen_fire,1],['裝潢收納',d.decor,1]];
+ const miss=rows.filter(x=>!x[1]&&!x[2]).map(x=>x[0]);
+ const mk=(()=>{const h=mktRef(d);if(!h)return'';const e=document.createElement('template');e.innerHTML=h;e.content.querySelectorAll('.pvk,.small').forEach(x=>x.remove());e.content.querySelectorAll('div').forEach(x=>x.prepend('\n'));return e.content.textContent.split('\n').map(x=>x.trim()).filter(x=>/萬\/坪/.test(x)).map(x=>'- '+x).join('\n')})();
+ const old=String(d.public_intro||'').trim();
+ return`你是熟悉台灣房市的房仲文案顧問。請先分析下面這個物件，再寫出可以直接放上網站的物件說明。全部用繁體中文、台灣用語。
+
+我會另外附上照片或格局圖。有附才描述，而且只寫照片裡看得到的；沒附就不要猜裝潢、採光、景觀和格局動線。
+
+# 物件資料
+${rows.filter(x=>x[1]).map(x=>'- '+x[0]+'：'+x[1]).join('\n')}${miss.length?'\n- 還沒有資料：'+miss.join('、')+'（不要自己補，列進待確認事項）':''}
+${mk?'\n# 行情參考（只用在分析，不要寫進物件說明）\n'+mk+'\n':''}${old?'\n# 目前的物件說明（裡面的事實可以沿用，文字請重寫；跟上面資料不同時，以上面為準）\n'+old+'\n':''}
+# 第一部分：物件分析（給我自己看）
+1. 賣點 3–5 點，每點說明根據哪一項資料或哪張照片
+2. 缺點或買方會有的疑慮，至少 1 點，要誠實
+3. 最適合的客群 2–3 群，各寫一句原因
+4. 價格定位：只根據上面的行情參考判斷，沒有資料就寫「無法判斷」
+5. 待確認事項：缺的資料、互相矛盾的地方，還有產權、增建、使用用途這類要查證的問題
+
+# 第二部分：物件說明（給客人看）
+放在同一個程式碼區塊裡，方便我一次複製。段落標題和順序固定如下：
+【一句話重點】
+一句話，30 字內，說出這間最值得看的地方。
+【物件特色】
+・3–6 點
+【生活機能】
+・2–4 點
+【適合誰】
+一小段，用「你」跟客人說話。
+【昱韋說真話】
+・1–3 點，誠實說出缺點，或看屋時要確認的事
+
+# 寫作規則
+- 全文 250–450 字，句子短，像朋友在說明，不要像廣告。
+- 只寫有根據的事。不確定的放進待確認事項，不要寫進說明。
+- 生活機能要是真的在附近的地點。能上網就先查證，不能查證就只寫上面資料有的；距離寫「約」。
+- 學校只寫鄰近，不要保證學區。
+- 不寫：門牌、確切樓層、底價、屋主資訊、電話、LINE、公司名稱。
+- 不用：表情符號、#標籤、Markdown 粗體。
+- 禁用字：保證、穩賺、必漲、第一、唯一、最便宜、零風險、稀有釋出。
+- 物件說明後面不要再加任何文字。`}
 /* ---------- 物件編輯：分頁、少重複輸入、右側前台預覽 ---------- */
 // 格局拆成 房／廳／衛／陽台／其他空間，存檔時再組回「3房2廳2衛2陽台＋儲藏室」
 function splitLayout(r){const raw=String(r.layout||'').replace(/\s/g,'');const sl=raw.match(/^(\d+)\/(\d+)\/(\d+)(?:\/(\d+))?/);const x=raw.replace(/[／/、,，]/g,'');
@@ -1084,7 +1138,7 @@ function enhanceListing(row){
   hint('price',pr&&ar&&ar-pa>0?(inc?'含車位單價約 '+(pr/ar).toFixed(1)+' 萬/坪（車位價、車位坪數補齊後才能扣車位）':'扣車位單價約 '+((pr-pp)/(ar-pa)).toFixed(1)+' 萬/坪'):'');
   hint('park_area',hasP&&!(pa>0)?'有車位，請補車位坪數（謄本或實價登錄可查）':'');hint('park_price',hasP&&!(pp>0)?'有車位，請補車位價；沒有單獨計價可填估價':'');
   // 各分頁已填數量
-  document.querySelectorAll('#ef fieldset[data-tab]').forEach(fs=>{const els=[...fs.querySelectorAll('input:not([type=file]):not([type=checkbox]),select,textarea')];const n=els.filter(e=>e.value).length;const c=$('tc'+fs.dataset.tab);if(c)c.textContent=n+'/'+els.length});
+  document.querySelectorAll('#ef fieldset[data-tab]').forEach(fs=>{const els=[...fs.querySelectorAll('input:not([type=file]):not([type=checkbox]),select,textarea:not([readonly])')];const n=els.filter(e=>e.value).length;const c=$('tc'+fs.dataset.tab);if(c)c.textContent=n+'/'+els.length});
   preview()}
  function preview(){const d={...row,...readForm('listings')};const box=$('edp');if(!box)return;
   const cv=(edit.photos||[])[0],title=genTitle(d),cname=typeof d.community_id==='string'&&d.community_id.startsWith('new:')?d.community_id.slice(4):nameOf('communities',d.community_id);
@@ -1093,8 +1147,15 @@ function enhanceListing(row){
   const facts=[d.type,d.layout,d.area_total?(+d.area_total).toFixed(1).replace(/\.0$/,'')+' 坪':'',fl,d.built_year?'屋齡 '+(NOW.getFullYear()-d.built_year)+' 年':'',pk].filter(Boolean);
   const chk=[['可推薦',!!d.recommendable],[d.type==='土地'?'成屋查核：土地免查':'成屋查核：已確認成屋',d.house_check==='已確認成屋'||d.type==='土地'],['銷售狀態：銷售中／議價中',['銷售中','議價中'].includes(d.sale_status)],['開價',d.price!=null],['照片',(edit.photos||[]).length>0],['公開介紹',!!d.public_intro]];
   const live=chk.slice(0,3).every(x=>x[1]);
-  if($('f_public_title'))$('f_public_title').value=title;box.innerHTML=`<div class="pvk">前台卡片預覽</div><div class="pvc">${cv?`<img src="${esc(photoUrl(cv))}" alt="">`:'<div class="pvn">還沒有照片</div>'}<div class="pvb"><div class="pvd">${esc(d.district||'')}${cname?' · '+esc(cname):''}</div><div class="pvt">${esc(title||'（標題會自動產生）')}</div><div class="pvp">${d.price!=null?esc((+d.price).toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div><div class="pvf">${facts.map(x=>'<span>'+esc(x)+'</span>').join('')}</div></div></div>
-  <div class="pvs ${live?'on':''}">${live?'會出現在前台':'還不會出現在前台'}</div><ul class="pvl">${chk.map(([k,ok])=>`<li class="${ok?'ok':''}">${ok?'✓':'○'} ${esc(k)}</li>`).join('')}</ul><p class="small" style="margin:8px 0 0">前三項都打勾才會上架；後三項建議補齊。</p>${mktRef(d)}`}
+  if($('f_public_title'))$('f_public_title').value=title;
+  const tp=title.split('｜').filter(x=>x!==distTxt(d.district)),nm=tp[0]||'（標題會自動產生）',f1x=x=>(+x).toFixed(1).replace(/\.0$/,''),secs=INTRO.parse(d.public_intro),hasLead=secs.find(x=>/重點/.test(x[0]));
+  const place=(O.DIST.includes(d.district)&&d.district!=='其他'?'台中市':'')+distTxt(d.district||''),pr=d.price!=null&&d.price!==''?(+d.price).toLocaleString('zh-Hant',{maximumFractionDigits:2}):'';
+  const gt=[(place.startsWith('台中市')?'台中':'')+title,pr&&pr+'萬','昱韋嚴選好宅'].filter(Boolean).join('｜'),gd=[place+(d.type||'物件')+'出售',cname,d.layout,d.area_total&&'權狀'+f1x(d.area_total)+'坪',d.built_year&&'屋齡'+(NOW.getFullYear()-d.built_year)+'年',pr&&'總價'+pr+'萬'].filter(Boolean).join('，')+'。'+(hasLead?hasLead[1][0]:secs[0]?secs[0][1][0].replace(/^・/,''):'');
+  box.innerHTML=`<div class="pvk">客人看到的卡片</div><div class="pvc">${cv?`<img id="pvi" src="${esc(photoUrl(cv))}" alt="">`:'<div class="pvn">還沒有照片</div>'}<div class="pvb"><div class="pvt">${esc(nm)}</div><div class="pvp">${pr?esc(pr)+'<small>萬</small>':'價格洽詢'}</div><div class="pvf">${[tp.slice(1).join('　')||'',...facts.filter(x=>x!==d.type&&x!==d.layout&&!title.includes(x))].filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join('')}</div></div></div><p class="pvw" id="pvw" hidden></p>
+  <div class="pvk pvs2">介紹自動分成</div>${secs.length?`<ul class="pvsec">${secs.map(([h,b])=>`<li><b>${esc(h)}</b><span>${esc(b[0].replace(/^・/,''))}${b.length>1?`<i>共 ${b.length} 行</i>`:''}</span></li>`).join('')}</ul>${hasLead?'':'<p class="pvw">沒有找到「一句話重點」，網頁上就不會有放大的那一句。</p>'}`:'<p class="small" style="margin:0">還沒有公開介紹。</p>'}
+  <div class="pvk pvs2">Google 上大概的樣子</div><div class="pvg"><small>8whome.pages.dev › house</small><b>${esc(gt)}</b><p>${esc(gd.slice(0,82))}${gd.length>82?'…':''}</p></div>
+  <div class="pvs ${live?'on':''}">${live?'會出現在前台':'還不會出現在前台'}</div><ul class="pvl">${chk.map(([k,ok])=>`<li class="${ok?'ok':''}">${ok?'✓':'○'} ${esc(k)}</li>`).join('')}</ul><p class="small" style="margin:8px 0 0">前三項都打勾才會上架；後三項建議補齊。</p>${mktRef(d)}`;coverTip(cv)}
+ const COV={};function coverTip(p){const w=$('pvw'),im=$('pvi');if(!w||!im)return;const show=()=>{const[a,b]=COV[p],m=b>a?'封面是直式照片，網站上會被裁掉上下。建議換一張橫式的當封面。':a<1200?'封面只有 '+a+' px 寬，放大會模糊。建議換 1200 px 以上的照片。':'';w.textContent=m;w.hidden=!m};if(COV[p])return show();const go=()=>{COV[p]=[im.naturalWidth,im.naturalHeight];if($('pvi')===im)show()};im.complete&&im.naturalWidth?go():im.addEventListener('load',go)}
  $('ef').addEventListener('input',sync);$('ef').addEventListener('change',sync);window.__pv=preview;sync()}
 // 行情參考：同社區成交、同區近 12 個月成交、同區在售開價（都扣車位、排除特殊交易）
 // ---------- 同門牌比對 ----------
@@ -1124,7 +1185,7 @@ function openEdit(t,id,pre){const row=id?{...byId(t,id)}:{...(t==='listings'?{sa
  $('dB').innerHTML=t==='listings'
   ?`<div class="ed"><div class="edl"><nav class="etabs" role="tablist">${F[t].sections.map(([n],i)=>`<button type="button" role="tab" data-tab="${i}" aria-selected="${i===0}">${esc(n.replace(/（.*）/,''))}<small id="tc${i}"></small></button>`).join('')}</nav><form id="ef">${F[t].sections.map(([n,fs],i)=>`<fieldset data-tab="${i}"${i?' hidden':''}><legend>${esc(n)}</legend>${fs.map(f=>fieldHtml(t,f,row)).join('')}</fieldset>`).join('')}</form></div><aside class="edp" id="edp" aria-label="前台預覽"></aside></div>`
   :`<form id="ef">${F[t].sections.map(([n,fs])=>`<fieldset><legend>${esc(n)}</legend>${fs.map(f=>fieldHtml(t,f,row)).join('')}</fieldset>`).join('')}</form>`;
- $('dF').innerHTML=`<span>${id?`<button class="btn danger" type="button" id="e_del">刪除</button>`:''}</span><span style="display:flex;gap:8px">${t==='listings'&&id?`<a class="btn" href="${esc(SITE+'#l-'+sid(id))}" target="_blank" rel="noopener">前台頁面</a>`:''}${t==='communities'&&id?'<button class="btn" type="button" id="e_lvr">帶入實價</button>':''}${t==='owners'&&id?'<button class="btn" type="button" id="e_mkl">用這筆建立物件</button>':''}<button class="btn pri" type="button" id="e_save">存檔</button></span>`;
+ $('dF').innerHTML=`<span>${id?`<button class="btn danger" type="button" id="e_del">刪除</button>`:''}</span><span style="display:flex;gap:8px">${t==='listings'&&id?`<a class="btn" href="${esc(SITE+'house/'+sid(id)+'/')}" target="_blank" rel="noopener">前台頁面</a>`:''}${t==='communities'&&id?'<button class="btn" type="button" id="e_lvr">帶入實價</button>':''}${t==='owners'&&id?'<button class="btn" type="button" id="e_mkl">用這筆建立物件</button>':''}<button class="btn pri" type="button" id="e_save">存檔</button></span>`;
  if($('ph'))renderPhotos();
  if($('drList'))renderDoors();
  if(t==='listings'&&$('f_public_title')){const ti=$('f_public_title');ti.readOnly=true;ti.title='由系統依行政區、社區（或地址路段）、樓層與格局自動產生';
@@ -1138,9 +1199,12 @@ function openEdit(t,id,pre){const row=id?{...byId(t,id)}:{...(t==='listings'?{sa
     if(fill)last=nm;if(got.length){ef.dispatchEvent(new Event('input',{bubbles:true}));toast('已從社區「'+nm+'」帶入：'+got.join('、'))}};
    ci.addEventListener('input',()=>run(true));ci.addEventListener('change',()=>run(true));ef.addEventListener('change',e=>{if(e.target!==ci)run(false)});run(false);last=ci.value.trim()}}
   {const ci=$('f_client_id'),hid=['f_owner_name','f_owner_phone'].map(k=>$(k)&&$(k).closest('label')).filter(Boolean);if(ci&&hid.length){const sync=()=>{const on=!!ci.value.trim();hid.forEach(lb=>lb.hidden=on)};sync();ci.addEventListener('input',sync);ci.addEventListener('change',sync)}}
-  const ia=$('f_public_intro');if(ia){const b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent='整理內文（刪表情符號、#標籤、聯絡資訊）';b.style.marginTop='6px';
-   b.onclick=()=>{const before=ia.value;const after=cleanIntro(before)||'';if(after===before){toast('內文已經是乾淨格式');return}ia.value=after;toast('已整理，確認沒問題再按存檔')};ia.parentNode.appendChild(b);
-   const tidy=()=>{const v=tidyLines(ia.value);if(v!==ia.value){ia.value=v;return true}};ia.addEventListener('paste',()=>setTimeout(()=>{if(tidy())toast('已自動刪掉空行')},0));ia.addEventListener('blur',tidy);
+  const ia=$('f_public_intro');if(ia){const b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent='重新整理內文';b.style.marginTop='6px';
+   b.onclick=()=>{const before=ia.value;const after=cleanIntro(before)||'';if(after===before){toast('內文已經是乾淨格式');return}ia.value=after;ia.dispatchEvent(new Event('input',{bubbles:true}));toast('已整理，確認沒問題再按存檔')};ia.parentNode.appendChild(b);
+   const ab=document.createElement('div');ab.className='aib';ab.innerHTML='<button class="btn pri" type="button" id="aiCopy">複製 AI 指令</button><p>貼到 GPT，再附上照片和格局圖。GPT 會先分析，再寫說明；把說明貼回下面就好。<br>不會帶出底價、屋主和門牌號碼。</p><details><summary>看複製了什麼</summary><textarea id="aiText" readonly rows="12" aria-label="AI 指令內容"></textarea></details>';ia.closest('label').before(ab);
+   const at=ab.querySelector('#aiText'),det=ab.querySelector('details'),mkp=()=>at.value=aiPrompt({...row,...readForm('listings')});det.addEventListener('toggle',()=>{if(det.open)mkp()});
+   ab.querySelector('#aiCopy').onclick=async()=>{const x=mkp();try{await navigator.clipboard.writeText(x);toast('已複製，到 GPT 貼上就可以')}catch{det.open=true;at.focus();at.select();toast('沒辦法自動複製，請按 Ctrl 或 ⌘ 加 C')}};
+   const tidy=()=>{const v=tidyLines(ia.value);if(v!==ia.value){ia.value=v;return true}};ia.addEventListener('paste',()=>{const whole=!ia.value.trim()||(ia.selectionStart===0&&ia.selectionEnd===ia.value.length);setTimeout(()=>{if(whole){const v=cleanIntro(ia.value)||'';if(v!==ia.value){ia.value=v;toast('已自動分段整理，右邊可以看結果')}}else tidy();ia.dispatchEvent(new Event('input',{bubbles:true}))},0)});ia.addEventListener('blur',tidy);
    const grow=()=>{ia.style.height='auto';ia.style.height=Math.min(ia.scrollHeight+4,window.innerHeight*.7)+'px'};ia.addEventListener('input',grow);requestAnimationFrame(grow);$('dB').addEventListener('click',ev=>{if(ev.target.closest('.etabs'))requestAnimationFrame(grow)})}}
  if($('phIn'))$('phIn').onchange=e=>uploadPhotos([...e.target.files]);
  if($('phDrop')){const z=$('phDrop'),isF=e=>[...(e.dataTransfer?.types||[])].includes('Files');

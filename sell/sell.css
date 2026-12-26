@@ -98,15 +98,13 @@
 }
 /* 手機：標題放大成第一個畫面，每一步只留一句；你要做的事不放框，接在下面一行 */
 @media(max-width:760px){
- .s-top{min-height:calc(100svh - 60px - 96px);align-content:space-between;padding-block:clamp(26px,5svh,48px) 40px}
- #sell h1{font-size:min(17.6vw,10.6svh);line-height:1.24!important;letter-spacing:0!important}
- #sell h1 br{display:none}
- #sell h1 span{display:block}
+ .s-top{min-height:min(62svh,540px);align-content:center;padding-block:44px 40px}
+ #sell h1{font-size:min(10.6vw,56px);line-height:1.42!important;letter-spacing:0!important}
  .s-lead .s-act{display:grid;gap:4px;margin-top:20px}
  .s-lead .btn.pri{min-height:58px;font-size:18px!important}
  .s-lead .btn:not(.pri){justify-self:start;min-height:48px!important;padding:0!important;border:0;background:none!important;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.4em;text-decoration-thickness:1px}
  .s-top::after{height:min(560px,70svh)}
- #sell h2{font-size:min(9.4vw,42px)}
+ #sell h2{font-size:min(8.2vw,40px)}
  .s-g article{margin-top:60px;gap:10px}
  .s-you{padding:0;background:none}
  #sell .s-you h4{display:inline;margin-right:.7em}

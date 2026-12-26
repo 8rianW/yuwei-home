@@ -9,7 +9,7 @@ from pathlib import Path
 SITE = 'https://8whome.pages.dev/'
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'house'
-VER = '8'
+VER = '9'
 esc = lambda v: html.escape(str('' if v is None else v), quote=True)
 idx = (ROOT / 'index.html').read_text(encoding='utf-8')
 cfg = (ROOT / 'config.js').read_text(encoding='utf-8')
@@ -80,6 +80,12 @@ def place(l):
     return '台中市' + (d if re.search('[區鄉鎮]$', d) else d + '區')
 
 
+# 地區買房頁：網址固定，不可改名。物件滿 4 間才產生；產生過的就一直保留，搜尋引擎記住的網址才不會失效
+SLUG = {'中區': 'central', '東區': 'east', '南區': 'south', '西區': 'west', '北區': 'north', '西屯區': 'xitun', '南屯區': 'nantun', '北屯區': 'beitun', '太平區': 'taiping', '大里區': 'dali',
+        '霧峰區': 'wufeng', '烏日區': 'wuri', '豐原區': 'fengyuan', '潭子區': 'tanzi', '大雅區': 'daya', '神岡區': 'shengang', '沙鹿區': 'shalu', '龍井區': 'longjing', '大肚區': 'dadu', '清水區': 'qingshui', '梧棲區': 'wuqi'}
+AREAP = {}
+
+
 def uinc(l):
     return not LAND(l) and bool(l['parking']) and l['parking'] != '無車位' and not ((l['parkPrice'] or 0) > 0 and (l['parkPing'] or 0) > 0)
 
@@ -114,25 +120,88 @@ def specs(l):
     return ''.join(f'<div{TP if k == "總價" else ""}><span>{esc(k)}</span><b>{esc(v).replace("衛", "衛<wbr>") if k == "格局" and len(v) > 10 and "＋" not in v else esc(v)}</b></div>' for k, v in r if v)
 
 
-def intro(t):
-    """每個【小標】包成一段；手機上重點和說真話直接看到，其他段落由 house.js 收合"""
+# 介紹分段：與 intro.js 同一套規則，認得 AI 常用的各種標題寫法；改這裡也要改那裡
+SECN = [['一句話重點',['一句話重點','一句話介紹','一句話總結','一句話','本案重點','物件重點','重點摘要','重點']],
+     ['物件特色',['物件特色','物件亮點','房屋特色','本案特色','本案亮點','特色亮點','屋況特色','物件介紹','房屋介紹','特色','亮點']],
+     ['生活機能',['周邊生活機能','交通與生活機能','生活機能與交通','生活與交通','生活機能','周邊機能','周邊環境','環境機能','交通機能','地段機能','地段與生活機能','生活圈','周邊配套']],
+     ['適合誰',['適合什麼樣的人','適合哪些人','適合誰住','適合誰','誰適合','適合對象','適合族群','適合客群','適合的人','推薦給誰','推薦給','推薦對象']],
+     ['昱韋說真話',['昱韋說真話','昱韋的真心話','昱韋真心話','昱韋老實說','昱韋提醒','說真話','真心話','老實說','需要留意的地方','需要注意的地方','要注意的地方','需要留意','注意事項','貼心提醒','優缺點分析','缺點']]]
+SECM = {n: k for k, ns in SECN for n in ns}
+_ALT = '|'.join(sorted(SECM, key=len, reverse=True))
+EMO2 = re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\U000E0020-\U000E007F\uFE0F\u20E3\u200D]')
+INL = re.compile(rf'^(?:[【\[［〔《]({_ALT})[】\]］〕》]\s*[：:｜|]?|({_ALT})\s*[：:｜|])\s*(.+)$')
+
+
+def parse_intro(t):
     secs = [[None, []]]
-    for x in (x.strip() for x in re.split(r'\n+', t or '')):
-        if x and re.fullmatch('【[^】]{1,12}】', x):
-            secs.append([x[1:-1], []])
-        elif x:
-            secs[-1][1].append(f'<span{LI if x[0] in "・·•" else LD if secs[-1][0] and "重點" in secs[-1][0] else ""}>{esc(x)}</span>')
-    return ''.join(f'<details class="is{" tr" if "真話" in h else " fold" if "重點" not in h else ""}" open><summary><h2 class="ih">{esc(h)}</h2></summary>{"".join(b)}</details>' if h else ''.join(b) for h, b in secs)
+
+    def start(h):
+        s = next((x for x in secs if x[0] == h), None)
+        if s:
+            secs.remove(s)
+        secs.append(s or [h, []])
+    for raw in str(t or '').replace('\r', '').split('\n'):
+        emo = bool(EMO2.match(raw))
+        s = EMO2.sub('', re.sub('([0-9])\uFE0F?\u20E3', r'\1.', raw)).strip()
+        md, bold = re.match(r'#{1,6}\s+', s), re.fullmatch(r'(\*\*|__).+(\*\*|__)[：:]?', s)
+        s = re.sub(r'\*\*|__|`', '', re.sub(r'^>\s*', '', re.sub(r'^#{1,6}\s+', '', s))).strip()
+        if not s or re.fullmatch(r'[\s\-—–─━═_=~＝*•·・.。]+', s) or re.fullmatch(r'(#[^\s#]+\s*)+', s):
+            continue
+        li = re.match(r'(?:[・·•‧▪■□●○◆◇►▶→]\s*|[-*+–]\s+)', s)
+        if li:
+            s = s[li.end():].strip()
+        num = None if li else re.match(r'(?:[0-9]{1,2}|[一二三四五六七八九十]{1,2})\s*[、.．)）]\s*(?=[^0-9])', s)
+        bare = s[num.end():] if num else s
+        box = re.fullmatch(r'[【\[［〔《]\s*([^】\]］〕》]{1,12})\s*[】\]］〕》][：:]?', bare)
+        name = re.sub('[：:]$', '', box.group(1) if box else bare).strip()
+        if not li or box:
+            if name in SECM:
+                start(SECM[name])
+                continue
+            if box or ((md or bold) and len(name) <= 12 and not re.search('[，。！？,]', name)):
+                start(name)
+                continue
+            m = INL.match(bare)
+            if m:
+                start(SECM[m.group(1) or m.group(2)])
+                secs[-1][1].append(m.group(3).strip())
+                continue
+        if not secs[-1][0] and re.search('^(好的|當然|沒問題)[，,！!]|^以下(是|為).*(文案|介紹|內容|版本)', s):
+            continue
+        if num:
+            s = bare
+        secs[-1][1].append(('・' if li or num or (emo and (secs[-1][0] != '一句話重點' if secs[-1][0] else secs[-1][1])) else '') + s)
+    h = secs.pop(0)[1]
+    if h:
+        add = []
+        if not any(x[0] == '一句話重點' for x in secs) and h[0][0] != '・' and len(h[0]) <= 60 and (len(h) > 1 or secs):
+            add.append(['一句話重點', [h.pop(0)]])
+        if h:
+            f = next((x for x in secs if x[0] == '物件特色'), None)
+            if f:
+                f[1] = h + f[1]
+            else:
+                add.append(['物件特色', h])
+        secs = add + secs
+    return [x for x in secs if x[1]]
+
+
+def intro(t):
+    """每個段落包成一段；手機上重點和說真話直接看到，其他段落由 house.js 收合"""
+    line = lambda h, x: f'<span{LI if x[0] == "・" else LD if "重點" in h else ""}>{esc(x)}</span>'
+    return ''.join(f'<details class="is{" tr" if "真話" in h else " fold" if "重點" not in h else ""}" open><summary><h2 class="ih">{esc(h)}</h2></summary>{"".join(line(h, x) for x in b)}</details>' for h, b in parse_intro(t))
 
 
 def summary(l):
     a = [f'{place(l)}{l["type"] or "物件"}出售']
     if l['community'] and l['community'] not in a[0]:
         a.append(l['community'])
-    a += [x for x in [road(l), l['layout'], LAND(l) and LP(l) and f'地坪{nf(LP(l))}坪' or l['ping'] and f'權狀{nf(l["ping"])}坪',
+    tr = AREAS(l)[:1]
+    a += [x for x in [road(l), tr and tr[0] + '商圈' not in (l['intro'] or '')[:60] and tr[0] + '商圈', l['layout'], LAND(l) and LP(l) and f'地坪{nf(LP(l))}坪' or l['ping'] and f'權狀{nf(l["ping"])}坪',
                       l['age'] is not None and f'屋齡{nf(l["age"])}年', l['parking'] and l['parking'] != '無車位' and l['parking']] if x]
     s = '，'.join(a) + '，' + ('總價' + price(l).replace(' ', '') if l['price'] is not None else '價格洽詢') + '。'
-    body = [x.strip('・ ') for x in (l['intro'] or '').split('\n') if x.strip() and not x.strip().startswith('【')]
+    ps = parse_intro(l['intro'])
+    body = [x.strip('・ ') for x in next((b for h, b in ps if '重點' in h), ps[0][1] if ps else [])]
     return (s + (body[0] if body else ''))[:150]
 
 
@@ -238,16 +307,60 @@ def detail(l, order):
  <div class="side"><div class="box ask"><h3>想看這間？</h3><p>名稱和連結會自動複製好，到 LINE 貼上就能問。</p><div class="askbtn"><button class="btn pri" type="button" {ask}>用 LINE 問這間</button><a class="btn" href="tel:0970819815">撥電話</a></div><button class="linkbtn" type="button" id="share" data-share="item" data-url="{SITE}{url(l)}" aria-haspopup="dialog">分享這間</button></div>
  <div class="box"><a class="tl" href="{loan}">算這間每月要繳多少</a></div></div></div>
 <nav class="pnav" aria-label="上一間／下一間">{pn(order[k-1] if k else None, '← 上一間')}{pn(order[k+1] if k + 1 < len(order) else None, '下一間 →')}</nav>
-{f'<section class="rel"><h2>{esc(place(l)) + "的其他物件" if same else "價位相近的物件"}</h2><div class="grid">{"".join(card(x, i) for i, x in enumerate(pick))}</div></section>' if pick else ''}
+{f'<section class="rel"><h2>{esc(place(l)) + "的其他物件" if same else "價位相近的物件"}</h2><div class="grid">{"".join(card(x, i) for i, x in enumerate(pick))}</div>{f"""<p class="armore"><a class="btn" href="{AREAP[place(l)]}">看{esc(place(l).replace("台中市", ""))}全部物件</a></p>""" if place(l) in AREAP else ""}</section>' if pick else ''}
 <div class="mbar"><button class="btn pri" type="button" {ask}>帶這間問我</button><a class="btn" href="tel:0970819815">撥電話</a></div>'''
     offer = {'@type': 'Offer', 'availability': 'https://schema.org/InStock', 'priceCurrency': 'TWD', 'price': round(l['price'] * 10000)} if l['price'] is not None else None
     ld = [{'@context': 'https://schema.org', '@type': 'RealEstateListing', 'name': t, 'url': SITE + url(l), 'description': summary(l), 'image': [photo(p) for p in ph[:5]],
            'dateModified': l['updated_at'], 'provider': {'@id': SITE + '#agent'}, **({'offers': offer} if offer else {})},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-              {'@type': 'ListItem', 'position': 1, 'name': '昱韋嚴選好宅', 'item': SITE}, {'@type': 'ListItem', 'position': 2, 'name': '全部物件', 'item': SITE + 'house/'}, {'@type': 'ListItem', 'position': 3, 'name': t}]}]
+              {'@type': 'ListItem', 'position': 1, 'name': '昱韋嚴選好宅', 'item': SITE}, {'@type': 'ListItem', 'position': 2, 'name': '台中' + place(l).replace('台中市', '') + '買房' if place(l) in AREAP else '全部物件', 'item': SITE + AREAP.get(place(l), 'house/')}, {'@type': 'ListItem', 'position': 3, 'name': t}]}]
     short = place(l).replace('台中市', '')
     head = t if short in t or not INAREA(l) else short + '｜' + t
     return page('../../', 'detail', url(l), f'{"台中" if INAREA(l) else ""}{head}｜{price(l).replace(" ", "")}｜昱韋嚴選好宅', summary(l), body, photo(ph[0]) if ph else None, ld, extra=DIALOG + '\n' + LB + '\n')
+
+
+def rng(xs, u=' 萬'):
+    xs = sorted(x for x in xs if x is not None)
+    return '' if not xs else nf(xs[0]) + u if xs[0] == xs[-1] else f'{nf(xs[0])}–{nf(xs[-1])}{u}'
+
+
+def district(g, ls, others):
+    """地區買房頁：只寫手上物件算得出來的事實，不寫行情評論"""
+    d = g.replace('台中市', '')
+    path = f'house/{SLUG[d]}/'
+    cnt = {}
+    for l in ls:
+        for a in AREAS(l):
+            cnt[a] = cnt.get(a, 0) + 1
+    tops = sorted(cnt, key=lambda a: -cnt[a])
+    secs, used = [], set()
+    for a in tops:
+        x = [l for l in ls if l['id'] not in used and AREAS(l)[:1] == [a]]
+        if len(x) > 1:
+            secs.append((a + '商圈', x))
+            used |= {l['id'] for l in x}
+    rest = [l for l in ls if l['id'] not in used]
+    if rest:
+        secs.append((d + ('其他地段' if secs else '在售物件'), rest))
+    types = []
+    for t in dict.fromkeys(l['type'] for l in ls if l['type']):
+        types.append((len([1 for l in ls if l['type'] == t]), t, rng([l['price'] for l in ls if l['type'] == t])))
+    types.sort(reverse=True)
+    facts = ''.join(f'<div><dt>{esc(t)}</dt><dd>{esc(r)}</dd></div>' for _, t, r in types[:4] if r)
+    near = '、'.join(tops[:5])
+    lead = f'{"目前的物件多在" + near + "一帶。" if near else ""}資料逐筆查核後才上架，好的、不好的都寫在裡面。' if ls else f'{d}目前沒有在售物件。告訴我預算和房數，有合適的我先通知你。'
+    body = (f'<a class="back" href="house/">← 全部在售物件</a><div class="lhead arh"><div class="h2row"><div><h1 class="allh">台中{esc(d)}買房</h1></div></div><div class="arl"><p>{esc(lead)}</p>{f"<dl>{facts}</dl>" if facts else ""}</div></div>'
+            + ''.join(f'<section class="rel"><h2>{esc(h)}</h2><div class="grid">{"".join(card(l, 0) for l in x)}</div></section>' for h, x in secs)
+            + f'<div class="arend"><h2>沒看到喜歡的？</h2><p>告訴我預算、房數和想住的路段，我去{esc(d)}幫你找。</p><p class="aract"><a class="btn pri" href="{LINE_URL}" target="_blank" rel="noopener">加 LINE 告訴我</a><a class="btn" href="./#tools">先算每月要繳多少</a></p>'
+            + (f'<nav class="arnav" aria-label="其他地區"><span>其他地區</span>{"".join(f"""<a href="{p}">{esc(o.replace("台中市", ""))}買房</a>""" for o, p in others if o != g)}</nav>' if len(others) > 1 else '') + '</div>')
+    ld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': f'台中{d}買房', 'url': SITE + path, 'inLanguage': 'zh-Hant', 'isPartOf': {'@id': SITE + '#site'}, 'about': {'@type': 'Place', 'name': g},
+           'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': SITE + url(l), 'name': disp(l)} for i, l in enumerate(l for _, x in secs for l in x)]}},
+          {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': '昱韋嚴選好宅', 'item': SITE}, {'@type': 'ListItem', 'position': 2, 'name': '全部物件', 'item': SITE + 'house/'}, {'@type': 'ListItem', 'position': 3, 'name': f'台中{d}買房'}]}]
+    cv = next((l['photos'][0] for l in ls if l['photos']), None)
+    tl = '、'.join(tops[:3])
+    kinds = '、'.join(t for _, t, _ in types[:3])
+    return page('../../', 'all', path, f'台中{d}買房｜{tl + "商圈" if tl else ""}{"在售物件" if ls else "找房"}｜昱韋嚴選好宅',
+                (f'台中市{d}{kinds}在售物件，總價{rng([l["price"] for l in ls], "萬")}，{"涵蓋" + near + "商圈，" if near else ""}附坪數、格局、屋齡與實拍照片。' if ls else f'想在台中市{d}買房，可以先說預算與房數。') + '王昱韋｜住商不動產台中屯區加盟店，0970-819815。', body, photo(cv) if cv else None, ld)
 
 
 def main():
@@ -262,10 +375,16 @@ def main():
     ls.sort(key=lambda l: l['id'])
     ls.sort(key=lambda l: l['updated_at'] or '', reverse=True)
     ls.sort(key=lambda l: (not INAREA(l), not l['featured'], not l['photos']))
-    pages = {f'house/{l["id"]}/index.html': detail(l, ls) for l in ls}
     groups = {}
     for l in ls:
         groups.setdefault(place(l) or '其他', []).append(l)
+    for d, s in SLUG.items():
+        g = '台中市' + d
+        if len(groups.get(g, [])) >= 4 or (OUT / s / 'index.html').exists():
+            AREAP[g] = f'house/{s}/'
+    areas = sorted(AREAP.items(), key=lambda x: -len(groups.get(x[0], [])))
+    pages = {f'house/{l["id"]}/index.html': detail(l, ls) for l in ls}
+    pages.update({p + 'index.html': district(g, groups.get(g, []), areas) for g, p in areas})
     gs = sorted(groups.items(), key=lambda g: (not INAREA(g[1][0]), -len(g[1]), g[0]))
     # 篩選：只在瀏覽器裡把不符合的卡片藏起來（house.js），網頁原始內容仍是全部物件，搜尋引擎看得到
     opt = lambda vs, t: '<option value="">不限</option>' + ''.join(f'<option value="{v}">{v:,} {t}</option>' for v in vs)
@@ -273,14 +392,14 @@ def main():
             f'<label for="lfr">房數<select id="lfr">{opt((2, 3, 4, 5), "房以上")}</select></label><p role="status" id="lfn"></p><button class="btn" type="button" id="lfx" hidden>清除條件</button></form><noscript><style>.lfil{{display:none!important}}</style></noscript>')
     none = f'<div class="empty" id="lf0" hidden><p>目前沒有同時符合的物件。可以放寬預算或房數，或直接告訴我你的條件，我幫你留意。</p><p><a class="btn pri" href="{LINE_URL}" target="_blank" rel="noopener">加 LINE 告訴我</a></p></div>'
     body = f'<div class="lhead"><div class="h2row"><div><h1 class="allh">全部在售物件 <small>{len(ls)} 間</small></h1></div></div>{lfil}</div><nav class="dnav" aria-label="依行政區看物件">' + ''.join(f'<a href="house/#d{i}">{esc(g.replace("台中市", ""))}</a>' for i, (g, x) in enumerate(gs)) + '</nav>' + none
-    body += ''.join(f'<section class="rel" id="d{i}" data-g="{esc(g)}"><h2>{esc(g)}</h2><div class="grid">{"".join(card(l, 0) for l in x)}</div></section>' for i, (g, x) in enumerate(gs))
+    body += ''.join(f'<section class="rel" id="d{i}" data-g="{esc(g)}"><h2>{esc(g)}{f"""<small><a href="{AREAP[g]}">依商圈看</a></small>""" if g in AREAP else ""}</h2><div class="grid">{"".join(card(l, 0) for l in x)}</div></section>' for i, (g, x) in enumerate(gs))
     names = '、'.join(g.replace('台中市', '') for g, _ in gs[:5])
     pages['house/index.html'] = page('../', 'all', 'house/', f'台中買房｜{names}在售物件一覽｜昱韋嚴選好宅', f'{names}等地區在售物件共 {len(ls)} 間，附總價、坪數、格局、屋齡與實拍照片，資料逐筆查核後才上架。王昱韋｜住商不動產台中屯區加盟店。', body)
     base = urllib.parse.urlparse(SITE).path
     pages['404.html'] = page(base, 'all', '404.html', '找不到這一頁｜昱韋嚴選好宅', '這一頁不存在，或物件已下架。', '<div class="h2row"><div><h1 class="allh">找不到這一頁</h1></div></div><p>這間物件可能已成交或下架。</p><p><a class="btn pri" href="house/">看全部在售物件</a></p>', robots='noindex')
     last = max(l['updated_at'] or '' for l in ls)[:10]
     row = lambda p, d: f'<url><loc>{SITE}{p}</loc><lastmod>{d}</lastmod></url>\n'
-    pages['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + row('', last) + row('house/', last) + (row('sell/', '2026-12-25') if (ROOT / 'sell/index.html').exists() else '') + ''.join(row(url(l), (l['updated_at'] or last)[:10]) for l in ls) + '</urlset>\n'
+    pages['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + row('', last) + row('house/', last) + (row('sell/', '2026-12-25') if (ROOT / 'sell/index.html').exists() else '') + ''.join(row(p, max([(l['updated_at'] or '')[:10] for l in groups.get(g, [])] or [last])) for g, p in areas) + ''.join(row(url(l), (l['updated_at'] or last)[:10]) for l in ls) + '</urlset>\n'
     styles = re.findall(r'<style>([\s\S]*?)</style>', idx)
     pages['house/site.css'] = '/* 由 tools/build_pages.py 從 index.html 產生，請勿直接修改 */\n' + '\n'.join(s for s in styles if '#intro' not in s) + '''
 body .det .head h1{font-size:clamp(20px,2.6vw,26px);margin-top:8px;text-wrap:balance}

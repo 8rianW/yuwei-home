@@ -42,7 +42,7 @@
       var p=+P.value,r=+R.value,on=!!(p||r),sum=0;
       secs.forEach(function(s,i){
         var hit=[].filter.call(s.querySelectorAll('.card'),function(c){var ok=(!p||(c.dataset.p&&+c.dataset.p<=p))&&(!r||(c.dataset.r&&+c.dataset.r>=r));c.hidden=!ok;return ok}),n=hit.length;
-        sum+=n;s.hidden=!n;s.querySelector('h2').textContent=s.dataset.g+'（'+n+' 間）';
+        sum+=n;s.hidden=!n;s.querySelector('h2 small').textContent=n+' 間';
         nav[i].hidden=!n;nav[i].querySelector('small').textContent=n;
         // 手機上一區超過 8 間時先放 6 間，其餘按了再展開
         var b=s.querySelector('.lmore'),fold=phone.matches&&n>KEEP+2&&!open[s.id];

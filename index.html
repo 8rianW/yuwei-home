@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-00jf41ntueYlCtvoQUlGF4oro2pAfsdBGmNUJUBRkRU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-mS8F/QFcaYglzcVxIHOfCM72XB2qzf8zPDVUANS3Xg8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script src="move.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="Z0wZ3dnpp9iqy6g8tvXCI0tqU-umo2nPbLDPZs9Coe0">
@@ -191,7 +191,6 @@ html.nointro #intro{display:none}
        <path class="wk-skin" d="M22.8 13.5H27V19.6Q24.8 20.6 22.8 19.2Z"/><path class="wk-skin" d="M21 9Q21 4.4 25.6 4.4Q29.6 4.6 29.8 8.4L30.8 10.9L29.8 11.6L29.7 13.8Q29.2 15.6 26.6 15.4Q21.4 15 21 9Z"/><path class="wk-hair" d="M29.9 8Q28 8 26.6 7.2Q25.6 8.6 25.3 10.8Q24 10 23.8 11.4Q23.6 13.4 22.6 14.6Q19.2 11.8 19.8 7.4Q20.8 2.6 25.6 2.6Q30.4 2.8 29.9 8Z"/>
        <g class="wk-near" data-j="arnear"><path d="M21.6 24.5Q24.3 21.6 27 24.5L26.4 36.6Q24.2 38 22.3 36.6Z"/><g data-j="fanear"><path d="M22.3 35.6Q24.2 34.4 26.4 35.6L25.7 46.5H22.9Z"/><circle class="wk-skin" cx="24.4" cy="48" r="1.9"/><g data-j="bag"><path class="wk-bag" d="M22.2 51.5V49.6H26.6V51.5H31.6Q32.4 51.5 32.4 52.4V61.2Q32.4 62 31.6 62H17.2Q16.4 62 16.4 61.2V52.4Q16.4 51.5 17.2 51.5Z"/><path class="wk-trim" d="M16.4 55.4H32.4V56.1H16.4ZM23.5 54.7H25.3V57H23.5Z"/></g></g></g></g></g>
      </svg>
-     <span class="walker-tag" id="walkerTag"></span>
     </div>
    </div>
   </div>
@@ -516,7 +515,7 @@ footer .wrap{white-space:pre-line;opacity:.85}
 .toast.on{opacity:1}
 </style>
 <footer><div class="wrap" id="foot"></div></footer>
-<link rel="stylesheet" href="theme.css?v=20261226c">
+<link rel="stylesheet" href="theme.css?v=20261226d">
 <div class="cbar" id="cbar"><a class="btn pri" id="cbLine" href="#" target="_blank" rel="noopener">加 LINE 好友</a><a class="btn" href="tel:0970819815">撥電話</a></div>
 <dialog class="askd" id="askd" aria-labelledby="askT"><h2 id="askT">帶這間去問昱韋</h2><p class="askst" id="askS"></p><textarea id="askM" rows="7" readonly aria-label="詢問內容"></textarea>
  <div class="askact"><a class="btn pri" id="askL" href="#" target="_blank" rel="noopener">打開 LINE</a><button class="btn" type="button" id="askC">再複製一次</button></div>
@@ -531,7 +530,7 @@ footer .wrap{white-space:pre-line;opacity:.85}
 <script>
 {
 const LINE_URL='https://line.me/ti/p/dfRQJMRHyG';
-const CARD_URL=new URL('card.html',location.href.split('#')[0].split('?')[0]).href;
+const CARD_URL=new URL('card.html?p=2',location.href.split('#')[0].split('?')[0]).href;
 const NOTE='房屋坪數、格局及設備依實際現況與權狀資料為準。';
 const $=i=>document.getElementById(i);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -586,7 +585,7 @@ let SHOW=12;const SHOW_STEP=12,PHONE=matchMedia('(max-width:760px)');
 const reelPick=()=>{const all=DATA.listings.filter(l=>(l.photos||[]).length),f=all.filter(l=>l.featured);return f.length?f:[...all].sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at))).slice(0,8)};
 // 手機還沒下條件時只放 5 間，而且不重複跑馬燈那幾間
 let BRIEF=false;
-function syncChips(){const c=$('qchips');if(!c||!DATA.loaded)return;const ds=[...$('pd').options].map(o=>o.value);c.innerHTML=ds.map(d=>`<button type="button" data-d="${esc(d)}" aria-pressed="${$('pd').value===d}">${esc(d||'全部')}${d?`<small>${DATA.cnt[d]||0}</small>`:''}</button>`).join('');const n=['pa','pt','pmax','pr'].filter(i=>$(i).value).length;$('ftog').textContent=n?`篩選（${n}）`:'篩選'}
+function syncChips(){const c=$('qchips');if(!c||!DATA.loaded)return;const ds=[...$('pd').options].map(o=>o.value);c.innerHTML=ds.map(d=>`<button type="button" data-d="${esc(d)}" aria-pressed="${$('pd').value===d}">${esc(d||'全部')}</button>`).join('');const n=['pa','pt','pmax','pr'].filter(i=>$(i).value).length;$('ftog').textContent=n?`篩選（${n}）`:'篩選'}
 const NORM=t=>String(t||'').toLowerCase().replace(/臺/g,'台').replace(/\s+/g,' ').trim();
 const HAY=l=>l._hay||(l._hay=NORM([l.title,l.road,l.area,l.area&&AREAS(l).map(a=>a+'商圈').join(' '),l.community,l.district,l.type,l.layout,l.zoning,l.intro].filter(Boolean).join(' ')));
 // 路名與商圈：路名由資料庫去掉門牌後才公開，商圈在後台填
@@ -777,7 +776,7 @@ function buildReel(){const fs=reelPick();
   let q=wrap(p);if(q>n-.5)q-=n;const x=(q+.5)/n,pw=path.clientWidth;
   walker.style.left=(path.offsetLeft+x*pw).toFixed(1)+'px';walker.style.opacity=(q>n-1?Math.max(0,1-(q-(n-1))*2):q<0?Math.max(0,1+q*2):1).toFixed(2);
   $('walkDone').style.width=(Math.max(0,Math.min(1,x))*100).toFixed(1)+'%';
-  walker.setAttribute('aria-valuenow',k+1);$('walkerTag').textContent=pad(k+1)+' / '+pad(n)};
+  walker.setAttribute('aria-valuenow',k+1);};
  // 小人走路：步伐跟著實際移動距離走，停下時慢慢收腳站好
  const J={};walker.querySelectorAll('[data-j]').forEach(e=>J[e.dataset.j]=e);
  const rot=(k,d,x,y)=>J[k].setAttribute('transform',`rotate(${d.toFixed(2)} ${x} ${y})`);
@@ -890,7 +889,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-loan]');if
  if(DATA.updated){const t=new Date(DATA.updated);DATA.updated=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())}
  const cnt={};DATA.listings.forEach(l=>{if(DD(l.district))cnt[l.district]=(cnt[l.district]||0)+1});
  const far=d=>INAREA({district:d})?0:1,ds=Object.keys(cnt).sort((a,b)=>far(a)-far(b)||cnt[b]-cnt[a]||a.localeCompare(b,'zh-Hant'));DATA.cnt=cnt;const ts=[...new Set(DATA.listings.map(l=>l.type).filter(Boolean))];
- $('pd').innerHTML='<option value="">全部</option>'+ds.map(x=>`<option value="${esc(x)}">${esc(x)}（${cnt[x]}）</option>`).join('');$('pt').innerHTML='<option value="">全部</option>'+ts.map(x=>`<option>${esc(x)}</option>`).join('');
+ $('pd').innerHTML='<option value="">全部</option>'+ds.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');$('pt').innerHTML='<option value="">全部</option>'+ts.map(x=>`<option>${esc(x)}</option>`).join('');
  {const n={};DATA.listings.forEach(l=>AREAS(l).forEach(a=>{n[a]=(n[a]||0)+1}));const as=Object.entries(n).sort((a,b)=>b[1]-a[1]);$('paL').hidden=!as.length;$('pa').innerHTML='<option value="">全部</option>'+as.map(([a,c])=>`<option value="${esc(a)}">${esc(a)}（${c}）</option>`).join('')}
  ['mN','mU'].forEach(i=>$(i).classList.remove('skel'));$('mN').textContent=DATA.listings.length;$('mU').textContent=DATA.updated?DATA.updated.slice(5,10).replace('-','/'):'—';
  addGlyphs();fillUnitOpts();renderHome();buildReel();route()});

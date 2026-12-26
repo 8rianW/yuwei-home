@@ -234,7 +234,6 @@ main>section{position:relative}
 .walker svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 6px #0008)}
 .walker.rev svg{transform:scaleX(-1)}
 .walker:focus-visible svg{filter:drop-shadow(0 0 6px #c9a46c)}
-.walker-tag{position:absolute;left:50%;top:-20px;transform:translateX(-50%);font:300 10px var(--lab);letter-spacing:.2em;color:var(--mute);white-space:nowrap}
 @media(max-width:860px){.slide{width:72vw}.walk{height:104px}.walk-path{left:8%;right:8%}}
 
 /* 區域跑馬燈：可點選篩選 */
@@ -356,7 +355,6 @@ footer{padding:0!important}
 .walker .wk-bag{fill:var(--c,#6d4a2b)}.walker .wk-trim{fill:var(--c,#d9b67c)}
 .wk-rim{--c:#e6c48c;stroke:#e6c48c;stroke-width:1.5;stroke-linejoin:round;opacity:.85;transition:opacity .2s}
 .walker:hover .wk-rim,.walker.grab .wk-rim{opacity:1;stroke-width:2.1}
-.walker-tag{color:var(--gold2);top:-23px;padding:3px 8px 3px 10px;line-height:1;background:#141a16d9;border-radius:9px}
 @media(max-width:860px){.walker{width:39px;height:72px;margin-left:-19.5px}}
 .walker{transition:opacity .2s}
 /* 立體古銅 LOGO：深色投影＋背後暖光暈，讓輪廓從背景分出來 */
@@ -440,7 +438,7 @@ body,.promise p,.card .body,.ft-info,.card .dist,.filters label,.pr-list span,.s
 
 /* ============ v10：全站字級統一（12／13／15／17／20／26／34／44）============ */
 /* 英文小標：最小 11px */
-.kick,.card .go,.cv-contact dt,.ft-copy,.walker-tag{font-size:11px!important}
+.kick,.card .go,.cv-contact dt,.ft-copy{font-size:11px!important}
 .top .brand small,.ft-brand small{font-size:11px!important;letter-spacing:.32em!important}
 /* 中文標籤：12px、字距 0.12em */
 .slide .cap .d{font-size:12px!important;letter-spacing:.12em!important;font-weight:400!important}
@@ -549,7 +547,7 @@ body,.promise p,.card .body,.ft-info,.card .dist,.filters label,.pr-list span,.s
 :root{--mute:#cfcdb9}
 .kick,.slide .cap .d,.det .head .kick{color:var(--gold2)!important}
 body{font-size:17px;line-height:1.85}
-.kick,.cv-contact dt,.ft-copy,.walker-tag,.top .brand small,.ft-brand small{font-size:13px!important;letter-spacing:.16em!important}
+.kick,.cv-contact dt,.ft-copy,.top .brand small,.ft-brand small{font-size:13px!important;letter-spacing:.16em!important}
 .small,.note,.linkbtn,.galcount,.h2row #cnt,#tools .small{font-size:15px!important;letter-spacing:.03em}
 .slide .cap .d,.card .dist,.specs span,.pnav .pn small,.det .intro .ih{font-size:15px!important;letter-spacing:.06em!important}
 .ribbon .rt button,.btn,.back{font-size:16px!important;letter-spacing:.08em!important}
@@ -654,8 +652,6 @@ main>section{overflow-x:clip}
 .ribbon .rt button small{color:var(--gold2)!important;font-size:15px}
 .ribbon .rt button:hover,.ribbon .rt button:focus-visible{color:var(--gold2)!important}
 .ribbon .rt i{color:var(--gold)!important}
-.qchips button small{margin-left:5px;font:400 14px var(--num);color:var(--gold2)}
-.qchips button[aria-pressed=true] small{color:inherit}
 /* 試算：圓角、勾選框、說明按鈕、配色都跟全站一致 */
 input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--gold2)}
 #tools .tnav button,.calc input,.calc select,.calc fieldset,.out,.cmp,.advt,.out .cta a,.qchips button{border-radius:var(--r)!important}

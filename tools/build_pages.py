@@ -9,7 +9,7 @@ from pathlib import Path
 SITE = 'https://8whome.pages.dev/'
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'house'
-VER = '7'
+VER = '8'
 esc = lambda v: html.escape(str('' if v is None else v), quote=True)
 idx = (ROOT / 'index.html').read_text(encoding='utf-8')
 cfg = (ROOT / 'config.js').read_text(encoding='utf-8')
@@ -19,6 +19,7 @@ JS = lambda name: re.search(r"const %s='((?:[^'\\]|\\.)*)'" % name, idx).group(1
 LINE_URL, NOTE = JS('LINE_URL'), JS('NOTE')
 THEME = re.search(r'theme\.css\?v=\w+', idx).group(0)
 THEMEJS = re.search(r'theme\.js\?v=\w+', idx).group(0)
+SHARE = re.search(r'share\.js\?v=\w+', idx).group(0)
 FONTS = '\n'.join(re.findall(r'<link (?:rel="preconnect"[^>]*|href="https://fonts[^>]*)>', idx))
 
 
@@ -210,6 +211,7 @@ def page(base, sec, path, title, desc, body, img=None, ld=None, robots=None, ext
 {extra}<div class="toast" id="toast" role="status"></div>
 <script src="house/house.js?v={VER}"></script>
 <script src="{THEMEJS}"></script>
+{f'<script src="{SHARE}"></script>' if sec == "detail" else ""}
 </body>
 </html>
 '''
@@ -233,7 +235,7 @@ def detail(l, order):
     loan = f'./?p={nf(l["price"], 2).replace(",", "")}#tools' if l['price'] is not None else './#tools'
     body = f'''<a class="back" href="house/">← 回到全部物件</a>{gal}<div class="det"><div><div class="head"><div class="kick">{esc(kick)}</div><h1>{seg(t)}</h1><div class="price">{price_html(l)}</div></div>
  <div class="specs">{specs(l)}</div>{f'<div class="intro">{intro(l["intro"])}</div>' if l['intro'] else ''}<p class="note">{esc(NOTE)}</p></div>
- <div class="side"><div class="box ask"><h3>想看這間？</h3><p>名稱和連結會自動複製好，到 LINE 貼上就能問。</p><div class="askbtn"><button class="btn pri" type="button" {ask}>用 LINE 問這間</button><a class="btn" href="tel:0970819815">撥電話</a></div><button class="linkbtn" type="button" id="share" data-url="{SITE}{url(l)}">複製這間的連結</button></div>
+ <div class="side"><div class="box ask"><h3>想看這間？</h3><p>名稱和連結會自動複製好，到 LINE 貼上就能問。</p><div class="askbtn"><button class="btn pri" type="button" {ask}>用 LINE 問這間</button><a class="btn" href="tel:0970819815">撥電話</a></div><button class="linkbtn" type="button" id="share" data-share="item" data-url="{SITE}{url(l)}" aria-haspopup="dialog">分享這間</button></div>
  <div class="box"><a class="tl" href="{loan}">算這間每月要繳多少</a></div></div></div>
 <nav class="pnav" aria-label="上一間／下一間">{pn(order[k-1] if k else None, '← 上一間')}{pn(order[k+1] if k + 1 < len(order) else None, '下一間 →')}</nav>
 {f'<section class="rel"><h2>{esc(place(l)) + "的其他物件" if same else "價位相近的物件"}</h2><div class="grid">{"".join(card(x, i) for i, x in enumerate(pick))}</div></section>' if pick else ''}

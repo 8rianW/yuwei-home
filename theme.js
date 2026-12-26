@@ -1,4 +1,4 @@
-// 前台質感細節：LOGO、跑馬燈、捲動淡入。只做畫面，不動資料。
+// 前台質感細節：LOGO、捲動淡入。只做畫面，不動資料。
 (function(){
   var LOGO = 'logo.png?v=20261222';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10,19 +10,6 @@
     while (brand.firstChild) tx.appendChild(brand.firstChild);
     brand.appendChild(img); brand.appendChild(tx);
   }
-  // 區域跑馬燈：內容由物件資料決定（index.html 載入資料後呼叫 window.fillRibbon）
-  var hero = document.getElementById('hero');
-  if (hero && !document.querySelector('.ribbon')) {
-    var r = document.createElement('nav'); r.className = 'ribbon'; r.setAttribute('aria-label', '依行政區看物件');
-    hero.appendChild(r);
-  }
-  window.fillRibbon = function(list, pick){
-    var r = document.querySelector('.ribbon'); if (!r || !list.length) return;
-    var src = list.slice(); while (src.length && src.length < 12) src = src.concat(list);
-    var line = src.map(function(d){ return '<button type="button" data-d="' + d[0] + '">' + d[0] + '<small>' + d[1] + '</small></button><i aria-hidden="true">◆</i>'; }).join('');
-    r.innerHTML = '<div class="rt">' + line + '</div><div class="rt" aria-hidden="true">' + line.replace(/<button /g, '<button tabindex="-1" ') + '</div>';
-    r.onclick = function(e){ var b = e.target.closest('button[data-d]'); if (b) pick(b.getAttribute('data-d')); };
-  };
   // 頁尾 LOGO
   var foot = document.getElementById('foot');
   if (foot && !foot.querySelector('.fmark')) {

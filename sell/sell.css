@@ -48,8 +48,14 @@
 .s-rep figcaption{margin-top:12px;font-size:16px;color:var(--mute)}
 
 .s-qa{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:36px 80px;margin-top:clamp(84px,10vw,132px)}
-#sell .s-qa h3{font-size:22px;margin-bottom:6px}
-.s-qa>div{display:grid;gap:34px}
+#sell .s-qa h3{font-size:22px;margin:0}
+.s-qa>div{align-self:start;border-top:1px solid var(--line)}
+.s-qa details{border-bottom:1px solid var(--line)}
+.s-qa summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:72px;cursor:pointer;list-style:none}
+.s-qa summary::-webkit-details-marker{display:none}
+.s-qa summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--gold2),var(--gold2)) 50%/100% 1.5px no-repeat,linear-gradient(var(--gold2),var(--gold2)) 50%/1.5px 100% no-repeat}
+.s-qa details[open] summary::after{background-size:100% 1.5px,0 0}
+.s-qa details p{padding:0 34px 24px 0}
 .s-end{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 56px;align-items:center;margin-top:clamp(84px,10vw,132px);padding:40px 44px;background:#141a16}
 #sell .s-end h2{font-size:clamp(26px,2.6vw,36px)}
 .s-end p{margin-top:6px!important}
@@ -89,4 +95,26 @@
  .s-bar .btn{min-height:54px!important;font-size:18px!important}
  .s-bar .btn.pri{background:var(--gold2);color:#1a201b;border-color:var(--gold2)}
  body[data-sec=sell] footer{padding-bottom:100px!important}
+}
+/* 手機：標題放大成第一個畫面，每一步只留一句；你要做的事不放框，接在下面一行 */
+@media(max-width:760px){
+ .s-top{min-height:calc(100svh - 60px - 96px);align-content:space-between;padding-block:clamp(26px,5svh,48px) 40px}
+ #sell h1{font-size:min(17.6vw,10.6svh);line-height:1.24!important;letter-spacing:0!important}
+ #sell h1 br{display:none}
+ #sell h1 span{display:block}
+ .s-lead .s-act{display:grid;gap:4px;margin-top:20px}
+ .s-lead .btn.pri{min-height:58px;font-size:18px!important}
+ .s-lead .btn:not(.pri){justify-self:start;min-height:48px!important;padding:0!important;border:0;background:none!important;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.4em;text-decoration-thickness:1px}
+ .s-top::after{height:min(560px,70svh)}
+ #sell h2{font-size:min(9.4vw,42px)}
+ .s-g article{margin-top:60px;gap:10px}
+ .s-you{padding:0;background:none}
+ #sell .s-you h4{display:inline;margin-right:.7em}
+ #sell .s-you p{display:inline;color:#c9ccbf}
+ .s-gate{margin-block:96px}
+ .s-g+.s-g{margin-top:112px}
+ .s-bar{background:#141a16}
+ #sell~.s-bar .btn:not(.pri),.s-bar .btn:not(.pri){background:#0a0d0b}
+ .s-qa,.s-end{margin-top:112px}
+ .s-end .btn:not(.pri){display:none}
 }

@@ -10,6 +10,8 @@
   // 縮圖還沒產生時改用原圖
   var fb=function(im){var o=im.dataset.o;if(o){im.dataset.o='';im.src=o}};
   document.querySelectorAll('.ph img').forEach(function(im){im.addEventListener('error',function(){fb(im)});if(im.complete&&im.src&&!im.naturalWidth&&im.loading!=='lazy')fb(im)});
+  // 手機：介紹先看重點和說真話，其他段落點了再展開
+  if(window.matchMedia('(max-width:760px)').matches)document.querySelectorAll('.intro .fold').forEach(function(x){x.open=false});
   // 照片
   var g=$('gal');
   if(g){var its=[].slice.call(g.children),n=its.length,cur=0,lb=$('lb'),back=null;

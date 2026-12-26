@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-rQ9i+AFa7uezP2rc8y+x+fdL/tcEP1DKTkEICRMuAK0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-QIxti2zwj98ylRVcARogdmipzwNs6CPUJvpA3UC2eig='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script src="move.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="Z0wZ3dnpp9iqy6g8tvXCI0tqU-umo2nPbLDPZs9Coe0">
@@ -512,7 +512,7 @@ footer .wrap{white-space:pre-line;opacity:.85}
 .toast.on{opacity:1}
 </style>
 <footer><div class="wrap" id="foot"></div></footer>
-<link rel="stylesheet" href="theme.css?v=20261226e">
+<link rel="stylesheet" href="theme.css?v=20261226f">
 <div class="cbar" id="cbar"><a class="btn pri" id="cbLine" href="#" target="_blank" rel="noopener">加 LINE 好友</a><a class="btn" href="tel:0970819815">撥電話</a></div>
 <dialog class="askd" id="askd" aria-labelledby="askT"><h2 id="askT">帶這間去問昱韋</h2><p class="askst" id="askS"></p><textarea id="askM" rows="7" readonly aria-label="詢問內容"></textarea>
  <div class="askact"><a class="btn pri" id="askL" href="#" target="_blank" rel="noopener">打開 LINE</a><button class="btn" type="button" id="askC">再複製一次</button></div>
@@ -524,6 +524,7 @@ footer .wrap{white-space:pre-line;opacity:.85}
 
 <script src="vendor/supabase-2.45.4.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o"></script>
 <script src="config.js"></script>
+<script src="intro.js?v=1"></script>
 <script>
 {
 const LINE_URL='https://line.me/ti/p/dfRQJMRHyG';
@@ -550,6 +551,7 @@ const LS=()=>DATA.listings.map(l=>({...l,name:l.title,dist:l.district}));
 $('foot').innerHTML=`<div class="fx">
  <div class="fx-id"><img class="fmark" src="logo.png?v=20261222" alt=""><div><b>昱韋嚴選好宅</b><span>聊房市、聊生活、說真話。</span></div></div>
  <nav class="fx-nav" aria-label="頁尾導覽"><a href="house/">全部在售物件</a><a href="./#tools">買房試算</a><a href="sell/">賣房怎麼進行</a><a href="./#contact">關於昱韋</a></nav>
+ <nav class="fx-area" aria-label="依地區看房"><a href="house/taiping/">太平買房</a><a href="house/beitun/">北屯買房</a><a href="house/east/">東區買房</a><a href="house/dali/">大里買房</a></nav>
  <div class="fx-ct"><a class="fx-tel" href="tel:0970819815">0970-819815</a><span>LINE ID：brian541</span></div>
 </div>
 <div class="fx-lic"><p><span>住商不動產 台中屯區加盟店</span><span>經紀業：凱安不動產開發有限公司</span><span>中市地價二字第1110027908號</span></p><p><span>經紀人：（107）中市經紀字第01220號</span><span>營業員：（115）登字第505876號</span></p><p><span>${esc(NOTE)}</span><span>© ${new Date().getFullYear()} 8W HOME</span><span><a class="fx-by" href="web/">網站規劃設計：王昱韋</a></span></p></div>`;
@@ -603,7 +605,7 @@ function renderHome(){const v=i=>$(i).value;syncChips();$('pclr').hidden=!FIDS.s
  if(!DATA.loaded){$('more').hidden=true;$('cnt').textContent='';$('grid').innerHTML=Array(6).fill('<div class="card sk" aria-hidden="true"><div class="ph"></div><div class="band"><i></i><i></i><i></i></div></div>').join('');return}
  $('grid').innerHTML=ls.length?sh.map((l,i)=>card(l,i)).join(''):`<p class="empty">${DATA.listings.length?'沒有符合條件的物件。按「清除全部條件」重新找，或直接告訴我你的需求。':'物件整理上架中。想先聊需求，歡迎到「聯絡我」找我。'}</p>`}
 function specs(l){const u=unit(l);if(LAND(l))return[['總價',l.price!=null?l.price.toLocaleString('zh-Hant')+' 萬':''],['土地單價',u?f1(u)+' 萬/坪':''],['地坪',lp(l)?f1(lp(l))+' 坪':''],['路段',l.road],['商圈',AREAS(l).join('、')],['使用分區',l.zoning],['臨路寬度',l.roadWidth?f1u(l.roadWidth)+' 米':''],['面寬',l.frontage?f1u(l.frontage)+' 米':'']].filter(([,x])=>x).map(([k,x])=>`<div><span>${esc(k)}</span><b>${esc(x)}</b></div>`).join('');return[['類型',l.type],[uInc(l)?'單價（含車位）':'單價（扣車位）',u?f1(u)+' 萬/坪':''],['權狀坪數',l.ping?f1(l.ping)+' 坪':''],['主建物',l.mainPing?f1(l.mainPing)+' 坪':''],['路段',l.road],['商圈',AREAS(l).join('、')],['格局',l.layout],['樓層',l.floorLabel],['屋齡',l.age!=null?l.age+' 年':''],['車位',l.parking],['管理費',l.fee?Math.round(l.fee).toLocaleString('zh-Hant')+' 元/月':''],['社區戶數',l.units>0?l.units+' 戶':'']].filter(([,x])=>x).map(([k,x])=>`<div><span>${esc(k)}</span><b>${esc(x)}</b></div>`).join('')}
-const introHTML=t=>String(t).split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>/^【[^】]{1,12}】$/.test(x)?`<span class="ih">${esc(x.slice(1,-1))}</span>`:`<span${/^[・·•]/.test(x)?' class="li"':''}>${esc(x)}</span>`).join('');
+const introHTML=t=>INTRO.parse(t).map(([h,b])=>`<details class="is${/真話/.test(h)?' tr':/重點/.test(h)?'':' fold'}"${/真話|重點/.test(h)||!matchMedia('(max-width:760px)').matches?' open':''}><summary><h2 class="ih">${esc(h)}</h2></summary>${b.map(x=>`<span${x[0]==='・'?' class="li"':/重點/.test(h)?' class="ld"':''}>${esc(x)}</span>`).join('')}</details>`).join('');
 function related(l){const o=DATA.order&&DATA.order.length?DATA.order:DATA.listings.map(x=>x.id),k=o.indexOf(l.id),prv=k>0?DATA.listings.find(x=>x.id===o[k-1]):null,nxt=k>=0&&k<o.length-1?DATA.listings.find(x=>x.id===o[k+1]):null;
  const others=DATA.listings.filter(x=>x.id!==l.id),same=others.filter(x=>DD(x.district)&&x.district===l.district),near=l.price?others.filter(x=>!same.includes(x)&&x.price&&Math.abs(x.price-l.price)/l.price<.3&&INAREA(x)):[];
  const pick=[...same,...near].slice(0,4);

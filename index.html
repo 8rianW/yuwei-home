@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-mS8F/QFcaYglzcVxIHOfCM72XB2qzf8zPDVUANS3Xg8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-rQ9i+AFa7uezP2rc8y+x+fdL/tcEP1DKTkEICRMuAK0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script src="move.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="Z0wZ3dnpp9iqy6g8tvXCI0tqU-umo2nPbLDPZs9Coe0">
@@ -498,10 +498,7 @@ main>section.on{display:block}
     <p class="cv-role"><span class="nb">不動產顧問<i class="lg">｜</i></span><span class="nb">住商不動產 台中屯區加盟店</span></p>
     <p class="cv-motto">聊房市、聊生活、說真話。</p>
     <dl class="cv-contact"><dt>電話</dt><dd><a href="tel:0970819815">0970-819815</a></dd><dt>LINE ID</dt><dd>brian541</dd></dl>
-    <div class="cv-act"><a class="btn pri" id="cvLine2" href="#" target="_blank" rel="noopener">加 LINE 好友</a><a class="btn" href="tel:0970819815">撥電話</a><button class="btn" type="button" id="shareCard" aria-expanded="false" aria-controls="sharePop">分享我的名片</button></div>
-    <div class="share-pop" id="sharePop" hidden>
-     <button type="button" data-sh="native">手機分享</button><button type="button" data-sh="line">LINE</button><button type="button" data-sh="fb">Facebook</button><button type="button" data-sh="copy">複製連結</button>
-    </div>
+    <div class="cv-act"><a class="btn pri" id="cvLine2" href="#" target="_blank" rel="noopener">加 LINE 好友</a><a class="btn" href="tel:0970819815">撥電話</a><button class="btn" type="button" id="shareCard" data-share="card" aria-haspopup="dialog">分享我的名片</button></div>
    </div>
   </article>
  </div>
@@ -515,7 +512,7 @@ footer .wrap{white-space:pre-line;opacity:.85}
 .toast.on{opacity:1}
 </style>
 <footer><div class="wrap" id="foot"></div></footer>
-<link rel="stylesheet" href="theme.css?v=20261226d">
+<link rel="stylesheet" href="theme.css?v=20261226e">
 <div class="cbar" id="cbar"><a class="btn pri" id="cbLine" href="#" target="_blank" rel="noopener">加 LINE 好友</a><a class="btn" href="tel:0970819815">撥電話</a></div>
 <dialog class="askd" id="askd" aria-labelledby="askT"><h2 id="askT">帶這間去問昱韋</h2><p class="askst" id="askS"></p><textarea id="askM" rows="7" readonly aria-label="詢問內容"></textarea>
  <div class="askact"><a class="btn pri" id="askL" href="#" target="_blank" rel="noopener">打開 LINE</a><button class="btn" type="button" id="askC">再複製一次</button></div>
@@ -530,7 +527,6 @@ footer .wrap{white-space:pre-line;opacity:.85}
 <script>
 {
 const LINE_URL='https://line.me/ti/p/dfRQJMRHyG';
-const CARD_URL=new URL('card.html?p=2',location.href.split('#')[0].split('?')[0]).href;
 const NOTE='房屋坪數、格局及設備依實際現況與權狀資料為準。';
 const $=i=>document.getElementById(i);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -617,13 +613,12 @@ function renderDetail(id){const l=DATA.listings.find(x=>x.id===id);const box=$('
  if(!l){box.innerHTML='<a class="back" href="#home">← 回到所有物件</a><p class="empty">這間物件已下架或已成交。看看其他在售物件，或直接聯絡我。</p>';return}
  const ph=l.photos||[];box.innerHTML=`<a class="back" href="#home">← 回到所有物件</a>${ph.length?`<div class="galw"><div class="gal" id="gal">${ph.map((p,i)=>`<button class="gi" type="button" data-i="${i}" aria-label="放大看第 ${i+1} 張"><img src="${esc(photoUrl(p))}" alt="${esc(dispT(l))} 照片 ${i+1}" loading="${i?'lazy':'eager'}" decoding="async"></button>`).join('')}</div><p class="galcount small"><span id="gcur">1</span> / ${ph.length}・點照片可放大</p>${ph.length>1?`<div class="galnav"><button class="btn" type="button" id="gp" aria-label="上一張">←</button><button class="btn" type="button" id="gn" aria-label="下一張">→</button></div>`:''}</div>`:''}<div class="det"><div><div class="head"><div class="kick">${esc([DD(l.district),l.community&&!dispT(l).includes(l.community)?l.community:'',l.type].filter(Boolean).join(' · '))}</div><h2>${segT(dispT(l))}</h2><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div></div>
  <div class="specs">${specs(l)}</div>${l.intro?`<div class="intro">${introHTML(l.intro)}</div>`:''}<p class="note">${esc(NOTE)}</p></div>
- <div class="side"><div class="box ask"><h3>想看這間？</h3><p>名稱和連結會自動複製好，到 LINE 貼上就能問。</p><div class="askbtn"><button class="btn pri" type="button" data-ask="${esc(l.id)}">用 LINE 問這間</button><a class="btn" href="tel:0970819815">撥電話</a></div><button class="linkbtn" type="button" id="share">複製這間的連結</button></div>
+ <div class="side"><div class="box ask"><h3>想看這間？</h3><p>名稱和連結會自動複製好，到 LINE 貼上就能問。</p><div class="askbtn"><button class="btn pri" type="button" data-ask="${esc(l.id)}">用 LINE 問這間</button><a class="btn" href="tel:0970819815">撥電話</a></div><button class="linkbtn" type="button" id="share" data-share="item" data-url="https://8whome.pages.dev/house/${esc(l.id)}/" aria-haspopup="dialog">分享這間</button></div>
  <div class="box"><a class="tl" href="#tools" data-loan="${esc(l.price??'')}">算這間每月要繳多少</a></div></div></div>
  ${related(l)}
  <div class="mbar"><button class="btn pri" type="button" data-ask="${esc(l.id)}">帶這間問我</button><a class="btn" href="tel:0970819815">撥電話</a></div>`;
  $('gal')&&($('gal').onclick=e=>{const b=e.target.closest('.gi');if(b)openLB(ph.map(p=>photoUrl(p)),+b.dataset.i,dispT(l))});
- if($('gn')){const g=$('gal'),its=[...g.children],idx=()=>{const x=g.scrollLeft+4;let k=0;its.forEach((e,i)=>{if(e.offsetLeft-g.offsetLeft<=x)k=i});return k},to=k=>{k=Math.max(0,Math.min(its.length-1,k));g.scrollTo({left:its[k].offsetLeft-g.offsetLeft,behavior:'smooth'})};$('gn').onclick=()=>to(idx()+1);$('gp').onclick=()=>to(idx()-1);g.addEventListener('scroll',()=>{$('gcur').textContent=idx()+1},{passive:true})}
- $('share').onclick=()=>{const url=new URL('house/'+l.id+'/',location.href.split(/[?#]/)[0]).href;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('連結已複製'),()=>toast('請從網址列複製連結'))}}
+ if($('gn')){const g=$('gal'),its=[...g.children],idx=()=>{const x=g.scrollLeft+4;let k=0;its.forEach((e,i)=>{if(e.offsetLeft-g.offsetLeft<=x)k=i});return k},to=k=>{k=Math.max(0,Math.min(its.length-1,k));g.scrollTo({left:its[k].offsetLeft-g.offsetLeft,behavior:'smooth'})};$('gn').onclick=()=>to(idx()+1);$('gp').onclick=()=>to(idx()-1);g.addEventListener('scroll',()=>{$('gcur').textContent=idx()+1},{passive:true})}}
 async function renderPick(tok){const box=$('pickBox');box.innerHTML='<p class="empty">讀取中…</p>';let p=null;if(sb){const {data}=await sb.rpc('get_pick',{p_token:tok});p=data}
  if(!p){box.innerHTML='<p class="empty">這份精選清單已更新或失效，請跟我要最新的連結。</p>';return}
  const ls=p.ids.map(i=>DATA.listings.find(l=>l.id===i)).filter(Boolean);
@@ -812,15 +807,8 @@ function buildReel(){const fs=reelPick();
  path.addEventListener('pointerdown',e=>{if(e.target===walker||walker.contains(e.target))return;const tg=Math.round(toTarget(e.clientX));from=pos=wrap(pos);target=tg;t0=performance.now();phase='move';pause(4000)});
  walker.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);pause(4000)}if(e.key==='ArrowLeft'){go(-1);pause(4000)}});
  addEventListener('resize',render);render();requestAnimationFrame(tick)}
-// 聯絡我：LINE 與分享名片
+// 聯絡我：LINE（分享選單在 share.js）
 $('cvLine2').href=LINE_URL;
-if(!navigator.share)document.querySelector('[data-sh=native]').remove();
-$('shareCard').onclick=()=>{const p=$('sharePop'),o=p.hidden;p.hidden=!o;$('shareCard').setAttribute('aria-expanded',String(o))};
-$('sharePop').onclick=e=>{const b=e.target.closest('[data-sh]');if(!b)return;const u=CARD_URL,t='王昱韋｜不動產顧問・8W HOME';
- if(b.dataset.sh==='native')navigator.share({title:t,text:'聊房市、聊生活、說真話。',url:u}).catch(()=>{});
- if(b.dataset.sh==='line')open('https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(u),'_blank','noopener');
- if(b.dataset.sh==='fb')open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u),'_blank','noopener');
- if(b.dataset.sh==='copy')(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('名片連結已複製'),()=>toast(u))};
 // 試算欄位：滑鼠停在欄位上約 0.7 秒，浮出說明
 {const TIPS={fs_age:'申貸時的年齡。青安 3.0 需未滿 50 歲，且「年齡＋貸款年限」不超過 80。',
 fs_inc:'借款人本人的年所得。青安 3.0 限 200 萬元以下。',
@@ -905,5 +893,6 @@ renderHome();route();
 }
 </script>
 <script src="theme.js?v=20261226a"></script>
+<script src="share.js?v=1"></script>
 </body>
 </html>

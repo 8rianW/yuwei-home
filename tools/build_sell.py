@@ -3,7 +3,7 @@
 import html, re
 import build_pages as b
 
-VER = '1'
+VER = '2'
 line = b.esc(b.LINE_URL)
 body = (b.ROOT / 'tools/sell.html').read_text(encoding='utf-8').strip().replace('{LINE}', line)
 title = '台中賣房流程，從第一次聊到交屋｜王昱韋｜昱韋嚴選好宅'

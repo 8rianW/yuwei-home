@@ -9,7 +9,7 @@ from pathlib import Path
 SITE = 'https://8whome.pages.dev/'
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'house'
-VER = '4'
+VER = '5'
 esc = lambda v: html.escape(str('' if v is None else v), quote=True)
 idx = (ROOT / 'index.html').read_text(encoding='utf-8')
 cfg = (ROOT / 'config.js').read_text(encoding='utf-8')
@@ -98,6 +98,9 @@ url = lambda l: f'house/{l["id"]}/'
 road = lambda l: l['road'] if l.get('road') and l['road'] not in disp(l) else ''
 
 
+TP = ' class="tp"'
+
+
 def specs(l):
     u = unit(l)
     if LAND(l):
@@ -107,15 +110,18 @@ def specs(l):
         r = [('總價', price(l)), ('單價（含車位）' if uinc(l) else '單價（扣車位）', u and nf(u) + ' 萬/坪'), ('權狀坪數', l['ping'] and nf(l['ping']) + ' 坪'),
              ('主建物', l['mainPing'] and nf(l['mainPing']) + ' 坪'), ('路段', l.get('road')), ('商圈', '、'.join(AREAS(l))), ('格局', l['layout']), ('樓層', l['floorLabel']),
              ('屋齡', l['age'] is not None and nf(l['age']) + ' 年'), ('車位', l['parking']), ('管理費', l['fee'] and nf(l['fee'], 0) + ' 元/月'), ('社區戶數', l['units'] and nf(l['units'], 0) + ' 戶')]
-    return ''.join(f'<div><span>{esc(k)}</span><b>{esc(v).replace("衛", "衛<wbr>") if k == "格局" and len(v) > 10 and "＋" not in v else esc(v)}</b></div>' for k, v in r if v)
+    return ''.join(f'<div{TP if k == "總價" else ""}><span>{esc(k)}</span><b>{esc(v).replace("衛", "衛<wbr>") if k == "格局" and len(v) > 10 and "＋" not in v else esc(v)}</b></div>' for k, v in r if v)
 
 
 def intro(t):
-    o = []
+    """每個【小標】包成一段；手機上重點和說真話直接看到，其他段落由 house.js 收合"""
+    secs = [[None, []]]
     for x in (x.strip() for x in re.split(r'\n+', t or '')):
-        if x:
-            o.append(f'<h2 class="ih">{esc(x[1:-1])}</h2>' if re.fullmatch('【[^】]{1,12}】', x) else f'<span>{esc(x)}</span>')
-    return ''.join(o)
+        if x and re.fullmatch('【[^】]{1,12}】', x):
+            secs.append([x[1:-1], []])
+        elif x:
+            secs[-1][1].append(f'<span>{esc(x)}</span>')
+    return ''.join(f'<details class="is{" tr" if "真話" in h else " fold" if "重點" not in h else ""}" open><summary><h2 class="ih">{esc(h)}</h2></summary>{"".join(b)}</details>' if h else ''.join(b) for h, b in secs)
 
 
 def summary(l):
@@ -138,15 +144,19 @@ def rest_layout(l):
     return '、'.join(y for y in re.split('[＋+、]', x[m.end():]) if y and y not in t)
 
 
+PG = ' class="pg"'
+
+
 def card(l, n):
     cv = (l['photos'] or [None])[0]
     facts = [LP(l) and '地坪 ' + nf(LP(l)) + ' 坪', l['zoning']] if LAND(l) else [rest_layout(l), l['ping'] and nf(l['ping']) + ' 坪', l['floorLabel'], l['age'] is not None and '屋齡 ' + nf(l['age']) + ' 年', l['parking']]
     said = re.sub(r'\s', '', disp(l))
     facts = [x for x in facts if x and re.sub(r'\s', '', x) not in said]
     ph = f'<div class="ph"><img src="{esc(thumb(cv))}" data-o="{esc(photo(cv))}" alt="{esc(disp(l))}" loading="lazy" decoding="async"></div>' if cv else '<div class="ph none" aria-hidden="true"></div>'
+    body = ''.join('<span' + (PG if re.fullmatch('(地坪 )?[0-9.,]+ 坪', x) else '') + f'>{esc(x)}</span>' for x in facts)
     num = lambda k, v: f' data-{k}="{v:g}"' if v is not None else ''
     return (f'<article class="card"{num("p", l["price"])}{num("r", l["rooms"])}><a class="cardlink" href="{url(l)}" aria-label="{esc(disp(l))}，看詳情"></a>{ph}<div class="band"><div class="dist">{esc(" · ".join(x for x in [place(l), l["type"]] if x))}</div>'
-            f'<div class="nm">{seg(disp(l))}</div><div class="price">{price_html(l)}</div></div><div class="body">{"".join("<span>" + esc(x) + "</span>" for x in facts)}</div><div class="cardact"><span class="go">看詳情 →</span></div></article>')
+            f'<div class="nm">{seg(disp(l))}</div><div class="price">{price_html(l)}</div></div><div class="body">{body}</div><div class="cardact"><span class="go">看詳情 →</span></div></article>')
 
 
 FOOT = re.search(r"\$\('foot'\)\.innerHTML=`([\s\S]*?)`;", idx).group(1)
@@ -261,7 +271,7 @@ def main():
     lfil = (f'<form class="lfil" id="lf" role="search" aria-label="篩選物件"><label for="lfp">預算<select id="lfp">{opt((800, 1000, 1200, 1500, 2000, 3000), "萬以內")}</select></label>'
             f'<label for="lfr">房數<select id="lfr">{opt((2, 3, 4, 5), "房以上")}</select></label><p role="status" id="lfn"></p><button class="btn" type="button" id="lfx" hidden>清除條件</button></form><noscript><style>.lfil{{display:none!important}}</style></noscript>')
     none = f'<div class="empty" id="lf0" hidden><p>目前沒有同時符合的物件。可以放寬預算或房數，或直接告訴我你的條件，我幫你留意。</p><p><a class="btn pri" href="{LINE_URL}" target="_blank" rel="noopener">加 LINE 告訴我</a></p></div>'
-    body = f'<div class="h2row"><div><h1 class="allh">全部在售物件，共 {len(ls)} 間</h1></div></div>{lfil}<nav class="dnav" aria-label="依行政區看物件">' + ''.join(f'<a href="house/#d{i}">{esc(g.replace("台中市", ""))}<small>{len(x)}</small></a>' for i, (g, x) in enumerate(gs)) + '</nav>' + none
+    body = f'<div class="h2row"><div><h1 class="allh">全部在售物件，<span class="nb">共 {len(ls)} 間</span></h1></div></div>{lfil}<nav class="dnav" aria-label="依行政區看物件">' + ''.join(f'<a href="house/#d{i}">{esc(g.replace("台中市", ""))}<small>{len(x)}</small></a>' for i, (g, x) in enumerate(gs)) + '</nav>' + none
     body += ''.join(f'<section class="rel" id="d{i}" data-g="{esc(g)}"><h2>{esc(g)}（{len(x)} 間）</h2><div class="grid">{"".join(card(l, 0) for l in x)}</div></section>' for i, (g, x) in enumerate(gs))
     names = '、'.join(g.replace('台中市', '') for g, _ in gs[:5])
     pages['house/index.html'] = page('../', 'all', 'house/', f'台中買房｜{names}在售物件一覽｜昱韋嚴選好宅', f'{names}等地區在售物件共 {len(ls)} 間，附總價、坪數、格局、屋齡與實拍照片，資料逐筆查核後才上架。王昱韋｜住商不動產台中屯區加盟店。', body)

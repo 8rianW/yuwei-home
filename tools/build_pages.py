@@ -258,7 +258,7 @@ CSP = f"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' 
 
 
 def page(base, sec, path, title, desc, body, img=None, ld=None, robots=None, extra=''):
-    img = img or SITE + 'og.jpg'
+    img = img or SITE + 'og.jpg?v=20261227'
     canon = '' if robots else f'<link rel="canonical" href="{SITE}{path}">\n<meta property="og:url" content="{SITE}{path}">\n'
     ldj = ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace('<', '\\u003c') + '</script>\n' for x in ld or [])
     return f'''<!DOCTYPE html>

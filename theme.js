@@ -1,7 +1,7 @@
 // 前台質感細節：LOGO、捲動淡入。只做畫面，不動資料。
 (function(){
   var LOGO = 'logo.png?v=20261222';
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 依站主需求：動畫一律完整播放
   // 頁首 LOGO
   var brand = document.querySelector('.top .brand');
   if (LOGO && brand && !brand.querySelector('.mark')) {
@@ -24,7 +24,7 @@
     var l = document.createElement('span'); l.className = 'dlayer dline'; l.setAttribute('aria-hidden','true'); l.dataset.depth = '.32'; l.style.top = '120px';
     s.insertBefore(l, s.firstChild);
   });
-  if (!reduce) {
+  {
     var ticking = false, small = matchMedia('(max-width: 760px)');
     var layers = function(){ return document.querySelectorAll('[data-depth]'); };
     var paint = function(){
@@ -40,7 +40,7 @@
     addEventListener('resize', paint); addEventListener('hashchange', function(){ setTimeout(paint, 60); }); paint();
   }
   // 捲動淡入
-  if (reduce || !('IntersectionObserver' in window)) return;
+  if (!('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px' });

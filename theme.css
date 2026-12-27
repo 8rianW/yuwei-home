@@ -116,7 +116,7 @@ footer .fmark{display:flex;align-items:center;gap:16px;margin-bottom:22px;color:
 footer .fmark img{height:50px;width:auto}
 
 /* 捲動淡入 */
-.rv{opacity:0;transform:translateY(18px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.5s cubic-bezier(.3,.3,.2,1),transform 1.5s cubic-bezier(.16,.8,.24,1)}
 .rv.in{opacity:1;transform:none}
 
 /* ============ v3：首屏精選跑馬燈、照片不裁切、景深層次 ============ */
@@ -199,7 +199,6 @@ main>section{position:relative}
 .h2row::after{content:none}
 .card{transition:background .4s,transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;z-index:1}
 .card:hover{transform:translateY(-6px);box-shadow:0 34px 50px -30px #000d;z-index:2}
-@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 @media(max-width:760px){
  header.top{position:relative}
  .gal{align-items:center}
@@ -402,7 +401,6 @@ footer{background:#121714!important}
 .card.sk .band i{display:block;height:12px;background:#ffffff0d;border-radius:2px}
 .card.sk .band i:nth-child(1){width:30%}.card.sk .band i:nth-child(2){width:75%;height:16px}.card.sk .band i:nth-child(3){width:40%;height:28px}
 @keyframes skel{to{background-position:-300% 0}}
-@media (prefers-reduced-motion:reduce){.card.sk .ph{animation:none}}
 /* 手機：精簡、固定在上方的頁首 */
 @media(max-width:760px){
  header.top{position:sticky!important;top:0;z-index:40}
@@ -1147,7 +1145,6 @@ body::before{background:linear-gradient(180deg,#0a0d0bd9,#0a0d0bc7 40%,#0a0d0bd9
  .det::before{content:none}
  .det .side{position:static;margin-top:56px;display:block}
 }
-@media(prefers-reduced-motion:reduce){.card .ph>img{transition:none!important}}
 /* 手機：同一套規則——去掉方框，只留線 */
 @media(max-width:760px){
  .dg-two .btn{width:100%;min-height:58px;margin-top:26px}
@@ -1228,7 +1225,7 @@ body::before{background:linear-gradient(180deg,#0a0d0bd9,#0a0d0bc7 40%,#0a0d0bd9
 .pcl{padding:12px 0}
 .pcl svg{flex:0 1 96px;min-width:36px;width:auto;height:36px;overflow:visible}
 .pcl path{vector-effect:non-scaling-stroke}
-@media(prefers-reduced-motion:no-preference){.pcl path{stroke-dasharray:1;animation:pcd 1.4s .5s cubic-bezier(.3,.6,.2,1) backwards}@keyframes pcd{from{stroke-dashoffset:1}}}
+.pcl path{stroke-dasharray:1;animation:pcd 1.8s .6s cubic-bezier(.45,.05,.2,1) backwards}@keyframes pcd{from{stroke-dashoffset:1}}
 @media(min-width:1181px){
  .grid .card .price:has(.pc){text-align:right}
  .grid .card .price .pc{display:flex;justify-content:flex-end;margin:6px 0 0}
@@ -1237,3 +1234,9 @@ body::before{background:linear-gradient(180deg,#0a0d0bd9,#0a0d0bc7 40%,#0a0d0bd9
  .slide .cap .pc{order:0;flex:0 0 auto;margin:0 6px 0 auto}
  .slide .cap em{order:1}
 }
+
+/* 動畫：慢起慢停、一次只講一件事 */
+.card.rv{transition:opacity 1.5s cubic-bezier(.3,.3,.2,1),transform 1.5s cubic-bezier(.16,.8,.24,1)}
+#detail.on,#tools.on,#contact.on,#pick.on{animation:secin .9s cubic-bezier(.3,.3,.2,1)}
+.lb:not([hidden]){animation:secin .6s cubic-bezier(.3,.3,.2,1)}
+@keyframes secin{from{opacity:0}}

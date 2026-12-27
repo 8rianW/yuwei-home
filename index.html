@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-iWe9FjqqHB1IgihSsXOmxlkqLNb8gLoBr0DGzrkVWUA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-Y5Dbnht69sUeHHiLXDwkr3n5MLDlKuF1U7jcqU+xJEE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script src="move.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="Z0wZ3dnpp9iqy6g8tvXCI0tqU-umo2nPbLDPZs9Coe0">
@@ -515,6 +515,7 @@ footer .wrap{white-space:pre-line;opacity:.85}
 </style>
 <footer><div class="wrap" id="foot"><nav class="fx-nav" aria-label="頁尾導覽"><a href="house/">全部在售物件</a><a href="./#tools">買房試算</a><a href="qingan/">新青安資格</a><a href="sell/">賣房怎麼進行</a><a href="./#contact">關於昱韋</a></nav><nav class="fx-area" aria-label="依地區看房"><a href="house/taiping/">太平買房</a><a href="house/beitun/">北屯買房</a><a href="house/east/">東區買房</a><a href="house/dali/">大里買房</a></nav></div></footer>
 <link rel="stylesheet" href="theme.css?v=20261227a">
+<link rel="stylesheet" href="house/orient.css?v=3">
 <div class="cbar" id="cbar"><a class="btn pri" id="cbLine" href="#" target="_blank" rel="noopener">加 LINE 好友</a><a class="btn" href="tel:0970819815">撥電話</a></div>
 <dialog class="askd" id="askd" aria-labelledby="askT"><h2 id="askT">帶這間去問昱韋</h2><p class="askst" id="askS"></p><textarea id="askM" rows="7" readonly aria-label="詢問內容"></textarea>
  <div class="askact"><a class="btn pri" id="askL" href="#" target="_blank" rel="noopener">打開 LINE</a><button class="btn" type="button" id="askC">再複製一次</button></div>
@@ -548,7 +549,7 @@ const thumbUrl=p=>photoUrl(String(p).replace(/([^/]+)$/,'t_$1'));
 window.phFb=im=>{im.onerror=null;const o=im.dataset.o;if(!o)return;im.dataset.o='';im.src=o;const i=im.previousElementSibling;if(i)i.style.backgroundImage="url('"+o+"')"};
 const D={P:[]};
 // 標題字型只載入用得到的字（清單寫在 <head> 的字型連結）；新物件出現沒準備的字時，再補抓那幾個字
-const addGlyphs=()=>{try{const a=document.querySelector('link[href*="Noto+Serif+TC"]');if(!a)return;const have=new Set(new URL(a.href).searchParams.get('text'));const m=[...new Set(DATA.listings.map(l=>[l.title,l.community,l.district,l.type,l.layout,l.floorLabel,l.parking,l.zoning,l.road,l.area].join('')).join(''))].filter(c=>c>'\u2fff'&&c<'\ud800'&&!have.has(c));if(!m.length)return;const k=document.createElement('link');k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400&display=swap&text='+encodeURIComponent(m.join(''));document.head.appendChild(k)}catch(e){}};
+const addGlyphs=()=>{try{const a=document.querySelector('link[href*="Noto+Serif+TC"]');if(!a)return;const have=new Set(new URL(a.href).searchParams.get('text'));const m=[...new Set(DSAY.join('')+DIRS.join('')+'坐朝，。'+DATA.listings.map(l=>[l.title,l.community,l.district,l.type,l.layout,l.floorLabel,l.parking,l.zoning,l.road,l.area].join('')).join(''))].filter(c=>c>'\u2fff'&&c<'\ud800'&&!have.has(c));if(!m.length)return;const k=document.createElement('link');k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400&display=swap&text='+encodeURIComponent(m.join(''));document.head.appendChild(k)}catch(e){}};
 const LS=()=>DATA.listings.map(l=>({...l,name:l.title,dist:l.district}));
 $('foot').innerHTML=`<div class="fx">
  <div class="fx-id"><img class="fmark" src="logo.png?v=20261222" alt=""><div><b>昱韋嚴選好宅</b><span>聊房市、聊生活、說真話。</span></div></div>
@@ -617,14 +618,20 @@ function related(l){const o=DATA.order&&DATA.order.length?DATA.order:DATA.listin
  const pick=[...same,...near].slice(0,4);
  const pn=(x,t)=>x?`<a class="pn" href="house/${esc(x.id)}/"><small>${t}</small><span>${esc(dispT(x))}</span></a>`:'<span></span>';
  return `<nav class="pnav" aria-label="上一間／下一間">${pn(prv,'← 上一間')}${pn(nxt,'下一間 →')}</nav>`+(pick.length?`<section class="rel"><h3>${same.length?esc(DD(l.district))+'的其他物件':'價位相近的物件'}</h3><div class="grid">${pick.map((x,i)=>card(x,i+9)).join('')}</div></section>`:'')}
+// 坐向圖：文字要跟 tools/build_pages.py 的 orient() 一致，圖由 house/orient.js 畫
+const DIRS=['北','東北','東','東南','南','西南','西','西北'],DSAY=['光線柔和，|整天都穩定。','早上有光，|下午不曬。','早上最亮，|下午不曬。','從早上|亮到中午。','中午前後|最亮。','從中午|亮到傍晚。','下午最亮，|夏天留意西曬。','傍晚有斜光，|夏天會曬。'];
+function orient(l){const w=DIRS.indexOf(l.win),d=DIRS.indexOf(l.door);if(LAND(l)||(w<0&&d<0))return'';const h=t=>`<h2>${t.map(x=>`<span>${x}</span>`).join('')}</h2>`,dd=d<0?'':` data-d="${d}"`;
+ return w<0?`<div class="ori"${dd}><div class="ori-ot">${h(['坐'+DIRS[(d+4)%8]+'，','朝'+DIRS[d]+'。'])}<p class="ori-od"><span>大門朝<b>${DIRS[d]}</b></span></p><p class="ori-on">坐向以大門方向為準。採光看屋時一起確認。</p></div></div>`
+ :`<div class="ori" data-w="${w}"${dd}><div class="ori-ot">${h(DSAY[w].split('|'))}<p class="ori-od"><span>落地窗朝<b>${DIRS[w]}</b></span>${d<0?'':`<span>大門朝<b>${DIRS[d]}</b></span>`}</p><p class="ori-on">示意圖。實際採光受樓層和鄰棟影響，看屋時確認。</p></div></div>`}
 function renderDetail(id){const l=DATA.listings.find(x=>x.id===id);const box=$('detBox');
  if(!l){box.innerHTML='<a class="back" href="#home">← 回到所有物件</a><p class="empty">這間物件已下架或已成交。看看其他在售物件，或直接聯絡我。</p>';return}
  const ph=l.photos||[];box.innerHTML=`<a class="back" href="#home">← 回到所有物件</a>${ph.length?`<div class="galw"><div class="gal" id="gal">${ph.map((p,i)=>`<button class="gi" type="button" data-i="${i}" aria-label="放大看第 ${i+1} 張"><img src="${esc(photoUrl(p))}" alt="${esc(dispT(l))} 照片 ${i+1}" loading="${i?'lazy':'eager'}" decoding="async"></button>`).join('')}</div><p class="galcount small"><span id="gcur">1</span> / ${ph.length}・點照片可放大</p>${ph.length>1?`<div class="galnav"><button class="btn" type="button" id="gp" aria-label="上一張">←</button><button class="btn" type="button" id="gn" aria-label="下一張">→</button></div>`:''}</div>`:''}<div class="det"><div><div class="head"><div class="kick">${esc([DD(l.district),l.community&&!dispT(l).includes(l.community)?l.community:'',l.type].filter(Boolean).join(' · '))}</div><h2>${segT(dispT(l))}</h2><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div>${pchg(l,1)}</div>
- <div class="specs">${specs(l)}</div>${l.intro?`<div class="intro">${introHTML(l.intro)}</div>`:''}<p class="note">${esc(NOTE)}</p></div>
+ <div class="specs">${specs(l)}</div>${orient(l)}${l.intro?`<div class="intro">${introHTML(l.intro)}</div>`:''}<p class="note">${esc(NOTE)}</p></div>
  <div class="side"><div class="box ask"><h3>想看這間？</h3><p>名稱和連結會自動複製好，到 LINE 貼上就能問。</p><div class="askbtn"><button class="btn pri" type="button" data-ask="${esc(l.id)}">用 LINE 問這間</button><a class="btn" href="tel:0970819815">撥電話</a></div><button class="linkbtn" type="button" id="share" data-share="item" data-url="https://8whome.pages.dev/house/${esc(l.id)}/" aria-haspopup="dialog">分享這間</button></div>
  <div class="box"><a class="tl" href="#tools" data-loan="${esc(l.price??'')}">算這間每月要繳多少</a></div></div></div>
  ${related(l)}
  <div class="mbar"><button class="btn pri" type="button" data-ask="${esc(l.id)}">帶這間問我</button><a class="btn" href="tel:0970819815">撥電話</a></div>`;
+ window.drawOri&&drawOri();
  $('gal')&&($('gal').onclick=e=>{const b=e.target.closest('.gi');if(b)openLB(ph.map(p=>photoUrl(p)),+b.dataset.i,dispT(l))});
  if($('gn')){const g=$('gal'),its=[...g.children],idx=()=>{const x=g.scrollLeft+4;let k=0;its.forEach((e,i)=>{if(e.offsetLeft-g.offsetLeft<=x)k=i});return k},to=k=>{k=Math.max(0,Math.min(its.length-1,k));g.scrollTo({left:its[k].offsetLeft-g.offsetLeft,behavior:'smooth'})};$('gn').onclick=()=>to(idx()+1);$('gp').onclick=()=>to(idx()-1);g.addEventListener('scroll',()=>{$('gcur').textContent=idx()+1},{passive:true})}}
 async function renderPick(tok){const box=$('pickBox');box.innerHTML='<p class="empty">讀取中…</p>';let p=null;if(sb){const {data}=await sb.rpc('get_pick',{p_token:tok});p=data}
@@ -885,7 +892,7 @@ $('qchips').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if
 $('ftog').onclick=()=>{const o=$('pf').classList.toggle('open');$('ftog').setAttribute('aria-expanded',o)};$('more').onclick=()=>{if(BRIEF){location.href='house/';return}SHOW+=SHOW_STEP;renderHome()};$('pf').addEventListener('submit',e=>e.preventDefault());
 document.addEventListener('click',e=>{const a=e.target.closest('[data-loan]');if(!a||!a.dataset.loan)return;$('fs_p').value=a.dataset.loan;$('ln_p').value=a.dataset.loan;document.querySelector('[data-tk="first"]').click();calcAll()});
 (sb?Promise.all([sb.from('public_listings').select('*'),sb.from('public_places').select('*').then(r=>r,()=>({}))]):Promise.resolve([{data:[]},{}])).then(([{data,error},pl])=>{
- {const m=new Map(((pl&&pl.data)||[]).map(x=>[String(x.id).replace(/-/g,''),x]));(data||[]).forEach(l=>{const x=l&&m.get(String(l.id).replace(/-/g,''));if(x){l.road=x.road||'';l.area=x.trade_area||'';l.was=x.was_price}})}
+ {const m=new Map(((pl&&pl.data)||[]).map(x=>[String(x.id).replace(/-/g,''),x]));(data||[]).forEach(l=>{const x=l&&m.get(String(l.id).replace(/-/g,''));if(x){l.road=x.road||'';l.area=x.trade_area||'';l.was=x.was_price;l.win=x.window_dir;l.door=x.door_dir}})}
  if(error)console.warn(error.message);
  DATA.loaded=true;const d=data||[];DATA.listings=d.filter(l=>l&&/^[0-9a-f]+$/i.test(l.id||'')&&l.title);DATA.updated=d.reduce((m,l)=>l.updated_at>m?l.updated_at:m,'');
  if(DATA.updated){const t=new Date(DATA.updated);DATA.updated=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())}
@@ -908,5 +915,6 @@ renderHome();route();
 </script>
 <script src="theme.js?v=20261226a"></script>
 <script src="share.js?v=1"></script>
+<script src="house/orient.js?v=3"></script>
 </body>
 </html>

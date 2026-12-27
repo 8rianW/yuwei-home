@@ -163,6 +163,7 @@ footer .wrap{white-space:pre-line;opacity:.85}
 
 body .det .head h1{font-size:clamp(20px,2.6vw,26px);margin-top:8px;text-wrap:balance}
 body .det .intro h2.ih{display:block;font-family:inherit!important;font-weight:400!important;line-height:inherit!important}
+body .armore{display:flex;flex-wrap:wrap;gap:12px}
 body .rel h2{font-size:20px;letter-spacing:.06em!important;margin:0 0 18px}
 .allh{font-size:clamp(24px,3.4vw,36px);margin-top:8px}
 .dnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}

@@ -6,10 +6,11 @@
 .ori h2 span{display:block;white-space:nowrap}
 .ori .ori-od{display:flex;flex-wrap:wrap;gap:4px 28px;margin:18px 0 0;font-size:18px;color:#d6d6c8}
 .ori .ori-od b{margin-left:.45em;font:400 24px/1.4 "Noto Serif TC","Songti TC",serif;color:var(--gold2)}
-.ori .ori-om{display:flex;gap:28px;margin:22px 0 0}
-.ori .ori-om button{min-width:44px;min-height:48px;padding:0;border:0;border-bottom:1px solid transparent;background:none;color:#cfcdb9;font:400 18px/1.5 var(--sans);letter-spacing:.06em;cursor:pointer;transition:color .3s,border-color .3s}
+.ori .ori-om{position:relative;display:flex;gap:28px;margin:22px 0 0}
+.ori .ori-om button{min-width:44px;min-height:48px;padding:0;border:0;background:none;color:#cfcdb9;font:400 18px/1.5 var(--sans);letter-spacing:.06em;cursor:pointer;transition:color .9s}
 .ori .ori-om button:hover{color:var(--gold2)}
-.ori .ori-om button[aria-pressed=true]{color:var(--gold2);border-bottom-color:var(--gold2)}
+.ori .ori-om button[aria-pressed=true]{color:var(--gold2)}
+.ori .ori-om i{position:absolute;left:0;bottom:0;height:1px;background:var(--gold2);pointer-events:none}
 .ori .ori-om button:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
 .ori .ori-on{margin:22px 0 0;font-size:15px;line-height:1.75;color:var(--mute);text-wrap:balance}
 @media(max-width:760px){

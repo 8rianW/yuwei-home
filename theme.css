@@ -1212,3 +1212,28 @@ body::before{background:linear-gradient(180deg,#0a0d0bd9,#0a0d0bc7 40%,#0a0d0bd9
 .fx-area a{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);text-decoration:none;font-size:15px}
 .fx-area a:hover{color:var(--gold2)}
 @media(max-width:760px){.arh .arl{margin-top:18px}.arend{margin-top:72px;padding-top:44px}.arend .aract .btn{flex:1 1 100%;justify-content:center;min-height:56px}}
+
+/* ============ 降價／漲價：一段樓梯，往下走是降、往上走是漲 ============ */
+.pc{--pc:#b4cfa6;display:inline-flex;align-items:center;gap:8px;color:var(--pc);font:400 16px/1.4 var(--sans);letter-spacing:.02em;white-space:nowrap;vertical-align:middle}
+.pc.up{--pc:#e6a87c}
+.pc svg{flex:none;width:24px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5}
+.card .price .pc{margin-left:14px}
+.slide .cap{flex-wrap:wrap}
+.slide .cap .pc{order:3;flex:1 0 100%;justify-content:flex-end;margin-top:-4px}
+.pcl{display:flex;align-items:stretch;gap:14px;margin:18px 0 0;font-size:17px}
+.pcl span{align-self:flex-start;margin-top:-.7em;color:#c9ccbf}
+.pcl b{align-self:flex-end;margin-bottom:-.7em;font-weight:400;font-size:18px}
+.pcl i{font:400 1.35em/1 var(--num);letter-spacing:.01em}.pcl b i{font-size:1.75em}
+.pcl.up span{align-self:flex-end;margin:0 0 -.7em}.pcl.up b{align-self:flex-start;margin:-.7em 0 0}
+.pcl{padding:12px 0}
+.pcl svg{flex:0 1 96px;min-width:36px;width:auto;height:36px;overflow:visible}
+.pcl path{vector-effect:non-scaling-stroke}
+@media(prefers-reduced-motion:no-preference){.pcl path{stroke-dasharray:1;animation:pcd 1.4s .5s cubic-bezier(.3,.6,.2,1) backwards}@keyframes pcd{from{stroke-dashoffset:1}}}
+@media(min-width:1181px){
+ .grid .card .price:has(.pc){text-align:right}
+ .grid .card .price .pc{display:flex;justify-content:flex-end;margin:6px 0 0}
+ #detail .rel .card .price:has(.pc){text-align:left}
+ #detail .rel .card .price .pc{display:inline-flex;margin:0 0 0 14px}
+ .slide .cap .pc{order:0;flex:0 0 auto;margin:0 6px 0 auto}
+ .slide .cap em{order:1}
+}

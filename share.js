@@ -30,20 +30,22 @@
   function draw(c,k){
     var W=1080,H=1920,M=84,SE='"Noto Serif TC","Songti TC",serif',SA='"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif',NU='"Playfair Display","Cormorant Garamond",serif';
     var fonts=document.fonts?Promise.all([document.fonts.load('400 80px "Noto Serif TC"',c.name+'昱韋嚴選好宅聊房市、生活說真話。萬'),document.fonts.load('400 80px "Playfair Display"','0123456789')]).catch(function(){}):0;
-    return Promise.all([load(new URL('bg.jpg?v=20261222b',document.baseURI).href),load(c.photos[k]),load(new URL('logo.png?v=20261222',document.baseURI).href),fonts]).then(function(r){
+    return Promise.all([load(new URL('bg.jpg?v=20261222b',document.baseURI).href),load(c.photos[k]),load(new URL('logo.png?v=20261222',document.baseURI).href),load(new URL('logo-glow.webp',document.baseURI).href),fonts]).then(function(r){
       var cv=document.createElement('canvas'),x=cv.getContext('2d'),bg=r[0],p=r[1],lg=r[2];cv.width=W;cv.height=H;
       var s=Math.max(W/bg.width,H/bg.height);x.drawImage(bg,(W-bg.width*s)/2,(H-bg.height*s)/2,bg.width*s,bg.height*s);x.fillStyle='rgba(13,18,15,.62)';x.fillRect(0,0,W,H);
       var put=function(t,y,f,col,sp){x.font=f;x.fillStyle=col;try{x.letterSpacing=(sp||0)+'px'}catch(e){}x.fillText(t,M,y)};
+      // 標誌和背後的間接光（和開場動畫同一道光）
+      var mark=function(X,Y,w){var h=w*lg.height/lg.width,gw=w*2.198,gh=w*2.349;x.drawImage(r[3],X-(gw-w)/2,Y-(gh-h)/2,gw,gh);x.drawImage(lg,X,Y,w,h)};
       var GO='#e3c38f',INK='#ece7dc',MU='#cfcdb9',y;
       if(c.card){
         var sw=p.width,sh=Math.min(p.height,sw*1.08);x.drawImage(p,0,0,sw,sh,0,0,W,W*sh/sw);y=W*sh/sw;
-        x.drawImage(lg,W-M-92,y+72,92,92*lg.height/lg.width);
+        mark(W-M-92,y+72,92);
         put('王昱韋',y+172,'400 116px '+SE,INK,18);put('不動產顧問',y+252,'400 38px '+SA,MU,2);put('住商不動產 台中屯區加盟店',y+308,'400 38px '+SA,MU,2);
         put('聊房市、聊生活、說真話。',y+410,'400 48px '+SE,GO,4);
         put('0970-819815',y+508,'400 54px '+NU,INK,1);x.font='400 34px '+SA;put('LINE　brian541',y+568,'400 36px '+SA,INK,1);
         put(FIRM,y+640,'400 28px '+SA,MU,1);return cv;
       }
-      x.drawImage(lg,M,190,64,64*lg.height/lg.width);x.font='400 38px '+SE;x.fillStyle=INK;try{x.letterSpacing='6px'}catch(e){}x.fillText('昱韋嚴選好宅',M+88,244);
+      mark(M,190,64);x.font='400 38px '+SE;x.fillStyle=INK;try{x.letterSpacing='6px'}catch(e){}x.fillText('昱韋嚴選好宅',M+88,244);
       var a=p.width/p.height,w=W,h=W/a;if(h>880){h=880;w=h*a}
       x.drawImage(p,w<W?M:0,320,w,h);y=320+h;
       put(c.place,y+88,'400 34px '+SA,GO,2);

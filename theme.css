@@ -353,7 +353,7 @@ footer{padding:0!important}
 @media(max-width:860px){.walker{width:39px;height:72px;margin-left:-19.5px}}
 .walker{transition:opacity .2s}
 /* 立體古銅 LOGO：深色投影＋背後暖光暈，讓輪廓從背景分出來 */
-.top .brand .mark,.ft-brand .fmark,footer .fmark img{filter:drop-shadow(0 2px 3px rgba(5,7,5,.75)) drop-shadow(0 0 10px rgba(255,170,80,.22))}
+
 
 /* ============ v7：顏色層次（材質底 → 深色面板 → 亮色重點）＋看得見的塗料材質 ============ */
 /* 層級：L0 墨綠塗料材質（頁面底）／L1 深墨綠實色（版頭、頁尾、物件卡、篩選列、資訊框）／L2 卡片內文區稍亮／L3 淺鼠尾草亮色（跑馬燈、標籤） */
@@ -1240,3 +1240,10 @@ body::before{background:linear-gradient(180deg,#0a0d0bd9,#0a0d0bc7 40%,#0a0d0bd9
 #detail.on,#tools.on,#contact.on,#pick.on{animation:secin .9s cubic-bezier(.3,.3,.2,1)}
 .lb:not([hidden]){animation:secin .6s cubic-bezier(.3,.3,.2,1)}
 @keyframes secin{from{opacity:0}}
+
+/* ============ LOGO 的間接光 ============
+   和開場動畫同一道光：燈藏在標誌後面、照亮石牆。光畫在圖片的留白裡，再用負邊界收回，不影響原本排版。--lh＝標誌高度 */
+.top .brand .mark,.fx-id .fmark,footer .fmark img{--lh:56px;box-sizing:content-box!important;height:var(--lh)!important;width:calc(var(--lh)*.8)!important;max-width:none;padding:calc(var(--lh)*.44) calc(var(--lh)*.479);margin:calc(var(--lh)*-.44 - var(--ly,0px)) calc(var(--lh)*-.479)!important;background:url(logo-glow.webp) 50%/100% 100% no-repeat;pointer-events:none}
+.top .brand .mark{--ly:6px}
+.fx-id .fmark,footer .fmark img{--lh:58px}
+@media(max-width:760px){.top .brand .mark{--lh:36px;--ly:0px}}

@@ -1,0 +1,19 @@
+.ori{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 44px;align-items:center;margin:72px 0 8px}
+.ori svg{display:block;width:100%;height:auto;overflow:visible}
+.ori .ori-hl{opacity:.62;mix-blend-mode:screen}
+.ori .ori-nm text{font:400 24px "Noto Serif TC","Songti TC",serif;fill:#f3d9a8;text-anchor:middle}
+.ori h2{margin:0;font:400 clamp(28px,2.7vw,38px)/1.5 "Noto Serif TC","Songti TC",serif!important;letter-spacing:.03em!important;color:#f6f0e2}
+.ori h2 span{display:block;white-space:nowrap}
+.ori .ori-od{display:flex;flex-wrap:wrap;gap:4px 28px;margin:18px 0 0;font-size:18px;color:#d6d6c8}
+.ori .ori-od b{margin-left:.45em;font:400 24px/1.4 "Noto Serif TC","Songti TC",serif;color:var(--gold2)}
+.ori .ori-om{display:flex;gap:28px;margin:22px 0 0}
+.ori .ori-om button{min-width:44px;min-height:48px;padding:0;border:0;border-bottom:1px solid transparent;background:none;color:#cfcdb9;font:400 18px/1.5 var(--sans);letter-spacing:.06em;cursor:pointer;transition:color .3s,border-color .3s}
+.ori .ori-om button:hover{color:var(--gold2)}
+.ori .ori-om button[aria-pressed=true]{color:var(--gold2);border-bottom-color:var(--gold2)}
+.ori .ori-om button:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+.ori .ori-on{margin:22px 0 0;font-size:15px;line-height:1.75;color:var(--mute);text-wrap:balance}
+@media(max-width:760px){
+ .ori{grid-template-columns:minmax(0,1fr);gap:24px;margin:56px 0 8px}
+ .ori svg{max-width:380px;margin:0 auto}
+ .ori h2{font-size:min(8vw,34px)!important}
+}

@@ -905,11 +905,11 @@ html.intro-on .wash{opacity:1;transform:scaleX(1.7)}
  .det,.det>div,.det .head,.side .box{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
  .det .head{padding:26px 0 18px}
  .det .head::after,.det .head .kick{display:none}
- .det .head h1{display:flex;flex-wrap:wrap;gap:0 10px;margin:0;clip-path:none;font-size:30px!important;line-height:1.36!important}
- .det .head h1 .seg{padding-left:0}
- .det .head h1 .seg::before{content:none}
- .det .head h1:has(.seg:nth-child(3)) .seg{font:400 18px/1.7 var(--sans);color:#c9ccbf}
- .det .head h1:has(.seg:nth-child(3)) .seg:nth-child(2){order:-1;flex:1 0 100%;font:400 32px/1.36 var(--serif);color:var(--ink)}
+ .det .head :is(h1,h2){display:flex;flex-wrap:wrap;gap:0 10px;margin:0;clip-path:none;font-size:30px!important;line-height:1.36!important}
+ .det .head :is(h1,h2) .seg{padding-left:0}
+ .det .head :is(h1,h2) .seg::before{content:none}
+ .det .head :is(h1,h2):has(.seg:nth-child(3)) .seg{font:400 18px/1.7 var(--sans);color:#c9ccbf}
+ .det .head :is(h1,h2):has(.seg:nth-child(3)) .seg:nth-child(2){order:-1;flex:1 0 100%;font:400 32px/1.36 var(--serif);color:var(--ink)}
  .det .head .price{margin-top:12px}
  .specs{grid-template-columns:1fr 1fr!important;column-gap:20px}
  .specs div{padding:12px 0!important}
@@ -928,6 +928,16 @@ html.intro-on .wash{opacity:1;transform:scaleX(1.7)}
  .det .intro .fold[open] summary::after{background-size:100% 1.5px,0 0}
  .det .intro .fold[open]{padding-bottom:20px}
  .det .note{margin:18px 0 0}
+ /* 一句話重點接在價格下面，其餘照原本順序；有降價圖時，不再重複一次文字版的降價 */
+ .det:has(.intro details:not(.tr,.fold))>div:first-child{display:flex;flex-direction:column}
+ .det>div:first-child>*{min-width:0}
+ .det>div:first-child:has(.intro details:not(.tr,.fold)) .intro{display:contents}
+ .det>div:first-child>.head{order:-2}
+ .det .intro details:not(.tr,.fold){order:-1;padding:0 0 26px;font:400 21px/1.75 var(--serif);letter-spacing:.03em;color:#f6f0e2}
+ .det .intro details:not(.tr,.fold) summary{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .det:has(.pcl) .intro .pl{display:none}
+ .det .intro .tr{margin-top:34px}
+ .det>div:first-child>.note{order:3}
  .side .box{padding:22px 0;border-top:1px solid var(--line)}
  .side .ask h3,.side .ask>p,.side .askbtn,.side .box:not(.ask,.small)>p{display:none}
  .side .ask{padding-block:10px}

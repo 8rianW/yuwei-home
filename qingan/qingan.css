@@ -1,0 +1,95 @@
+/* 新青安資格（qingan/）專用樣式；共用的部分在 theme.css
+   主角是利率那段樓梯：五階、每階都是 0.125%，踏面是全站那道暖光 */
+#qingan{padding-top:0;position:relative;isolation:isolate;overflow:clip;background:linear-gradient(180deg,#0a0d0bf2 0,#0a0d0bd9 900px,#0a0d0bb3 100%)}
+#qingan p{font-size:18px;line-height:1.85;color:#e4e1d0;margin:0;text-wrap:pretty}
+#qingan h1{font-size:clamp(34px,6.1vw,88px);letter-spacing:.01em!important;line-height:1.3!important;margin:0 0 0 -.04em;color:#f6f0e2;white-space:nowrap}
+#qingan h2{font-size:clamp(36px,4vw,58px);letter-spacing:.03em!important;line-height:1.36!important;color:#f6f0e2;margin:0}
+#qingan h3{font-size:22px;letter-spacing:.04em!important;color:#f6f0e2;margin:0}
+#qingan b{font-family:var(--serif);font-weight:400;color:#f6f0e2}
+#qingan .btn{min-height:54px;padding-inline:24px;font-size:17px!important}
+#qingan a:focus-visible,#qingan summary:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+.q-act{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+#qingan .q-act .btn:not(.pri){padding:0!important;border:0;background:none!important;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:.4em}
+.q-top{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:80px;align-items:end;padding-block:clamp(64px,11vh,120px) clamp(72px,12vh,128px)}
+.q-top::before{content:"";position:absolute;z-index:-1;top:0;right:0;width:1100px;height:760px;margin-right:-380px;pointer-events:none;background:url(../wall-lit.jpg) 50% 0/860px;opacity:.5;
+ -webkit-mask-image:radial-gradient(ellipse 50% 74% at 50% 26%,#000 0,#000000a6 14%,#0000004d 38%,#0000001a 64%,transparent 100%);mask-image:radial-gradient(ellipse 50% 74% at 50% 26%,#000 0,#000000a6 14%,#0000004d 38%,#0000001a 64%,transparent 100%)}
+.q-lead .q-act{margin-top:24px}
+
+.q-six>div{display:grid;grid-template-columns:7em minmax(0,1fr) 340px;column-gap:40px;align-items:baseline;padding-block:34px;border-top:1px solid var(--line)}
+.q-six>div:last-child{border-bottom:1px solid var(--line)}
+#qingan .q-six h2{font:400 18px/1.6 var(--sans)!important;letter-spacing:.06em!important;color:var(--gold2)}
+.q-six b{font-size:clamp(34px,3.7vw,54px);line-height:1.35;letter-spacing:.02em}
+
+.q-amt{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:36px 80px;align-items:start;margin-top:clamp(96px,12vw,168px)}
+.q-amt>div p{margin-top:18px!important}
+.q-amt dl{margin:0}
+.q-amt dl div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding-block:14px}
+.q-amt dl div+div{border-top:1px solid var(--line)}
+.q-amt dt{font-size:18px;color:#e4e1d0}
+.q-amt dt small{display:block;font-size:16px;color:var(--mute)}
+.q-amt dd b,.q-st b{font-variant-numeric:lining-nums}
+.q-amt dd{margin:0;font-size:20px;color:var(--gold2);white-space:nowrap}
+.q-amt dd b{font-family:var(--num)!important;font-size:clamp(46px,5.4vw,80px);line-height:1.1;margin-right:.06em}
+
+.q-rate{margin-top:clamp(96px,12vw,168px)}
+.q-rate>p{margin-top:18px!important}
+.q-st{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:2fr repeat(4,1fr);align-items:end}
+.q-st li{--s:0;display:flex;flex-direction:column;gap:2px;position:relative;padding-bottom:calc(56px + var(--s)*44px)}
+.q-st li:nth-child(2){--s:1}.q-st li:nth-child(3){--s:2}.q-st li:nth-child(4){--s:3}.q-st li:nth-child(5){--s:4}
+.q-st li::before{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:calc(40px + var(--s)*44px);border-top:2px solid #ffe3b0;box-shadow:0 -10px 34px -6px #ffc87a4d;background:linear-gradient(#ffc87a1f,#ffc87a00 70%),#141a16}
+.q-st li+li::before{border-left:1px solid #c29a6266}
+.q-st span,.q-st em{font-style:normal;font-size:17px;line-height:1.6;color:#e4e1d0}
+.q-st em{color:var(--mute)}
+#qingan .q-st b{font-family:var(--num);font-size:clamp(30px,3.3vw,48px);line-height:1.2}
+.q-st b i{font-style:normal;font-size:.58em;margin-left:.1em;color:var(--gold2)}
+#qingan .q-fine,#qingan .q-src{font-size:16px;color:var(--mute)}
+
+.q-qa,.q-bank{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:36px 80px;margin-top:clamp(96px,12vw,168px)}
+.q-qa>div{align-self:start;border-top:1px solid var(--line)}
+.q-qa details{border-bottom:1px solid var(--line)}
+.q-qa summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:72px;cursor:pointer;list-style:none}
+.q-qa summary::-webkit-details-marker{display:none}
+.q-qa summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--gold2),var(--gold2)) 50%/100% 1.5px no-repeat,linear-gradient(var(--gold2),var(--gold2)) 50%/1.5px 100% no-repeat}
+.q-qa details[open] summary::after{background-size:100% 1.5px,0 0}
+#qingan .q-qa details p{padding:0 34px 24px 0}
+.q-bank ul{list-style:none;margin:26px 0;padding:0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 20px;font:400 22px/1.6 var(--serif);color:#f6f0e2}
+.q-end{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 56px;align-items:center;margin-top:clamp(96px,12vw,168px);padding-top:56px;border-top:1px solid #e2c59566}
+.q-end p{margin-top:6px!important}
+#qingan .q-src{margin-top:64px}
+.q-src a{color:inherit;text-underline-offset:.28em}
+.q-bar{display:none}
+
+@media(max-width:980px){
+ .q-top,.q-amt,.q-qa,.q-bank,.q-end{grid-template-columns:minmax(0,1fr)}
+ .q-top{gap:24px;padding-block:52px 60px}
+ .q-six>div{grid-template-columns:minmax(0,1fr);row-gap:4px;padding-block:26px}
+ .q-six p{max-width:32em;margin-top:6px!important}
+}
+@media(max-width:760px){
+ #qingan p,.q-amt dt{font-size:17px;line-height:1.8}
+ .q-top{min-height:min(60svh,520px);align-content:center}
+ #qingan h1{font-size:min(11.6vw,60px);line-height:1.4!important;letter-spacing:0!important}
+ #qingan h2{font-size:min(8.2vw,40px)}
+ .q-lead .q-act{display:grid;gap:4px}
+ .q-lead .btn.pri{min-height:58px;font-size:18px!important}
+ .q-lead .btn:not(.pri){justify-self:start}
+ #qingan .q-six h2{font-size:16px!important}
+ .q-six b{font-size:min(8.6vw,42px)}
+ .q-amt,.q-qa{gap:24px}
+ .q-amt dd b{font-size:46px}
+ .q-qa summary{padding-block:14px}
+ #qingan .q-qa h3{font-size:20px;line-height:1.55}
+ /* 手機：樓梯改成由上往下走，每一階往右縮 */
+ .q-st{grid-template-columns:minmax(0,1fr);gap:0;margin-top:28px}
+ .q-st li,.q-st li:nth-child(n){margin-left:calc(var(--s)*5.4%);padding:14px 0 18px 16px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline}
+ .q-st li::before,.q-st li+li::before{inset:0;height:auto;border-left:2px solid #ffe3b0;border-top:2px solid #ffe3b0;background:linear-gradient(90deg,#ffc87a1a,#ffc87a00 70%)}
+ #qingan .q-st b{font-size:34px;grid-row:1/3;min-width:3.1em}
+ .q-st span{align-self:end}.q-st span,.q-st em{font-size:16px;grid-column:2;line-height:1.5}
+ .q-bank ul{grid-template-columns:repeat(2,auto);justify-content:start;gap:8px 44px;font-size:21px}
+ .q-end .btn.pri{display:none}
+ .q-bar{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#141a16}
+ .q-bar .btn{min-height:54px!important;font-size:17px!important;padding-inline:10px!important}
+ .q-bar .btn.pri{background:var(--gold2);color:#1a201b;border-color:var(--gold2)}
+ .q-bar .btn:not(.pri){background:#0a0d0b}
+ body[data-sec=qingan] footer{padding-bottom:100px!important}
+}

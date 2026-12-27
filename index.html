@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-h8mCrMU4U2jSMZv6hMHBFcggt7XqJJ3ylNgBDfIzjKs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-iWe9FjqqHB1IgihSsXOmxlkqLNb8gLoBr0DGzrkVWUA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script src="move.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="Z0wZ3dnpp9iqy6g8tvXCI0tqU-umo2nPbLDPZs9Coe0">
@@ -761,24 +761,30 @@ addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')clos
 function buildReel(){const fs=reelPick();
  const n=fs.length;if(!n){$('hero').classList.add('noreel');return}
  const tr=$('reelTrack'),reel=$('reel'),walker=$('walker'),path=$('walkPath'),tip=$('reelTip');
- const slide=(l,k,c)=>`<a class="slide" href="house/${esc(l.id)}/" data-k="${k}" data-tip="${esc(DD(l.district)+(l.type?(DD(l.district)?'・':'')+l.type:''))}"${c?' aria-hidden="true" tabindex="-1"':''}>${phBox(l.photos[0],dispT(l),c!==0||k>2)}<div class="cap"><span class="d">${esc(DD(l.district))}${l.type?(DD(l.district)?'・':'')+esc(l.type):''}</span><em>${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</em>${pchg(l)}</div></a>`;
- const copies=n>1?3:1;tr.innerHTML=[...Array(copies)].map((_,c)=>fs.map((l,k)=>slide(l,k,c===1||copies===1?0:1)).join('')).join('');
- const els=[...tr.children],base=copies===3?n:0;walker.setAttribute('aria-valuemax',n);
+ const slide=(l,k,c)=>`<a class="slide" href="house/${esc(l.id)}/" data-k="${k}" data-tip="${esc(DD(l.district)+(l.type?(DD(l.district)?'・':'')+l.type:''))}"${c?' aria-hidden="true" tabindex="-1"':''}>${phBox(l.photos[0],dispT(l),c!==0||(k>1&&k<n-1))}<div class="cap"><span class="d">${esc(DD(l.district))}${l.type?(DD(l.district)?'・':'')+esc(l.type):''}</span><em>${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</em>${pchg(l)}</div></a>`;
+ // 照片排成一圈：最後一間的後面就是第一間，換位置只發生在畫面外；間數太少時多排幾份
+ const loop=n>1,copies=loop?Math.ceil(7/n):1;tr.innerHTML=[...Array(copies)].map((_,c)=>fs.map((l,k)=>slide(l,k,c)).join('')).join('');
+ const els=[...tr.children],N=els.length;tr.style.willChange='auto';walker.style.transition='none';walker.setAttribute('aria-valuemax',n);
  const reduce=false; // 依需求：一律自動播放
  let pos=0,target=0,from=0,t0=0,phase='hold',holdUntil=performance.now()+1200,paused=0,drag=null,last=0;
- const MOVE=1500,HOLD=520;const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
- const step=()=>(els[0]?els[0].offsetWidth:400)+18;
+ const MOVE=1200,FAR=1500,HOLD=2300; // 換一間、跳好幾間、停留的時間（毫秒）
+ const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,unease=y=>y<.5?Math.cbrt(y/4):1-Math.cbrt(2*(1-y))/2;
+ // 間距直接量實際排版，手機、電腦間距不同也會停在正中間
+ const step=()=>N>1?(els[N-1].offsetLeft-els[0].offsetLeft)/(N-1):els[0].offsetWidth;
  const wrap=p=>((p%n)+n)%n;
  const go=d=>{from=pos;target=pos+d;t0=performance.now();phase='move'};
  const pause=ms=>{paused=Math.max(paused,performance.now()+ms)};
  const render=()=>{const s=step(),cx=reel.clientWidth/2,w=els[0].offsetWidth;
-  const p=copies===3?pos:Math.max(0,Math.min(n-1,pos));
-  tr.style.transform=`translate3d(${(cx-w/2-(p+base)*s).toFixed(1)}px,0,0)`;
-  els.forEach((e,i)=>{const d=Math.abs(i-(p+base)),f=Math.max(0,1-d);e.style.transform=`translateY(${(-14*f).toFixed(1)}px) scale(${(.9+.14*f).toFixed(3)})`;e.style.opacity=(d>2.6?0:Math.max(.35,1-d*.32)).toFixed(2);e.style.zIndex=String(10-Math.round(d));e.classList.toggle('on',d<.5)});
-  const k=Math.round(wrap(p))%n;
-  let q=wrap(p);if(q>n-.5)q-=n;const x=(q+.5)/n,pw=path.clientWidth;
-  walker.style.left=(path.offsetLeft+x*pw).toFixed(1)+'px';walker.style.opacity=(q>n-1?Math.max(0,1-(q-(n-1))*2):q<0?Math.max(0,1+q*2):1).toFixed(2);
-  $('walkDone').style.width=(Math.max(0,Math.min(1,x))*100).toFixed(1)+'%';
+  const p=loop?pos:0;
+  els.forEach((e,i)=>{let r=i-p;r-=Math.round(r/N)*N;if(!loop)r=0;const d=Math.abs(r),f=Math.max(0,1-d);
+   e.style.transform=`translate3d(${(cx-w/2+(r-i)*s).toFixed(2)}px,${(-14*f).toFixed(1)}px,0) scale(${(.9+.14*f).toFixed(4)})`;
+   e.style.opacity=(d>2.6?Math.max(0,.35*(1-(d-2.6)/.4)):Math.max(.35,1-d*.32)).toFixed(2);e.style.zIndex=String(10-Math.round(d));e.classList.toggle('on',d<.5);
+   if(d<3.2){const m=e.querySelector('img');if(m&&m.loading==='lazy')m.loading='eager'}});
+  const q=wrap(p),k=Math.round(q)%n,u=q-(n-1),pw=path.clientWidth;
+  // 最後一間接回第一間：小人走到右邊完全淡出後，才從左邊淡入走進來，腳下的金線同步
+  let x=(q+.5)/n,vis=1;if(loop&&u>0){const v=unease(u);if(u>=.5)x-=1;vis=Math.max(0,(Math.abs(v-.5)-.05)/.45)}
+  walker.style.left=(path.offsetLeft+x*pw).toFixed(1)+'px';walker.style.opacity=vis.toFixed(3);
+  const wd=$('walkDone');wd.style.width=(Math.max(0,Math.min(1,x))*100).toFixed(1)+'%';wd.style.opacity=vis.toFixed(3);
   walker.setAttribute('aria-valuenow',k+1);};
  // 小人走路：步伐跟著實際移動距離走，停下時慢慢收腳站好
  const J={};walker.querySelectorAll('[data-j]').forEach(e=>J[e.dataset.j]=e);
@@ -794,7 +800,7 @@ function buildReel(){const fs=reelPick();
   J.body.setAttribute('transform',`translate(0 ${(35-low).toFixed(2)})`)};
  const tick=t=>{const dt=Math.min(64,t-(last||t));last=t;let moving=false;const p0=pos;
   if(drag){const before=pos;pos+=(target-pos)*Math.min(1,dt*.0035);moving=Math.abs(pos-before)>.0005;walker.classList.toggle('rev',pos<before)}
-  else if(phase==='move'){const k=Math.min(1,(t-t0)/MOVE);pos=from+(target-from)*ease(k);moving=true;walker.classList.toggle('rev',target<from);if(k>=1){pos=target;if(copies===3)pos=wrap(pos);phase='hold';holdUntil=t+HOLD}}
+  else if(phase==='move'){const k=Math.min(1,(t-t0)/(Math.abs(target-from)>1.5?FAR:MOVE));pos=from+(target-from)*ease(k);moving=true;walker.classList.toggle('rev',target<from);if(k>=1){pos=target;pos=wrap(pos);phase='hold';holdUntil=t+HOLD}}
   else if(!reduce&&n>1&&t>holdUntil&&t>paused&&document.visibilityState==='visible'&&!$('hero').hidden)go(1);
   let dp=pos-p0;if(Math.abs(dp)>n/2)dp-=Math.sign(dp)*n;pose(dt,dp,moving);render();requestAnimationFrame(tick)};
  // 滑鼠懸停：暫停，並在游標旁浮出區域

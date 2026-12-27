@@ -133,7 +133,7 @@ def specs(l):
     else:
         r = [('總價', price(l)), ('類型', l['type']), ('單價（含車位）' if uinc(l) else '單價（扣車位）', u and nf(u) + ' 萬/坪'), ('權狀坪數', l['ping'] and nf(l['ping']) + ' 坪'),
              ('主建物', l['mainPing'] and nf(l['mainPing']) + ' 坪'), ('路段', l.get('road')), ('商圈', '、'.join(AREAS(l))), ('格局', l['layout']), ('樓層', l['floorLabel']),
-             ('屋齡', l['age'] is not None and nf(l['age']) + ' 年'), ('車位', l['parking']), ('管理費', l['fee'] and nf(l['fee'], 0) + ' 元/月'), ('社區戶數', l['units'] and nf(l['units'], 0) + ' 戶'), ('大門朝向', l.get('window_dir') not in DIRS and l.get('door_dir') in DIRS and l['door_dir'])]
+             ('屋齡', l['age'] is not None and nf(l['age']) + ' 年'), ('車位', l['parking']), ('管理費', l['fee'] and nf(l['fee'], 0) + ' 元/月'), ('社區戶數', l['units'] and nf(l['units'], 0) + ' 戶')]
     return ''.join(f'<div{TP if k == "總價" else ""}><span>{esc(k)}</span><b>{esc(v).replace("衛", "衛<wbr>") if k == "格局" and len(v) > 10 and "＋" not in v else esc(v)}</b></div>' for k, v in r if v)
 
 
@@ -308,14 +308,18 @@ def page(base, sec, path, title, desc, body, img=None, ld=None, robots=None, ext
 # 坐向：後台填了落地窗才有圖；只填大門就列在規格裡
 DIRS = ['北', '東北', '東', '東南', '南', '西南', '西', '西北']
 DSAY = ['光線柔和，|整天都穩定。', '早上有光，|下午不曬。', '早上最亮，|下午不曬。', '從早上|亮到中午。', '中午前後|最亮。', '從中午|亮到傍晚。', '下午最亮，|夏天留意西曬。', '傍晚有斜光，|夏天會曬。']
-ORIV = '1'
-ORIFONT = '<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400&display=swap&text=' + urllib.parse.quote(''.join(sorted(set(''.join(DIRS + DSAY)) - {'|'}))) + '" rel="stylesheet">\n'
+ORIV = '2'
+ORIFONT = '<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400&display=swap&text=' + urllib.parse.quote(''.join(sorted(set(''.join(DIRS + DSAY) + '坐朝') - {'|'}))) + '" rel="stylesheet">\n'
 
 
 def orient(l):
     w, d = l.get('window_dir'), l.get('door_dir')
-    if LAND(l) or w not in DIRS:
+    if LAND(l) or (w not in DIRS and d not in DIRS):
         return ''
+    if w not in DIRS:  # 只有大門：講坐向，不講採光
+        k = DIRS.index(d)
+        return (f'<div class="ori" data-d="{k}"><div class="ori-ot"><h2><span>坐{DIRS[(k + 4) % 8]}，</span><span>朝{d}。</span></h2>'
+                f'<p class="ori-od"><span>大門朝<b>{d}</b></span></p><p class="ori-on">坐向以大門方向為準。採光看屋時一起確認。</p></div></div>')
     k = DIRS.index(w)
     dd = f' data-d="{DIRS.index(d)}"' if d in DIRS else ''
     return (f'<div class="ori" data-w="{k}"{dd}><div class="ori-ot"><h2>{"".join(f"<span>{x}</span>" for x in DSAY[k].split("|"))}</h2>'

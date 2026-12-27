@@ -69,4 +69,3 @@
  .w-ph img{scroll-snap-align:start}
  .w-ct{margin-inline:-24px;padding:26px 24px}
 }
-@media(prefers-reduced-motion:reduce){.wcmp{transition:none}}

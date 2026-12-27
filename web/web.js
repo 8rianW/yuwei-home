@@ -8,7 +8,7 @@
   f.addEventListener('pointerdown', function(e){ if (e.button) return; drag = true; try { f.setPointerCapture(e.pointerId); } catch (x) {} if (e.pointerType === 'mouse') move(e); });
   f.addEventListener('pointermove', function(e){ if (drag) move(e); });
   ['pointerup', 'pointercancel'].forEach(function(n){ f.addEventListener(n, function(){ drag = false; }); });
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  if (!('IntersectionObserver' in window)) return;
   c.classList.add('live', 'pre'); // 先停在第一版
   var imgs = [].slice.call(c.querySelectorAll('img')).map(function(i){ return i.decode ? i.decode().catch(function(){}) : 0; });
   var io = new IntersectionObserver(function(es){

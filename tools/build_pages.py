@@ -118,7 +118,7 @@ def specs(l):
     else:
         r = [('總價', price(l)), ('類型', l['type']), ('單價（含車位）' if uinc(l) else '單價（扣車位）', u and nf(u) + ' 萬/坪'), ('權狀坪數', l['ping'] and nf(l['ping']) + ' 坪'),
              ('主建物', l['mainPing'] and nf(l['mainPing']) + ' 坪'), ('路段', l.get('road')), ('商圈', '、'.join(AREAS(l))), ('格局', l['layout']), ('樓層', l['floorLabel']),
-             ('屋齡', l['age'] is not None and nf(l['age']) + ' 年'), ('車位', l['parking']), ('管理費', l['fee'] and nf(l['fee'], 0) + ' 元/月'), ('社區戶數', l['units'] and nf(l['units'], 0) + ' 戶')]
+             ('屋齡', l['age'] is not None and nf(l['age']) + ' 年'), ('車位', l['parking']), ('管理費', l['fee'] and nf(l['fee'], 0) + ' 元/月'), ('社區戶數', l['units'] and nf(l['units'], 0) + ' 戶'), ('大門朝向', l.get('window_dir') not in DIRS and l.get('door_dir') in DIRS and l['door_dir'])]
     return ''.join(f'<div{TP if k == "總價" else ""}><span>{esc(k)}</span><b>{esc(v).replace("衛", "衛<wbr>") if k == "格局" and len(v) > 10 and "＋" not in v else esc(v)}</b></div>' for k, v in r if v)
 
 
@@ -290,6 +290,23 @@ def page(base, sec, path, title, desc, body, img=None, ld=None, robots=None, ext
 '''
 
 
+# 坐向：後台填了落地窗才有圖；只填大門就列在規格裡
+DIRS = ['北', '東北', '東', '東南', '南', '西南', '西', '西北']
+DSAY = ['光線柔和，|整天都穩定。', '早上有光，|下午不曬。', '早上最亮，|下午不曬。', '從早上|亮到中午。', '中午前後|最亮。', '從中午|亮到傍晚。', '下午最亮，|夏天留意西曬。', '傍晚有斜光，|夏天會曬。']
+ORIV = '1'
+ORIFONT = '<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400&display=swap&text=' + urllib.parse.quote(''.join(sorted(set(''.join(DIRS + DSAY)) - {'|'}))) + '" rel="stylesheet">\n'
+
+
+def orient(l):
+    w, d = l.get('window_dir'), l.get('door_dir')
+    if LAND(l) or w not in DIRS:
+        return ''
+    k = DIRS.index(w)
+    dd = f' data-d="{DIRS.index(d)}"' if d in DIRS else ''
+    return (f'<div class="ori" data-w="{k}"{dd}><div class="ori-ot"><h2>{"".join(f"<span>{x}</span>" for x in DSAY[k].split("|"))}</h2>'
+            f'<p class="ori-od"><span>落地窗朝<b>{w}</b></span>{f"<span>大門朝<b>{d}</b></span>" if dd else ""}</p><p class="ori-on">示意圖。實際採光受樓層和鄰棟影響，看屋時確認。</p></div></div>')
+
+
 def detail(l, order):
     t, ph = disp(l), l['photos'] or []
     k = order.index(l)
@@ -307,7 +324,7 @@ def detail(l, order):
     kick = ' · '.join(x for x in [place(l), l['community'] if l['community'] and l['community'] not in t else '', l['type']] if x)
     loan = f'./?p={nf(l["price"], 2).replace(",", "")}#tools' if l['price'] is not None else './#tools'
     body = f'''<a class="back" href="house/">← 回到全部物件</a>{gal}<div class="det"><div><div class="head"><div class="kick">{esc(kick)}</div><h1>{seg(t)}</h1><div class="price">{price_html(l)}</div></div>
- <div class="specs">{specs(l)}</div>{f'<div class="intro">{intro(l["intro"])}</div>' if l['intro'] else ''}<p class="note">{esc(NOTE)}</p></div>
+ <div class="specs">{specs(l)}</div>{orient(l)}{f'<div class="intro">{intro(l["intro"])}</div>' if l['intro'] else ''}<p class="note">{esc(NOTE)}</p></div>
  <div class="side"><div class="box ask"><h3>想看這間？</h3><p>名稱和連結會自動複製好，到 LINE 貼上就能問。</p><div class="askbtn"><button class="btn pri" type="button" {ask}>用 LINE 問這間</button><a class="btn" href="tel:0970819815">撥電話</a></div><button class="linkbtn" type="button" id="share" data-share="item" data-url="{SITE}{url(l)}" aria-haspopup="dialog">分享這間</button></div>
  <div class="box"><a class="tl" href="{loan}">算這間每月要繳多少</a></div></div></div>
 <nav class="pnav" aria-label="上一間／下一間">{pn(order[k-1] if k else None, '← 上一間')}{pn(order[k+1] if k + 1 < len(order) else None, '下一間 →')}</nav>
@@ -320,7 +337,10 @@ def detail(l, order):
               {'@type': 'ListItem', 'position': 1, 'name': '昱韋嚴選好宅', 'item': SITE}, {'@type': 'ListItem', 'position': 2, 'name': '台中' + place(l).replace('台中市', '') + '買房' if place(l) in AREAP else '全部物件', 'item': SITE + AREAP.get(place(l), 'house/')}, {'@type': 'ListItem', 'position': 3, 'name': t}]}]
     short = place(l).replace('台中市', '')
     head = t if short in t or not INAREA(l) else short + '｜' + t
-    return page('../../', 'detail', url(l), f'{"台中" if INAREA(l) else ""}{head}｜{price(l).replace(" ", "")}｜昱韋嚴選好宅', summary(l), body, photo(ph[0]) if ph else None, ld, extra=DIALOG + '\n' + LB + '\n')
+    p = page('../../', 'detail', url(l), f'{"台中" if INAREA(l) else ""}{head}｜{price(l).replace(" ", "")}｜昱韋嚴選好宅', summary(l), body, photo(ph[0]) if ph else None, ld, extra=DIALOG + '\n' + LB + '\n')
+    if 'class="ori"' in p:
+        p = p.replace('</head>', f'{ORIFONT}<link rel="stylesheet" href="house/orient.css?v={ORIV}">\n</head>', 1).replace('</body>', f'<script src="house/orient.js?v={ORIV}"></script>\n</body>', 1)
+    return p
 
 
 def rng(xs, u=' 萬'):
@@ -413,6 +433,7 @@ def main():
     for l in ls:
         x = pl.get(l['id'].replace('-', ''), {})
         l['road'], l['area'] = x.get('road') or '', x.get('trade_area') or ''
+        l['window_dir'], l['door_dir'] = x.get('window_dir'), x.get('door_dir')
     ls.sort(key=lambda l: l['id'])
     ls.sort(key=lambda l: l['updated_at'] or '', reverse=True)
     ls.sort(key=lambda l: (not INAREA(l), not l['featured'], not l['photos']))

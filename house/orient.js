@@ -121,5 +121,7 @@ ${ring(id)}
   const io = new IntersectionObserver(x => { if (x.some(y => y.isIntersecting)) { io.disconnect(); setTimeout(() => go(BEST[w]), 350); } }, { threshold: .5 });
   io.observe(svg);
 }
-document.querySelectorAll('.ori').forEach(e => e.dataset.w == null ? doorOnly(e) : ori(e));
+// 首頁切換物件時會再呼叫一次，已經畫過的跳過
+window.drawOri = () => document.querySelectorAll('.ori').forEach(e => e.querySelector('svg') || (e.dataset.w == null ? doorOnly(e) : ori(e)));
+window.drawOri();
 })();

@@ -9,7 +9,7 @@ from pathlib import Path
 SITE = 'https://8whome.pages.dev/'
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'house'
-VER = '9'
+VER = '10'
 esc = lambda v: html.escape(str('' if v is None else v), quote=True)
 idx = (ROOT / 'index.html').read_text(encoding='utf-8')
 cfg = (ROOT / 'config.js').read_text(encoding='utf-8')
@@ -84,6 +84,8 @@ def place(l):
 SLUG = {'中區': 'central', '東區': 'east', '南區': 'south', '西區': 'west', '北區': 'north', '西屯區': 'xitun', '南屯區': 'nantun', '北屯區': 'beitun', '太平區': 'taiping', '大里區': 'dali',
         '霧峰區': 'wufeng', '烏日區': 'wuri', '豐原區': 'fengyuan', '潭子區': 'tanzi', '大雅區': 'daya', '神岡區': 'shengang', '沙鹿區': 'shalu', '龍井區': 'longjing', '大肚區': 'dadu', '清水區': 'qingshui', '梧棲區': 'wuqi'}
 AREAP = {}
+# 有寫介紹的商圈
+GUIDE = {('台中市太平區', '樹孝'): 'house/shuxiao/'}
 
 
 def uinc(l):
@@ -309,7 +311,7 @@ def detail(l, order):
  <div class="side"><div class="box ask"><h3>想看這間？</h3><p>名稱和連結會自動複製好，到 LINE 貼上就能問。</p><div class="askbtn"><button class="btn pri" type="button" {ask}>用 LINE 問這間</button><a class="btn" href="tel:0970819815">撥電話</a></div><button class="linkbtn" type="button" id="share" data-share="item" data-url="{SITE}{url(l)}" aria-haspopup="dialog">分享這間</button></div>
  <div class="box"><a class="tl" href="{loan}">算這間每月要繳多少</a></div></div></div>
 <nav class="pnav" aria-label="上一間／下一間">{pn(order[k-1] if k else None, '← 上一間')}{pn(order[k+1] if k + 1 < len(order) else None, '下一間 →')}</nav>
-{f'<section class="rel"><h2>{esc(place(l)) + "的其他物件" if same else "價位相近的物件"}</h2><div class="grid">{"".join(card(x, i) for i, x in enumerate(pick))}</div>{f"""<p class="armore"><a class="btn" href="{AREAP[place(l)]}">看{esc(place(l).replace("台中市", ""))}全部物件</a></p>""" if place(l) in AREAP else ""}</section>' if pick else ''}
+{f'<section class="rel"><h2>{esc(place(l)) + "的其他物件" if same else "價位相近的物件"}</h2><div class="grid">{"".join(card(x, i) for i, x in enumerate(pick))}</div>{f"""<p class="armore"><a class="btn" href="{AREAP[place(l)]}">看{esc(place(l).replace("台中市", ""))}全部物件</a>{"".join(f"<a class=btn href={GUIDE[(place(l), a)]}>{esc(a)}商圈適合住嗎？</a>" for a in AREAS(l) if (place(l), a) in GUIDE)}</p>""" if place(l) in AREAP else ""}</section>' if pick else ''}
 <div class="mbar"><button class="btn pri" type="button" {ask}>帶這間問我</button><a class="btn" href="tel:0970819815">撥電話</a></div>'''
     offer = {'@type': 'Offer', 'availability': 'https://schema.org/InStock', 'priceCurrency': 'TWD', 'price': round(l['price'] * 10000)} if l['price'] is not None else None
     ld = [{'@context': 'https://schema.org', '@type': 'RealEstateListing', 'name': t, 'url': SITE + url(l), 'description': summary(l), 'image': [photo(p) for p in ph[:5]],
@@ -324,6 +326,11 @@ def detail(l, order):
 def rng(xs, u=' 萬'):
     xs = sorted(x for x in xs if x is not None)
     return '' if not xs else nf(xs[0]) + u if xs[0] == xs[-1] else f'{nf(xs[0])}–{nf(xs[-1])}{u}'
+
+
+def guide(g, h):
+    p = GUIDE.get((g, re.sub('商圈$', '', h)))
+    return f'<small><a href="{p}">適合住嗎？</a></small>' if p else ''
 
 
 def district(g, ls, others):
@@ -352,7 +359,7 @@ def district(g, ls, others):
     near = '、'.join(tops[:5])
     lead = f'{"目前的物件多在" + near + "一帶。" if near else ""}資料逐筆查核後才上架，好的、不好的都寫在裡面。' if ls else f'{d}目前沒有在售物件。告訴我預算和房數，有合適的我先通知你。'
     body = (f'<a class="back" href="house/">← 全部在售物件</a><div class="lhead arh"><div class="h2row"><div><h1 class="allh">台中{esc(d)}買房</h1></div></div><div class="arl"><p>{esc(lead)}</p>{f"<dl>{facts}</dl>" if facts else ""}</div></div>'
-            + ''.join(f'<section class="rel"><h2>{esc(h)}</h2><div class="grid">{"".join(card(l, 0) for l in x)}</div></section>' for h, x in secs)
+            + ''.join(f'<section class="rel"><h2>{esc(h)}{guide(g, h)}</h2><div class="grid">{"".join(card(l, 0) for l in x)}</div></section>' for h, x in secs)
             + f'<div class="arend"><h2>沒看到喜歡的？</h2><p>告訴我預算、房數和想住的路段，我去{esc(d)}幫你找。</p><p class="aract"><a class="btn pri" href="{LINE_URL}" target="_blank" rel="noopener">加 LINE 告訴我</a><a class="btn" href="./#tools">先算每月要繳多少</a></p>'
             + (f'<nav class="arnav" aria-label="其他地區"><span>其他地區</span>{"".join(f"""<a href="{p}">{esc(o.replace("台中市", ""))}買房</a>""" for o, p in others if o != g)}</nav>' if len(others) > 1 else '') + '</div>')
     ld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': f'台中{d}買房', 'url': SITE + path, 'inLanguage': 'zh-Hant', 'isPartOf': {'@id': SITE + '#site'}, 'about': {'@type': 'Place', 'name': g},
@@ -363,6 +370,38 @@ def district(g, ls, others):
     kinds = '、'.join(t for _, t, _ in types[:3])
     return page('../../', 'all', path, f'台中{d}買房｜{tl + "商圈" if tl else ""}{"在售物件" if ls else "找房"}｜昱韋嚴選好宅',
                 (f'台中市{d}{kinds}在售物件，總價{rng([l["price"] for l in ls], "萬")}，{"涵蓋" + near + "商圈，" if near else ""}附坪數、格局、屋齡與實拍照片。' if ls else f'想在台中市{d}買房，可以先說預算與房數。') + '王昱韋｜住商不動產台中屯區加盟店，0970-819815。', body, photo(cv) if cv else None, ld)
+
+
+def shuxiao(ls):
+    """樹孝商圈介紹頁：文字在 tools/shuxiao.html；價錢對照和物件清單每次用最新資料產生"""
+    up, path = AREAP.get('台中市太平區', 'house/'), 'house/shuxiao/'
+    by = lambda x: sorted(x, key=lambda l: l['price'] or 0)
+    old = by([l for l in ls if (l['age'] or 0) >= 15])
+    new = by([l for l in ls if l['age'] is not None and l['age'] <= 5])
+    rest = by([l for l in ls if l not in old and l not in new])
+    # 對照：一間三房以上的老社區、一間新大樓，總價差在一成以內；找不到就不放這一段
+    ok = lambda l: l['price'] and l['ping'] and l['rooms'] and l['photos'] and l['community'] and l['type'] != '土地'
+    pairs = sorted(((abs(a['price'] - c['price']), -a['ping'], a['id'], a, c) for a in old for c in new if ok(a) and ok(c) and a['rooms'] >= 3 and a['parking'] == c['parking']
+                    and abs(a['price'] - c['price']) <= .1 * c['price'] and a['ping'] > c['ping'] and a['rooms'] > c['rooms']), key=lambda x: x[:3])
+    pair = ''
+    if pairs:
+        a, c = pairs[0][3:]
+        one = lambda l, h: (f'<a href="{url(l)}"><span class="im"><img src="{esc(photo(l["photos"][0]))}" alt="{esc(disp(l))}" loading="lazy" decoding="async"></span><h3>{h}</h3><dl>'
+                            + ''.join(f'<div><dt>{k}</dt><dd>{esc(v)}</dd></div>' for k, v in (('總價', price(l)), ('房間', f'{l["rooms"]:g} 房'), ('權狀', nf(l['ping'], 0) + ' 坪'), ('屋齡', nf(l['age'], 0) + ' 年')))
+                            + f'</dl><span class="go">看{esc(l["community"])}</span></a>')
+        pair = f'<section class="sx-pair" aria-labelledby="s0"><h2 id="s0">差不多的價錢，<br>兩種房子</h2><p>要大一點，還是新一點？先想好這件事，看屋會快很多。</p><div>{one(a, "老社區")}{one(c, "新大樓")}</div></section>'
+    secs = [(h, x) for h, x in (('新大樓', new), ('老社區', old), ('其他', rest)) if x]
+    lst = '<div class="sx-list">' + ''.join(f'<section class="rel"><h2>{h if len(secs) > 1 else "在售物件"}</h2><div class="grid">{"".join(card(l, 0) for l in x)}</div></section>' for h, x in secs) + '</div>' if ls else ''
+    body = f'<a class="back" href="{up}">← 太平區買房</a>' + (ROOT / 'tools/shuxiao.html').read_text(encoding='utf-8').strip().replace('{PAIR}', pair).replace('{LIST}', lst).replace('{LINE}', LINE_URL).replace('{UP}', up)
+    ld = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': '太平樹孝商圈，適合住嗎？', 'url': SITE + path, 'inLanguage': 'zh-Hant', 'datePublished': '2026-12-27', 'author': {'@type': 'Person', 'name': '王昱韋', 'url': SITE}, 'publisher': {'@id': SITE + '#agent'}, 'about': {'@type': 'Place', 'name': '台中市太平區樹孝商圈'}},
+          {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': '昱韋嚴選好宅', 'item': SITE}, {'@type': 'ListItem', 'position': 2, 'name': '台中太平區買房', 'item': SITE + up}, {'@type': 'ListItem', 'position': 3, 'name': '樹孝商圈'}]}]
+    cv = next((l['photos'][0] for l in new + old if l['photos']), None)
+    p = page('../../', 'all', path, '太平樹孝商圈適合住嗎？生活機能、缺點與在售物件｜昱韋嚴選好宅', f'樹孝商圈生活方便嗎、缺點是什麼、適合誰？房仲王昱韋說真話，附新平國小、全聯、74 線等生活機能{f"，以及 {len(ls)} 間在售物件，總價" + rng([l["price"] for l in ls], "萬") if ls else ""}。', body, photo(cv) if cv else None, ld)
+    # 標題裡有分段的字，glyphs() 抓不到，另外補抓
+    hs = ''.join(re.sub('<[^>]+>', '', x) for _, x in re.findall(r'<(h[1-3])\b[^>]*>([\s\S]*?)</\1>', body))
+    miss = ''.join(sorted({c for c in hs if '\u2fff' < c < '\ud800' and c not in HAVE}))
+    font = f'<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400&display=swap&text={miss}" rel="stylesheet">\n' if miss else ''
+    return p.replace(glyphs(body) or '\0', '', 1).replace('</head>', font + '<link rel="stylesheet" href="house/area.css?v=1">\n</head>', 1)
 
 
 def main():
@@ -387,6 +426,7 @@ def main():
     areas = sorted(AREAP.items(), key=lambda x: -len(groups.get(x[0], [])))
     pages = {f'house/{l["id"]}/index.html': detail(l, ls) for l in ls}
     pages.update({p + 'index.html': district(g, groups.get(g, []), areas) for g, p in areas})
+    pages['house/shuxiao/index.html'] = shuxiao([l for l in groups.get('台中市太平區', []) if '樹孝' in AREAS(l)])
     gs = sorted(groups.items(), key=lambda g: (not INAREA(g[1][0]), -len(g[1]), g[0]))
     # 篩選：只在瀏覽器裡把不符合的卡片藏起來（house.js），網頁原始內容仍是全部物件，搜尋引擎看得到
     opt = lambda vs, t: '<option value="">不限</option>' + ''.join(f'<option value="{v}">{v:,} {t}</option>' for v in vs)
@@ -401,11 +441,12 @@ def main():
     pages['404.html'] = page(base, 'all', '404.html', '找不到這一頁｜昱韋嚴選好宅', '這一頁不存在，或物件已下架。', '<div class="h2row"><div><h1 class="allh">找不到這一頁</h1></div></div><p>這間物件可能已成交或下架。</p><p><a class="btn pri" href="house/">看全部在售物件</a></p>', robots='noindex')
     last = max(l['updated_at'] or '' for l in ls)[:10]
     row = lambda p, d: f'<url><loc>{SITE}{p}</loc><lastmod>{d}</lastmod></url>\n'
-    pages['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + row('', last) + row('house/', last) + (row('sell/', '2026-12-25') if (ROOT / 'sell/index.html').exists() else '') + (row('qingan/', '2026-12-27') if (ROOT / 'qingan/index.html').exists() else '') + ''.join(row(p, max([(l['updated_at'] or '')[:10] for l in groups.get(g, [])] or [last])) for g, p in areas) + ''.join(row(url(l), (l['updated_at'] or last)[:10]) for l in ls) + '</urlset>\n'
+    pages['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + row('', last) + row('house/', last) + (row('sell/', '2026-12-25') if (ROOT / 'sell/index.html').exists() else '') + (row('qingan/', '2026-12-27') if (ROOT / 'qingan/index.html').exists() else '') + ''.join(row(p, max([(l['updated_at'] or '')[:10] for l in groups.get(g, [])] or [last])) for g, p in areas) + row('house/shuxiao/', last) + ''.join(row(url(l), (l['updated_at'] or last)[:10]) for l in ls) + '</urlset>\n'
     styles = re.findall(r'<style>([\s\S]*?)</style>', idx)
     pages['house/site.css'] = '/* 由 tools/build_pages.py 從 index.html 產生，請勿直接修改 */\n' + '\n'.join(s for s in styles if '#intro' not in s) + '''
 body .det .head h1{font-size:clamp(20px,2.6vw,26px);margin-top:8px;text-wrap:balance}
 body .det .intro h2.ih{display:block;font-family:inherit!important;font-weight:400!important;line-height:inherit!important}
+body .armore{display:flex;flex-wrap:wrap;gap:12px}
 body .rel h2{font-size:20px;letter-spacing:.06em!important;margin:0 0 18px}
 .allh{font-size:clamp(24px,3.4vw,36px);margin-top:8px}
 .dnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}

@@ -28,7 +28,7 @@ HAVE = set(urllib.parse.unquote(re.search(r'Noto\+Serif\+TC[^"]*?text=([^"&]+)',
 
 def glyphs(body):
     """標題字型只含常用字；這一頁的標題若有沒準備的字，另外補抓"""
-    t = ''.join(re.findall(r'<(?:h[1-3]|b|strong|span class="(?:seg|ld)")(?: [^>]*)?>([^<]+)', body))
+    t = ''.join(re.findall(r'<(?:h[1-3]|b|strong|span class="(?:seg|ld(?: pl)?)")(?: [^>]*)?>([^<]+)', body))
     m = ''.join(sorted({c for c in html.unescape(t) if '\u2fff' < c < '\ud800' and c not in HAVE}))
     return f'\n<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400&display=swap&text={m}" rel="stylesheet">' if m else ''
 
@@ -205,7 +205,7 @@ def parse_intro(t):
 
 def intro(t):
     """每個段落包成一段；手機上重點和說真話直接看到，其他段落由 house.js 收合"""
-    line = lambda h, x: f'<span{LI if x[0] == "・" else LD if "重點" in h else ""}>{esc(x)}</span>'
+    line = lambda h, x: f'<span{LI if x[0] == "・" else (LDP if re.match("原開價.*現降至", x) else LD) if "重點" in h else ""}>{esc(x)}</span>'
     return ''.join(f'<details class="is{" tr" if "真話" in h else " fold" if "重點" not in h else ""}" open><summary><h2 class="ih">{esc(h)}</h2></summary>{"".join(line(h, x) for x in b)}</details>' for h, b in parse_intro(t))
 
 
@@ -231,7 +231,7 @@ def rest_layout(l):
     return '、'.join(y for y in re.split('[＋+、]', x[m.end():]) if y and y not in t)
 
 
-PG, AG, LI, LD = ' class="pg"', ' class="ag"', ' class="li"', ' class="ld"'
+PG, AG, LI, LD, LDP = ' class="pg"', ' class="ag"', ' class="li"', ' class="ld"', ' class="ld pl"'
 
 
 def card(l, n):

@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-QIxti2zwj98ylRVcARogdmipzwNs6CPUJvpA3UC2eig='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-AYB44An5AxoP+Mjy6xllRRMKZnGLmqcJZVOvEVDuPos='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script src="move.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="Z0wZ3dnpp9iqy6g8tvXCI0tqU-umo2nPbLDPZs9Coe0">
@@ -362,9 +362,9 @@ main>section.on{display:block}
      <label for="fs_age"><span class="lt">申貸人年齡<button type="button" class="q" aria-label="說明：申貸人年齡" data-t="借款人本人的年齡。青安要年滿 18、未滿 50 歲，且年齡加上貸款年數不能超過 80。">?</button></span><input id="fs_age" aria-label="申貸人年齡" type="number" min="0" inputmode="decimal" value="32"></label>
      <label for="fs_inc"><span class="lt">本人年所得（萬）<button type="button" class="q" aria-label="說明：本人年所得（萬）" data-t="去年報稅的綜合所得總額，看國稅局的所得清單。青安限 200 萬以下。">?</button></span><input id="fs_inc" aria-label="本人年所得（萬）" type="number" min="0" inputmode="decimal" step="any" value="90"></label>
      <label for="fs_fam"><span class="lt">家庭狀況<button type="button" class="q" aria-label="說明：家庭狀況" data-t="影響青安最多能貸多少：一般 1000 萬、新婚 2 年內 1200 萬、有未成年子女 1500 萬。">?</button></span><select id="fs_fam" aria-label="家庭狀況"><option value="1000">一般</option><option value="1200">新婚 2 年內</option><option value="1500">有未成年子女</option></select></label>
-     <label for="fs_city"><span class="lt">房屋所在縣市<button type="button" class="q" aria-label="說明：房屋所在縣市" data-t="青安有房屋總價上限：台北 3500 萬、新北與新竹 2500 萬、其他縣市 2000 萬。">?</button></span><select id="fs_city" aria-label="房屋所在縣市"><option value="2000">台中市與其他縣市</option><option value="2500">新北市、新竹縣市</option><option value="3500">台北市</option></select></label>
+     <label for="fs_city"><span class="lt">房屋所在縣市<button type="button" class="q" aria-label="說明：房屋所在縣市" data-t="青安有房價上限：台北 3500 萬、新北與新竹 2500 萬、其他縣市 2000 萬。成交價和銀行估價，看比較高的那個。">?</button></span><select id="fs_city" aria-label="房屋所在縣市"><option value="2000">台中市與其他縣市</option><option value="2500">新北市、新竹縣市</option><option value="3500">台北市</option></select></label>
      <label class="ck"><input id="fs_home" type="checkbox" checked> <span>本人、配偶、未成年子女名下都沒有房子</span></label>
-     <label class="ck"><input id="fs_used" type="checkbox"> <span>曾經用過青安貸款</span><button type="button" class="q" aria-label="說明" data-t="青安一生只能用一次，用過就不能再申請。">?</button></label>
+     <label class="ck"><input id="fs_used" type="checkbox"> <span>2023 年 8 月以後貸過青安</span><button type="button" class="q" aria-label="說明" data-t="2023 年 8 月 1 日以後貸過青安的人，不能再申請。更早以前貸過、現在名下沒有房子的，可以申請。">?</button></label>
      <label class="ck"><input id="fs_live" type="checkbox" checked> <span>買來自己住（不出租、不做營業用）</span><button type="button" class="q" aria-label="說明：自住" data-t="青安只能用在自住的房子，出租或做生意用都不行。">?</button></label>
     </fieldset>
     <fieldset><legend>房子與貸款</legend>
@@ -377,7 +377,7 @@ main>section.on{display:block}
      <label class="adv" for="fs_fix"><span class="lt">裝修搬家預算（萬，可空白）<button type="button" class="q" aria-label="說明：裝修搬家" data-t="打算花在裝潢、家具、搬家的錢。填了會一起算進「一次要準備的現金」。">?</button></span><input id="fs_fix" aria-label="裝修搬家預算（萬，可空白）" type="number" min="0" inputmode="decimal" step="any"></label>
     </fieldset>
     <button type="button" class="advt wide" aria-expanded="false">進階設定（不確定可以不填）<span>▾</span></button>
-    <details class="note wide adv"><summary>青安 3.0 規定說明</summary><p>青安 3.0（2026/8/1–2029/7/31 受理）：未滿 50 歲，且申貸年齡＋貸款年限不超過 80；本人年所得 200 萬以下；本人、配偶及未成年子女無自有住宅；一生限貸一次。最高 8 成、最長 40 年、寬限期最長 5 年。利率前 3 年 1.9%（2026/12/18 央行升息半碼後調升），第 4–6 年推估 2.025%、2.15%、2.275%，第 7 年起約 2.4%（一段式機動，隨郵政儲金利率調整，以銀行公告為準）。超過青安額度的部分，假設用一般首購房貸補足；能不能搭配、利率多少，依銀行審核。</p></details>
+    <details class="note wide adv"><summary>青安 3.0 規定說明</summary><p>青安 3.0（2026/8/1–2029/7/31 受理）：未滿 50 歲，且申貸年齡＋貸款年限不超過 80；本人年所得 200 萬以下；本人、配偶及未成年子女無自有住宅；2023/8/1 以後貸過青安的人不能再申請。最高 8 成、最長 40 年、寬限期最長 5 年。利率前 3 年 1.9%（2026/12/23 起），第 4–6 年推估 2.025%、2.15%、2.275%，第 7 年起約 2.4%（一段式機動，隨郵政儲金利率調整，以銀行公告為準）。超過青安額度的部分，假設用一般首購房貸補足；能不能搭配、利率多少，依銀行審核。<a href="qingan/">看白話的資格說明</a></p></details>
    </form>
    <div class="out" aria-live="polite"><div class="lab" id="fo_lab">用青安，前 3 年每月還款</div><div class="big" id="fo_m">—</div><p class="vd" id="fo_v"></p><details class="okd" id="fo_okd"><summary id="fo_oks"></summary><dl id="fo_ok"></dl></details><dl id="fo_dl"></dl><p id="fo_p"></p><div class="cta" data-k="fo"></div></div>
    <div class="cmp" id="fo_cmp"></div>
@@ -550,7 +550,7 @@ const addGlyphs=()=>{try{const a=document.querySelector('link[href*="Noto+Serif+
 const LS=()=>DATA.listings.map(l=>({...l,name:l.title,dist:l.district}));
 $('foot').innerHTML=`<div class="fx">
  <div class="fx-id"><img class="fmark" src="logo.png?v=20261222" alt=""><div><b>昱韋嚴選好宅</b><span>聊房市、聊生活、說真話。</span></div></div>
- <nav class="fx-nav" aria-label="頁尾導覽"><a href="house/">全部在售物件</a><a href="./#tools">買房試算</a><a href="sell/">賣房怎麼進行</a><a href="./#contact">關於昱韋</a></nav>
+ <nav class="fx-nav" aria-label="頁尾導覽"><a href="house/">全部在售物件</a><a href="./#tools">買房試算</a><a href="qingan/">新青安資格</a><a href="sell/">賣房怎麼進行</a><a href="./#contact">關於昱韋</a></nav>
  <nav class="fx-area" aria-label="依地區看房"><a href="house/taiping/">太平買房</a><a href="house/beitun/">北屯買房</a><a href="house/east/">東區買房</a><a href="house/dali/">大里買房</a></nav>
  <div class="fx-ct"><a class="fx-tel" href="tel:0970819815">0970-819815</a><span>LINE ID：brian541</span></div>
 </div>
@@ -705,7 +705,7 @@ function cashRows(P,L){const fix=(V('fs_fix')||0)*1e4,h=P*0.06,tax=h*0.062+80+P*
  return{t,rows:[['#','一次要準備的現金',WW(t)],['頭期款',WW(dn)],['契稅、印花稅、規費（概估）',W(tax)],['仲介服務費（2%）',W(fee)],['代書費、履約保證',W(sc)],...(fix?[['裝修搬家',WW(fix)]]:[])]}}
 function calcFirst(){if(need('first',['fs_age','fs_inc','fs_p','fs_down'])){$('fo_cmp').innerHTML='';return}const age=V('fs_age')||0,inc=V('fs_inc')||0,cap=+$('fs_fam').value,ceil=+$('fs_city').value,P=(V('fs_p')||0)*1e4,down=(V('fs_down')||0)*1e4,ltvIn=P?Math.max(0,P-down)/P:0,ltv=Math.min(ltvIn,0.8),mth=$('fs_m').value,g=+$('fs_g').value,rg=V('fs_r')||0;
  let y=+$('fs_y').value;const yMax=Math.min(40,80-age);
- const chk=[['年滿 18、未滿 50 歲',age>=18&&age<50],['本人年所得 200 萬以下',inc<=200],['本人、配偶、未成年子女無自有住宅',$('fs_home').checked],['沒用過青安（一生一次）',!$('fs_used').checked],['買來自住',$('fs_live').checked],['總價不超過 '+ceil+' 萬（所在縣市上限）',P<=ceil*1e4],['年齡＋年期不超過 80',age+y<=80]];
+ const chk=[['年滿 18、未滿 50 歲',age>=18&&age<50],['本人年所得 200 萬以下',inc<=200],['本人、配偶、未成年子女無自有住宅',$('fs_home').checked],['2023 年 8 月以後沒貸過青安',!$('fs_used').checked],['買來自住',$('fs_live').checked],['總價不超過 '+ceil+' 萬（所在縣市上限）',P<=ceil*1e4],['年齡＋年期不超過 80',age+y<=80]];
  const ok=chk.slice(0,6).every(c=>c[1]);/* 第 6 項只影響年期，不影響資格 */if(ok&&age+y>80)y=Math.max(1,yMax);
  const N=y*12,G=g*12,L=P*ltv,qa=ok?Math.min(L,cap*1e4):0,gen=L-qa;
  cmpFirst(ok,cap*1e4,L,rg,age,mth);
@@ -715,7 +715,7 @@ function calcFirst(){if(need('first',['fs_age','fs_inc','fs_p','fs_down'])){$('f
  $('fo_oks').textContent=ok?'青安資格：都符合':'青安資格：有 '+chk.slice(0,6).filter(c=>!c[1]).length+' 項不符';if($('fo_okd').dataset.ok!==String(ok)){$('fo_okd').dataset.ok=ok;$('fo_okd').open=!ok}
  if(!ok){$('fo_lab').textContent='不符合青安，一般首購每月還款';$('fo_m').textContent=W(at(sB,G));
   const cr=cashRows(P,L);dl('fo_dl',['-',['貸款金額',WW(L)],['年期',y+' 年'],g?['寬限期每月（只繳息）',W(at(sB,0))]:['每月還款',W(at(sB,0))],['總利息',WW(tot(sB,L))],...cr.rows]);
-  $('fo_p').textContent='有任何一項「不符」就不能申請青安，上面改用一般首購房貸利率計算。';VD('fo_v',`目前不符合青安（${chk.filter(c=>!c[1]).map(c=>c[0]).join('、')}）。用一般首購房貸，總價 ${f1(P/1e4)} 萬每月大約繳 ${W(at(sB,G))}。`);return}
+  $('fo_p').textContent='有任何一項「不符」就不能申請青安，上面改用一般首購房貸利率計算。';VD('fo_v',`目前不符合青安，沒達到的條件：${chk.filter(c=>!c[1]).map(c=>c[0]).join('、')}。用一般首購房貸，總價 ${f1(P/1e4)} 萬每月大約繳 ${W(at(sB,G))}。`);return}
  $('fo_lab').textContent=g?'用青安，寬限期每月只繳息':'用青安，前 3 年每月還款';$('fo_m').textContent=W(at(sQ,0)+at(sG,0));
  const marks=[[0,'第 1–3 年'],[36,'第 4 年'],[48,'第 5 年'],[60,'第 6 年'],[72,'第 7 年起']];if(G&&!marks.some(x=>x[0]===G))marks.push([G,'寬限期結束後']);marks.sort((a,b)=>a[0]-b[0]);
  const rows=['-',['青安額度',WW(qa)+(gen>0?'，一般房貸補 '+WW(gen):'')],['年期',y+' 年'+(age+(+$('fs_y').value)>80?'（受 80 條款限制）':'')],'-',['#','各階段每月還款','青安利率'],...marks.filter(([m])=>m<N).map(([m,l])=>[l+'・'+QA(Math.floor(m/12))+'%'+(m<G?'（只繳息）':''),W(at(sQ,m)+at(sG,m))]),'-',['只用一般首購，第 1 期',W(at(sB,0))],['前 3 年每月省',W(at(sB,0)-at(sQ,0)-at(sG,0))],['全期利息少付',WW(tot(sB,L)-tot(sQ,qa)-tot(sG,gen))],...cashRows(P,L).rows];
@@ -817,7 +817,7 @@ fs_inc:'借款人本人的年所得。青安 3.0 限 200 萬元以下。',
 fs_fam:'青安額度：一般 1000 萬；新婚 2 年內 1200 萬；有未成年子女 1500 萬。',
 fs_city:'青安 3.0 依房屋所在縣市設有房屋總價上限。',
 fs_home:'本人、配偶及未成年子女名下都沒有房子，才符合青安資格。',
-fs_used:'青安一生限貸一次，申請過就不能再用。',
+fs_used:'2023 年 8 月 1 日以後貸過青安的人，不能再申請。',
 fs_p:'房屋買賣總價（含車位），單位為萬元。',ln_p:'房屋買賣總價（含車位），單位為萬元。',bt_p:'買賣成交總價，單位為萬元。',
 fs_ltv:'可貸金額占房價的比例；銀行會以總價或鑑價較低者計算。',ln_ltv:'可貸金額占房價的比例；銀行會以總價或鑑價較低者計算。',af_ltv:'預計可貸的成數；第 2 戶已無成數上限，實際依銀行核定。',
 fs_y:'還款年數。年期越長月付越低，但總利息越多。',ln_y:'還款年數。年期越長月付越低，但總利息越多。',af_y:'還款年數。年期越長月付越低，但總利息越多。',

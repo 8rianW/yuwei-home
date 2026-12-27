@@ -99,6 +99,21 @@ def unit(l):
 
 
 price = lambda l: nf(l['price'], 2) + ' 萬' if l['price'] is not None else '價格洽詢'
+
+def pchg(l, big=False):
+    """降價／漲價。was 是後台的委託價（原開價），和現在開價不同時資料庫才會給。和 index.html 的 pchg 相同。"""
+    w = l.get('was') or 0
+    d = round(l['price'] - w, 2) if l['price'] is not None and w else 0
+    if not d:
+        return ''
+    dn = d < 0
+    s, k = f'{"降" if dn else "漲"} {nf(abs(d), 2)} 萬', 'dn' if dn else 'up'
+    if big:
+        return (f'<p class="pc pcl {k}"><span>原開價 <i>{nf(w, 2)}</i> 萬</span><svg viewBox="0 0 96 36" preserveAspectRatio="none" aria-hidden="true">'
+                f'<path pathLength="1" d="{"M0 2H32V18H64V34H96" if dn else "M0 34H32V18H64V2H96"}"/></svg><b>{s[0]} <i>{nf(abs(d), 2)}</i> 萬</b></p>')
+    return f'<span class="pc {k}"><svg viewBox="0 0 26 18" aria-hidden="true"><path d="{"M1 2H9V9H17V16H25" if dn else "M1 16H9V9H17V2H25"}"/></svg>{s}</span>'
+
+
 price_html = lambda l: nf(l['price'], 2) + '<small>萬</small>' if l['price'] is not None else '價格洽詢'
 seg = lambda t: ''.join(f'<span class="seg">{esc(x)}{"<i>｜</i>" if i < t.count("｜") else ""}</span>' for i, x in enumerate(t.split('｜')))
 photo = lambda p: API + '/storage/v1/object/public/listing-photos/' + '/'.join(urllib.parse.quote(x, safe='') for x in p.split('/'))
@@ -228,7 +243,7 @@ def card(l, n):
     body = ''.join('<span' + (PG if re.fullmatch('(地坪 )?[0-9.,]+ 坪', x) else AG if x.startswith('屋齡') else '') + f'>{esc(x)}</span>' for x in facts)
     num = lambda k, v: f' data-{k}="{v:g}"' if v is not None else ''
     return (f'<article class="card"{num("p", l["price"])}{num("r", l["rooms"])}><a class="cardlink" href="{url(l)}" aria-label="{esc(disp(l))}，看詳情"></a>{ph}<div class="band"><div class="dist">{esc(" · ".join(x for x in [place(l), l["type"]] if x))}</div>'
-            f'<div class="nm">{seg(disp(l))}</div><div class="price">{price_html(l)}</div></div><div class="body">{body}</div><div class="cardact"><span class="go">看詳情 →</span></div></article>')
+            f'<div class="nm">{seg(disp(l))}</div><div class="price">{price_html(l)}{pchg(l)}</div></div><div class="body">{body}</div><div class="cardact"><span class="go">看詳情 →</span></div></article>')
 
 
 FOOT = re.search(r"\$\('foot'\)\.innerHTML=`([\s\S]*?)`;", idx).group(1)
@@ -323,7 +338,7 @@ def detail(l, order):
                + ('<div class="galnav"><button class="btn" type="button" id="gp" aria-label="上一張">←</button><button class="btn" type="button" id="gn" aria-label="下一張">→</button></div>' if len(ph) > 1 else '') + '</div>')
     kick = ' · '.join(x for x in [place(l), l['community'] if l['community'] and l['community'] not in t else '', l['type']] if x)
     loan = f'./?p={nf(l["price"], 2).replace(",", "")}#tools' if l['price'] is not None else './#tools'
-    body = f'''<a class="back" href="house/">← 回到全部物件</a>{gal}<div class="det"><div><div class="head"><div class="kick">{esc(kick)}</div><h1>{seg(t)}</h1><div class="price">{price_html(l)}</div></div>
+    body = f'''<a class="back" href="house/">← 回到全部物件</a>{gal}<div class="det"><div><div class="head"><div class="kick">{esc(kick)}</div><h1>{seg(t)}</h1><div class="price">{price_html(l)}</div>{pchg(l, True)}</div>
  <div class="specs">{specs(l)}</div>{orient(l)}{f'<div class="intro">{intro(l["intro"])}</div>' if l['intro'] else ''}<p class="note">{esc(NOTE)}</p></div>
  <div class="side"><div class="box ask"><h3>想看這間？</h3><p>名稱和連結會自動複製好，到 LINE 貼上就能問。</p><div class="askbtn"><button class="btn pri" type="button" {ask}>用 LINE 問這間</button><a class="btn" href="tel:0970819815">撥電話</a></div><button class="linkbtn" type="button" id="share" data-share="item" data-url="{SITE}{url(l)}" aria-haspopup="dialog">分享這間</button></div>
  <div class="box"><a class="tl" href="{loan}">算這間每月要繳多少</a></div></div></div>
@@ -433,7 +448,7 @@ def main():
     for l in ls:
         x = pl.get(l['id'].replace('-', ''), {})
         l['road'], l['area'] = x.get('road') or '', x.get('trade_area') or ''
-        l['window_dir'], l['door_dir'] = x.get('window_dir'), x.get('door_dir')
+        l['window_dir'], l['door_dir'], l['was'] = x.get('window_dir'), x.get('door_dir'), x.get('was_price')
     ls.sort(key=lambda l: l['id'])
     ls.sort(key=lambda l: l['updated_at'] or '', reverse=True)
     ls.sort(key=lambda l: (not INAREA(l), not l['featured'], not l['photos']))

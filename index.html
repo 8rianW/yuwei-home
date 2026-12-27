@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-4wMjW3rAWpI/WSIFPyQ2bwBwoPg4cRT68FeFwqxbrFA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-8wjEQH1JM1hJ596Bu1CT2mbmpYJBMUGYTWHtEDBLtMY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script src="move.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="Z0wZ3dnpp9iqy6g8tvXCI0tqU-umo2nPbLDPZs9Coe0">
@@ -514,14 +514,13 @@ footer .wrap{white-space:pre-line;opacity:.85}
 .toast.on{opacity:1}
 </style>
 <footer><div class="wrap" id="foot"><nav class="fx-nav" aria-label="頁尾導覽"><a href="house/">全部在售物件</a><a href="./#tools">買房試算</a><a href="qingan/">新青安資格</a><a href="sell/">賣房怎麼進行</a><a href="./#contact">關於昱韋</a></nav><nav class="fx-area" aria-label="依地區看房"><a href="house/taiping/">太平買房</a><a href="house/beitun/">北屯買房</a><a href="house/east/">東區買房</a><a href="house/dali/">大里買房</a></nav></div></footer>
-<link rel="stylesheet" href="theme.css?v=20261227c">
+<link rel="stylesheet" href="theme.css?v=20261227d">
 <link rel="stylesheet" href="house/orient.css?v=3">
 <div class="cbar" id="cbar"><a class="btn pri" id="cbLine" href="#" target="_blank" rel="noopener">加 LINE 好友</a><a class="btn" href="tel:0970819815">撥電話</a></div>
 <dialog class="askd" id="askd" aria-labelledby="askT"><h2 id="askT">帶這間去問昱韋</h2><p class="askst" id="askS"></p><textarea id="askM" rows="7" readonly aria-label="詢問內容"></textarea>
  <div class="askact"><a class="btn pri" id="askL" href="#" target="_blank" rel="noopener">打開 LINE</a><button class="btn" type="button" id="askC">再複製一次</button></div>
  <p class="small">還不是好友的話，先按加入，再把內容貼到聊天室。LINE ID：brian541</p><button class="askx" type="button" id="askX" aria-label="關閉">✕</button></dialog>
 <div class="toast" id="toast" role="status"></div>
-<div class="reel-tip" id="reelTip" aria-hidden="true"></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="照片放大檢視" hidden><div class="lbstage"><img id="lbi" alt=""></div>
  <button class="lbb" id="lbx" type="button" aria-label="關閉">✕</button><button class="lbb" id="lbp" type="button" aria-label="上一張">←</button><button class="lbb" id="lbn" type="button" aria-label="下一張">→</button><span class="lbc" id="lbc"></span></div>
 
@@ -767,8 +766,10 @@ addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')clos
 // 每間轉到正中央會停一下並微微放大浮出；下方人行道上的人物可以拖動（靈敏度刻意調低）。
 function buildReel(){const fs=reelPick();
  const n=fs.length;if(!n){$('hero').classList.add('noreel');return}
- const tr=$('reelTrack'),reel=$('reel'),walker=$('walker'),path=$('walkPath'),tip=$('reelTip');
- const slide=(l,k,c)=>`<a class="slide" href="house/${esc(l.id)}/" data-k="${k}" data-tip="${esc(DD(l.district)+(l.type?(DD(l.district)?'・':'')+l.type:''))}"${c?' aria-hidden="true" tabindex="-1"':''}>${phBox(l.photos[0],dispT(l),c!==0||(k>1&&k<n-1))}<div class="cap"><span class="d">${esc(DD(l.district))}${l.type?(DD(l.district)?'・':'')+esc(l.type):''}</span><em>${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</em>${pchg(l)}</div></a>`;
+ const tr=$('reelTrack'),reel=$('reel'),walker=$('walker'),path=$('walkPath');
+ // 滑鼠停在正中央那間：照片下緣浮出社區名、格局和一句話重點（手機不顯示）
+ const say=l=>{const s=dispT(l).split('｜'),k=(INTRO.parse(l.intro||'').find(([h])=>/重點/.test(h))||[,[]])[1].filter(x=>!/^原開價.*現降至/.test(x))[0];return`<div class="say" aria-hidden="true"><p class="sn"><b>${esc(s[1]||s[0])}</b>${s[2]?`<span>${esc(s[2])}</span>`:''}</p>${k?`<p class="sk">${k.match(/[^，]*，|[^，]+/g).map(x=>`<span>${esc(x)}</span>`).join('')}</p>`:''}</div>`};
+ const slide=(l,k,c)=>`<a class="slide" href="house/${esc(l.id)}/" data-k="${k}"${c?' aria-hidden="true" tabindex="-1"':''}>${phBox(l.photos[0],dispT(l),c!==0||(k>1&&k<n-1)).replace(/<\/div>$/,()=>say(l)+'</div>')}<div class="cap"><span class="d">${esc(DD(l.district))}${l.type?(DD(l.district)?'・':'')+esc(l.type):''}</span><em>${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</em>${pchg(l)}</div></a>`;
  // 照片排成一圈：最後一間的後面就是第一間，換位置只發生在畫面外；間數太少時多排幾份
  const loop=n>1,copies=loop?Math.ceil(7/n):1;tr.innerHTML=[...Array(copies)].map((_,c)=>fs.map((l,k)=>slide(l,k,c)).join('')).join('');
  const els=[...tr.children],N=els.length;tr.style.willChange='auto';walker.style.transition='none';walker.setAttribute('aria-valuemax',n);
@@ -808,11 +809,11 @@ function buildReel(){const fs=reelPick();
  const tick=t=>{const dt=Math.min(64,t-(last||t));last=t;let moving=false;const p0=pos;
   if(drag){const before=pos;pos+=(target-pos)*Math.min(1,dt*.0035);moving=Math.abs(pos-before)>.0005;walker.classList.toggle('rev',pos<before)}
   else if(phase==='move'){const k=Math.min(1,(t-t0)/(Math.abs(target-from)>1.5?FAR:MOVE));pos=from+(target-from)*ease(k);moving=true;walker.classList.toggle('rev',target<from);if(k>=1){pos=target;pos=wrap(pos);phase='hold';holdUntil=t+HOLD}}
-  else if(!reduce&&n>1&&t>holdUntil&&t>paused&&document.visibilityState==='visible'&&!$('hero').hidden)go(1);
+  else if(!reduce&&n>1&&t>holdUntil&&t>paused&&document.visibilityState==='visible'&&!$('hero').hidden&&!reel.querySelector('.slide.on:hover'))go(1);
   let dp=pos-p0;if(Math.abs(dp)>n/2)dp-=Math.sign(dp)*n;pose(dt,dp,moving);render();requestAnimationFrame(tick)};
- // 滑鼠懸停：暫停，並在游標旁浮出區域
- reel.addEventListener('pointermove',e=>{const a=e.target.closest('.slide');pause(2500);if(!a||!a.dataset.tip){tip.classList.remove('on');return}tip.textContent=a.dataset.tip;tip.style.transform=`translate(${e.clientX+16}px,${e.clientY+18}px)`;tip.classList.add('on')});
- reel.addEventListener('pointerleave',()=>{tip.classList.remove('on');paused=performance.now()+1500});
+ // 滑鼠懸停：暫停；停在正中央那間時，一直等到移開才換下一間
+ reel.addEventListener('pointermove',()=>pause(2500));
+ reel.addEventListener('pointerleave',()=>{paused=performance.now()+1500});
  // 在照片上左右拖（手機滑動），靈敏度也調低
  let sx=null,moved=0,dFrom=0;reel.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button)return;sx=e.clientX;moved=0;dFrom=pos});
  addEventListener('pointerup',()=>{if(sx!=null&&moved>8){go(Math.round(pos)-pos)}sx=null});

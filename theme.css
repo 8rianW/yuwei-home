@@ -219,9 +219,6 @@ main>section{position:relative}
 .slide .cap .d{font:300 11px var(--lab);letter-spacing:.24em;color:var(--gold)}
 .slide .cap em{font:400 26px/1 var(--num);font-style:normal;white-space:nowrap}
 .slide .cap em small{font:300 12px var(--sans);margin-left:4px;color:var(--mute)}
-.reel-tip{position:fixed;left:0;top:0;z-index:60;pointer-events:none;padding:7px 12px;background:#1c1f1dee;border:1px solid #c9a46c66;color:var(--gold2);font:400 13px var(--serif);letter-spacing:.14em;opacity:0;transition:opacity .2s;white-space:nowrap}
-.reel-tip.on{opacity:1}
-@media (hover:none){.reel-tip{display:none}}
 /* 人行道 */
 .walk{position:relative;height:132px;margin-top:6px;overflow:hidden}
 .walk-scene{position:absolute;inset:0;background:url(street.svg?v=2) center bottom/auto 100% repeat-x;opacity:.9;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -1257,3 +1254,23 @@ body::before{background:linear-gradient(180deg,#0a0d0bd9,#0a0d0bc7 40%,#0a0d0bd9
 .top .brand .mark{--ly:6px}
 .fx-id .fmark,footer .fmark img{--lh:58px}
 @media(max-width:760px){.top .brand .mark{--lh:36px;--ly:0px}}
+
+/* ============ 跑馬燈：滑鼠停在正中央那間，照片下緣亮出名稱和一句話重點 ============ */
+.slide .say{display:none}
+@media(hover:hover) and (min-width:861px){
+ .slide .ph{position:relative;overflow:hidden}
+ .slide .say{display:block;position:absolute;inset:auto -1px -1px;padding:92px 26px 22px;background:linear-gradient(180deg,#0a0d0b00,#0a0d0ba6 38%,#0a0d0be0 72%,#0a0d0bf0);color:#f6f0e2;opacity:0;pointer-events:none;transition:opacity .7s cubic-bezier(.3,0,.2,1)}
+ .slide .say p{margin:0;transform:translateY(10px);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+ .slide .sn{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;font:400 17px/1.6 var(--sans);letter-spacing:.02em;color:#e4e1d0}
+ .slide .sn b{font:400 30px/1.4 var(--serif);letter-spacing:.04em;color:#f6f0e2}
+ .slide .sk{margin-top:4px!important;font:400 18px/1.7 var(--sans);letter-spacing:.02em;color:#f0dcb6}
+ .slide .sk span{display:inline-block;max-width:100%}
+ .slide.on:hover .say,.slide.on:focus-visible .say{opacity:1}
+ .slide.on:hover .say p,.slide.on:focus-visible .say p{transform:none}
+}
+@media(hover:hover) and (min-width:861px) and (max-width:1240px){
+ .slide .say{padding:64px 18px 14px}
+ .slide .sn{font-size:16px}
+ .slide .sn b{font-size:24px}
+ .slide .sk{font-size:16px;line-height:1.6}
+}

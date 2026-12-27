@@ -41,35 +41,48 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:0 22px;align-items:center;mar
 dt{color:var(--gold2);font-size:16px}
 dd{margin:0;font:400 26px/1.3 var(--num);letter-spacing:.03em}
 dd a{display:inline-flex;align-items:center;min-height:44px}
+.qr{position:absolute;right:30px;bottom:34px;width:120px;margin:0;text-align:center}
+.qr img{display:block;width:100%;height:auto}
+.qr figcaption{margin-top:6px;font-size:14px;line-height:1.5;letter-spacing:.06em;color:var(--mute);white-space:nowrap}
 .act{position:relative;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}
 .act a{display:flex;align-items:center;justify-content:center;min-height:54px;border:1px solid #c29a6280;border-radius:3px;background:#1d2420;font-size:17px;letter-spacing:.08em;transition:color .2s,border-color .2s,background .2s}
 .act a:hover{color:var(--gold2);border-color:var(--gold2)}
 .act a.pri{background:var(--gold2);border-color:var(--gold2);color:#1a201b;font-weight:500}
 .act a.pri:hover{background:#f0d7ab}
 .lic{margin:0;color:var(--mute);font-size:15px;line-height:1.8;text-align:center}.lic span{display:inline-block;margin:0 .7em}
+@media(min-width:681px) and (max-width:900px){
+ .txt{padding:0 20px 0 32px}.logo{right:20px;top:20px;width:40px}
+ .motto{margin-top:12px;font-size:20px;letter-spacing:.04em}
+ dl{gap:0 16px;margin-top:12px}dd{font-size:22px}
+ .qr{right:18px;bottom:12px;width:92px}.qr figcaption{margin-top:4px;font-size:13px}
+}
 @media(max-width:680px){
  .card{grid-template-columns:minmax(0,1fr);aspect-ratio:auto}
- .me{aspect-ratio:1/1}
- .logo{top:auto;right:26px;bottom:30px;width:46px}
+ .me{aspect-ratio:8/7}
+ .logo{top:auto;right:26px;bottom:auto;width:42px}
+ .low{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:0 14px;align-items:center;margin-top:20px}
+ .qr{position:static;width:auto}
+ dl{display:block;margin:0}dt{font-size:15px;line-height:1.4}dd{font-size:25px;letter-spacing:.01em;white-space:nowrap}
  .txt{padding:26px 26px 28px}
  h1{font-size:46px}
  .motto{font-size:22px;letter-spacing:.02em;white-space:nowrap}
  .act{grid-template-columns:1fr 1fr}.act a.pri{grid-column:1/-1}
  .lic{text-align:left;padding:0 4px}.lic span{display:block;margin:0}.lic br{display:none}
 }
-@media(max-width:350px){.logo{display:none}.motto{font-size:20px;letter-spacing:0}}
+@media(max-width:350px){.logo{display:none}.low{grid-template-columns:minmax(0,1fr) 92px;gap:0 10px}.qr figcaption{font-size:13px;letter-spacing:0}dd{font-size:21px}.motto{font-size:20px;letter-spacing:0}}
 </style>
 </head>
 <body>
 <main>
  <article class="card">
   <div class="me"><img src="me.jpg" alt="王昱韋" width="720" height="899"></div>
-  <img class="logo" src="logo.png?v=20261222" alt="8W HOME" width="192" height="240">
   <div class="txt">
+   <img class="logo" src="logo.png?v=20261222" alt="8W HOME" width="192" height="240">
    <h1>王昱韋</h1>
    <p class="role"><span>不動產顧問　</span><span>住商不動產 台中屯區加盟店</span></p>
    <p class="motto">聊房市、聊生活、說真話。</p>
-   <dl><dt>電話</dt><dd><a href="tel:0970819815">0970-819815</a></dd><dt>LINE</dt><dd><a href="https://line.me/ti/p/dfRQJMRHyG" target="_blank" rel="noopener">brian541</a></dd></dl>
+   <div class="low"><dl><dt>電話</dt><dd><a href="tel:0970819815">0970-819815</a></dd><dt>LINE</dt><dd><a href="https://line.me/ti/p/dfRQJMRHyG" target="_blank" rel="noopener">brian541</a></dd></dl>
+   <figure class="qr"><img src="qr.svg?v=1" alt="掃描打開王昱韋的名片頁" width="37" height="37"><figcaption>掃我看房子</figcaption></figure></div>
   </div>
  </article>
  <nav class="act" aria-label="聯絡方式"><a class="pri" href="https://line.me/ti/p/dfRQJMRHyG" target="_blank" rel="noopener">加 LINE 好友</a><a href="tel:0970819815">撥電話</a><a href="./">看在售物件</a></nav>

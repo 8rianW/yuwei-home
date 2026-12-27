@@ -1,5 +1,9 @@
 // 前台質感細節：LOGO、捲動淡入。只做畫面，不動資料。
 (function(){
+  // 專屬游標的開門動畫，只有用滑鼠的裝置才下載
+  if (document.currentScript && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    var cj = document.createElement('script'); cj.src = document.currentScript.src.replace(/theme\.js.*$/, 'cur.js?v=1'); document.head.appendChild(cj);
+  }
   var LOGO = 'logo.png?v=20261222';
   // 依站主需求：動畫一律完整播放
   // 頁首 LOGO

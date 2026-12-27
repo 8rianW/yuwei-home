@@ -256,13 +256,15 @@ def page(base, sec, path, title, desc, body, img=None, ld=None, robots=None, ext
 <meta name="description" content="{esc(desc)}">
 {f'<meta name="robots" content="{robots}">' if robots else ''}{canon}<meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
+<meta property="og:site_name" content="昱韋嚴選好宅">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="{esc(img)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#232724">
+<link rel="icon" href="favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 {FONTS}{glyphs(body)}
 <link rel="stylesheet" href="house/site.css?v={VER}">

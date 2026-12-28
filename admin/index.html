@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-E+1SOTPTjj1+abGwIEqLGPGMdA4mdl4IMqu/fMeMZ5U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-E3O+sH1f5Ayx9CkCxfK7MYIenmfjY445kyKW5+7gDOA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -208,7 +208,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sand)}
   <label>搜尋<input id="fq" type="search" placeholder="名稱、地址、社區、商圈"></label>
   <label>行政區<select id="fd"></select></label>
   <label>類型<select id="ft"></select></label>
-  <label>總價上限（萬）<input id="fmax" type="number" inputmode="numeric"></label>
+  <label>總價上限（萬）<input id="fmax" type="number" min="0" inputmode="numeric"></label>
   <label>最少房數<select id="fr"><option value="">不限</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
   <label>銷售狀態<select id="fs"><option value="open">在售／待查證</option><option value="">全部</option></select></label>
   <div class="chks"><label class="chk"><input id="fok" type="checkbox"> 只看前台有上架的</label>
@@ -524,6 +524,11 @@ label[hidden]{display:none!important}
 <script src="../config.js"></script>
 <script src="../intro.js?v=1"></script>
 <script>
+// 數字欄位不收負號：打字擋掉、貼上時去掉開頭的負號，其他方式帶進來的也會改成正數。樓層可能是地下室，不擋
+{const M='-−–－',num=e=>{const t=e.target;return t&&t.type==='number'&&!/(^|_)floor(_min|_max)?$/.test(t.id)?t:null};
+ document.addEventListener('beforeinput',e=>{if(num(e)&&e.inputType!=='insertFromPaste'&&e.data&&[...e.data].some(c=>M.includes(c)))e.preventDefault()},true);
+ document.addEventListener('paste',e=>{const t=num(e),s=t&&e.clipboardData?e.clipboardData.getData('text').trim():'';if(s&&M.includes(s[0])){e.preventDefault();const v=s.replace(/^[-−–－\s]+/,'').replace(/,/g,'');if(v&&isFinite(+v))document.execCommand('insertText',false,v)}},true);
+ document.addEventListener('input',e=>{const t=num(e);if(t&&+t.value<0)t.value=String(-t.value)},true)}
 // 防止別的網站把後台嵌在框架裡騙點擊
 if(window.top!==window.self){document.documentElement.innerHTML='';throw new Error('framed')}
 {
@@ -1031,7 +1036,7 @@ function fieldHtml(t,[k,l,type,arg,wide],row){const v=row[k];const id='f_'+k;con
  if(k==='trade_area'&&!D.listings.some(r=>'trade_area' in r))return'';
  if(type==='dl'){if(LANDF.includes(k)&&!HAS_LAND())return'';return`<label${W}>${esc(l)}<input id="${id}" list="dl_${k}" value="${esc(v??'')}" autocomplete="off"><datalist id="dl_${k}">${(arg==='AREA'?[...new Set(D.listings.flatMap(r=>String(r.trade_area||'').split('、')).map(x=>x.trim()).filter(Boolean))].sort():O[arg]).map(o=>`<option value="${esc(o)}">`).join('')}</datalist></label>`}
  if(LANDF.includes(k)&&!HAS_LAND())return'';
- if(type==='num')return`<label>${esc(l)}<input id="${id}" type="number" step="any" value="${esc(v??'')}"></label>`;
+ if(type==='num')return`<label>${esc(l)}<input id="${id}" type="number"${/(^|_)floor(_min|_max)?$/.test(id)?'':' min="0"'} step="any" value="${esc(v??'')}"></label>`;
  if(type==='dir'){if(!D.listings.some(r=>k in r))return'';const nm=k==='window_dir'?'落地窗':'大門';return`<div class="dirf" id="w_${k}"><span>${esc(l)}</span><input type="hidden" id="${id}" value="${esc(v??'')}"><div class="dir8" role="group" aria-label="${nm}朝向">${['西北','北','東北','西','','東','西南','南','東南'].map(x=>x?`<button type="button" data-dir="${x}" aria-pressed="${x===v}">${x}</button>`:`<i aria-hidden="true">${nm}</i>`).join('')}</div><p class="dirh" hidden></p></div>`}
  if(type==='date')return`<label>${esc(l)}<input id="${id}" type="date" value="${esc(v??'')}"></label>`;
  if(type==='time')return`<label>${esc(l)}<input id="${id}" type="time" value="${esc(String(v??'').slice(0,5))}"></label>`;

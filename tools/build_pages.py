@@ -405,7 +405,7 @@ def guide(g, h):
 
 # 鳥瞰圖：tools/tour.json 有這個地區、圖也放好了才會出現；沒有就完全不影響網頁
 TOUR = json.loads((ROOT / 'tools/tour.json').read_text(encoding='utf-8')) if (ROOT / 'tools/tour.json').exists() else {}
-TOURV = '4'
+TOURV = '5'
 TOURUI = '看物件清單以下沒標在圖上不是發光的路段確切位置筆這個方向其他生活圈面向東南西北土地透天別墅正在打開沒有打開請檢查網路回到全圖再試一次目前沒有在售物件間商圈太平進去環繞看切換按住拖曳看看四周放大縮小面向北東南西，。0123456789'
 
 

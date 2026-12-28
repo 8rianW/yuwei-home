@@ -1294,3 +1294,10 @@ html,label,.shd .btn:disabled,button:disabled,textarea[readonly]{cursor:default}
  html{-webkit-user-select:none;user-select:none}
  input,textarea,.cv-contact dd,.fx-ct,.askd .small{-webkit-user-select:text;user-select:text}
 }
+/* 物件欄位：長內容在指定處換行，不壓到隔壁欄 */
+.specs div{min-width:0}
+.specs b{overflow-wrap:anywhere}
+.specs b em{display:inline-block;font:inherit;letter-spacing:inherit;max-width:100%}
+/* 原開價→降價這一行：字不縮，窄手機改縮中間的線，最窄的才縮字 */
+.pcl span,.pcl b{flex:none}
+@media (max-width:350px){.pcl{gap:8px;font-size:15px}.pcl b{font-size:15px}}

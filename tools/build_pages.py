@@ -268,6 +268,10 @@ LB = cut('<div class="lb" id="lb"', '</div>\n <button') .rsplit('\n', 1)[0] + '\
 CSP = f"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: {API}; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
 
 
+# 分享到 LINE、Facebook 時的預覽文字：廣告要寫經紀業名稱並標明加盟店，放最前面才不會被截掉
+LAWP = '住商不動產台中屯區加盟店・凱安不動產開發有限公司｜'
+
+
 def page(base, sec, path, title, desc, body, img=None, ld=None, robots=None, extra=''):
     img = img or SITE + 'og.jpg?v=20261227'
     canon = '' if robots else f'<link rel="canonical" href="{SITE}{path}">\n<meta property="og:url" content="{SITE}{path}">\n'
@@ -283,7 +287,7 @@ def page(base, sec, path, title, desc, body, img=None, ld=None, robots=None, ext
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 {f'<meta name="robots" content="{robots}">' if robots else ''}{canon}<meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(desc)}">
+<meta property="og:description" content="{esc(desc if robots else LAWP + re.sub("王昱韋｜住商不動產台中屯區加盟店[^。]*。", "", desc))}">
 <meta property="og:site_name" content="昱韋嚴選好宅">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">

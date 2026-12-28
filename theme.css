@@ -1360,3 +1360,13 @@ html,label,.shd .btn:disabled,button:disabled,textarea[readonly]{cursor:default}
  .walk-path{transition:background-color .3s}
  .walk-path:hover{background-color:#e2c59559}
 }
+/* 首頁載入時先把位置留好，資料到了直接補進去，畫面不跳動 */
+body:not([data-sec]) #hero~main{min-height:100vh}
+.reel-track:has(>.rs){justify-content:center}
+.slide.rs{pointer-events:none;opacity:.4}
+.slide.rs:nth-child(2){opacity:.75}
+.slide.rs .ph{background:#ffffff0a}
+.slide.rs .cap{visibility:hidden}
+header.top,#hero,main,footer{visibility:visible}
+.hero-sub #mN.skel{width:1.3em}
+.hero-sub #mU.skel{width:2.95em}

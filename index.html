@@ -50,6 +50,7 @@ button{cursor:pointer}
 .q{font:800 54px/.6 Georgia,serif;color:var(--ink);display:block;height:26px}
 
 </style>
+<link rel="preload" as="style" href="theme.css?v=20261229a">
 <link rel="preload" as="image" href="logo-l.png"><link rel="preload" as="image" href="logo-r.png"><link rel="preload" as="image" href="logo-halo.png" crossorigin><link rel="preload" as="image" href="wall-lit.jpg"><link rel="preload" as="image" href="wall-seam.jpg"><link rel="preload" as="image" href="logo-spread.png" crossorigin><link rel="preload" as="image" href="logo-side-l.png"><link rel="preload" as="image" href="logo-side-r.png"><link rel="preload" as="image" href="bg.jpg">
 <script>try{if(sessionStorage.getItem('i8w')&&!/[?&]intro=1/.test(location.search))document.documentElement.classList.add('nointro');else document.documentElement.classList.add('intro-on')}catch(e){document.documentElement.classList.add('nointro')}</script>
 <style>
@@ -58,6 +59,9 @@ html.intro-on,html.intro-on body{overflow:hidden}
 #intro .ix-tip{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));z-index:50;text-align:center;font:400 15px/1 var(--sans);letter-spacing:.16em;color:#e3c38f;text-shadow:0 1px 6px #000;opacity:0;pointer-events:none;animation:ixtip 6.2s 1s ease both}
 @keyframes ixtip{0%{opacity:0}14%,82%{opacity:.78}100%{opacity:0}}
 html.nointro #intro{display:none}
+/* 主要樣式（theme.css）到之前先藏住還沒排版好的內容；萬一樣式檔載不到，8 秒後照樣顯示 */
+:where(header.top,#hero,main,footer){visibility:hidden;animation:pgshow 0s 8s forwards}
+@keyframes pgshow{to{visibility:visible}}
 #intro{position:fixed;inset:0;z-index:9999;background:#000;perspective:max(1200px,130vmax);perspective-origin:50% 50%;overflow:hidden;cursor:pointer;--lw:clamp(92px,15vw,150px);--T:max(18px,3vh);--sw:clamp(44px,8vw,130px);--S:max(100vw,100vh)}
 #intro .ix-back{position:absolute;inset:0;background:radial-gradient(ellipse 62% 72% at 50% 50%,#fffaf0 0,#ffe9c4 24%,#e8b878 52%,#6b4a24 82%,#24190c 100%)}
 #intro .ix-dr{position:absolute;top:0;bottom:0;transform-style:preserve-3d;will-change:transform}
@@ -169,7 +173,7 @@ html.nointro #intro{display:none}
 .top nav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
 </style>
 <header class="top">
- <div class="wrap bar"><a class="brand" href="#top">昱韋嚴選好宅<small>8W Home</small></a>
+ <div class="wrap bar"><a class="brand" href="#top"><img class="mark" src="logo.png?v=20261222" alt=""><span class="tx">昱韋嚴選好宅<small>8W Home</small></span></a>
   <nav aria-label="網站導覽"><a href="#home">精選物件</a><a href="#tools">買房試算</a><a href="#contact">聯絡我</a><a class="navtel" href="tel:0970819815">0970-819815</a></nav></div>
 </header>
 <div id="hero">
@@ -181,7 +185,7 @@ html.nointro #intro{display:none}
     <div class="hero-act"><button class="btn pri" type="button" id="goList">看在售物件</button><a class="btn" href="sell/">想賣房？看怎麼進行</a></div></div>
   </div>
   <div class="reel-wrap">
-   <div class="reel" id="reel" role="region" aria-label="精選物件，可用左右鍵或拖動下方的人物瀏覽" tabindex="0"><div class="reel-track" id="reelTrack"></div></div>
+   <div class="reel" id="reel" role="region" aria-label="精選物件，可用左右鍵或拖動下方的人物瀏覽" tabindex="0"><div class="reel-track" id="reelTrack"><div class="slide rs"><div class="ph"></div><div class="cap"><span class="d">&nbsp;</span><em>&nbsp;<small>&nbsp;</small></em><span class="pc"><svg viewBox="0 0 24 17"></svg>&nbsp;</span></div></div><div class="slide rs"><div class="ph"></div><div class="cap"><span class="d">&nbsp;</span><em>&nbsp;<small>&nbsp;</small></em><span class="pc"><svg viewBox="0 0 24 17"></svg>&nbsp;</span></div></div><div class="slide rs"><div class="ph"></div><div class="cap"><span class="d">&nbsp;</span><em>&nbsp;<small>&nbsp;</small></em><span class="pc"><svg viewBox="0 0 24 17"></svg>&nbsp;</span></div></div></div></div>
    <div class="walk" id="walk">
     <div class="walk-scene" aria-hidden="true"></div>
     <div class="walk-path" id="walkPath"><i id="walkDone"></i></div>
@@ -521,7 +525,7 @@ footer .wrap{white-space:pre-line;opacity:.85}
 .toast.on{opacity:1}
 </style>
 <footer><div class="wrap" id="foot"><nav class="fx-nav" aria-label="頁尾導覽"><a href="house/">全部在售物件</a><a href="./#tools">買房試算</a><a href="qingan/">新青安資格</a><a href="sell/">賣房怎麼進行</a><a href="./#contact">關於昱韋</a></nav><nav class="fx-area" aria-label="依地區看房"><a href="house/taiping/">太平買房</a><a href="house/beitun/">北屯買房</a><a href="house/east/">東區買房</a><a href="house/dali/">大里買房</a></nav></div></footer>
-<link rel="stylesheet" href="theme.css?v=20261228d">
+<link rel="stylesheet" href="theme.css?v=20261229a">
 <link rel="stylesheet" href="house/orient.css?v=3">
 <div class="cbar" id="cbar"><a class="btn pri" id="cbLine" href="#" target="_blank" rel="noopener">加 LINE 好友</a><a class="btn" href="tel:0970819815">撥電話</a></div>
 <dialog class="askd" id="askd" aria-labelledby="askT"><h2 id="askT">帶這間去問昱韋</h2><p class="askst" id="askS"></p><textarea id="askM" rows="7" readonly aria-label="詢問內容"></textarea>

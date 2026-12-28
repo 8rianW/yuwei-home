@@ -9,6 +9,8 @@
   var h=document.querySelector('header.top'),setH=function(){document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};setH();addEventListener('resize',setH);
   // 縮圖還沒產生時改用原圖
   var fb=function(im){var o=im.dataset.o;if(o){im.dataset.o='';im.src=o}};
+  // 照片快取拿不到時，改用資料庫原址
+  addEventListener('error',function(e){var t=e.target,k='/photo/',i;if(!t||t.tagName!=='IMG'||t.dataset.o||(i=t.src.indexOf(location.origin+k)))return;var s=t.parentNode.querySelector('source');if(s)s.remove();t.src='https://anpmgrnbrrjxvvizpnon.supabase.co/storage/v1/object/public/listing-photos/'+t.src.slice(location.origin.length+k.length)},true);
   document.querySelectorAll('.ph img').forEach(function(im){im.addEventListener('error',function(){fb(im)});if(im.complete&&im.src&&!im.naturalWidth&&im.loading!=='lazy')fb(im)});
   // 手機：介紹先看重點和說真話，其他段落點了再展開
   if(window.matchMedia('(max-width:760px)').matches)document.querySelectorAll('.intro .fold').forEach(function(x){x.open=false});

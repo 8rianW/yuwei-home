@@ -103,7 +103,7 @@
   function fail(){ load.textContent = '沒有打開。請檢查網路，回到全圖再試一次。'; D.classList.add('tw-err'); }
   function clean(){ cancelAnimationFrame(raf); if (P) { var v = P; P = null; if (v.isLoaded()) v.destroy(); else v.on('load', function(){ v.destroy(); }); } var n = el('div'); n.id = 'pvv'; $('#pvv').replaceWith(n); ov.replaceChildren(); com = []; lms = []; crs = []; cf = null; hov = sel = -1; }
   function go(i, wait){
-    var id = ++run, q = B.p[i], p = T.plates[i], t0 = performance.now(); cur = i;
+    var id = ++run, q = B.p[i], p = T.plates[i], t0 = performance.now(); cur = i; $('.pv-hint', D).textContent = q.c ? '拖曳看四周，點名字看物件' : '按住拖曳，看看四周';
     D.classList.remove('pv-on', 'tw-err'); pick(-1); load.textContent = ''; $$('button', nav).forEach(function(b, k){ b.classList.toggle('pv-cur', k === i); });
     var b = nav.children[i]; nav.scrollTo({ left:b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior:'smooth' });
     $('.pv-ttl b', D).textContent = q.n + '生活圈'; $('.pv-ttl span', D).textContent = ''; $('.tw-lsb', D).hidden = !q.c;
@@ -150,9 +150,10 @@
     g.uniform2f(U.f, th, th * h / w); g.uniform2f(U.y, Math.cos(yw), Math.sin(yw)); g.uniform2f(U.p, Math.cos(pt), Math.sin(pt)); g.uniform1f(U.k, ez(.7, 1.9)); g.uniform1f(U.r, ez(1.3, 2.1)); g.uniform1f(U.b, .5 - .5 * Math.cos(Math.max(0, s - 2.4) * 2 * Math.PI / 5.6 + Math.PI)); g.drawArrays(g.TRIANGLES, 0, 3);
   }
 
-  function press(g, i){
+  function press(g, i){   // 只有名字可以點；滑到名字時先停住環繞，名字才不會跑掉
+    var hold = function(v){ if (P && spinOn && !D.classList.contains('pv-used')) v ? P.stopAutoRotate() : P.startAutoRotate(SPIN); };
     var x = 0, y = 0;
-    g.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse' && !e.buttons) { hov = i; tip(); } }); g.addEventListener('pointerleave', function(){ if (hov === i) { hov = -1; tip(); } });
+    g.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse' && !e.buttons) { hov = i; hold(true); tip(); } }); g.addEventListener('pointerleave', function(){ if (hov === i) { hov = -1; hold(false); tip(); } });
     g.addEventListener('pointerdown', function(e){ x = e.clientX; y = e.clientY; }); g.addEventListener('mousedown', function(e){ used(); if (spinOn) spin(false); $('.pnlm-dragfix', D).dispatchEvent(new MouseEvent('mousedown', e)); });
     g.addEventListener('wheel', function(e){ used(); P.setHfov(P.getHfov() + (e.deltaY > 0 ? 5 : -5), 0); }, { passive:true });
     ['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach(function(t){ g.addEventListener(t, function(e){ if (t === 'touchstart') { used(); if (spinOn) spin(false); } relay(e, t); }, { passive:true }); });
@@ -160,26 +161,25 @@
   }
   // 有在售物件的社區：用真實樓棟形狀投影，輪廓發微光
   function scene(p){
-    var c = p.cam, id = run; cf = el('canvas', '', ov); g3 = cf.getContext('2d'); cv = el('canvas', '', ov); g2 = cv.getContext('2d'); off = document.createElement('canvas'); o2 = off.getContext('2d'); lay = sv('svg', { 'aria-hidden':'true' }, ov);
+    var c = p.cam, id = run; cf = el('canvas', '', ov); g3 = cf.getContext('2d'); cv = el('canvas', '', ov); g2 = cv.getContext('2d'); off = document.createElement('canvas'); o2 = off.getContext('2d'); lay = true;
     for (var n in B.c) if (T.com[n] && T.com[n].p === cur) (function(n){
-      var g = sv('g', { 'data-c':n }, lay), o = { n:n, g:g, k:0, L:B.c[n], b:T.com[n].b.map(function(b){ var x = 0, y = 0, m = b.r.length / 2, i; for (i = 0; i < m; i++) { x += b.r[2 * i]; y += b.r[2 * i + 1]; } return { x:x / m, y:y / m, z:b.z, h:b.h, r:b.r }; }) };
-      o.w = sv('path', { 'class':'tw-w' }, g); o.d = Math.hypot(o.b[0].x - c[0], o.b[0].y - c[1]); o.a = 1;
-      press(g, com.push(o) - 1);
+      var o = { n:n, k:0, L:B.c[n], b:T.com[n].b.map(function(b){ var x = 0, y = 0, m = b.r.length / 2, i; for (i = 0; i < m; i++) { x += b.r[2 * i]; y += b.r[2 * i + 1]; } return { x:x / m, y:y / m, z:b.z, h:b.h, r:b.r }; }) };
+      o.d = Math.hypot(o.b[0].x - c[0], o.b[0].y - c[1]); o.a = 1; com.push(o);
     })(n);
     var R = B.p[cur].r; for (var r in R) if (p.rd[r]) (function(r){   // 透天和土地：整段路發光，不指出是哪一棟
-      var v = p.rd[r], g = sv('g', { 'data-r':r }), o = { n:r, g:g, k:0, L:R[r], b:[], rd:v, u1:R[r].every(function(l){ return l.g; }) ? ' 筆' : ' 間', d:Math.hypot(v[0] - c[0], v[1] - c[1]) };
-      lay.insertBefore(g, lay.firstChild); o.w = sv('path', { 'class':'tw-w tw-wr' }, g); o.ln = (v[4] || []).map(function(a){ var q = [], i, j, m; for (i = 1; i < a.length; i += 3) { if (i > 3) for (m = Math.ceil(Math.hypot(a[i] - a[i - 3], a[i + 1] - a[i - 2]) / 24), j = 1; j < m; j++) q.push([0, 1, 2].map(function(k){ return a[i - 3 + k] + (a[i + k] - a[i - 3 + k]) * j / m; })); q.push([a[i], a[i + 1], a[i + 2]]); }
+      var v = p.rd[r], o = { n:r, k:0, L:R[r], b:[], rd:v, u1:R[r].every(function(l){ return l.g; }) ? ' 筆' : ' 間', d:Math.hypot(v[0] - c[0], v[1] - c[1]) };
+      o.ln = (v[4] || []).map(function(a){ var q = [], i, j, m; for (i = 1; i < a.length; i += 3) { if (i > 3) for (m = Math.ceil(Math.hypot(a[i] - a[i - 3], a[i + 1] - a[i - 2]) / 24), j = 1; j < m; j++) q.push([0, 1, 2].map(function(k){ return a[i - 3 + k] + (a[i + k] - a[i - 3 + k]) * j / m; })); q.push([a[i], a[i + 1], a[i + 2]]); }
         return { v:a[0], q:q.map(function(e, i){ var s = q[Math.max(0, i - 1)], t = q[Math.min(q.length - 1, i + 1)], l = Math.hypot(t[0] - s[0], t[1] - s[1]) || 1; return [e[0], e[1], e[2], -(t[1] - s[1]) / l, (t[0] - s[0]) / l]; }) }; });
-      press(g, com.push(o) - 1);
+      com.push(o);
     })(r);
     com.forEach(function(o){   // 路段名字的位置：挑看得到、又離社區名字最遠的一點
       if (!o.rd) return; var az = function(x, y){ return Math.atan2(x - c[0], y - c[1]); }, N = com.filter(function(k){ return !k.rd; }).map(function(k){ return az(k.b[0].x, k.b[0].y); }), best = -1, v = o.rd;
       o.ln.forEach(function(l){ if (l.v) l.q.forEach(function(e){ var d = Math.hypot(e[0] - c[0], e[1] - c[1]); if (d < 100) return; var g = .22; N.forEach(function(a){ var t = Math.abs(az(e[0], e[1]) - a); g = Math.min(g, t > Math.PI ? 2 * Math.PI - t : t); }); g -= Math.hypot(e[0] - v[0], e[1] - v[1]) / 9e3; if (g > best) { best = g; o.rd = [e[0], e[1], e[2]].concat(v.slice(3)); } }); });
     });
     var h = el('div', 'tw-tip', ov); h.innerHTML = '<b></b><small></small>'; ov.tip = h;
-    com.forEach(function(o, i){   // 社區名直排，像從樓頂升起的一道光；路段的名字橫排，可以點
-      var e = el('div', 'tw-lm tw-nm' + (o.rd ? ' tw-sr' : ''), ov), t = el('span', '', e); t.textContent = o.n; if (o.rd) { el('small', '', t).textContent = o.L.length + o.u1; press(t, i); } o.e = e; o.sv = false; });
-    p.lm.forEach(function(m){ if (m[4] === 4) return; var e = el('div', 'tw-lm tw-pt' + (m[6] === 'k' ? ' tw-gn' : '') + (m[5] ? '' : ' tw-fa'), ov), s = el('span', '', e); if (IC[m[6]]) sv('path', { d:IC[m[6]] }, sv('svg', { viewBox:'0 0 16 16' }, s)); s.appendChild(document.createTextNode(m[0])); lms.push({ e:e, x:m[1] - c[0], y:m[2] - c[1], z:m[3] - c[2], w:0, v:null }); });
+    com.forEach(function(o, i){   // 社區名直排，像從樓頂升起的一道光；路段的名字橫排；都可以點
+      var e = el('div', 'tw-lm tw-nm' + (o.rd ? ' tw-sr' : ''), ov), t = el('span', '', e); t.textContent = o.n; if (o.rd) { el('small', '', t).textContent = o.L.length + o.u1; } press(t, i); o.e = e; o.sv = false; });
+    p.lm.forEach(function(m){ if (m[4] === 4) return; var e = el('div', 'tw-lm tw-pt' + ({ k:' tw-gn', h:' tw-hs', p:' tw-pc' }[m[6]] || '') + (m[5] ? '' : ' tw-fa'), ov), s = el('span', '', e); if (IC[m[6]]) sv('path', { d:IC[m[6]] }, sv('svg', { viewBox:'0 0 16 16' }, s)); s.appendChild(document.createTextNode(m[0])); lms.push({ e:e, x:m[1] - c[0], y:m[2] - c[1], z:m[3] - c[2], w:0, v:null }); });
     (p.cr || []).forEach(function(q){   // 核心路段：細光線＋流動的光＋順著路寫的路名
       var o = { n:q[0], C:[], A:[], sv:false, at:null, vt:false, t0:0 };
       q[1].forEach(function(ch){ var c2 = [], L = 0;
@@ -208,7 +208,7 @@
   }
   function tip(){
     var i = hov >= 0 ? hov : sel, h = ov.tip; if (!h || !com.length) return; ov.classList.toggle('tw-hv', hov >= 0); if (i < 0) { h.classList.remove('tw-s'); return; }
-    $('b', h).textContent = com[i].n; $('small', h).textContent = com[i].L.length + (com[i].u1 || ' 間') + '在售'; h.classList.add('tw-s'); last = '';
+    $('b', h).textContent = com[i].n; $('small', h).textContent = com[i].L.length + (com[i].u1 || ' 間') + '在售'; last = '';
   }
   function pick(i){
     sel = i; if (i < 0) { info.hidden = true; if (ov.tip) tip(); return; }
@@ -230,7 +230,7 @@
     var pj = function(x, y, z){ var X = x * cy - y * sy, Y = x * sy + y * cy, F = Y * cp + z * sp, U = -Y * sp + z * cp; return F < 4 ? null : [w / 2 + f * X / F, h / 2 - f * U / F, F]; }, s = function(a){ return a[0].toFixed(1) + ' ' + a[1].toFixed(1); };
     flow(w, h, pj, f, now);
     com.forEach(function(o, i){ var t = i === hov || i === sel ? 1 : 0; if (Math.abs(t - o.k) > .004) { o.k += (t - o.k) * .16; mv = true; } else o.k = t; });
-    var key = [w, h, yw.toFixed(5), pt.toFixed(5), hf.toFixed(3)].join(); if (key === last && !mv && !crs.some(function(o){ return o.t0 || o.e && !o.at && now - (o.tr || 0) >= 260 && now - moved < 900; })) return; if (key !== last) moved = now; last = key;
+    var key = [w, h, yw.toFixed(5), pt.toFixed(5), hf.toFixed(3)].join(); if (key === last && !mv && !com.some(function(o){ return o.rd && o.out && now - moved < 1200; }) && !crs.some(function(o){ return o.t0 || o.e && !o.at && now - (o.tr || 0) >= 260 && now - moved < 900; })) return; if (key !== last) moved = now; last = key;
     var dp = Math.min(devicePixelRatio || 1, 2), cw = Math.round(w * dp), ch = Math.round(h * dp); [cv, off].forEach(function(c){ if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; } });
     g2.setTransform(1, 0, 0, 1, 0, 0); g2.clearRect(0, 0, cw, ch); o2.lineJoin = 'round';
     var glow = function(f, r, a, k, z){
@@ -247,14 +247,20 @@
         l.q.forEach(function(p){ var x = p[0] - C[0], y = p[1] - C[1], a = pj(x + p[3] * hw, y + p[4] * hw, p[2] - C[2]), b = pj(x - p[3] * hw, y - p[4] * hw, p[2] - C[2]); if (!a || !b || Math.abs(a[0]) > 4e3 || Math.abs(a[1]) > 4e3 || Math.abs(b[0]) > 4e3 || Math.abs(b[1]) > 4e3) return end(); A.push(a); Z.push(b);
           if (a[0] > 0 && a[0] < w && a[1] > 0 && a[1] < h) { o.on = true; var m = Math.hypot(a[0] - w / 2, a[1] - h / 2) + (l.v ? 0 : 300); if (m < mid[1]) mid = [a, m]; } }); end();
       });
-      if (o.v !== o.on) { o.v = o.on; o.g.style.display = o.on ? '' : 'none'; } o.m = mid[0]; if (!o.on) return;
-      o.w.setAttribute('d', P0[0] + P0[1]); g2.setTransform(dp, 0, 0, dp, 0, 0); g2.globalAlpha = 1; g2.lineJoin = 'round';
+      o.m = mid[0]; if (!o.on) return;
+      g2.setTransform(dp, 0, 0, dp, 0, 0); g2.globalAlpha = 1; g2.lineJoin = 'round';
       if (P0[0]) { var u = new Path2D(P0[0]); g2.lineWidth = 7 * z; g2.strokeStyle = 'rgba(255,200,120,' + (.07 + o.k * .1) + ')'; g2.stroke(u); g2.fillStyle = 'rgba(255,214,150,' + (.26 + o.k * .26) + ')'; g2.fill(u); }
       if (P0[1]) { var q = new Path2D(P0[1]); [[24, '255,190,104', .08], [14, '255,200,120', .14], [6, '255,217,155', .26]].forEach(function(t){ g2.lineWidth = t[0] * z * (1 + o.k * .25); g2.strokeStyle = 'rgba(' + t[1] + ',' + t[2] * (1 + o.k * .9) + ')'; g2.stroke(q); }); g2.fillStyle = 'rgba(255,240,208,' + (.72 + o.k * .28) + ')'; g2.fill(q); }
       g2.setTransform(1, 0, 0, 1, 0, 0);
     };
     com.slice().sort(function(a, b){ return (b.rd ? 1 : 0) - (a.rd ? 1 : 0); }).forEach(function(o){
-      if (o.rd) { var e = pj(o.rd[0] - C[0], o.rd[1] - C[1], o.rd[2] - C[2]); o.t = e && e[0] > -60 && e[0] < w + 60 ? e : null; road(o); return; }
+      if (o.rd) {
+        var fit = function(e){ return e && e[0] > o.sw / 2 + 12 && e[0] < w - o.sw / 2 - 12 && e[1] > 140 && e[1] < h - 96; }, e = pj(o.rd[0] - C[0], o.rd[1] - C[1], o.rd[2] - C[2]);
+        if (fit(e)) o.out = 0; else if (!o.out) o.out = now; else if (now - o.out > 420) {   // 原本的位置跑出畫面：等名字淡出，再移到同一條路看得見的地方
+          var bs = 1e9, bp = null; o.ln.forEach(function(l){ if (l.v) l.q.forEach(function(p){ var a = pj(p[0] - C[0], p[1] - C[1], p[2] - C[2]); if (!fit(a)) return; var m = Math.abs(a[0] - w / 2) + Math.abs(a[1] - h * .55) * .5; if (m < bs) { bs = m; bp = [p, a]; } }); });
+          if (bp) { o.rd = bp[0].slice(0, 3).concat(o.rd.slice(3)); e = bp[1]; o.out = 0; } else o.out = now - 200;
+        }
+        o.t = e && e[0] > -60 && e[0] < w + 60 ? e : null; road(o); return; }
       var fill = '', roof = '', top = null, sc = 1 + o.k * .07, ok = false;
       o.b.forEach(function(b){
         var n = b.r.length / 2, A = [], Z = [], i, j; for (i = 0; i < n; i++) { var x = b.x + (b.r[2 * i] - b.x) * sc - C[0], y = b.y + (b.r[2 * i + 1] - b.y) * sc - C[1], a = pj(x, y, b.z - C[2]), t = pj(x, y, b.z + b.h * sc - C[2]); if (!a || !t) return; A.push(a); Z.push(t); }
@@ -264,13 +270,16 @@
         for (i = 0; i < n; i++) { j = (i + 1) % n; if (up && fr[i]) roof += 'M' + s(Z[i]) + 'L' + s(Z[j]); }
         Z.forEach(function(p){ if (!top || p[1] < top[1]) top = [p[0], p[1]]; }); var m = pj(b.x - C[0], b.y - C[1], b.z + b.h * sc - C[2]); if (m) top[0] = m[0];
       });
-      if (o.v !== ok) { o.v = ok; o.g.style.display = ok ? '' : 'none'; } if (!ok) { o.t = null; return; }
-      o.t = top; o.w.setAttribute('d', fill); glow(new Path2D(fill), new Path2D(roof), o.a, o.k, Math.max(.5, Math.min(1, 800 / o.d * Math.tan(.8) / Math.tan(hf * Math.PI / 360))));
+      if (!ok) { o.t = null; return; }
+      o.t = top; glow(new Path2D(fill), new Path2D(roof), o.a, o.k, Math.max(.5, Math.min(1, 800 / o.d * Math.tan(.8) / Math.tan(hf * Math.PI / 360))));
     });
-    var i = hov >= 0 ? hov : sel, tp = i >= 0 && (com[i].t || com[i].m), R = []; if (i >= 0) ov.tip.style.visibility = tp ? '' : 'hidden'; if (tp) { var tw = ov.tip.offsetWidth / 2 + 8, tx = Math.max(tw, Math.min(w - tw, tp[0])), ty = Math.max(130, tp[1] - 14); ov.tip.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px)'; R.push([tx - tw, ty - 66, tx + tw, ty]); }
-    com.map(function(o, k){ return [o, k]; }).sort(function(a, b){ return a[0].d - b[0].d; }).forEach(function(x){   // 社區名字：近的優先
-      var o = x[0], a = o.t, v = false, W0 = o.rd ? o.sw / 2 + 5 : 6, W1 = o.rd ? W0 : o.sw + 14; if (a && x[1] !== i && a[0] > W0 + 4 && a[0] < w - W1 - 4 && a[1] > 120 && a[1] < h - 90) for (var u = 0; u < 9 && !v; u++) { var up = u * 26, b = [a[0] - W0, a[1] - 18 - up - o.sh, a[0] + W1, a[1] - 14 - up]; v = b[1] > 62 && !R.some(function(r){ return b[0] < r[2] && b[2] > r[0] && b[1] < r[3] && b[3] > r[1]; }); if (v) { R.push(b); if (o.u !== up) { o.u = up; o.e.style.setProperty('--u', up + 'px'); } } }   // 太擠就往上錯開
+    var i = hov >= 0 ? hov : sel, tp = i >= 0 && (com[i].t || com[i].m), R = [];
+    com.map(function(o, k){ return [o, k]; }).sort(function(a, b){ return (b[1] === i) - (a[1] === i) || a[0].d - b[0].d; }).forEach(function(x){   // 社區名字：正在看的留在原位，其他近的優先
+      var o = x[0], a = o.t, v = false, W0 = o.rd ? o.sw / 2 + 5 : 6, W1 = o.rd ? W0 : o.sw + 14; if (a && a[0] > W0 + 4 && a[0] < w - W1 - 4 && a[1] > 120 && a[1] < h - 90) for (var u = x[1] === i && o.sv ? -1 : 0; u < 9 && !v; u++) { var up = u < 0 ? o.u || 0 : u * 26, b = [a[0] - W0, a[1] - 18 - up - o.sh, a[0] + W1, a[1] - 14 - up]; v = b[1] > 62 && !R.some(function(r){ return b[0] < r[2] && b[2] > r[0] && b[1] < r[3] && b[3] > r[1]; }); if (v) { R.push(b); if (o.u !== up) { o.u = up; o.e.style.setProperty('--u', up + 'px'); } } }   // 太擠就往上錯開
       if (a) o.e.style.transform = 'translate(' + a[0].toFixed(1) + 'px,' + a[1].toFixed(1) + 'px)'; if (v !== o.sv) { o.sv = v; o.e.classList.toggle('tw-s', v); }
+      var on = x[1] === i; if (on !== o.hi) { o.hi = on; o.e.classList.toggle('tw-on', on); } if (!on) return;
+      var tq = ov.tip, show = !!tp && !(v && o.rd); tq.classList.toggle('tw-ct', v); tq.classList.toggle('tw-s', show); if (!show) return;   // 名字看得到，就只在上方補間數；看不到才連名字一起寫
+      var tw = tq.offsetWidth / 2 + 8, tx = Math.max(tw, Math.min(w - tw, v ? a[0] + o.sw / 2 : tp[0])), ty = v ? Math.max(100, a[1] - 20 - o.u - o.sh) : Math.max(130, tp[1] - 14); tq.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px)'; if (!v) R.push([tx - tw, ty - 66, tx + tw, ty]);
     });
     crs.forEach(function(o){   // 路名：順著路的方向寫，字永遠是正的；太陡的路改成直排
       if (!o.e) return; var try1 = function(A){ var a = pj(A[0], A[1], A[2]), b = pj(A[0] + A[3] * 12, A[1] + A[4] * 12, A[2]); if (!a || !b || a[0] < 50 || a[0] > w - 50 || a[1] < 128 || a[1] > h - 150) return null; var g = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI; g = g > 90 ? g - 180 : g <= -90 ? g + 180 : g; var vt = Math.abs(g) > (o.vt ? 48 : 58), t = vt ? g > 0 ? g - 90 : g + 90 : g, q = t * Math.PI / 180, W = vt ? o.h : o.w, H = vt ? o.w : o.h, hx = (W * Math.abs(Math.cos(q)) + H * Math.abs(Math.sin(q))) / 2, hy = (W * Math.abs(Math.sin(q)) + H * Math.abs(Math.cos(q))) / 2, r = [a[0] - hx, a[1] - hy, a[0] + hx, a[1] + hy]; return r[0] < 6 || r[2] > w - 6 || r[1] < 84 || r[3] > h - 116 || R.some(function(k){ return r[0] < k[2] && r[2] > k[0] && r[1] < k[3] && r[3] > k[1]; }) ? null : { a:a, t:t, vt:vt, r:r, g:Math.abs(g) }; };
@@ -289,5 +298,5 @@
   function shut(){ if (!D || !D.open) return; run++; D.close(); clean(); cur = -1; spinOn = true; $('[data-act=spin]', D).setAttribute('aria-pressed', 'true'); document.documentElement.classList.remove('pv-lock'); if (from) from.focus({ preventScroll:true }); rise(-1); }
   function close(){ if (back) { back = false; history.back(); } shut(); }
   addEventListener('popstate', function(){ back = false; shut(); });
-  window.__tour = { get v(){ return P; }, get com(){ return com; }, get veil(){ return veil; }, get lms(){ return lms; }, get crs(){ return crs; } };
+  window.__tour = { get v(){ return P; }, get cam(){ return T.plates[cur].cam; }, get com(){ return com; }, get veil(){ return veil; }, get lms(){ return lms; }, get crs(){ return crs; } };
 })();

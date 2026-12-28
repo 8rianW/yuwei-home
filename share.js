@@ -1,10 +1,15 @@
 // 分享選單：物件頁與名片共用（Instagram 限時動態圖、Threads、LINE、Facebook、複製連結）
 (function(){
-  var FIRM='凱安不動產開發有限公司',d,cur,files={},busy=0;
+  var FIRM='凱安不動產開發有限公司',SHOP='住商不動產 台中屯區加盟店',LIC=['中市地價二字第1110027908號','（107）中市經紀字第01220號','（115）登字第505876號'];
+  // 廣告依法要寫經紀業名稱、標明加盟店（經紀業管理條例第 21 條、施行細則第 22 條）；每一種分享文字都帶這一段
+  var LAW='【不動產經紀資訊】\n經紀業：'+FIRM+'\n'+SHOP+'\n'+LIC[0]+'\n經紀人：'+LIC[1]+'\n營業員：王昱韋'+LIC[2]+'\n電話：0970-819815';
+  var d,cur,files={},busy=0;
   var phone=window.matchMedia('(pointer:coarse)').matches,ua=navigator.userAgent;
   var inapp=/ Line\/|FBAN|FBAV|Instagram|Barcelona/i.test(ua); // 在這些 App 裡開網頁時，不能直接下載檔案
   var q=function(s){return d.querySelector(s)};
-  var copy=function(s){try{return navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()}catch(e){return Promise.reject(e)}};
+  // 先用當下就完成的複製：接著開新分頁時也不會失敗
+  var copy=function(s){var t=document.createElement('textarea'),a=document.activeElement,ok=false;t.value=s;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';(d||document.body).appendChild(t);t.focus({preventScroll:true});t.select();t.setSelectionRange(0,s.length);try{ok=document.execCommand('copy')}catch(e){}t.remove();if(a&&a.focus)a.focus({preventScroll:true});
+    if(ok)return Promise.resolve();try{return navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()}catch(e){return Promise.reject(e)}};
   var txt=function(e){return e?e.textContent.replace(/\s+/g,' ').trim():''};
 
   function item(b){
@@ -18,8 +23,9 @@
       specs:[sp['格局'],ping&&sp[ping],sp['屋齡']&&'屋齡 '+sp['屋齡']].filter(Boolean),
       photos:[].map.call(r.querySelectorAll('#gal img'),function(x){return x.dataset.o||x.src}),at:Math.max(0,(+txt(r.querySelector('#gcur'))||1)-1)};
   }
-  var card=function(b){return{card:1,url:b.dataset.url||new URL('card.html?p=2',document.baseURI).href,name:'王昱韋',place:'不動產顧問｜住商不動產 台中屯區加盟店',photos:[new URL('me.jpg',document.baseURI).href],at:0}};
-  var words=function(c){return c.card?'王昱韋｜不動產顧問\n住商不動產 台中屯區加盟店\n聊房市、聊生活、說真話。':[c.name,[c.place].concat(c.specs).filter(Boolean).join('・'),c.price&&'總價 '+c.price,'昱韋嚴選好宅｜'+FIRM].filter(Boolean).join('\n')};
+  var card=function(b){return{card:1,url:b.dataset.url||new URL('card.html?p=2',document.baseURI).href,name:'王昱韋',place:'不動產顧問｜'+SHOP,photos:[new URL('me.jpg',document.baseURI).href],at:0}};
+  var words=function(c){return (c.card?'王昱韋｜不動產顧問\n聊房市、聊生活、說真話。':[c.name,[c.place].concat(c.specs).filter(Boolean).join('・'),c.price&&'總價 '+c.price].filter(Boolean).join('\n'))+'\n\n'+LAW};
+  var full=function(c){return words(c)+'\n\n'+c.url};
 
   // ---- 限時動態圖（1080×1920）：照片整張放、不裁切，浮水印會完整保留 ----
   function load(u){
@@ -43,17 +49,17 @@
         put('王昱韋',y+172,'400 116px '+SE,INK,18);put('不動產顧問',y+252,'400 38px '+SA,MU,2);put('住商不動產 台中屯區加盟店',y+308,'400 38px '+SA,MU,2);
         put('聊房市、聊生活、說真話。',y+410,'400 48px '+SE,GO,4);
         put('0970-819815',y+508,'400 54px '+NU,INK,1);x.font='400 34px '+SA;put('LINE　brian541',y+568,'400 36px '+SA,INK,1);
-        put(FIRM,y+640,'400 28px '+SA,MU,1);return cv;
+        put(FIRM+'　'+LIC[0],y+636,'400 26px '+SA,MU,0);put('經紀人'+LIC[1]+'　營業員'+LIC[2],y+676,'400 26px '+SA,MU,0);return cv;
       }
       mark(M,190,64);x.font='400 38px '+SE;x.fillStyle=INK;try{x.letterSpacing='6px'}catch(e){}x.fillText('昱韋嚴選好宅',M+88,244);
-      var a=p.width/p.height,w=W,h=W/a;if(h>880){h=880;w=h*a}
+      var a=p.width/p.height,w=W,h=W/a;if(h>820){h=820;w=h*a}
       x.drawImage(p,w<W?M:0,320,w,h);y=320+h;
       put(c.place,y+88,'400 34px '+SA,GO,2);
       x.font='400 76px '+SE;try{x.letterSpacing='4px'}catch(e){}var ls=lines(x,c.name,W-M*2);if(ls.length>2){ls=ls.slice(0,2);ls[1]=ls[1].slice(0,-1)+'…'}
       y+=190;ls.forEach(function(l,i){put(l,y+i*98,'400 76px '+SE,INK,4)});y+=(ls.length-1)*98;
       if(c.price){var m=/^([\d,.]+)\s*(.*)$/.exec(c.price);y+=128;if(m){put(m[1],y,'400 100px '+NU,GO,0);var nx=M+x.measureText(m[1]).width+18;x.font='400 42px '+SA;x.fillText(m[2],nx,y)}else put(c.price,y,'400 64px '+SE,GO,2)}
       if(c.specs.length){x.font='400 38px '+SA;try{x.letterSpacing='1px'}catch(e){}lines(x,c.specs.join('　'),W-M*2).slice(0,2).forEach(function(l,i){put(l,y+=i?54:82,'400 38px '+SA,INK,1)})}
-      put('王昱韋｜住商不動產 台中屯區加盟店　'+FIRM,Math.max(y+84,1690),'400 28px '+SA,MU,0);
+      y=Math.max(y+72,1660);put('王昱韋｜'+SHOP+'　'+FIRM,y,'400 28px '+SA,MU,0);put('經紀業 '+LIC[0]+'　營業員'+LIC[2],y+40,'400 24px '+SA,MU,0);put('經紀人'+LIC[1],y+76,'400 24px '+SA,MU,0);
       return cv;
     });
   }
@@ -61,14 +67,15 @@
   // ---- 選單 ----
   function build(){
     d=document.createElement('dialog');d.className='askd shd';d.setAttribute('aria-labelledby','shT');
-    d.innerHTML='<h2 id="shT"></h2><div class="shm"><button type="button" data-to="ig">Instagram 限時動態</button><button type="button" data-to="th">Threads</button><button type="button" data-to="line">LINE</button><button type="button" data-to="fb">Facebook</button><button type="button" data-to="copy">複製連結</button>'+(navigator.share?'<button type="button" data-to="more">其他 App</button>':'')+'</div>'
+    d.innerHTML='<h2 id="shT"></h2><div class="shm"><button type="button" data-to="ig">Instagram 限時動態</button><button type="button" data-to="th">Threads</button><button type="button" data-to="line">LINE</button><button type="button" data-to="fb">Facebook</button><button type="button" data-to="copy">複製文字與連結</button>'+(navigator.share?'<button type="button" data-to="more">其他 App</button>':'')+'</div>'
       +'<div class="shi" hidden><div class="shp"><img alt="要分享的限時動態圖片"></div><div class="sht"><p class="shs" role="status"></p><p class="small shh"></p><div class="askact"><button class="btn pri" type="button" data-to="go"></button><button class="btn" type="button" data-to="next">換一張照片</button></div><button class="linkbtn" type="button" data-to="back">← 其他分享方式</button></div></div>'
+      +'<div class="shf" hidden><p class="askst">Facebook 不能自動帶入文字，請複製後貼上。</p><textarea rows="9" readonly aria-label="要貼上的文字"></textarea><p class="small">打開後，在貼文框貼上再發布。</p><div class="askact"><button class="btn pri" type="button" data-to="fbgo">複製文字，打開 Facebook</button></div><button class="linkbtn" type="button" data-to="back">← 其他分享方式</button></div>'
       +'<button class="askx" type="button" data-to="x" aria-label="關閉">✕</button>';
     document.body.appendChild(d);
     d.addEventListener('click',function(e){if(e.target===d){d.close();return}var b=e.target.closest('[data-to]');if(b)act(b.dataset.to,b)});
   }
   var win=function(u){window.open(u,'_blank','noopener')};
-  function view(ig){q('.shm').hidden=ig;q('.shi').hidden=!ig;q('#shT').textContent=ig?'傳到 Instagram':cur.card?'分享我的名片':'分享這間'}
+  function view(m){q('.shm').hidden=!!m;q('.shi').hidden=m!=='ig';q('.shf').hidden=m!=='fb';q('#shT').textContent=m==='ig'?'傳到 Instagram':m==='fb'?'傳到 Facebook':cur.card?'分享我的名片':'分享這間'}
   function make(){
     var me=++busy,key=cur.url+'|'+cur.at,go=q('[data-to=go]'),im=q('.shp img');
     go.disabled=true;im.removeAttribute('src');q('.shp').classList.add('wait');q('.shs').textContent='圖片準備中…';q('.shh').textContent='';go.hidden=inapp&&!canFile();go.textContent=canFile()?'選擇 Instagram':'下載圖片';
@@ -84,14 +91,15 @@
   function act(to,b){
     var u=cur.url,E=encodeURIComponent;
     if(to==='x')return d.close();
-    if(to==='ig'){view(true);make();return}
+    if(to==='ig'){view('ig');make();return}
     if(to==='back'){busy++;view(false);return}
     if(to==='next'){cur.at=(cur.at+1)%cur.photos.length;make();return}
     if(to==='th')win('https://www.threads.com/intent/post?text='+E(words(cur))+'&url='+E(u));
-    if(to==='line')win('https://social-plugins.line.me/lineit/share?url='+E(u));
-    if(to==='fb')win('https://www.facebook.com/sharer/sharer.php?u='+E(u));
+    if(to==='line')win(phone?'https://line.me/R/share?text='+E(full(cur)):'https://social-plugins.line.me/lineit/share?url='+E(u)+'&text='+E(words(cur)));
+    if(to==='fb'){q('.shf textarea').value=words(cur);view('fb');return}
+    if(to==='fbgo'){copy(words(cur)).catch(function(){});win('https://www.facebook.com/sharer/sharer.php?u='+E(u))}
     if(to==='more')navigator.share({title:cur.name,text:words(cur),url:u}).catch(function(){});
-    if(to==='copy')copy(u).then(function(){b.textContent='已複製';setTimeout(function(){b.textContent='複製連結'},1800)},function(){window.prompt('長按複製這個網址',u)});
+    if(to==='copy')copy(full(cur)).then(function(){b.textContent='已複製';setTimeout(function(){b.textContent='複製文字與連結'},1800)},function(){window.prompt('長按複製下面的文字',full(cur))});
     if(to==='go'&&cur.file){copy(u).catch(function(){});
       if(canFile())navigator.share({files:[cur.file]}).catch(function(){});
       else{var a=document.createElement('a'),o=URL.createObjectURL(cur.file);a.href=o;a.download=cur.file.name;a.click();setTimeout(function(){URL.revokeObjectURL(o)},9000);q('.shs').textContent='圖片已下載，網址也複製好了。'}}

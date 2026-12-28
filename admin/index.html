@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6/FaIQWe1udPZNrXCPVnTcviSXXp6gyOlyGiLvYbqnM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aQgVHeppxDS6rrxJ0RWOGpP7T7toJ3q3dj+a42Jp7UQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -386,13 +386,13 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sand)}
     <label class="wide"><span class="lt">從物件帶入</span><select id="un_l"><option value="">（手動輸入）</option></select></label>
     <label><span class="lt">總價（萬）</span><input id="un_p" type="number" min="0" inputmode="decimal" step="any" value="1588"></label>
     <label><span class="lt">權狀總坪數（含車位）<button type="button" class="q" aria-label="說明：權狀總坪數（含車位）" data-t="廣告或權狀上的總坪數，通常包含車位。">?</button></span><input id="un_g" type="number" min="0" inputmode="decimal" step="any" value="52.3"></label>
-    <label><span class="lt">車位價（萬）<button type="button" class="q" aria-label="說明：車位價（萬）" data-t="總價裡車位占多少錢。沒有車位就填 0。">?</button></span><input id="un_cp" type="number" min="0" inputmode="decimal" step="any" value="200"></label>
-    <label><span class="lt">車位坪數<button type="button" class="q" aria-label="說明：車位坪數" data-t="權狀「共有部分」裡車位的坪數。沒有車位就填 0。">?</button></span><input id="un_cg" type="number" min="0" inputmode="decimal" step="any" value="10.5"></label>
+    <label><span class="lt">車位價（萬）<button type="button" class="q" aria-label="說明：車位價（萬）" data-t="總價裡車位占多少錢。沒有車位就填 0；不知道就留空白，會改用含車位的單價。">?</button></span><input id="un_cp" type="number" min="0" inputmode="decimal" step="any" value="200"></label>
+    <label><span class="lt">車位坪數<button type="button" class="q" aria-label="說明：車位坪數" data-t="權狀「共有部分」裡車位的坪數。沒有車位就填 0，不知道就留空白。">?</button></span><input id="un_cg" type="number" min="0" inputmode="decimal" step="any" value="10.5"></label>
     <label class="adv"><span class="lt">主建物坪數（算公設比）<button type="button" class="q" aria-label="說明：主建物坪數（算公設比）" data-t="權狀上「主建物」的坪數，就是室內實際使用的面積。">?</button></span><input id="un_m" type="number" min="0" inputmode="decimal" step="any"></label>
     <label class="adv"><span class="lt">附屬建物坪數<button type="button" class="q" aria-label="說明：附屬建物坪數" data-t="權狀上的陽台、雨遮等附屬建物坪數。">?</button></span><input id="un_a" type="number" min="0" inputmode="decimal" step="any"></label>
     <button type="button" class="advt wide" aria-expanded="false">進階設定（不確定可以不填）<span>▾</span></button>
    </form>
-   <div class="out" aria-live="polite"><div class="lab">扣除車位後的建物單價</div><div class="big" id="uo_u">—</div><p class="vd" id="uo_v"></p><dl id="uo_dl"></dl><p id="uo_p"></p><div class="cta" data-k="uo"></div></div>
+   <div class="out" aria-live="polite"><div class="lab" id="uo_l">扣除車位後的建物單價</div><div class="big" id="uo_u">—</div><p class="vd" id="uo_v"></p><dl id="uo_dl"></dl><p id="uo_p"></p><div class="cta" data-k="uo"></div></div>
   </div>
 
   <div class="calc" id="k_buytax">
@@ -682,8 +682,12 @@ async function save(t,row,msg){const {id,...rest}=row;const old=t==='listings'&&
 async function patch(t,id,obj,msg){return save(t,{id,...obj},msg)}
 
 /* ---------- 衍生 ---------- */
-const L=r=>{const p=num(r.price),g=num(r.area_total),pp=num(r.park_price)||0,pg=num(r.park_area)||0;return{r,id:r.id,name:r.name||'（未命名）',dist:r.district,type:r.type,price:p,ping:g,
- unit:p&&g&&g-pg>0?(p-pp)/(g-pg):null,uInc:['平面','機械上','機械下'].includes(r.parking)&&!(pp>0&&pg>0),age:r.built_year?NOW.getFullYear()-r.built_year:null,rooms:num(r.rooms),floor:num(r.floor),top:num(r.floors_total),park:r.parking,fire:r.kitchen_fire,
+// 成交單價：uNet＝扣車位、uCar＝含車位（只看有車位的）。車位有坪數、沒拆出價錢的成交，存的單價只扣了坪數會偏高，所以不當扣車位單價用
+const dAll=d=>num(d.total)>0&&num(d.area)>0?num(d.total)/num(d.area):null;
+const dNop=d=>/車位未拆價/.test(d.notes||'')||!(num(d.park_price)>0)&&!!dAll(d)&&num(d.unit)>dAll(d)*1.02;
+const uNet=d=>dNop(d)?null:num(d.unit)||null,uCar=d=>num(d.park_price)>0||dNop(d)?dAll(d):null;
+const L=r=>{const p=num(r.price),g=num(r.area_total),pp=num(r.park_price)||0,pg=num(r.park_area)||0,pk=pp>0&&pg>0&&g>pg;return{r,id:r.id,name:r.name||'（未命名）',dist:r.district,type:r.type,price:p,ping:g,
+ unit:p&&g?(pk?(p-pp)/(g-pg):p/g):null,uInc:['平面','機械上','機械下'].includes(r.parking)&&!pk,age:r.built_year?NOW.getFullYear()-r.built_year:null,rooms:num(r.rooms),floor:num(r.floor),top:num(r.floors_total),park:r.parking,fire:r.kitchen_fire,
  status:r.sale_status,built:r.house_check,ok:!!r.recommendable,own:r.owner_type,exp:r.entrust_end,fb:num(r.fb_price),fbChk:r.fb_check,layout:r.layout,fl:r.floor_text,photos:r.photos||[],
  feat:!!r.featured,pub:!!r.recommendable&&(r.house_check==='已確認成屋'||r.type==='土地')&&['銷售中','議價中'].includes(r.sale_status)}};
 const LS=()=>D.listings.map(L);
@@ -940,17 +944,17 @@ function lvrRows(text){const rows=parseCSV(text).filter(r=>r.length>5);if(!rows.
   const dt=roc(r[I.dt]);const byRaw=String(r[I.by]||'').trim(),bY0=/^\d{5,7}$/.test(byRaw)?roc(byRaw.padStart(7,'0').slice(0,7)):null,bY=bY0&&+bY0.slice(0,4)>1911?bY0:null,age=dt&&bY?Math.max(0,+dt.slice(0,4)-+bY.slice(0,4)):null;
   const d=dist0.replace(/區$/,''),dist=O.DIST.includes(d)?d:O.DIST.includes(dist0)?dist0:dist0;
   const lay=[r[I.r],r[I.l],r[I.w]].every(x=>x!==undefined&&x!=='')?`${r[I.r]}房${r[I.l]}廳${r[I.w]}衛`:null;
-  const note=(r[I.nt]||'').trim(),unitV=Math.round((tot-pp)/1e4/net*10)/10,odd=!(unitV>=5&&unitV<=200);
+  const note=(r[I.nt]||'').trim(),nop=pa>0&&!pp,unitV=Math.round((nop?tot/1e4/(ba/PING):(tot-pp)/1e4/net)*10)/10,odd=!(unitV>=5&&unitV<=200);
   const why=[pre?'預售屋':'',SPEC.test(note)?'備註':'' ,odd?'單價異常':''].filter(Boolean);
   const pa0=parseAddr(r[I.ad],dist0),ft=cnInt(r[I.top]),bym=/^\d{5,7}$/.test(byRaw)&&+byRaw.padStart(7,'0').slice(0,3)>0?byRaw.padStart(7,'0').slice(0,5):null;
   out.push({addr:half(r[I.ad]).replace(/^(台中市)/,'')||null,road:pa0?pa0.road:null,floors_total:ft,built_ym:bym,notion_id:'lvr:'+r[I.no],title:[dist0,(r[I.ad]||'').replace(/^(臺|台)中市/,'').replace(dist0,''),(r[I.bt]||'').replace(/\(.*\)/,'')].filter(Boolean).join('｜').slice(0,80),district:dist,date:dt,
-   total:Math.round(tot/1e3)/10,unit:unitV,area:Math.round(ba/PING*10)/10,park_price:pp?Math.round(pp/1e3)/10:null,floor:[r[I.fl],r[I.top]].filter(Boolean).join('／')||null,layout:lay,age,special:why.length>0,source:'實價登錄',notes:[why.length?'特殊：'+why.join('、'):'',note].filter(Boolean).join('｜')||null})}
+   total:Math.round(tot/1e3)/10,unit:nop?null:unitV,area:Math.round(ba/PING*10)/10,park_price:pp?Math.round(pp/1e3)/10:null,floor:[r[I.fl],r[I.top]].filter(Boolean).join('／')||null,layout:lay,age,special:why.length>0,source:'實價登錄',notes:[why.length?'特殊：'+why.join('、'):'',nop?'車位未拆價':'',note].filter(Boolean).join('｜')||null})}
  return{rows:out}}
 document.addEventListener('click',e=>{if(!e.target.closest('#lvrImp'))return;
  $('dT').textContent='匯入實價登錄';
  $('dB').innerHTML=`<p>到 <a href="https://plvr.land.moi.gov.tw/DownloadOpenData" target="_blank" rel="noopener">內政部實價登錄「資料下載」</a>，在「非本期下載 → 前季下載」選季別（或用「本期下載」），格式選 <b>CSV</b> 或 <b>XLS</b>，下載方式選「進階下載」並勾 <b>臺中市</b> 的 <b>不動產買賣</b>。解壓縮後找 <b>b_lvr_land_a</b>（.csv 或 .xls）拖到下面。<br><span class="small">b_lvr_land_b 是預售屋，匯入的話會全部標成「特殊」，不算進單價中位數。</span></p>
   <label class="phdrop wide" id="lvrDrop">把檔案拖到這裡，或點這裡選擇（CSV 或 Excel 都可以）<input id="lvrIn" type="file" accept=".csv,.xls,.xlsx,text/csv"></label><div id="lvrPv" style="margin-top:12px"></div>
-  <p class="small">只匯入含建物的交易（不含純土地、純車位）。單價會扣掉車位價與車位坪數；親友交易、增建外推、預售屋交屋或讓渡、單價明顯異常（每坪低於 5 萬或高於 200 萬）會標成「特殊」，不算進單價中位數。重複匯入同一個檔案不會重複新增。</p>`;
+  <p class="small">只匯入含建物的交易（不含純土地、純車位）。單價會扣掉車位價與車位坪數；車位沒有拆出價錢的，只跟同樣含車位的成交比；親友交易、增建外推、預售屋交屋或讓渡、單價明顯異常（每坪低於 5 萬或高於 200 萬）會標成「特殊」，不算進單價中位數。重複匯入同一個檔案不會重複新增。</p>`;
  $('dF').innerHTML=`<span></span><button class="btn pri" type="button" id="lvrGo" disabled>匯入</button>`;
  let parsed=[];const show=async file=>{$('lvrPv').innerHTML='讀取中…';const r=lvrRows(await readCSVFile(file));if(r.err){$('lvrPv').innerHTML='<p class="small" style="color:var(--acc)">'+esc(r.err)+'</p>';return}
   const have=new Set(D.deals.filter(x=>x.addr).map(x=>x.notion_id).filter(Boolean)),old=new Set(D.deals.filter(x=>!x.addr).map(x=>x.notion_id).filter(Boolean));
@@ -993,10 +997,10 @@ function openLvr(cid){const c=byId('communities',cid);if(!c)return;
  $('dB').innerHTML=`<p class="small" style="margin-top:0">比對地址：${esc(addrs.join('、'))}</p>
   ${hits.length?`<p>在實價登錄找到 <b>${hits.length}</b> 筆同門牌的成交，下面已幫你勾好「同一路段、總樓層和完工年月都相同」的大樓，也就是同一個社區。不對的可以取消勾選。</p>`:`<p>實價登錄裡<b>沒有找到這個門牌</b>的成交（可能還沒有人成交，或地址寫法不同）。下面列出同一條路上的其他大樓，確定是這個社區的再勾選。</p>`}
   ${noAddr?`<p class="small" style="color:var(--acc)">還有 ${noAddr} 筆成交是舊版匯入、缺門牌資料，比對不到。請到「匯入實價登錄」把同一份檔案再匯入一次補上。</p>`:''}
-  <div style="display:grid;gap:8px;margin-top:10px">${gs.map(([f,ds])=>{const doors=[...new Set(ds.map(door))].slice(0,8);const u=med(ds.filter(d=>!d.special&&num(d.unit)).map(d=>num(d.unit)));return`<label class="card" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;cursor:pointer"><input type="checkbox" data-lg="${esc(f)}"${mine.has(f)?' checked':''} style="margin-top:4px;width:18px;height:18px"><span><b>${esc(desc(f))}</b>・${ds.length} 筆${u?'・單價中位 '+esc(f1(u))+' 萬/坪':''}<br><span class="small">門牌：${esc(doors.join('、'))}${ds.length&&new Set(ds.map(door)).size>8?' 等':''}・${esc(rp(ds[0].road)[1])}</span></span></label>`}).join('')||'<p class="empty">這條路上沒有任何成交紀錄。</p>'}</div>
+  <div style="display:grid;gap:8px;margin-top:10px">${gs.map(([f,ds])=>{const doors=[...new Set(ds.map(door))].slice(0,8);const u=med(ds.filter(d=>!d.special&&uNet(d)).map(uNet));return`<label class="card" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;cursor:pointer"><input type="checkbox" data-lg="${esc(f)}"${mine.has(f)?' checked':''} style="margin-top:4px;width:18px;height:18px"><span><b>${esc(desc(f))}</b>・${ds.length} 筆${u?'・單價中位 '+esc(f1(u))+' 萬/坪':''}<br><span class="small">門牌：${esc(doors.join('、'))}${ds.length&&new Set(ds.map(door)).size>8?' 等':''}・${esc(rp(ds[0].road)[1])}</span></span></label>`}).join('')||'<p class="empty">這條路上沒有任何成交紀錄。</p>'}</div>
   <p id="lvSum" style="margin:12px 0 0"></p>`;
  const pick=()=>[...document.querySelectorAll('[data-lg]:checked')].flatMap(x=>G[x.dataset.lg]||[]);
- const sum=()=>{const ds=pick(),u=med(ds.filter(d=>!d.special&&num(d.unit)).map(d=>num(d.unit)));$('lvSum').innerHTML=ds.length?`會把 <b>${ds.length}</b> 筆成交歸入「${esc(c.name)}」${u?'，一般交易單價中位數 <b>'+esc(f1(u))+'</b> 萬/坪':''}。以後匯入的新成交，只要是同一棟也會自動歸入。`:'沒有勾選任何大樓。';$('lv_go').disabled=!ds.length};
+ const sum=()=>{const ds=pick(),u=med(ds.filter(d=>!d.special&&uNet(d)).map(uNet));$('lvSum').innerHTML=ds.length?`會把 <b>${ds.length}</b> 筆成交歸入「${esc(c.name)}」${u?'，一般交易單價中位數 <b>'+esc(f1(u))+'</b> 萬/坪':''}。以後匯入的新成交，只要是同一棟也會自動歸入。`:'沒有勾選任何大樓。';$('lv_go').disabled=!ds.length};
  $('dF').innerHTML=`<span></span><span style="display:flex;gap:8px"><button class="btn" type="button" id="lv_x">取消</button><button class="btn pri" type="button" id="lv_go">歸入社區</button></span>`;
  $('dB').onchange=e=>{if(e.target.dataset.lg!=null)sum()};sum();$('lv_x').onclick=()=>$('dlg').close();
  $('lv_go').onclick=async()=>{const b=$('lv_go');b.disabled=true;b.textContent='處理中…';const ds=pick(),ids=ds.map(d=>d.id),sel=new Set(ids);
@@ -1010,13 +1014,13 @@ function openLvr(cid){const c=byId('communities',cid);if(!c)return;
  if(!$('dlg').open)$('dlg').showModal()}
 
 /* ---------- 社區實價 ---------- */
-function renderMarket(){const ls0=LS().filter(l=>l.unit&&l.status!=='已成交'&&l.type!=='土地'),ls=ls0.filter(l=>!l.uInc),skip=ls0.length-ls.length;const deals=D.deals.filter(p=>!p.special&&num(p.unit));
- const ds=O.DIST.map(d=>({d,a:med(ls.filter(l=>l.dist===d).map(l=>l.unit)),an:ls.filter(l=>l.dist===d).length,b:med(deals.filter(p=>p.district===d).map(p=>num(p.unit))),bn:deals.filter(p=>p.district===d).length})).filter(x=>x.an||x.bn);
- if($('mSkip'))$('mSkip').textContent=skip?'另有 '+skip+' 間有車位、但車位價或坪數沒填的物件，算不出扣車位單價，沒有列入綠條。':'';
+function renderMarket(){const ls0=LS().filter(l=>l.unit&&l.status!=='已成交'&&l.type!=='土地'),ls=ls0.filter(l=>!l.uInc),skip=ls0.length-ls.length;const deals=D.deals.filter(p=>!p.special&&uNet(p)),dn=D.deals.filter(p=>!p.special&&dNop(p)).length;
+ const ds=O.DIST.map(d=>({d,a:med(ls.filter(l=>l.dist===d).map(l=>l.unit)),an:ls.filter(l=>l.dist===d).length,b:med(deals.filter(p=>p.district===d).map(uNet)),bn:deals.filter(p=>p.district===d).length})).filter(x=>x.an||x.bn);
+ if($('mSkip'))$('mSkip').textContent=(skip?'另有 '+skip+' 間有車位、但車位價或坪數沒填的物件，算不出扣車位單價，沒有列入綠條。':'')+(dn?'另有 '+dn.toLocaleString('zh-Hant')+' 筆成交的車位沒有拆出價錢，沒有列入橘線。':'');
  const mx=Math.max(1,...ds.flatMap(x=>[x.a||0,x.b||0]))*1.1;
  $('mDist').innerHTML=ds.length?ds.map(x=>`<div class="drow"><span>${esc(x.d)}</span><span class="tr">${x.a?`<i style="width:${x.a/mx*100}%"></i>`:''}${x.b?`<b style="left:${x.b/mx*100}%"></b>`:''}</span><span class="small">${x.a?'開 '+esc(f1(x.a))+'（'+x.an+'）':''}${x.b?' 成 '+esc(f1(x.b))+'（'+x.bn+'）':''}</span></div>`).join(''):'<p class="empty">還沒有可計算的單價。</p>';
  const pr=[...D.deals].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,40);
- $('mDeals').tBodies[0].innerHTML=pr.length?pr.map(p=>`<tr class="click" data-edit="deals:${p.id}"><td>${esc(p.title)}${p.special?' <span class="chip warn">特殊</span>':''}</td><td>${esc(p.district||'')}</td><td>${esc(p.date||'')}</td><td>${p.total!=null?esc(p.total)+' 萬':''}</td><td>${esc(p.unit??'')}</td><td>${esc(p.area??'')}</td></tr>`).join(''):'<tr><td colspan="6" class="small">還沒有成交紀錄。</td></tr>';
+ $('mDeals').tBodies[0].innerHTML=pr.length?pr.map(p=>`<tr class="click" data-edit="deals:${p.id}"><td>${esc(p.title)}${p.special?' <span class="chip warn">特殊</span>':''}</td><td>${esc(p.district||'')}</td><td>${esc(p.date||'')}</td><td>${p.total!=null?esc(p.total)+' 萬':''}</td><td>${dNop(p)&&dAll(p)?esc(f1(dAll(p)))+'<br><span class="small" title="車位沒有拆出價錢，這是含車位的單價">含車位</span>':esc(p.unit??'')}</td><td>${esc(p.area??'')}</td></tr>`).join(''):'<tr><td colspan="6" class="small">還沒有成交紀錄。</td></tr>';
  $('mComm').innerHTML=D.communities.length?D.communities.map(c=>{const n=D.deals.filter(d=>d.community_id===c.id).length,k=D.listings.filter(l=>l.community_id===c.id).length;return`<button class="card" type="button" style="text-align:left" data-edit="communities:${c.id}"><h3 style="margin:0 0 4px;font-size:19px">${esc(c.name)}</h3><div class="small">${esc([c.district,c.type,c.built_year&&c.built_year+' 年',c.units&&c.units+' 戶',c.fee_per_ping&&c.fee_per_ping+' 元/坪'].filter(Boolean).join(' · '))}</div>${c.price_range?'<p style="margin:8px 0 0"><span class="chip acc">行情 '+esc(c.price_range)+' 萬/坪</span></p>':''}${c.pros?'<p style="margin:8px 0 0;font-size:14px">＋ '+esc(c.pros)+'</p>':''}${c.cons?'<p style="margin:4px 0 0;font-size:14px;color:var(--mute)">－ '+esc(c.cons)+'</p>':''}<p class="small" style="margin:8px 0 0">${k} 個物件 · ${n} 筆成交</p></button>`}).join(''):'<p class="empty">還沒有社區資料。</p>'}
 
 /* ---------- 通用表單 ---------- */
@@ -1151,10 +1155,10 @@ function enhanceListing(row){
   // 無車位：車位相關欄位停用
   const noP=v('parking')==='無車位'||!v('parking');['parking_entry','park_area','park_price','parking_no','parking_rights'].forEach(k=>{const e=$('f_'+k);if(e){e.disabled=noP;e.closest('label')?.classList.toggle('off',noP)}});
   // 單價提示
-  const pr=+v('price'),ar=+v('area_total'),pp=+v('park_price')||0,pa=+v('park_area')||0;const hasP=['平面','機械上','機械下'].includes(v('parking')),inc=hasP&&!(pp>0&&pa>0);
-  hint('price',pr&&ar&&ar-pa>0?(inc?'含車位單價約 '+(pr/ar).toFixed(1)+' 萬/坪（車位價、車位坪數補齊後才能扣車位）':'扣車位單價約 '+((pr-pp)/(ar-pa)).toFixed(1)+' 萬/坪'):'');
+  const pr=+v('price'),ar=+v('area_total'),pp=+v('park_price')||0,pa=+v('park_area')||0;const hasP=['平面','機械上','機械下'].includes(v('parking')),pk=pp>0&&pa>0&&ar>pa,inc=hasP&&!pk;
+  hint('price',pr&&ar?(inc?'含車位單價約 '+(pr/ar).toFixed(1)+' 萬/坪（車位價、車位坪數都有才會扣車位）':pk?'扣車位單價約 '+((pr-pp)/(ar-pa)).toFixed(1)+' 萬/坪':'單價約 '+(pr/ar).toFixed(1)+' 萬/坪'):'');
   {const ep=+v('entrust_price'),df=Math.round((pr-ep)*100)/100,n=x=>x.toLocaleString('zh-Hant');hint('entrust_price',!(pr&&ep)?'':!df?'和開價相同，前台不標示':'前台會顯示「原開價 '+n(ep)+' 萬，'+(df<0?'降 ':'漲 ')+n(Math.abs(df))+' 萬」'+(Math.abs(df)/ep>.2?'。差超過兩成，請確認數字沒打錯':''))}
-  hint('park_area',hasP&&!(pa>0)?'有車位，請補車位坪數（謄本或實價登錄可查）':'');hint('park_price',hasP&&!(pp>0)?'有車位，請補車位價；沒有單獨計價可填估價':'');
+  hint('park_area',hasP&&!(pa>0)?'有車位，請補車位坪數（謄本或實價登錄可查）':'');hint('park_price',hasP&&!(pp>0)?'不知道可以空白，單價會用含車位的算法；有估價再填':'');
   // 各分頁已填數量
   document.querySelectorAll('#ef fieldset[data-tab]').forEach(fs=>{const els=[...fs.querySelectorAll('input:not([type=file]):not([type=checkbox]),select,textarea:not([readonly])')];const n=els.filter(e=>e.value).length;const c=$('tc'+fs.dataset.tab);if(c)c.textContent=n+'/'+els.length});
   preview()}
@@ -1178,7 +1182,7 @@ function enhanceListing(row){
  $('ef').addEventListener('input',sync);$('ef').addEventListener('change',sync);window.__pv=preview;
  $('ef').addEventListener('click',e=>{const b=e.target.closest('[data-dir],[data-dirset]');if(!b)return;const i=b.closest('.dirf').querySelector('input'),x=b.dataset.dirset||b.dataset.dir;i.value=!b.dataset.dirset&&i.value===x?'':x;i.dispatchEvent(new Event('input',{bubbles:true}))});
  sync()}
-// 行情參考：同社區成交、同區近 12 個月成交、同區在售開價（都扣車位、排除特殊交易）
+// 行情參考：同社區成交、同區近 12 個月成交、同區在售開價（排除特殊交易；車位價不明的物件，改跟含車位的單價比）
 // ---------- 同門牌比對 ----------
 const DPC=new Map();const dParse=d=>{const k=d.id+'|'+(d.addr||'');if(!DPC.has(k))DPC.set(k,d.addr?parseAddr(d.addr,d.district):null);return DPC.get(k)};
 const sameDoor=(q,p)=>!!(q&&p&&q.road===p.road&&q.a!=null&&p.a!=null&&q.a<=p.b&&p.a<=q.b);
@@ -1190,16 +1194,15 @@ async function autoAssign(pool){const cs=D.communities.map(c=>({c,ps:[...(c.door
  return{n,names,amb}}
 const aaMsg=r=>r.n?'同門牌 '+r.n+' 筆自動歸入社區（'+r.names.slice(0,4).join('、')+(r.names.length>4?' 等':'')+'）'+(r.amb?'；'+r.amb+' 筆同時符合兩個社區，沒有歸入':''):'沒有找到可以自動歸入的同門牌成交'+(r.amb?'（'+r.amb+' 筆同時符合兩個社區）':'');
 document.addEventListener('click',async e=>{const b=e.target.closest('#lvrAuto');if(!b)return;b.disabled=true;b.textContent='比對中…';try{const r=await autoAssign(D.deals);renderAll();toast(aaMsg(r))}finally{b.disabled=false;b.textContent='重新比對所有社區'}});
-function mktRef(d){const pr=+d.price,ar=+d.area_total,pp=+d.park_price||0,pa=+d.park_area||0;if(!pr||!ar||ar-pa<=0)return'';const u=(pr-pp)/(ar-pa);
- if(['平面','機械上','機械下'].includes(d.parking)&&!(pp>0&&pa>0))return`<div class="mk"><div class="pvk" style="margin-bottom:6px">行情參考</div>這間含車位約 <b>${esc(f1(pr/ar))}</b> 萬/坪<div class="small" style="margin-top:6px">車位價或車位坪數還沒填，算不出扣車位單價，所以先不跟實價成交（扣車位）比較。到「車位與設備」補齊就會出現。${(()=>{const n=dealsAtDoor(d.address,d.district).length;return n?'<br>這個門牌在實價登錄有 '+n+' 筆成交，補齊後會一起比較。':''})()}</div></div>`;
- const cut=addDays(-365),dist=String(d.district||'').replace(/區$/,'');const ok=x=>!x.special&&num(x.unit);
+function mktRef(d){const pr=+d.price,ar=+d.area_total,pp=+d.park_price||0,pa=+d.park_area||0;if(!pr||!ar)return'';const pk=pp>0&&pa>0&&ar>pa,inc=['平面','機械上','機械下'].includes(d.parking)&&!pk,u=pk?(pr-pp)/(ar-pa):pr/ar,uv=inc?uCar:uNet;
+ const cut=addDays(-365),dist=String(d.district||'').replace(/區$/,'');const ok=x=>!x.special&&uv(x);
  const cid=typeof d.community_id==='string'&&!d.community_id.startsWith('new:')?d.community_id:null;
  const cm=cid?D.deals.filter(x=>x.community_id===cid&&ok(x)):[];const dm=D.deals.filter(x=>String(x.district||'').replace(/區$/,'')===dist&&(x.date||'')>=cut&&ok(x)&&(!d.type||!x.title||(d.type==='店面'?/店面|店鋪/.test(String(x.title||'').split('｜').pop()):!/透天/.test(x.title)===(d.type!=='透天/別墅'))));
- const lm=LS().filter(l=>l.id!==edit.id&&String(l.dist||'').replace(/區$/,'')===dist&&l.unit&&!l.uInc&&l.type===d.type&&['銷售中','議價中'].includes(l.status));
+ const lm=LS().filter(l=>l.id!==edit.id&&String(l.dist||'').replace(/區$/,'')===dist&&l.unit&&l.uInc===inc&&l.type===d.type&&['銷售中','議價中'].includes(l.status));
  const row=(lab,arr)=>{const m=med(arr);if(m==null)return'';const p=(u-m)/m*100;return`<div>${esc(lab)}：中位 <b>${esc(f1(m))}</b> 萬/坪（${arr.length} 筆）・這間 <span class="${p>0?'up':'dn'}">${p>0?'高':'低'} ${esc(Math.abs(p).toFixed(0))}%</span></div>`};
  const sd=dealsAtDoor(d.address,d.district).filter(x=>!cid||x.community_id!==cid).filter(ok);
- const rows=[row('同門牌實價成交',sd.map(x=>num(x.unit))),row('同社區實價成交',cm.map(x=>num(x.unit))),row((d.district||'同區')+' 近 12 個月成交',dm.map(x=>num(x.unit))),row((d.district||'同區')+' 同類型在售開價',lm.map(l=>l.unit))].filter(Boolean);
- return`<div class="mk"><div class="pvk" style="margin-bottom:6px">行情參考（扣車位）</div>這間約 <b>${esc(f1(u))}</b> 萬/坪${rows.length?rows.join(''):'<div class="small">還沒有可比較的成交或在售資料。到「社區實價」匯入實價登錄後就會出現。</div>'}</div>`}
+ const rows=[row('同門牌實價成交',sd.map(uv)),row('同社區實價成交',cm.map(uv)),row((d.district||'同區')+' 近 12 個月成交',dm.map(uv)),row((d.district||'同區')+' 同類型在售開價',lm.map(l=>l.unit))].filter(Boolean);
+ return`<div class="mk"><div class="pvk" style="margin-bottom:6px">行情參考（${inc?'含車位':'扣車位'}）</div>這間約 <b>${esc(f1(u))}</b> 萬/坪${rows.length?rows.join(''):'<div class="small">還沒有可比較的成交或在售資料。到「社區實價」匯入實價登錄後就會出現。</div>'}${inc?'<div class="small" style="margin-top:6px">車位價或車位坪數沒填，所以用含車位的單價，只跟同樣有車位的成交比。補齊後會改用扣車位比較。</div>':''}</div>`}
 function openEdit(t,id,pre){const row=id?{...byId(t,id)}:{...(t==='listings'?{sale_status:'待上架'}:{}),...(pre||{})};if(id&&!row.id)return;if(t==='listings')Object.assign(row,splitLayout(row));edit={t,id,photos:[...(row.photos||[])],doors:(row.doors&&row.doors.length?row.doors:row.address?[{addr:row.address,src:'manual'}]:[]).map(x=>({...x}))};
  $('dT').textContent=(id?'編輯':'新增')+F[t].title+(id?'：'+String(row[F[t].name]||'').slice(0,30):'');
  $('dlg').classList.toggle('xl',t==='listings');
@@ -1359,13 +1362,17 @@ function calcAfford(){if(need('afford',['af_inc','af_down']))return;const inc=V(
  dl('ao_dl',[['每月最多可繳房貸',W(maxPay)],['收入可支撐的貸款',WW(maxLoan)],'-',['這個總價要貸',WW(loan)],['每月月繳',W(pay)],['月付占收入',inc?Math.round((pay+debt)/inc*100)+'%':'—'],['#','自備款用在哪裡',WW(P*(1+c)-loan)],['頭期款',WW(P-loan)],['稅費、代書費（概估）',WW(P*c0)],...(fr?[[`仲介服務費（預估 ${fr}%）`,WW(P*fr/100)]]:[])]);
  VD('ao_v',`以月收入 ${W(inc)}、自備款 ${f1(down/1e4)} 萬來算，大約可以買 ${f1(Math.floor(P/1e3)/10)} 萬以內的房子，每月房貸約 ${W(pay)}。`+(fr?`自備款已預留 ${fr}% 仲介服務費，實際比例另外談。`:''));
  $('ao_p2').textContent=pDown<pInc?'卡在自備款：多存自備款最能拉高總價。':'卡在收入：貸款已經到月收入能負擔的上限，拉長年期可以再往上。'}
-function calcUnit(){if(need('unit',['un_p','un_g']))return;const p=V('un_p'),g=V('un_g'),cp=V('un_cp')||0,cg=V('un_cg')||0,m=V('un_m'),a=V('un_a');
- const u=p&&g&&g-cg>0?(p-cp)/(g-cg):null;$('uo_u').textContent=u?f1(u)+' 萬/坪':'—';
- const rows=[['含車位單價（總價÷總坪）',p&&g?f1(p/g)+' 萬/坪':'—'],['建物價（扣車位）',p!=null?f1(p-cp)+' 萬':'—'],['建物坪數（扣車位）',g?f1(g-cg)+' 坪':'—']];
- if(m&&g){const pub=g-cg-m-(a||0);rows.push('-',['公設坪數（不含車位）',f1(pub)+' 坪'],['公設比（扣車位）',Math.round(pub/(g-cg)*1000)/10+'%'],['主建物單價',p?f1((p-cp)/m)+' 萬/坪':'—'])}
- dl('uo_dl',rows);VD('uo_v',u?`扣掉車位後，這間每坪大約 ${f1(u)} 萬。跟同社區或附近物件比價時，用這個數字比較公平。`:'車位坪數要小於總坪數。');
- const d=$('un_l').value?LS().find(l=>l.id===$('un_l').value)?.dist:null;const ds=d?D.deals.filter(x=>x.district===d&&!x.special).map(x=>num(x.unit)):[];const mm=med(ds);
- $('uo_p').textContent=u&&mm?`${d}成交中位數 ${f1(mm)} 萬/坪（${ds.length} 筆），這間${u>mm?'高':'低'}了 ${f1(Math.abs(u-mm))} 萬/坪。`:'在「社區實價」補上成交紀錄後，這裡會自動跟同區成交比較。'}
+function calcUnit(){if(need('unit',['un_p','un_g']))return;const p=V('un_p'),g=V('un_g'),cp=V('un_cp'),cg=V('un_cg'),m=V('un_m'),a=V('un_a');
+ // 車位價和坪數都知道才一起扣；只知道一個就都不扣，不然單價會失真
+ const both=cp>0&&cg>0,inc=!both&&(cp>0||cg>0),none=cp===0&&cg===0,bad=both&&(g<=cg?'車位坪數要小於總坪數。':p<=cp?'車位價要小於總價。':''),u=bad||!p||!g?null:both?(p-cp)/(g-cg):p/g;
+ $('uo_l').textContent=both?'扣除車位後的建物單價':inc?'含車位的單價':'每坪單價';$('uo_u').textContent=u?f1(u)+' 萬/坪':'—';
+ const rows=bad?[]:both?[['含車位單價（總價÷總坪）',p&&g?f1(p/g)+' 萬/坪':'—'],['建物價（扣車位）',f1(p-cp)+' 萬'],['建物坪數（扣車位）',f1(g-cg)+' 坪']]:[['總價',f1(p)+' 萬'],['權狀總坪數',f1(g)+' 坪']];
+ if(inc)rows.push(cg>0?['車位坪數（沒有扣）',f1(cg)+' 坪']:['車位價（沒有扣）',f1(cp)+' 萬']);
+ if(inc&&cg>0&&g>cg)rows.push(['#','如果車位價是','扣車位單價'],...[100,150,200].filter(x=>p>x*2).map(x=>[x+' 萬',f1((p-x)/(g-cg))+' 萬/坪']));
+ if(m&&g&&!bad){const pub=g-(cg||0)-m-(a||0),t=cg>0?'（扣車位）':cg===0?'':'（含車位）';rows.push('-',['公設坪數'+(cg>0?'（不含車位）':t),f1(pub)+' 坪'],['公設比'+t,Math.round(pub/(g-(cg||0))*1000)/10+'%'],['主建物單價'+(both||none?'':'（含車位價）'),p?f1((p-(both?cp:0))/m)+' 萬/坪':'—'])}
+ dl('uo_dl',rows);VD('uo_v',bad||!u?bad||'—':both?`扣掉車位後，這間每坪大約 ${f1(u)} 萬。跟同社區或附近物件比價時，用這個數字比較公平。`:inc?`${cg>0?'車位價':'車位坪數'}還不知道，所以總價和坪數都先不扣，含車位每坪大約 ${f1(u)} 萬。`:none?`這間沒有車位，每坪大約 ${f1(u)} 萬。`:`車位還沒填，先用總價除以總坪數，每坪大約 ${f1(u)} 萬。`);
+ const d=$('un_l').value?LS().find(l=>l.id===$('un_l').value)?.dist:null,uv=both||none?uNet:uCar,ds=d&&(both||inc||none)?D.deals.filter(x=>x.district===d&&!x.special&&uv(x)).map(uv):[],mm=med(ds);
+ $('uo_p').textContent=bad?'':u&&mm?`${d}${inc?'含車位':''}成交中位數 ${f1(mm)} 萬/坪（${ds.length} 筆），這間${u>mm?'高':'低'}了 ${f1(Math.abs(u-mm))} 萬/坪。`:!both&&!inc&&!none?'有車位的話，補上車位坪數或車位價，才能跟同區成交比較。':'從上面選一間物件，這裡會自動跟同區成交比較。'}
 // 仲介服務費：另外談，勾選並輸入 % 才加總
 const feeOf=(k,p)=>{const on=$(k+'_feeOn').checked,r=on?V(k+'_fee'):null,fee=r?p*r/100:0;return{fee,rows:on?[['仲介服務費'+(r?`（${r}%）`:''),r?W(fee):'輸入 % 後加總']]:[]}};
 function feeSync(){['fs','bt','st'].forEach(k=>$(k+'_feeL').style.display=$(k+'_feeOn').checked?'':'none')}

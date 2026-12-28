@@ -9,9 +9,11 @@
 .tw-sp{position:absolute;display:block;opacity:0;transform:translateY(7%);transition:transform .75s cubic-bezier(.2,.75,.2,1),opacity .28s;pointer-events:none;max-width:none}
 .tw-sp.tw-up{opacity:1;transform:none;filter:drop-shadow(0 0 16px #ffcf86a6);animation:twg 2.8s 1s ease-in-out infinite alternate}
 @keyframes twg{to{filter:drop-shadow(0 0 24px #ffd793cc)}}
-.tw .tw-lb{position:absolute;left:var(--x);top:var(--y);z-index:2;transform:translate(-50%,-50%);display:flex;align-items:baseline;gap:7px;min-height:44px;padding:8px 10px;border:0;background:none;color:#fff8e8;font:400 clamp(14px,1.35vw,18px)/1.4 var(--serif);letter-spacing:.1em;white-space:nowrap;text-shadow:0 0 3px #161917,0 0 8px #161917,0 1px 16px #161917;transition:opacity .4s,color .3s,transform .75s cubic-bezier(.2,.75,.2,1);cursor:url(../cur-link.png) 6 5,pointer}
-.tw-lb small{font:500 13px/1 var(--sans,inherit);letter-spacing:.02em;color:#f0cf95}
-.tw-on .tw-lb{opacity:.34}.tw-on .tw-lb.tw-cur{opacity:1;color:#fff;transform:translate(-50%,calc(-50% - 1.9vw))}
+.tw .tw-lb{position:absolute;left:var(--x);top:var(--y);z-index:2;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;border:0;background:radial-gradient(closest-side,#161917c7,#16191780 55%,#16191700);color:#fff8e8;font:400 clamp(15px,1.45vw,20px)/1.4 var(--serif);letter-spacing:.2em;text-indent:.2em;white-space:nowrap;text-shadow:0 0 3px #161917,0 0 8px #161917,0 1px 16px #161917;transition:opacity .4s,color .3s,transform .75s cubic-bezier(.2,.75,.2,1);cursor:url(../cur-link.png) 6 5,pointer}
+.tw-lb small{font:400 13px/1.3 var(--sans,inherit);letter-spacing:.06em;text-indent:.06em;color:#f0cf95}
+.tw-lb small::before{content:"";display:block;width:34px;height:1px;margin:3px auto 5px;background:linear-gradient(90deg,#e2c59500,#fff1d2,#e2c59500);box-shadow:0 0 8px #ffcf86;transition:transform .7s cubic-bezier(.2,.75,.2,1)}
+.tw-on .tw-lb{opacity:.34}.tw-on .tw-lb.tw-cur{opacity:1;color:#fff;transform:translate(-50%,calc(-50% - 1.9vw))}.tw-lb.tw-cur small::before{transform:scaleX(2.1)}
+.tw-car{position:absolute;left:0;top:-1px;z-index:1;width:30px;height:2px;margin-left:-30px;transform-origin:100% 50%;border-radius:2px;background:linear-gradient(90deg,#ffcf8600,#ffe2ad 70%,#fff);box-shadow:0 0 9px 1px #ffc87899;pointer-events:none;will-change:transform}.tw-on .tw-car{visibility:hidden}
 .tw-card{position:absolute;z-index:3;width:264px;padding:18px 22px 20px;background:#242825f0;border-left:1px solid #e2c595;box-shadow:-8px 0 26px -10px #ffd99366;pointer-events:none;animation:twc .5s both}
 @keyframes twc{from{opacity:0}}
 .tw-card[hidden]{display:none}.tw-card h3{margin:0;font-size:20px;line-height:1.5}.tw-card p{margin:6px 0 0;font-size:14.5px;line-height:1.8;color:#d5d6cc}.tw-card .tw-n{margin-top:10px;color:#f0cf95;font-size:15px}
@@ -19,7 +21,7 @@
 .tw-tch .tw-card{pointer-events:auto}.tw.tw-tch .tw-go{display:flex}
 @media (max-width:760px){
  .tw-st{margin-inline:calc(50% - 50vw)}.tw-st>picture img{aspect-ratio:3/4}
- .tw .tw-lb{left:var(--mx);top:var(--my);font-size:15px;padding:8px 6px;gap:5px}.tw-on .tw-lb.tw-cur{transform:translate(-50%,calc(-50% - 4vw))}
+ .tw .tw-lb{left:var(--mx);top:var(--my);font-size:15px;padding:4px 6px;letter-spacing:.12em;text-indent:.12em}.tw-lb small::before{width:26px;margin:1px auto 3px}.tw-car{width:18px;margin-left:-18px}.tw-on .tw-lb.tw-cur{transform:translate(-50%,calc(-50% - 4vw))}
  .tw-card{left:0;right:0;bottom:0;width:auto;padding:16px 20px 18px;border-left:0;border-top:1px solid #e2c595;box-shadow:0 -8px 26px -10px #ffd99366;pointer-events:auto}
  .tw-card.tw-tp{top:0;bottom:auto;border-top:0;border-bottom:1px solid #e2c595;box-shadow:0 8px 26px -10px #ffd99366}
  .tw .tw-go{display:flex}
@@ -81,24 +83,41 @@ html.pv-lock,html.pv-lock body{overflow:hidden}
 .tw-ov g{cursor:url(../cur-link.png) 6 5,pointer;pointer-events:none}#pano.pv-on .tw-ov g{pointer-events:auto}
 .tw-ov path{fill:none;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
 .tw-ov .tw-w{stroke:#0000;stroke-width:16;fill:#0000;pointer-events:all}
-.tw-tip,.tw-lm{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
-.tw-tip{opacity:0;transition:opacity .25s;z-index:3;width:auto;height:auto}.tw-tip.tw-s{opacity:1}
-.tw-tip{margin:0;display:block}.tw-tip b,.tw-tip small{display:block;white-space:nowrap;text-align:center}
-.tw-tip::before{content:"";position:absolute;inset:0;background:#e2c595;z-index:-1}
-.tw-tip{padding:8px 16px 9px;color:#23211b;translate:-50% -100%;isolation:isolate}.tw-tip b{font:400 17px/1.45 var(--serif);letter-spacing:.06em}.tw-tip small{font-size:13.5px;line-height:1.45;color:#4a4334}
-.tw-lm{opacity:0;transition:opacity .35s}.tw-lm.tw-s{opacity:1}
-.tw-lm span{position:absolute;left:0;bottom:22px;transform:translateX(-50%);padding:3px 8px 4px;background:#1f2321c4;font-size:13.5px;line-height:1.5;letter-spacing:.04em;white-space:nowrap;color:#f1ede2}
-.tw-lm::before{content:"";position:absolute;left:0;bottom:0;width:1px;height:22px;background:linear-gradient(#e2c595,#fff6dd)}
-.tw-rd span{bottom:-10px;background:none;color:#ffe3b0;font-size:13px;text-shadow:0 0 3px #161917,0 0 8px #161917,0 0 12px #161917}.tw-rd::before{display:none}
+/* 標示：社區＝直排的光縫，地標＝線條圖示，核心路段＝順著路寫 */
+.tw-tip,.tw-lm,.tw-cr{position:absolute;left:0;top:0;pointer-events:none}.tw-lm,.tw-cr{width:0;height:0}
+.tw-lm{--d:0s;opacity:0;transition:opacity .4s var(--d)}.tw-lm.tw-s{opacity:1}
+.tw-first .tw-lm{--d:calc(1.5s + var(--i,0)*.13s)}
+.tw-lm::before{content:"";position:absolute;left:0;bottom:0;width:1px;height:22px;background:linear-gradient(#e2c59500,#ffe9c2);transform:scaleY(0);transform-origin:bottom;transition:transform .7s var(--d) cubic-bezier(.2,.75,.2,1)}.tw-lm.tw-s::before{transform:none}
+.tw-lm span{position:absolute;left:0;white-space:nowrap}
+.tw-pt span{bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:4px 16px 4px 13px;font-size:13.5px;line-height:1.5;letter-spacing:.06em;color:#f1ede2;text-shadow:0 0 4px #161917;background:linear-gradient(90deg,#16191700,#161917c7 16%,#161917c7 84%,#16191700)}
+.tw-lm svg{position:static;flex:none;width:16px;height:16px;overflow:visible}.tw-lm svg path{stroke:#e2c595;stroke-width:1.15;stroke-linecap:round}
+.tw-gn span{color:#dbe6c4}.tw-gn svg path{stroke:#b4cd8c}.tw-gn::before{background:linear-gradient(#b4cd8c00,#d6e8b2)}
+.tw-lm.tw-fa.tw-s{opacity:.5}
+/* 社區名 */
+.tw-nm::before{height:calc(14px + var(--u,0px) + var(--h,100px));background:linear-gradient(#e2c59500,#ffdfa6 45%,#fff6dd);box-shadow:0 0 7px #ffcf8699}
+.tw-nm::after{content:"";position:absolute;left:-2.5px;bottom:-3px;width:6px;height:6px;rotate:45deg;background:#fff6dd;box-shadow:0 0 10px 2px #ffcf86;animation:twn 2.8s ease-in-out infinite alternate}
+@keyframes twn{from{opacity:.45}}
+.tw-nm span{left:1px;bottom:calc(14px + var(--u,0px));writing-mode:vertical-rl;text-combine-upright:digits 2;padding:10px 5px 4px 7px;font:400 16px/1.3 var(--serif);letter-spacing:.16em;color:#ffe9c2;text-shadow:0 0 3px #161917,0 0 7px #161917,0 0 12px #161917;background:linear-gradient(90deg,#161917d9,#161917a6 60%,#16191700);clip-path:inset(100% 0 0);transition:clip-path .9s calc(var(--d) + .15s) cubic-bezier(.2,.75,.2,1)}
+.tw-nm.tw-s span{clip-path:inset(0)}
+/* 透天和土地的路段：可以點 */
+.tw-sr::before{height:calc(12px + var(--u,0px))}.tw-sr::after{display:none}
+.tw-sr span{left:0;bottom:calc(12px + var(--u,0px));transform:translateX(-50%);writing-mode:horizontal-tb;padding:4px 16px 6px;letter-spacing:.1em;background:radial-gradient(closest-side,#161917d9 40%,#16191700);pointer-events:auto;cursor:url(../cur-link.png) 6 5,pointer}
+.tw-sr span::after{content:"";position:absolute;left:16px;right:16px;bottom:2px;height:1px;background:linear-gradient(90deg,#e2c59500,#ffdfa6,#e2c59500);box-shadow:0 0 6px #ffcf86}
+.tw-sr:not(.tw-s) span{pointer-events:none}.tw-sr small{margin-left:7px;font:400 12.5px/1 var(--sans,inherit);color:#e8e4d8;letter-spacing:.02em}
+/* 核心路名 */
+.tw-cr{opacity:0;transition:opacity .34s}.tw-cr.tw-s{opacity:1;transition-duration:.8s}.tw-first .tw-cr{transition-delay:2.4s}
+.tw-cr span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);padding:2px 20px 3px calc(20px + .3em);white-space:nowrap;font:500 16px/1.35 var(--serif);letter-spacing:.3em;color:#fff3d6;text-shadow:0 0 2px #161917,0 0 6px #161917;background:linear-gradient(90deg,#16191700,#161917d1 20%,#161917d1 80%,#16191700)}
+.tw-cr.tw-v span{writing-mode:vertical-rl;padding:calc(20px + .3em) 3px 20px;background:linear-gradient(#16191700,#161917d1 20%,#161917d1 80%,#16191700)}
+/* 滑過或點選 */
+.tw-tip{opacity:0;transition:opacity .25s;z-index:3;margin:0;padding:12px 22px 12px;translate:-50% -100%;isolation:isolate;text-align:center;white-space:nowrap;background:#1b1f1df2;box-shadow:0 10px 30px -8px #000a,0 0 34px -10px #ffcf86}.tw-tip.tw-s{opacity:1}
+.tw-tip::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,#e2c59500,#fff1d2,#e2c59500);box-shadow:0 0 10px 1px #ffcf86;transform:scaleX(0);transition:transform .6s cubic-bezier(.2,.75,.2,1)}.tw-tip.tw-s::before{transform:none}
+.tw-tip b,.tw-tip small{display:block}.tw-tip b{font:400 18px/1.5 var(--serif);letter-spacing:.12em;color:#fff6e2}.tw-tip small{font-size:13.5px;line-height:1.6;letter-spacing:.06em;color:#f0cf95}
 .pv-spots small{margin-left:5px;font-size:12.5px;color:#e2c595}
 .tw-ls{margin-top:10px;max-height:34vh;overflow:auto}.tw-ls a{display:flex;align-items:baseline;gap:12px;min-height:46px;padding:9px 0;border-top:1px solid #ffffff1f;color:inherit;text-decoration:none}.tw-ls a b{font:400 18px/1.4 var(--serif);color:#f0cf95;white-space:nowrap}.tw-ls a span{font-size:14px;line-height:1.5;color:#d5d6cc}.tw-ls a:hover span,.tw-ls a:focus-visible span{color:#fff;text-decoration:underline;text-underline-offset:4px}
-@media (max-width:760px){.tw-top button{padding:0 12px;font-size:14px}.pv-ttl{max-width:calc(100vw - 170px)}.tw-lm span{font-size:13px}}
+@media (max-width:760px){.tw-top button{padding:0 12px;font-size:14px}.pv-ttl{max-width:calc(100vw - 170px)}.tw-pt span{font-size:13px}.tw-nm span{font-size:15px}.tw-cr span{font-size:15px}}
 @media (max-width:374px){.pv-cr{font-size:11px!important;line-height:1.45!important;max-width:150px!important;bottom:max(14px,env(safe-area-inset-bottom))!important}.pv-spots{bottom:86px!important}}
 .tw-gl{position:absolute;inset:0;width:100%;height:100%}
-.tw-nm span{background:#1f2321d9;color:#f5d596;font:400 15px/1.5 var(--serif);letter-spacing:.06em;bottom:calc(14px + var(--u,0px));padding:2px 9px 3px}.tw-nm::before{height:calc(14px + var(--u,0px))}
-.tw-lm.tw-fa.tw-s{opacity:.5}
 #pano .tw-lsb{display:block;min-height:44px;margin-top:4px;padding:0;color:#f0cf95;font-size:14.5px;letter-spacing:.06em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;opacity:1}.tw-lsb[hidden]{display:none!important}.tw-lsb:hover{color:#fff}
 .tw-ls .tw-cb{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;min-height:46px;padding:10px 0;border:0;border-top:1px solid #ffffff1f;background:none;color:inherit;text-align:left}.tw-ls .tw-cb b{font:400 17px/1.5 var(--serif)}.tw-ls .tw-cb span{font-size:14px;color:#f0cf95;white-space:nowrap}.tw-ls .tw-cb:hover b,.tw-ls .tw-cb:focus-visible b{color:#f0cf95}
 .pv-info .tw-lh{margin-top:14px;padding-bottom:8px;font-size:13px;color:#b9bdb1}
 .tw-ls{padding-bottom:20px;margin-bottom:-14px;-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),#0000);mask-image:linear-gradient(#000 calc(100% - 34px),#0000)}
-.tw-sr span{pointer-events:auto;cursor:pointer;background:#1f2321d9;border-bottom:1px dashed #e2c595}.tw-sr:not(.tw-s) span{pointer-events:none}.tw-sr small{margin-left:6px;font:400 12.5px/1 var(--sans,inherit);color:#e8e4d8;letter-spacing:.02em}

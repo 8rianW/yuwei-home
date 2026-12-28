@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-TSdh22zr69nGsSycK6Ep9t0NTzQiDPhryjIimfTHV1Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
-<script src="move.js?v=1"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S1k6qeftvV/G7RUGDAPc73lY9UUyhdlFSNv3Ty6q5wU=' 'sha256-DPjshXqE5uSDIFLM5TVrQxe3oblCyPlszT/J8SKytx4=' 'sha256-kigYLzcX1u29HNGDpRGHAb42BDJk0gziZ8X+GPULe/8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<script src="move.js?v=2"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="Z0wZ3dnpp9iqy6g8tvXCI0tqU-umo2nPbLDPZs9Coe0">
 <title>昱韋嚴選好宅｜台中買房賣房，房仲王昱韋｜8W HOME</title>
@@ -12,11 +12,11 @@
 <meta property="og:description" content="住商不動產台中屯區加盟店・凱安不動產開發有限公司｜嚴選在售好宅，附房貸、新青安與稅費試算。">
 <meta property="og:site_name" content="昱韋嚴選好宅">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://8whome.pages.dev/">
-<link rel="canonical" href="https://8whome.pages.dev/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://8whome.pages.dev/#site", "url": "https://8whome.pages.dev/", "name": "昱韋嚴選好宅", "alternateName": ["8W HOME", "8whome", "8whome.pages.dev"], "inLanguage": "zh-Hant"}, {"@type": "RealEstateAgent", "@id": "https://8whome.pages.dev/#agent", "name": "昱韋嚴選好宅｜王昱韋", "url": "https://8whome.pages.dev/", "image": "https://8whome.pages.dev/me.jpg", "logo": "https://8whome.pages.dev/logo.png", "telephone": "+886-970-819-815", "areaServed": {"@type": "City", "name": "台中市"}, "parentOrganization": {"@type": "Organization", "name": "住商不動產 台中屯區加盟店（凱安不動產開發有限公司）"}}]}</script>
+<meta property="og:url" content="https://8whome.com/">
+<link rel="canonical" href="https://8whome.com/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://8whome.com/#site", "url": "https://8whome.com/", "name": "昱韋嚴選好宅", "alternateName": ["8W HOME", "8whome", "8whome.com"], "inLanguage": "zh-Hant"}, {"@type": "RealEstateAgent", "@id": "https://8whome.com/#agent", "name": "昱韋嚴選好宅｜王昱韋", "url": "https://8whome.com/", "image": "https://8whome.com/me.jpg", "logo": "https://8whome.com/logo.png", "telephone": "+886-970-819-815", "areaServed": {"@type": "City", "name": "台中市"}, "parentOrganization": {"@type": "Organization", "name": "住商不動產 台中屯區加盟店（凱安不動產開發有限公司）"}}]}</script>
 <meta name="theme-color" content="#232724">
-<meta property="og:image" content="https://8whome.pages.dev/og.jpg?v=20261227">
+<meta property="og:image" content="https://8whome.com/og.jpg?v=20261227">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -642,7 +642,7 @@ function renderDetail(id){const l=DATA.listings.find(x=>x.id===id);const box=$('
  if(!l){box.innerHTML='<a class="back" href="#home">← 回到所有物件</a><p class="empty">這間物件已下架或已成交。看看其他在售物件，或直接聯絡我。</p>';return}
  const ph=l.photos||[];box.innerHTML=`<a class="back" href="#home">← 回到所有物件</a>${ph.length?`<div class="galw"><div class="gal" id="gal">${ph.map((p,i)=>`<button class="gi" type="button" data-i="${i}" aria-label="放大看第 ${i+1} 張"><img src="${esc(photoUrl(p))}" alt="${esc(dispT(l))} 照片 ${i+1}" loading="${i?'lazy':'eager'}" decoding="async"></button>`).join('')}</div><p class="galcount small"><span id="gcur">1</span> / ${ph.length}・點照片可放大</p>${ph.length>1?`<div class="galnav"><button class="btn" type="button" id="gp" aria-label="上一張">←</button><button class="btn" type="button" id="gn" aria-label="下一張">→</button></div>`:''}</div>`:''}<div class="det"><div><div class="head"><div class="kick">${esc([DD(l.district),l.community&&!dispT(l).includes(l.community)?l.community:'',l.type].filter(Boolean).join(' · '))}</div><h2>${segT(dispT(l))}</h2><div class="price">${l.price!=null?esc(l.price.toLocaleString('zh-Hant'))+'<small>萬</small>':'價格洽詢'}</div>${pchg(l,1)}</div>
  <div class="specs">${specs(l)}</div>${orient(l)}${l.intro?`<div class="intro">${introHTML(l.intro)}</div>`:''}<p class="note">${esc(NOTE)}</p></div>
- <div class="side"><div class="box ask"><h3>想看這間？</h3><p>名稱和連結會自動複製好，到 LINE 貼上就能問。</p><div class="askbtn"><button class="btn pri" type="button" data-ask="${esc(l.id)}">用 LINE 問這間</button><a class="btn" href="tel:0970819815">撥電話</a></div><button class="linkbtn" type="button" id="share" data-share="item" data-url="https://8whome.pages.dev/house/${esc(l.id)}/" aria-haspopup="dialog">分享這間</button></div>
+ <div class="side"><div class="box ask"><h3>想看這間？</h3><p>名稱和連結會自動複製好，到 LINE 貼上就能問。</p><div class="askbtn"><button class="btn pri" type="button" data-ask="${esc(l.id)}">用 LINE 問這間</button><a class="btn" href="tel:0970819815">撥電話</a></div><button class="linkbtn" type="button" id="share" data-share="item" data-url="https://8whome.com/house/${esc(l.id)}/" aria-haspopup="dialog">分享這間</button></div>
  <div class="box"><a class="tl" href="#tools" data-loan="${esc(l.price??'')}">算這間每月要繳多少</a></div></div></div>
  ${related(l)}
  <div class="mbar"><button class="btn pri" type="button" data-ask="${esc(l.id)}">帶這間問我</button><a class="btn" href="tel:0970819815">撥電話</a></div>`;
@@ -891,7 +891,7 @@ st_hold:'持有期間與身分會決定房地合一稅的稅率。',st_fee:'談�
  tools.addEventListener('mouseleave',hide);tools.addEventListener('focusin',e=>{const x=fieldOf(e.target);clearTimeout(tm);if(x)tm=setTimeout(()=>show(x),700)});
  tools.addEventListener('focusout',hide);tools.addEventListener('input',hide);addEventListener('scroll',hide,{passive:true})}
 // 帶這間問我：複製物件名稱與連結，再打開 LINE（個人帳號連結無法預先填字，所以用貼上）
-{const SITE='https://8whome.pages.dev/';$('cbLine').href=$('askL').href=LINE_URL;
+{const SITE='https://8whome.com/';$('cbLine').href=$('askL').href=LINE_URL;
  const copy=async()=>{const m=$('askM');try{await navigator.clipboard.writeText(m.value);$('askS').textContent='已經幫你複製好，打開 LINE 後貼上送出就可以。'}catch(e){m.focus();m.select();$('askS').textContent='請長按下面的文字複製，再到 LINE 貼上。'}};
  document.addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(!b)return;e.preventDefault();const l=DATA.listings.find(x=>x.id===b.dataset.ask);if(!l)return;
   $('askM').value='你好，我想問這間：\n'+dispT(l)+(l.price!=null?'，'+l.price.toLocaleString('zh-Hant')+' 萬':'')+'\n'+SITE+'house/'+l.id+'/';$('askd').showModal();copy().then(()=>{$('askM').scrollTop=0})});

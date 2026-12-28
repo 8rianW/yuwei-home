@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://8whome.pages.dev/sitemap.xml
+Sitemap: https://8whome.com/sitemap.xml

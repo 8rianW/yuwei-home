@@ -9,7 +9,7 @@ from pathlib import Path
 SITE = 'https://8whome.com/'
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'house'
-VER = '13'
+VER = '14'
 FIRST, LAZY = 'loading="eager" fetchpriority="high"', 'loading="lazy"'  # 物件照片：第一張優先載，其餘滑到才載
 esc = lambda v: html.escape(str('' if v is None else v), quote=True)
 idx = (ROOT / 'index.html').read_text(encoding='utf-8')
@@ -367,7 +367,8 @@ def detail(l, order):
     ask = f'data-ask="{esc(t + ("，" + price(l) if l["price"] is not None else ""))}" data-url="{SITE}{url(l)}"'
     gal = ''
     if ph:
-        gal = ('<div class="galw"><div class="gal" id="gal">' + ''.join(f'<button class="gi" type="button" data-i="{i}" aria-label="放大看第 {i+1} 張"><img src="{esc(photo(p))}" alt="{esc(t)} 照片 {i+1}" {FIRST if not i else LAZY} decoding="async"></button>' for i, p in enumerate(ph))
+        small = f'<picture><source media="(max-width:760px)" srcset="{esc(thumb(ph[0]))}">'  # 手機先看小圖，原圖由 house.js 換上
+        gal = ('<div class="galw"><div class="gal" id="gal">' + ''.join(f'<button class="gi" type="button" data-i="{i}" aria-label="放大看第 {i+1} 張">{small if not i else ""}<img src="{esc(photo(p))}" alt="{esc(t)} 照片 {i+1}" {FIRST if not i else LAZY} decoding="async">{"</picture>" if not i else ""}</button>' for i, p in enumerate(ph))
                + f'</div><p class="galcount small"><span id="gcur">1</span> / {len(ph)}・點照片可放大</p>'
                + ('<div class="galnav"><button class="btn" type="button" id="gp" aria-label="上一張">←</button><button class="btn" type="button" id="gn" aria-label="下一張">→</button></div>' if len(ph) > 1 else '') + '</div>')
     kick = ' · '.join(x for x in [place(l), l['community'] if l['community'] and l['community'] not in t else '', l['type']] if x)

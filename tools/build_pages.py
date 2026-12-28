@@ -125,6 +125,17 @@ road = lambda l: l['road'] if l.get('road') and l['road'] not in disp(l) else ''
 TP = ' class="tp"'
 
 
+# 欄位長字串指定換行處，與 index.html 的 brk 同一套
+def brk(v):
+    v = esc(v)
+    if '＋' in v:
+        return re.sub('＋[^＋]+', r'<em>\g<0></em>', v)
+    if len(v) > 10:
+        v = re.sub(r'(衛)([0-9]+陽台)$', r'\1<em>\2</em>', v)
+        v = re.sub(r'([^0-9.,/])([0-9]+/[0-9]+)$', r'\1<em>\2</em>', v)
+    return v
+
+
 def specs(l):
     u = unit(l)
     if LAND(l):
@@ -134,7 +145,7 @@ def specs(l):
         r = [('總價', price(l)), ('類型', l['type']), ('單價（含車位）' if uinc(l) else '單價（扣車位）', u and nf(u) + ' 萬/坪'), ('權狀坪數', l['ping'] and nf(l['ping']) + ' 坪'),
              ('主建物', l['mainPing'] and nf(l['mainPing']) + ' 坪'), ('路段', l.get('road')), ('商圈', '、'.join(AREAS(l))), ('格局', l['layout']), ('樓層', l['floorLabel']),
              ('屋齡', l['age'] is not None and nf(l['age']) + ' 年'), ('車位', l['parking']), ('管理費', l['fee'] and nf(l['fee'], 0) + ' 元/月'), ('社區戶數', l['units'] and nf(l['units'], 0) + ' 戶')]
-    return ''.join(f'<div{TP if k == "總價" else ""}><span>{esc(k)}</span><b>{esc(v).replace("衛", "衛<wbr>") if k == "格局" and len(v) > 10 and "＋" not in v else esc(v)}</b></div>' for k, v in r if v)
+    return ''.join(f'<div{TP if k == "總價" else ""}><span>{esc(k)}</span><b>{brk(v)}</b></div>' for k, v in r if v)
 
 
 # 介紹分段：與 intro.js 同一套規則，認得 AI 常用的各種標題寫法；改這裡也要改那裡

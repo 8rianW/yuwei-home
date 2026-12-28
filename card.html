@@ -73,6 +73,16 @@ dd a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:350px){.logo{display:none}.low{grid-template-columns:minmax(0,1fr) 92px;gap:0 10px}.qr figcaption{font-size:13px;letter-spacing:0}dd{font-size:21px}.motto{font-size:20px;letter-spacing:0}}
 html{cursor:default}
 @media(hover:hover) and (pointer:fine) and (forced-colors:none){html{cursor:url(cur-arrow.png) 6 5,default!important;cursor:-webkit-image-set(url(cur-arrow.png) 1x,url(cur-arrow-2x.png) 2x) 6 5,default!important;cursor:image-set(url(cur-arrow.png) 1x,url(cur-arrow-2x.png) 2x) 6 5,default!important}a[href],button{cursor:url(cur-link.png) 6 5,pointer!important;cursor:-webkit-image-set(url(cur-link.png) 1x,url(cur-link-2x.png) 2x) 6 5,pointer!important;cursor:image-set(url(cur-link.png) 1x,url(cur-link-2x.png) 2x) 6 5,pointer!important}}
+/* 滑鼠經過：與網站同一道光縫 */
+@media(hover:hover) and (pointer:fine){
+ dd a{background:linear-gradient(90deg,#e2c59500,var(--gold2) 22% 78%,#e2c59500) 50% 100%/0 1px no-repeat;transition:color .25s,background-size .42s cubic-bezier(.22,.7,.2,1)}
+ dd a:hover{color:var(--gold2);background-size:100% 1px}
+ .act a{transition:color .25s,border-color .25s,background-color .25s,background-size .42s cubic-bezier(.22,.7,.2,1),box-shadow .35s,translate .12s}
+ .act a:not(.pri){background-image:linear-gradient(90deg,#e2c59500,var(--gold2) 22% 78%,#e2c59500),radial-gradient(58% 100% at 50% 100%,#e2c59530,#e2c59500);background-repeat:no-repeat;background-position:50% 100%;background-size:0 1px,0 100%}
+ .act a:not(.pri):hover{background-size:100% 1px,100% 100%}
+ .act a.pri:hover{box-shadow:0 0 24px -6px #e2c595b3}
+ .act a:active{translate:0 1px}
+}
 @media(hover:none),(pointer:coarse){html{-webkit-user-select:none;user-select:none}.low dd{-webkit-user-select:text;user-select:text}}
 </style>
 </head>

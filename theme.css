@@ -1317,3 +1317,45 @@ html,label,.shd .btn:disabled,button:disabled,textarea[readonly]{cursor:default}
 @media (min-width:761px){#all .lhead .lfil{grid-template-columns:1fr 1fr}}
 /* 按「看多少萬內的物件」跳過來時，標題只拿焦點，不畫框 */
 #home .h2row h2:focus{outline:0}
+/* 滑鼠經過：同一道光縫。文字的線由中間展開，按鈕底邊透光，欄位底線亮起。
+   只動顏色和背景，不改尺寸；只給滑鼠用，手機點完不會殘留 */
+@media(hover:hover) and (pointer:fine){
+ :root{--slit:linear-gradient(90deg,#e2c59500,var(--gold2) 22% 78%,#e2c59500);--seep:radial-gradient(58% 100% at 50% 100%,#e2c59530,#e2c59500);--sl:.42s cubic-bezier(.22,.7,.2,1)}
+ /* 文字連結 */
+ .top nav a,.qchips button,.dnav a,.arnav a,.fx-nav a,.fx-area a,.fx-ct .fx-tel{background:var(--slit) 50% calc(50% + .86em)/0 1px no-repeat;transition:color .25s,background-size var(--sl)}
+ .top nav a{background-position:50% 100%}
+ :is(.top nav a,.qchips button,.dnav a,.arnav a,.fx-nav a,.fx-area a):not([aria-current=page],[aria-pressed=true]):hover,.fx-ct .fx-tel:hover{background-size:100% 1px}
+ .top nav a:hover{color:var(--gold2)}
+ .navtel:hover,.fx-ct .fx-tel:hover{color:#f3dcb4!important}
+ :is(p,small,dd,li) a[href]:not(.btn,.fx-by),.linkbtn,.tl,.back,.hero-act .btn:not(.pri){transition:color .25s,text-decoration-color .25s}
+ :is(p,small,dd,li) a[href]:not(.btn,.fx-by):hover,.back:hover{color:var(--gold2);text-decoration-color:var(--gold2)}
+ .linkbtn:hover,.tl:hover,.hero-act .btn:not(.pri):hover{text-decoration-color:var(--gold2)}
+ .top .brand .mark{transition:filter .4s}
+ .top .brand:hover .mark{filter:brightness(1.16)}
+ .rel h2 small a:hover{color:#f3dcb4!important;text-decoration-color:#f3dcb4}
+ /* 按鈕 */
+ .btn,.out .cta a,.advt,#tools .tnav button{transition:color .25s,border-color .25s,background-color .25s,background-size var(--sl),box-shadow .35s,translate .12s}
+ .btn:not(.pri),.out .cta a:not(.pri),.advt,#tools .tnav button:not([aria-pressed=true]){background-image:var(--slit),var(--seep);background-repeat:no-repeat;background-position:50% 100%;background-size:0 1px,0 100%}
+ .hero-act .btn:not(.pri){background-image:none!important}
+ .btn:not(.pri,:disabled):hover,.out .cta a:not(.pri):hover,.advt:hover,#tools .tnav button:not([aria-pressed=true]):hover{background-size:100% 1px,100% 100%}
+ .out .cta a:not(.pri):hover,.advt:hover,#tools .tnav button:not([aria-pressed=true]):hover{color:var(--gold2);border-color:var(--gold)}
+ .btn.pri:not(:disabled):hover,.out .cta a.pri:hover{box-shadow:0 0 24px -6px #e2c595b3}
+ .btn:not(:disabled):active,.out .cta a:active,#tools .tnav button:active{translate:0 1px}
+ /* 欄位 */
+ :is(.sbox,.filters,.lfil,.calc) :is(input:not([type=checkbox],[type=range]),select){background-image:var(--slit);background-repeat:no-repeat;background-origin:border-box;background-clip:border-box;background-position:50% 100%;background-size:0 1px;transition:background-size var(--sl),border-color .25s}
+ :is(.sbox,.filters,.lfil,.calc) :is(input:not([type=checkbox],[type=range]),select):is(:hover,:focus):not(:disabled){background-size:100% 1px}
+ :is(.sbox,.filters,.lfil) :is(input,select):is(:hover,:focus):not(:disabled){border-bottom-color:var(--gold2)}
+ .calc :is(input:not([type=checkbox],[type=range]),select):hover:not(:disabled){border-color:#c29a62a6}
+ :is(.filters,.lfil,.calc) label,.prng{transition:color .25s}
+ :is(.filters,.lfil,.calc) label:is(:hover,:focus-within),.prng:is(:hover,:focus-within){color:var(--gold2)}
+ .calc input[type=number]{color-scheme:dark}
+ .ck:hover{color:var(--gold2)!important}
+ /* 可展開的標題 */
+ summary,summary h3{transition:color .25s}
+ summary:hover,summary:hover h3{color:var(--gold2)!important}
+ .okd summary:hover{color:#f3dcb4!important}
+ :is(.fold,.s-qa details,.q-qa details) summary::after{transition:rotate .4s cubic-bezier(.22,.7,.2,1)}
+ :is(.fold,.s-qa details,.q-qa details):not([open]) summary:hover::after{rotate:90deg}
+ .walk-path{transition:background-color .3s}
+ .walk-path:hover{background-color:#e2c59559}
+}

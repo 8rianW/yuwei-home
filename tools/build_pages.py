@@ -279,7 +279,7 @@ assert _n == 1, '首頁頁尾找不到署名'
 assert '${' not in FOOT, '頁尾有無法處理的內容'
 DIALOG = cut('<dialog class="askd"', '</dialog>').replace('id="askL" href="#"', f'id="askL" href="{LINE_URL}"')
 LB = cut('<div class="lb" id="lb"', '</div>\n <button') .rsplit('\n', 1)[0] + '\n' + idx[idx.index(' <button class="lbb" id="lbx"'):idx.index('</div>', idx.index('id="lbc"')) + 6]
-CSP = f"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: {API}; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+CSP = f"default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: {API}; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
 
 
 # 分享到 LINE、Facebook 時的預覽文字：廣告要寫經紀業名稱並標明加盟店，放最前面才不會被截掉

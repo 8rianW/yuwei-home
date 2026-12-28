@@ -21,7 +21,10 @@
     // 只先載看得到的照片，前後各多備一張；其他的滑到才載
     var near=function(){var k=idx(),m=Math.ceil(g.clientWidth/(its[0].offsetWidth||1));its.slice(Math.max(0,k-1),k+m+1).forEach(function(e){e.querySelector('img').loading='eager'})};
     g.addEventListener('scroll',function(){$('gcur').textContent=idx()+1;near()},{passive:true});
-    var f0=its[0].querySelector('img');if(f0.complete)near();else f0.addEventListener('load',near,{once:true});
+    // 手機先顯示封面小圖，原圖載好後在原位換上；小圖不存在就直接用原圖
+    var f0=its[0].querySelector('img'),sm=its[0].querySelector('source');
+    var up=function(){if(!sm||!window.matchMedia(sm.media).matches)return near();var b=new Image();b.onload=function(){var go=function(){sm.remove();near()};b.decode?b.decode().then(go,go):go()};b.onerror=near;b.src=f0.src};
+    f0.addEventListener('error',function(){if(sm)sm.remove()},{once:true});if(sm&&f0.complete&&!f0.naturalWidth)sm.remove();if(f0.complete&&f0.naturalWidth)up();else f0.addEventListener('load',up,{once:true});
     var show=function(){cur=(cur+n)%n;var im=its[cur].querySelector('img');$('lbi').src=im.src;$('lbi').alt=im.alt;$('lbc').textContent=(cur+1)+' / '+n};
     var close=function(){lb.hidden=true;document.body.style.overflow='';if(back)back.focus()};
     g.onclick=function(e){var b=e.target.closest('.gi');if(!b)return;back=b;cur=+b.dataset.i;lb.hidden=false;document.body.style.overflow='hidden';show();$('lbx').focus()};

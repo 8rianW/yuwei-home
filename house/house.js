@@ -33,17 +33,17 @@
     document.addEventListener('click',function(e){var b=e.target.closest('[data-ask]');if(!b)return;$('askM').value='你好，我想問這間：\n'+b.dataset.ask+'\n'+b.dataset.url;d.showModal();ask()});
     $('askC').onclick=ask;$('askX').onclick=function(){d.close()};d.addEventListener('click',function(e){if(e.target===d)d.close()});
   }
-  // 全部物件：依價格上下限、房數篩選。條件寫在網址，按上一頁或把連結傳給別人都會保留
+  // 全部物件：依價格上下限、房數、車位篩選。條件寫在網址，按上一頁或把連結傳給別人都會保留
   var lf=$('lf');
-  if(lf){var N=$('lfm'),P=$('lfp'),R=$('lfr'),secs=[].slice.call(document.querySelectorAll('#all .rel')),nav=[].slice.call(document.querySelectorAll('.dnav a')),
+  if(lf){var N=$('lfm'),P=$('lfp'),R=$('lfr'),K=$('lfk'),secs=[].slice.call(document.querySelectorAll('#all .rel')),nav=[].slice.call(document.querySelectorAll('.dnav a')),
       phone=window.matchMedia('(max-width:760px)'),open={},KEEP=6;
     try{open=JSON.parse(sessionStorage.getItem('lfopen')||'{}')}catch(e){}
     var draw=function(){
-      var m=+N.value,p=+P.value,r=+R.value,on=!!(m||p||r),sum=0;
+      var m=+N.value,p=+P.value,r=+R.value,k=K.value,on=!!(m||p||r||k),sum=0;
       // 下限要低於上限：會互相矛盾的選項先鎖起來
       [].forEach.call(N.options,function(o){o.disabled=!!(p&&+o.value>=p)});[].forEach.call(P.options,function(o){o.disabled=!!(m&&o.value&&+o.value<=m)});
       secs.forEach(function(s,i){
-        var hit=[].filter.call(s.querySelectorAll('.card'),function(c){var ok=(!m||(c.dataset.p&&+c.dataset.p>=m))&&(!p||(c.dataset.p&&+c.dataset.p<=p))&&(!r||(c.dataset.r&&+c.dataset.r>=r));c.hidden=!ok;return ok}),n=hit.length;
+        var hit=[].filter.call(s.querySelectorAll('.card'),function(c){var ok=(!m||(c.dataset.p&&+c.dataset.p>=m))&&(!p||(c.dataset.p&&+c.dataset.p<=p))&&(!r||(c.dataset.r&&+c.dataset.r>=r))&&(!k||c.dataset.k===k||(k==='any'&&(c.dataset.k==='flat'||c.dataset.k==='mech')));c.hidden=!ok;return ok}),n=hit.length;
         sum+=n;s.hidden=!n;
         nav[i].hidden=!n;
         // 手機上一區超過 8 間時先放 6 間，其餘按了再展開
@@ -58,11 +58,11 @@
       });
       $('lfn').textContent=on?'符合 '+sum+' 間':'';$('lfx').hidden=!on;$('lf0').hidden=!!sum;
     };
-    var save=function(){var q=[];if(N.value)q.push('min='+N.value);if(P.value)q.push('max='+P.value);if(R.value)q.push('room='+R.value);
+    var save=function(){var q=[];if(N.value)q.push('min='+N.value);if(P.value)q.push('max='+P.value);if(R.value)q.push('room='+R.value);if(K.value)q.push('park='+K.value);
       history.replaceState(null,'',location.pathname+(q.length?'?'+q.join('&'):''));draw()};
-    var u=new URLSearchParams(location.search);[[N,'min'],[P,'max'],[R,'room']].forEach(function(x){x[0].value=u.get(x[1])||'';if(!x[0].value)x[0].value=''});if(+N.value&&+P.value&&+N.value>=+P.value)N.value='';
-    N.onchange=P.onchange=R.onchange=save;lf.onsubmit=function(e){e.preventDefault()};
-    $('lfx').onclick=function(){N.value=P.value=R.value='';save();N.focus()};
+    var u=new URLSearchParams(location.search);[[N,'min'],[P,'max'],[R,'room'],[K,'park']].forEach(function(x){x[0].value=u.get(x[1])||'';if(!x[0].value)x[0].value=''});if(+N.value&&+P.value&&+N.value>=+P.value)N.value='';
+    N.onchange=P.onchange=R.onchange=K.onchange=save;lf.onsubmit=function(e){e.preventDefault()};
+    $('lfx').onclick=function(){N.value=P.value=R.value=K.value='';save();N.focus()};
     // 有篩選條件時，行政區按鈕只捲動，不重新載入
     nav.forEach(function(a,i){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();var h=secs[i].querySelector('h2');secs[i].scrollIntoView();h.tabIndex=-1;h.focus({preventScroll:true})})});
     if(phone.addEventListener)phone.addEventListener('change',draw);

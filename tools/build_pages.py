@@ -9,7 +9,7 @@ from pathlib import Path
 SITE = 'https://8whome.com/'
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'house'
-VER = '15'
+VER = '16'
 FIRST, LAZY = 'loading="eager" fetchpriority="high"', 'loading="lazy"'  # 物件照片：第一張優先載，其餘滑到才載
 esc = lambda v: html.escape(str('' if v is None else v), quote=True)
 idx = (ROOT / 'index.html').read_text(encoding='utf-8')
@@ -20,6 +20,7 @@ JS = lambda name: re.search(r"const %s='((?:[^'\\]|\\.)*)'" % name, idx).group(1
 LINE_URL, NOTE = JS('LINE_URL'), JS('NOTE')
 THEME = re.search(r'theme\.css\?v=\w+', idx).group(0)
 THEMEJS = re.search(r'theme\.js\?v=\w+', idx).group(0)
+BACK = (re.search(r'back\.js\?v=\w+', idx) or ['back.js?v=1'])[0]
 SHARE = re.search(r'share\.js\?v=\w+', idx).group(0)
 FONTS = '\n'.join(re.findall(r'<link (?:rel="preconnect"[^>]*|href="https://fonts[^>]*)>', idx))
 
@@ -279,7 +280,8 @@ FOOT, _n = re.subn(r'<span><a class="fx-by"[^>]*>[^<]*</a></span>', '', FOOT)
 assert _n == 1, '首頁頁尾找不到署名'
 assert '${' not in FOOT, '頁尾有無法處理的內容'
 DIALOG = cut('<dialog class="askd"', '</dialog>').replace('id="askL" href="#"', f'id="askL" href="{LINE_URL}"')
-LB = cut('<div class="lb" id="lb"', '</div>\n <button') .rsplit('\n', 1)[0] + '\n' + idx[idx.index(' <button class="lbb" id="lbx"'):idx.index('</div>', idx.index('id="lbc"')) + 6]
+LB = '''<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="照片放大檢視" hidden><div class="lbstage"><img id="lbi" alt=""></div>
+ <button class="lbb" id="lbx" type="button" aria-label="關閉">✕</button><button class="lbb" id="lbp" type="button" aria-label="上一張">←</button><button class="lbb" id="lbn" type="button" aria-label="下一張">→</button><span class="lbc" id="lbc"></span></div>'''
 CSP = f"default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: {API}; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
 
 
@@ -287,7 +289,7 @@ CSP = f"default-src 'self'; script-src 'self' https://static.cloudflareinsights.
 LAWP = '住商不動產台中屯區加盟店・凱安不動產開發有限公司｜'
 
 
-def page(base, sec, path, title, desc, body, img=None, ld=None, robots=None, extra=''):
+def page(base, sec, path, title, desc, body, img=None, ld=None, robots=None, extra='', bk=''):   # bk：從這一頁進物件後，返回鍵寫「回到＿＿」
     img = (img if img.startswith('http') else SITE + img) if img else SITE + 'og.jpg?v=20261227'
     canon = '' if robots else f'<link rel="canonical" href="{SITE}{path}">\n<meta property="og:url" content="{SITE}{path}">\n'
     ldj = ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace('<', '\\u003c') + '</script>\n' for x in ld or [])
@@ -298,6 +300,7 @@ def page(base, sec, path, title, desc, body, img=None, ld=None, robots=None, ext
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <base href="{base}">
 <script src="{'/yuwei-home/' if robots else ''}move.js?v=2"></script>
+<script src="{'/yuwei-home/' if robots else ''}{BACK}"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
@@ -317,7 +320,7 @@ def page(base, sec, path, title, desc, body, img=None, ld=None, robots=None, ext
 <link rel="stylesheet" href="house/site.css?v={VER}">
 <link rel="stylesheet" href="{THEME}">
 {ldj}</head>
-<body data-sec="{sec}">
+<body data-sec="{sec}"{f' data-bk="{esc(bk)}"' if bk else ""}>
 <header class="top">
  <div class="wrap bar"><a class="brand" href="./">昱韋嚴選好宅<small>8W Home</small></a>
   <nav aria-label="網站導覽"><a href="house/">全部物件</a><a href="./#tools">買房試算</a><a href="./#contact">聯絡我</a><a class="navtel" href="tel:0970819815">0970-819815</a></nav></div>
@@ -373,7 +376,7 @@ def detail(l, order):
                + ('<div class="galnav"><button class="btn" type="button" id="gp" aria-label="上一張">←</button><button class="btn" type="button" id="gn" aria-label="下一張">→</button></div>' if len(ph) > 1 else '') + '</div>')
     kick = ' · '.join(x for x in [place(l), l['community'] if l['community'] and l['community'] not in t else '', l['type']] if x)
     loan = f'./?p={nf(l["price"], 2).replace(",", "")}#tools' if l['price'] is not None else './#tools'
-    body = f'''<a class="back" href="house/">← 回到全部物件</a>{gal}<div class="det"><div><div class="head"><div class="kick">{esc(kick)}</div><h1>{seg(t)}</h1><div class="price">{price_html(l)}</div>{pchg(l, True)}</div>
+    body = f'''<a class="back" href="{AREAP.get(place(l), "house/")}">← {place(l).replace("台中市", "") if place(l) in AREAP else ""}全部{"" if place(l) in AREAP else "在售"}物件</a>{gal}<div class="det"><div><div class="head"><div class="kick">{esc(kick)}</div><h1>{seg(t)}</h1><div class="price">{price_html(l)}</div>{pchg(l, True)}</div>
  <div class="specs">{specs(l)}</div>{orient(l)}{f'<div class="intro">{intro(l["intro"])}</div>' if l['intro'] else ''}<p class="note">{esc(NOTE)}</p></div>
  <div class="side"><div class="box ask"><h3>想看這間？</h3><p>名稱和連結會自動複製好，到 LINE 貼上就能問。</p><div class="askbtn"><button class="btn pri" type="button" {ask}>用 LINE 問這間</button><a class="btn" href="tel:0970819815">撥電話</a></div><button class="linkbtn" type="button" id="share" data-share="item" data-url="{SITE}{url(l)}" aria-haspopup="dialog">分享這間</button></div>
  <div class="box"><a class="tl" href="{loan}">算這間每月要繳多少</a></div></div></div>
@@ -405,7 +408,7 @@ def guide(g, h):
 
 # 鳥瞰圖：tools/tour.json 有這個地區、圖也放好了才會出現；沒有就完全不影響網頁
 TOUR = json.loads((ROOT / 'tools/tour.json').read_text(encoding='utf-8')) if (ROOT / 'tools/tour.json').exists() else {}
-TOURV = '7'
+TOURV = '8'
 TOURUI = '看物件清單以下沒標在圖上不是發光的路段確切位置筆這個方向其他生活圈面向東南西北土地透天別墅正在打開沒有打開請檢查網路回到全圖再試一次目前沒有在售物件間商圈太平進去環繞看切換按住拖曳看看四周放大縮小面向北東南西，。0123456789'
 
 
@@ -443,7 +446,7 @@ def tour(slug, ls):
         at = [(sum(b['r'][::2]) / len(b['r'][::2]), sum(b['r'][1::2]) / len(b['r'][1::2]), len(com[k])) for k in com if c['com'][k] == i for b in J['com'][k]['b'][:1]] + [(*has[i][r][:2], len(v)) for r, v in rd[i].items()]
         an = [(math.degrees(math.atan2(x - cx, y - cy)), w) for x, y, w in at]
         return max(range(-180, 180, 4), key=lambda y: sum(w * math.exp(-(((a - y + 180) % 360 - 180) / 26) ** 2 / 2) for a, w in an)) if an else c['plates'][i]['yaw']
-    d = {'dir': c['dir'], 'v': TOURV, 'cr': '地圖資料 © ' + '、'.join(a for a, _ in c['credit']), 'c': com, 'p': [{'n': q['n'], 't': q['t'], 'y': look(i), 'c': n[i], 'l': etc[i], 'r': rd[i]} for i, q in enumerate(c['plates'])]}
+    d = {'dir': c['dir'], 'v': TOURV, 'cr': '地圖資料 © ' + '、'.join(a for a, _ in c['credit']), 'c': com, 'p': [{'n': q['n'], 's': q['slug'], 't': q['t'], 'y': look(i), 'c': n[i], 'l': etc[i], 'r': rd[i]} for i, q in enumerate(c['plates'])]}
     lb = ''.join(f'<button class="tw-lb" type="button" data-i="{i}" aria-label="{esc(q["n"])}生活圈，{f"{n[i]} 間在售，" if n[i] else ""}看環繞" style="--x:{q["at"][0][0]}%;--y:{q["at"][0][1]}%;--mx:{q["at"][1][0]}%;--my:{q["at"][1][1]}%">{esc(q["n"])}{f"<small>{n[i]} 間</small>" if n[i] else ""}</button>' for i, q in enumerate(c['plates']))
     src = '、'.join(f'<a href="{esc(h)}" target="_blank" rel="noopener">{esc(a)}</a>' for a, h in c['credit'])
     return (f'<section class="tw" id="tw" data-tw="{esc(json.dumps(d, ensure_ascii=False))}"><div class="tw-hd"><h2>{esc(c["title"])}</h2><p>選一個生活圈，進去環繞一圈。</p></div><div class="tw-st"><picture><source media="(max-width:760px)" srcset="{c["dir"]}ovm.webp?v={TOURV}" width="1200" height="1600"><img src="{c["dir"]}ov.webp?v={TOURV}" width="2400" height="1232" loading="lazy" decoding="async" alt="台中太平區的 3D 鳥瞰圖，依生活圈分成八塊，東側是山區"></picture>{lb}'
@@ -508,7 +511,7 @@ def district(g, ls, others):
     tl = '、'.join(tops[:3])
     kinds = '、'.join(t for _, t, _ in types[:3])
     return tourhead(page('../../', 'all', path, f'台中{d}買房｜{tl + sf if tl else ""}{"在售物件" if ls else "找房"}｜昱韋嚴選好宅',
-                (f'台中市{d}{kinds}在售物件，總價{rng([l["price"] for l in ls], "萬")}，{"涵蓋" + near + sf + "，" if near else ""}附坪數、格局、屋齡與實拍照片。' if ls else f'想在台中市{d}買房，可以先說預算與房數。') + '王昱韋｜住商不動產台中屯區加盟店，0970-819815。', body, photo(cv) if cv else None, ld))
+                (f'台中市{d}{kinds}在售物件，總價{rng([l["price"] for l in ls], "萬")}，{"涵蓋" + near + sf + "，" if near else ""}附坪數、格局、屋齡與實拍照片。' if ls else f'想在台中市{d}買房，可以先說預算與房數。') + '王昱韋｜住商不動產台中屯區加盟店，0970-819815。', body, photo(cv) if cv else None, ld, bk=d + '物件'))
 
 
 def shuxiao(ls):
@@ -535,7 +538,7 @@ def shuxiao(ls):
     ld = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': '太平樹孝商圈，適合住嗎？', 'url': SITE + path, 'inLanguage': 'zh-Hant', 'datePublished': '2026-12-27', 'author': {'@type': 'Person', 'name': '王昱韋', 'url': SITE}, 'publisher': {'@id': SITE + '#agent'}, 'about': {'@type': 'Place', 'name': '台中市太平區樹孝商圈'}},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': '昱韋嚴選好宅', 'item': SITE}, {'@type': 'ListItem', 'position': 2, 'name': '台中太平區買房', 'item': SITE + up}, {'@type': 'ListItem', 'position': 3, 'name': '樹孝商圈'}]}]
     cv = next((l['photos'][0] for l in new + old if l['photos']), None)
-    p = page('../../', 'all', path, '太平樹孝商圈適合住嗎？生活機能、缺點與在售物件｜昱韋嚴選好宅', f'樹孝商圈生活方便嗎、缺點是什麼、適合誰？房仲王昱韋說真話，附新平國小、全聯、74 線等生活機能{f"，以及 {len(ls)} 間在售物件，總價" + rng([l["price"] for l in ls], "萬") if ls else ""}。', body, photo(cv) if cv else None, ld)
+    p = page('../../', 'all', path, '太平樹孝商圈適合住嗎？生活機能、缺點與在售物件｜昱韋嚴選好宅', f'樹孝商圈生活方便嗎、缺點是什麼、適合誰？房仲王昱韋說真話，附新平國小、全聯、74 線等生活機能{f"，以及 {len(ls)} 間在售物件，總價" + rng([l["price"] for l in ls], "萬") if ls else ""}。', body, photo(cv) if cv else None, ld, bk='樹孝商圈')
     # 標題裡有分段的字，glyphs() 抓不到，另外補抓
     hs = ''.join(re.sub('<[^>]+>', '', x) for _, x in re.findall(r'<(h[1-3])\b[^>]*>([\s\S]*?)</\1>', body))
     miss = ''.join(sorted({c for c in hs if '\u2fff' < c < '\ud800' and c not in HAVE}))
@@ -577,7 +580,7 @@ def main():
     body = f'<div class="lhead"><div class="h2row"><div><h1 class="allh">全部在售物件 <small>{len(ls)} 間</small></h1></div></div>{lfil}</div><nav class="dnav" aria-label="依行政區看物件">' + ''.join(f'<a href="house/#d{i}">{esc(g.replace("台中市", ""))}</a>' for i, (g, x) in enumerate(gs)) + '</nav>' + none
     body += ''.join(f'<section class="rel" id="d{i}" data-g="{esc(g)}"><h2>{esc(g)}{f"""<small><a href="{AREAP[g]}">依商圈看</a></small>""" if g in AREAP else ""}</h2><div class="grid">{"".join(card(l, 0) for l in x)}</div></section>' for i, (g, x) in enumerate(gs))
     names = '、'.join(g.replace('台中市', '') for g, _ in gs[:5])
-    pages['house/index.html'] = page('../', 'all', 'house/', f'台中買房｜{names}在售物件一覽｜昱韋嚴選好宅', f'{names}等地區在售物件共 {len(ls)} 間，附總價、坪數、格局、屋齡與實拍照片，資料逐筆查核後才上架。王昱韋｜住商不動產台中屯區加盟店。', body)
+    pages['house/index.html'] = page('../', 'all', 'house/', f'台中買房｜{names}在售物件一覽｜昱韋嚴選好宅', f'{names}等地區在售物件共 {len(ls)} 間，附總價、坪數、格局、屋齡與實拍照片，資料逐筆查核後才上架。王昱韋｜住商不動產台中屯區加盟店。', body, bk='全部物件')
     base = urllib.parse.urlparse(SITE).path
     pages['404.html'] = page(base, 'all', '404.html', '找不到這一頁｜昱韋嚴選好宅', '這一頁不存在，或物件已下架。', '<div class="h2row"><div><h1 class="allh">找不到這一頁</h1></div></div><p>這間物件可能已成交或下架。</p><p><a class="btn pri" href="house/">看全部在售物件</a></p>', robots='noindex')
     last = max(l['updated_at'] or '' for l in ls)[:10]

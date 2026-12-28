@@ -9,7 +9,7 @@ from pathlib import Path
 SITE = 'https://8whome.pages.dev/'
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'house'
-VER = '10'
+VER = '11'
 esc = lambda v: html.escape(str('' if v is None else v), quote=True)
 idx = (ROOT / 'index.html').read_text(encoding='utf-8')
 cfg = (ROOT / 'config.js').read_text(encoding='utf-8')
@@ -481,9 +481,10 @@ def main():
     gs = sorted(groups.items(), key=lambda g: (not INAREA(g[1][0]), -len(g[1]), g[0]))
     # 篩選：只在瀏覽器裡把不符合的卡片藏起來（house.js），網頁原始內容仍是全部物件，搜尋引擎看得到
     opt = lambda vs, t: '<option value="">不限</option>' + ''.join(f'<option value="{v}">{v:,} {t}</option>' for v in vs)
-    lfil = (f'<form class="lfil" id="lf" role="search" aria-label="篩選物件"><label for="lfp">預算<select id="lfp">{opt((800, 1000, 1200, 1500, 2000, 3000), "萬以內")}</select></label>'
-            f'<label for="lfr">房數<select id="lfr">{opt((2, 3, 4, 5), "房以上")}</select></label><p role="status" id="lfn"></p><button class="btn" type="button" id="lfx" hidden>清除條件</button></form><noscript><style>.lfil{{display:none!important}}</style></noscript>')
-    none = f'<div class="empty" id="lf0" hidden><p>目前沒有同時符合的物件。可以放寬預算或房數，或直接告訴我你的條件，我幫你留意。</p><p><a class="btn pri" href="{LINE_URL}" target="_blank" rel="noopener">加 LINE 告訴我</a></p></div>'
+    PRS = (800, 1000, 1200, 1500, 2000, 3000, 5000)
+    lfil = (f'<form class="lfil" id="lf" role="search" aria-label="篩選物件"><label for="lfm">最低價格<select id="lfm">{opt(PRS, "萬以上")}</select></label><label for="lfp">最高價格<select id="lfp">{opt(PRS, "萬以內")}</select></label>'
+            f'<label for="lfr">房數<select id="lfr">{opt((2, 3, 4, 5), "房以上")}</select></label><div class="lfs"><p role="status" id="lfn"></p><button class="linkbtn" type="button" id="lfx" aria-label="清除條件" hidden>清除</button></div></form><noscript><style>.lfil{{display:none!important}}</style></noscript>')
+    none = f'<div class="empty" id="lf0" hidden><p>目前沒有同時符合的物件。可以放寬價格或房數，或直接告訴我你的條件，我幫你留意。</p><p><a class="btn pri" href="{LINE_URL}" target="_blank" rel="noopener">加 LINE 告訴我</a></p></div>'
     body = f'<div class="lhead"><div class="h2row"><div><h1 class="allh">全部在售物件 <small>{len(ls)} 間</small></h1></div></div>{lfil}</div><nav class="dnav" aria-label="依行政區看物件">' + ''.join(f'<a href="house/#d{i}">{esc(g.replace("台中市", ""))}</a>' for i, (g, x) in enumerate(gs)) + '</nav>' + none
     body += ''.join(f'<section class="rel" id="d{i}" data-g="{esc(g)}"><h2>{esc(g)}{f"""<small><a href="{AREAP[g]}">依商圈看</a></small>""" if g in AREAP else ""}</h2><div class="grid">{"".join(card(l, 0) for l in x)}</div></section>' for i, (g, x) in enumerate(gs))
     names = '、'.join(g.replace('台中市', '') for g, _ in gs[:5])

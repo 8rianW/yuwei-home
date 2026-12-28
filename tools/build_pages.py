@@ -9,7 +9,7 @@ from pathlib import Path
 SITE = 'https://8whome.com/'
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'house'
-VER = '14'
+VER = '15'
 FIRST, LAZY = 'loading="eager" fetchpriority="high"', 'loading="lazy"'  # 物件照片：第一張優先載，其餘滑到才載
 esc = lambda v: html.escape(str('' if v is None else v), quote=True)
 idx = (ROOT / 'index.html').read_text(encoding='utf-8')
@@ -130,7 +130,7 @@ def pchg(l, big=False):
 
 price_html = lambda l: nf(l['price'], 2) + '<small>萬</small>' if l['price'] is not None else '價格洽詢'
 seg = lambda t: ''.join(f'<span class="seg">{esc(x)}{"<i>｜</i>" if i < t.count("｜") else ""}</span>' for i, x in enumerate(t.split('｜')))
-photo = lambda p: API + '/storage/v1/object/public/listing-photos/' + '/'.join(urllib.parse.quote(x, safe='') for x in p.split('/'))
+photo = lambda p: 'photo/' + '/'.join(urllib.parse.quote(x, safe='') for x in p.split('/'))
 thumb = lambda p: photo(re.sub(r'([^/]+)$', r't_\1', p))
 url = lambda l: f'house/{l["id"]}/'
 road = lambda l: l['road'] if l.get('road') and l['road'] not in disp(l) else ''
@@ -288,7 +288,7 @@ LAWP = '住商不動產台中屯區加盟店・凱安不動產開發有限公司
 
 
 def page(base, sec, path, title, desc, body, img=None, ld=None, robots=None, extra=''):
-    img = img or SITE + 'og.jpg?v=20261227'
+    img = (img if img.startswith('http') else SITE + img) if img else SITE + 'og.jpg?v=20261227'
     canon = '' if robots else f'<link rel="canonical" href="{SITE}{path}">\n<meta property="og:url" content="{SITE}{path}">\n'
     ldj = ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace('<', '\\u003c') + '</script>\n' for x in ld or [])
     return f'''<!DOCTYPE html>
@@ -381,7 +381,7 @@ def detail(l, order):
 {f'<section class="rel"><h2>{esc(place(l)) + "的其他物件" if same else "價位相近的物件"}</h2><div class="grid">{"".join(card(x, i) for i, x in enumerate(pick))}</div>{f"""<p class="armore"><a class="btn" href="{AREAP[place(l)]}">看{esc(place(l).replace("台中市", ""))}全部物件</a>{"".join(f"<a class=btn href={GUIDE[(place(l), a)]}>{esc(a)}商圈適合住嗎？</a>" for a in AREAS(l) if (place(l), a) in GUIDE)}</p>""" if place(l) in AREAP else ""}</section>' if pick else ''}
 <div class="mbar"><button class="btn pri" type="button" {ask}>帶這間問我</button><a class="btn" href="tel:0970819815">撥電話</a></div>'''
     offer = {'@type': 'Offer', 'availability': 'https://schema.org/InStock', 'priceCurrency': 'TWD', 'price': round(l['price'] * 10000)} if l['price'] is not None else None
-    ld = [{'@context': 'https://schema.org', '@type': 'RealEstateListing', 'name': t, 'url': SITE + url(l), 'description': summary(l), 'image': [photo(p) for p in ph[:5]],
+    ld = [{'@context': 'https://schema.org', '@type': 'RealEstateListing', 'name': t, 'url': SITE + url(l), 'description': summary(l), 'image': [SITE + photo(p) for p in ph[:5]],
            'dateModified': l['updated_at'], 'provider': {'@id': SITE + '#agent'}, **({'offers': offer} if offer else {})},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
               {'@type': 'ListItem', 'position': 1, 'name': '昱韋嚴選好宅', 'item': SITE}, {'@type': 'ListItem', 'position': 2, 'name': '台中' + place(l).replace('台中市', '') + '買房' if place(l) in AREAP else '全部物件', 'item': SITE + AREAP.get(place(l), 'house/')}, {'@type': 'ListItem', 'position': 3, 'name': t}]}]

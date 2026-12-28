@@ -18,7 +18,10 @@
     var idx=function(){var x=g.scrollLeft+4,k=0;its.forEach(function(e,i){if(e.offsetLeft-g.offsetLeft<=x)k=i});return k};
     var to=function(k){k=Math.max(0,Math.min(n-1,k));g.scrollTo({left:its[k].offsetLeft-g.offsetLeft,behavior:'smooth'})};
     if($('gn')){$('gn').onclick=function(){to(idx()+1)};$('gp').onclick=function(){to(idx()-1)}}
-    g.addEventListener('scroll',function(){$('gcur').textContent=idx()+1},{passive:true});
+    // 只先載看得到的照片，前後各多備一張；其他的滑到才載
+    var near=function(){var k=idx(),m=Math.ceil(g.clientWidth/(its[0].offsetWidth||1));its.slice(Math.max(0,k-1),k+m+1).forEach(function(e){e.querySelector('img').loading='eager'})};
+    g.addEventListener('scroll',function(){$('gcur').textContent=idx()+1;near()},{passive:true});
+    var f0=its[0].querySelector('img');if(f0.complete)near();else f0.addEventListener('load',near,{once:true});
     var show=function(){cur=(cur+n)%n;var im=its[cur].querySelector('img');$('lbi').src=im.src;$('lbi').alt=im.alt;$('lbc').textContent=(cur+1)+' / '+n};
     var close=function(){lb.hidden=true;document.body.style.overflow='';if(back)back.focus()};
     g.onclick=function(e){var b=e.target.closest('.gi');if(!b)return;back=b;cur=+b.dataset.i;lb.hidden=false;document.body.style.overflow='hidden';show();$('lbx').focus()};

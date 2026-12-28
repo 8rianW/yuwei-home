@@ -1370,5 +1370,10 @@ body:not([data-sec]) #hero~main{min-height:100vh}
 header.top,#hero,main,footer{visibility:visible}
 .hero-sub #mN.skel{width:1.3em}
 .hero-sub #mU.skel{width:2.95em}
-#detBox:empty,#detBox:has(>.empty){min-height:100vh}
+#newBox:empty,#newBox:has(>.empty){min-height:100vh}
+.newb{max-width:640px}.newb .ph{margin-bottom:24px}.newb .price{margin:8px 0;font:400 30px/1.3 var(--serif);color:var(--gold2)}.newb .price small{font-size:16px}
+/* 從物件頁回來：位置放好才亮出來，不會先閃過最上面 */
+main,#hero{transition:opacity .25s}.bk-w main,.bk-w #hero{opacity:0;transition:none}
 .gal .gi picture{display:contents}
+
+.newb .empty{padding:0;margin:20px 0;text-align:left}

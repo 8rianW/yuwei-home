@@ -80,9 +80,7 @@ html.pv-lock,html.pv-lock body{overflow:hidden}
 .tw-ov{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1s .5s;z-index:1}#pano.pv-on .tw-ov{opacity:1}
 .tw-ov svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .tw-ov canvas{position:absolute;inset:0;width:100%;height:100%}
-.tw-ov g{cursor:url(../cur-link.png) 6 5,pointer;pointer-events:none}#pano.pv-on .tw-ov g{pointer-events:auto}
-.tw-ov path{fill:none;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
-.tw-ov .tw-w{stroke:#0000;stroke-width:16;fill:#0000;pointer-events:all}
+.tw-ov path{fill:none;stroke-linejoin:round;stroke-linecap:round}
 /* 標示：社區＝直排的光縫，地標＝線條圖示，核心路段＝順著路寫 */
 .tw-tip,.tw-lm,.tw-cr{position:absolute;left:0;top:0;pointer-events:none}.tw-lm,.tw-cr{width:0;height:0}
 .tw-lm{--d:0s;opacity:0;transition:opacity .4s var(--d)}.tw-lm.tw-s{opacity:1}
@@ -91,19 +89,22 @@ html.pv-lock,html.pv-lock body{overflow:hidden}
 .tw-lm span{position:absolute;left:0;white-space:nowrap}
 .tw-pt span{bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:4px 16px 4px 13px;font-size:13.5px;line-height:1.5;letter-spacing:.06em;color:#f1ede2;text-shadow:0 0 4px #161917;background:linear-gradient(90deg,#16191700,#161917c7 16%,#161917c7 84%,#16191700)}
 .tw-lm svg{position:static;flex:none;width:16px;height:16px;overflow:visible}.tw-lm svg path{stroke:#e2c595;stroke-width:1.15;stroke-linecap:round}
+.tw-hs svg path{stroke:#a8d3bb}.tw-pc svg path{stroke:#a9bce0}
 .tw-gn span{color:#dbe6c4}.tw-gn svg path{stroke:#b4cd8c}.tw-gn::before{background:linear-gradient(#b4cd8c00,#d6e8b2)}
 .tw-lm.tw-fa.tw-s{opacity:.5}
 /* 社區名 */
 .tw-nm::before{height:calc(14px + var(--u,0px) + var(--h,100px));background:linear-gradient(#e2c59500,#ffdfa6 45%,#fff6dd);box-shadow:0 0 7px #ffcf8699}
 .tw-nm::after{content:"";position:absolute;left:-2.5px;bottom:-3px;width:6px;height:6px;rotate:45deg;background:#fff6dd;box-shadow:0 0 10px 2px #ffcf86;animation:twn 2.8s ease-in-out infinite alternate}
 @keyframes twn{from{opacity:.45}}
-.tw-nm span{left:1px;bottom:calc(14px + var(--u,0px));writing-mode:vertical-rl;text-combine-upright:digits 2;padding:10px 5px 4px 7px;font:400 16px/1.3 var(--serif);letter-spacing:.16em;color:#ffe9c2;text-shadow:0 0 3px #161917,0 0 7px #161917,0 0 12px #161917;background:linear-gradient(90deg,#161917d9,#161917a6 60%,#16191700);clip-path:inset(100% 0 0);transition:clip-path .9s calc(var(--d) + .15s) cubic-bezier(.2,.75,.2,1)}
-.tw-nm.tw-s span{clip-path:inset(0)}
+.tw-nm span{left:1px;bottom:calc(14px + var(--u,0px));writing-mode:vertical-rl;text-combine-upright:digits 2;padding:10px 5px 4px 7px;font:400 16px/1.3 var(--serif);letter-spacing:.16em;color:#ffe9c2;text-shadow:0 0 3px #161917,0 0 7px #161917,0 0 12px #161917;background:linear-gradient(90deg,#161917d9,#161917a6 60%,#16191700);clip-path:inset(100% -7px 0);transition:clip-path .9s calc(var(--d) + .15s) cubic-bezier(.2,.75,.2,1),color .25s;cursor:url(../cur-link.png) 6 5,pointer}
+.tw-nm.tw-s span{clip-path:inset(-9px -7px)}#pano.pv-on .tw-nm.tw-s span{pointer-events:auto}
+.tw-nm span::before{content:"";position:absolute;inset:0 -7px}.tw-sr span::before{inset:-9px 0}
+.tw-nm::before{transition:transform .7s var(--d) cubic-bezier(.2,.75,.2,1),box-shadow .25s}.tw-nm.tw-on{z-index:2}.tw-nm.tw-on span{color:#fff}.tw-nm.tw-on::before{box-shadow:0 0 5px 1px #fff1d2,0 0 18px 4px #ffcf86}
 /* 透天和土地的路段：可以點 */
 .tw-sr::before{height:calc(12px + var(--u,0px))}.tw-sr::after{display:none}
-.tw-sr span{left:0;bottom:calc(12px + var(--u,0px));transform:translateX(-50%);writing-mode:horizontal-tb;padding:4px 16px 6px;letter-spacing:.1em;background:radial-gradient(closest-side,#161917d9 40%,#16191700);pointer-events:auto;cursor:url(../cur-link.png) 6 5,pointer}
+.tw-sr span{left:0;bottom:calc(12px + var(--u,0px));transform:translateX(-50%);writing-mode:horizontal-tb;padding:4px 16px 6px;letter-spacing:.1em;background:radial-gradient(closest-side,#161917d9 40%,#16191700)}
 .tw-sr span::after{content:"";position:absolute;left:16px;right:16px;bottom:2px;height:1px;background:linear-gradient(90deg,#e2c59500,#ffdfa6,#e2c59500);box-shadow:0 0 6px #ffcf86}
-.tw-sr:not(.tw-s) span{pointer-events:none}.tw-sr small{margin-left:7px;font:400 12.5px/1 var(--sans,inherit);color:#e8e4d8;letter-spacing:.02em}
+.tw-sr small{margin-left:7px;font:400 12.5px/1 var(--sans,inherit);color:#e8e4d8;letter-spacing:.02em}
 /* 核心路名 */
 .tw-cr{opacity:0;transition:opacity .34s}.tw-cr.tw-s{opacity:1;transition-duration:.8s}.tw-first .tw-cr{transition-delay:2.4s}
 .tw-cr span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);padding:2px 20px 3px calc(20px + .3em);white-space:nowrap;font:500 16px/1.35 var(--serif);letter-spacing:.3em;color:#fff3d6;text-shadow:0 0 2px #161917,0 0 6px #161917;background:linear-gradient(90deg,#16191700,#161917d1 20%,#161917d1 80%,#16191700)}
@@ -111,6 +112,7 @@ html.pv-lock,html.pv-lock body{overflow:hidden}
 /* 滑過或點選 */
 .tw-tip{opacity:0;transition:opacity .25s;z-index:3;margin:0;padding:12px 22px 12px;translate:-50% -100%;isolation:isolate;text-align:center;white-space:nowrap;background:#1b1f1df2;box-shadow:0 10px 30px -8px #000a,0 0 34px -10px #ffcf86}.tw-tip.tw-s{opacity:1}
 .tw-tip::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,#e2c59500,#fff1d2,#e2c59500);box-shadow:0 0 10px 1px #ffcf86;transform:scaleX(0);transition:transform .6s cubic-bezier(.2,.75,.2,1)}.tw-tip.tw-s::before{transform:none}
+.tw-tip.tw-ct{padding:5px 16px 6px}.tw-tip.tw-ct b{display:none}
 .tw-tip b,.tw-tip small{display:block}.tw-tip b{font:400 18px/1.5 var(--serif);letter-spacing:.12em;color:#fff6e2}.tw-tip small{font-size:13.5px;line-height:1.6;letter-spacing:.06em;color:#f0cf95}
 .pv-spots small{margin-left:5px;font-size:12.5px;color:#e2c595}
 .tw-ls{margin-top:10px;max-height:34vh;overflow:auto}.tw-ls a{display:flex;align-items:baseline;gap:12px;min-height:46px;padding:9px 0;border-top:1px solid #ffffff1f;color:inherit;text-decoration:none}.tw-ls a b{font:400 18px/1.4 var(--serif);color:#f0cf95;white-space:nowrap}.tw-ls a span{font-size:14px;line-height:1.5;color:#d5d6cc}.tw-ls a:hover span,.tw-ls a:focus-visible span{color:#fff;text-decoration:underline;text-underline-offset:4px}

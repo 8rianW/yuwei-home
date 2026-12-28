@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aQgVHeppxDS6rrxJ0RWOGpP7T7toJ3q3dj+a42Jp7UQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-E+1SOTPTjj1+abGwIEqLGPGMdA4mdl4IMqu/fMeMZ5U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -544,7 +544,7 @@ let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');
 const CFG=window.SITE_CONFIG||{};
 if(!window.supabase||!CFG.url||!CFG.anonKey){$('lmsg').textContent='網站設定還沒完成（config.js），請聯絡管理者。';}
 const sb=window.supabase&&CFG.url?window.supabase.createClient(CFG.url,CFG.anonKey):null;
-const SITE='https://8whome.pages.dev/'; // 給客人看的連結一律用正式網址
+const SITE='https://8whome.com/'; // 給客人看的連結一律用正式網址
 const photoUrl=p=>CFG.url+'/storage/v1/object/public/listing-photos/'+p.split('/').map(encodeURIComponent).join('/');
 
 /* ---------- 選項 ---------- */
@@ -1176,7 +1176,7 @@ function enhanceListing(row){
   const gt=[(place.startsWith('台中市')?'台中':'')+title,pr&&pr+'萬','昱韋嚴選好宅'].filter(Boolean).join('｜'),gd=[place+(d.type||'物件')+'出售',cname,d.layout,d.area_total&&'權狀'+f1x(d.area_total)+'坪',d.built_year&&'屋齡'+(NOW.getFullYear()-d.built_year)+'年',pr&&'總價'+pr+'萬'].filter(Boolean).join('，')+'。'+(hasLead?hasLead[1][0]:secs[0]?secs[0][1][0].replace(/^・/,''):'');
   box.innerHTML=`<div class="pvk">客人看到的卡片</div><div class="pvc">${cv?`<img id="pvi" src="${esc(photoUrl(cv))}" alt="">`:'<div class="pvn">還沒有照片</div>'}<div class="pvb"><div class="pvt">${esc(nm)}</div><div class="pvp">${pr?esc(pr)+'<small>萬</small>':'價格洽詢'}${pcTag(d)}</div><div class="pvf">${[tp.slice(1).join('　')||'',...facts.filter(x=>x!==d.type&&x!==d.layout&&!title.includes(x))].filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join('')}</div></div></div><p class="pvw" id="pvw" hidden></p>
   <div class="pvk pvs2">介紹自動分成</div>${secs.length?`<ul class="pvsec">${secs.map(([h,b])=>`<li><b>${esc(h)}</b><span>${esc(b[0].replace(/^・/,''))}${b.length>1?`<i>共 ${b.length} 行</i>`:''}</span></li>`).join('')}</ul>${hasLead?'':'<p class="pvw">沒有找到「一句話重點」，網頁上就不會有放大的那一句。</p>'}`:'<p class="small" style="margin:0">還沒有公開介紹。</p>'}
-  <div class="pvk pvs2">Google 上大概的樣子</div><div class="pvg"><small>8whome.pages.dev › house</small><b>${esc(gt)}</b><p>${esc(gd.slice(0,82))}${gd.length>82?'…':''}</p></div>
+  <div class="pvk pvs2">Google 上大概的樣子</div><div class="pvg"><small>8whome.com › house</small><b>${esc(gt)}</b><p>${esc(gd.slice(0,82))}${gd.length>82?'…':''}</p></div>
   <div class="pvs ${live?'on':''}">${live?'會出現在前台':'還不會出現在前台'}</div><ul class="pvl">${chk.map(([k,ok])=>`<li class="${ok?'ok':''}">${ok?'✓':'○'} ${esc(k)}</li>`).join('')}</ul><p class="small" style="margin:8px 0 0">前三項都打勾才會上架；後三項建議補齊。</p>${mktRef(d)}`;coverTip(cv)}
  const COV={};function coverTip(p){const w=$('pvw'),im=$('pvi');if(!w||!im)return;const show=()=>{const[a,b]=COV[p],m=b>a?'封面是直式照片，網站上會被裁掉上下。建議換一張橫式的當封面。':a<1200?'封面只有 '+a+' px 寬，放大會模糊。建議換 1200 px 以上的照片。':'';w.textContent=m;w.hidden=!m};if(COV[p])return show();const go=()=>{COV[p]=[im.naturalWidth,im.naturalHeight];if($('pvi')===im)show()};im.complete&&im.naturalWidth?go():im.addEventListener('load',go)}
  $('ef').addEventListener('input',sync);$('ef').addEventListener('change',sync);window.__pv=preview;

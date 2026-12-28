@@ -70,7 +70,7 @@
       history.replaceState(null,'',location.pathname+(q.length?'?'+q.join('&'):''));draw()};
     var u=new URLSearchParams(location.search);[[N,'min'],[P,'max'],[R,'room'],[K,'park']].forEach(function(x){x[0].value=u.get(x[1])||'';if(!x[0].value)x[0].value=''});if(+N.value&&+P.value&&+N.value>=+P.value)N.value='';
     N.onchange=P.onchange=R.onchange=K.onchange=save;lf.onsubmit=function(e){e.preventDefault()};
-    $('lfx').onclick=function(){N.value=P.value=R.value=K.value='';save();N.focus()};
+    $('lfx').onclick=function(){N.value=P.value=R.value=K.value='';save();var t=document.querySelector('.allh');t.tabIndex=-1;t.focus({preventScroll:true})};
     // 有篩選條件時，行政區按鈕只捲動，不重新載入
     nav.forEach(function(a,i){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();var h=secs[i].querySelector('h2');secs[i].scrollIntoView();h.tabIndex=-1;h.focus({preventScroll:true})})});
     if(phone.addEventListener)phone.addEventListener('change',draw);

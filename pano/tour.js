@@ -9,6 +9,7 @@
   var data = function(){ return got || (got = fetch(DIR + 'tour.json' + V).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ T = j; draw(); return j; }).catch(function(e){ got = null; throw e; })); };
 
   // ---- 鳥瞰圖
+  (function(){ var m = $('picture img', ST); if (m && !m.complete) { m.style.opacity = 0; m.addEventListener('load', function(){ m.animate([{ opacity:0 }, { opacity:1 }], { duration:700, easing:'ease-out' }); m.style.opacity = ''; }, { once:true }); m.addEventListener('error', function(){ m.style.opacity = ''; }, { once:true }); } })();   // 先看到模糊的底，清楚的圖慢慢浮上來
   function draw(){
     if (svg) svg.remove(); spr.forEach(function(s){ s && s.remove(); }); spr = []; on = -1; W.classList.remove('tw-on'); card.hidden = true;
     svg = sv('svg', { viewBox:'0 0 100 100', preserveAspectRatio:'none', 'aria-hidden':'true' }, ST); svg.setAttribute('class', 'tw-hit');
@@ -80,13 +81,32 @@
       if (a === 'close') close(); else if (a === 'info') pick(-1); else if (a === 'list') menu(); else if (P && a === 'spin') { used(); spin(!spinOn); } else if (P) { used(); P.setHfov(P.getHfov() + (a === 'in' ? -14 : 14), 500); }
     });
   }
+  // 全景分兩段：先用很小的模糊版把畫面打開，清楚的那張一進來就開始抓，好了再慢慢換上
+  function big(i){
+    var g = document.createElement('canvas').getContext('webgl'), m = g ? g.getParameter(g.MAX_TEXTURE_SIZE) : 4096, x = g && g.getExtension('WEBGL_lose_context'); if (x) x.loseContext();
+    var u = DIR + 'c' + (i + 1) + '-' + (Math.max(innerWidth, innerHeight) > 1000 && m >= 6144 ? 6144 : 4096), get = function(e){ return fetch(u + e + V).then(function(r){ if (!r.ok) throw 0; return r.blob(); }).then(function(b){ return createImageBitmap(b); }); };
+    return get('.avif').catch(function(){ return get('.webp'); });   // 舊手機不支援 avif 就用 webp
+  }
+  function sharp(b, id, quick){   // 分成一條一條送進顯示卡，環繞和推鏡頭才不會頓
+    var c = $('.pnlm-render-container canvas', D), g = c && (c.getContext('webgl') || c.getContext('experimental-webgl')); if (!g) return;
+    var p = g.getParameter(g.CURRENT_PROGRAM), t = g.createTexture(), T2 = g.TEXTURE_2D, w = b.width, h = b.height, n = Math.ceil(h / 24), y = 0, u = g.getUniformLocation(p, 'u_mix');
+    var on = function(f){ g.activeTexture(g.TEXTURE1); g.bindTexture(T2, t); f(); g.activeTexture(g.TEXTURE0); };
+    on(function(){ g.texImage2D(T2, 0, g.RGBA, w, h, 0, g.RGBA, g.UNSIGNED_BYTE, null); [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]].forEach(function(a){ g.texParameteri(T2, a[0], a[1]); }); });
+    g.uniform1i(g.getUniformLocation(p, 'u_image1'), 1);
+    var done = function(){ b.close(); mixer = { g:g, u:u, t:0, d:quick ? 1 : 900 }; };
+    if (quick) { on(function(){ g.texSubImage2D(T2, 0, 0, 0, g.RGBA, g.UNSIGNED_BYTE, b); }); return done(); }
+    (function next(){
+      if (id !== run || !P) return b.close(); if (y >= h) return done(); var k = Math.min(n, h - y);
+      createImageBitmap(b, 0, y, w, k).then(function(s){ requestAnimationFrame(function(){ if (id !== run || !P) { s.close(); return b.close(); } on(function(){ g.texSubImage2D(T2, 0, 0, y, g.RGBA, g.UNSIGNED_BYTE, s); }); s.close(); y += k; next(); }); });
+    })();
+  }
   function getLib(){
     return lib || (lib = new Promise(function(ok, no){
       var c = el('link'); c.rel = 'stylesheet'; c.href = 'pano/pannellum.css'; document.head.insertBefore(c, $('link[href^="pano/pano.css"]'));
-      var s = el('script'); s.src = 'pano/pannellum.js'; s.onload = ok; s.onerror = function(){ lib = null; s.remove(); no(); }; document.head.appendChild(s);
+      var s = el('script'); s.src = 'pano/pannellum.js?v=2'; s.onload = ok; s.onerror = function(){ lib = null; s.remove(); no(); }; document.head.appendChild(s);
     }));
   }
-  var seen = null, used = function(){ D.classList.add('pv-used'); }, wide = function(){ return innerWidth > innerHeight; }, FOV = function(){ return wide() ? 92 : 60; };
+  var seen = null, mixer = null, used = function(){ D.classList.add('pv-used'); }, wide = function(){ return innerWidth > innerHeight; }, FOV = function(){ return wide() ? 92 : 60; };
   function pit(){ var c = $('.pnlm-render-container canvas', D) || ov, v = Math.atan(Math.tan(P.getHfov() * Math.PI / 360) * c.clientHeight / c.clientWidth) * 180 / Math.PI; return Math.max(-90 + v, Math.min(55 - v, P.getPitch())); }   // 拖到上下極限時，元件要到畫圖那一刻才把角度拉回來；這裡先算好同一個角度，光牆和名字才不會跟底圖錯開
   function turn(){ var f = P.getHfov(); P.startAutoRotate(SPIN, P.getPitch()); P.setHfov(f - .001, 1); }   // 用現在的角度和遠近繼續環繞；元件原本會自己拉回一開始的樣子
   function spin(v){ spinOn = v; $('[data-act=spin]', D).setAttribute('aria-pressed', v); if (P) v ? turn() : P.stopAutoRotate(); }
@@ -122,14 +142,15 @@
     var b = nav.children[i]; nav.scrollTo({ left:b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior:'smooth' });
     $('.pv-ttl b', D).textContent = q.n + '生活圈'; $('.pv-ttl span', D).textContent = ''; $('.tw-lsb', D).hidden = !q.c;
     var slow = setTimeout(function(){ if (id === run) load.textContent = '正在打開'; }, 2300);
-    wall(i, id);
+    wall(i, id); mixer = null; var bmp = null, shown = false; new Image().src = DIR + 'l' + (i + 1) + '.webp' + V;
+    big(i).then(function(b){ if (id !== run) return b.close(); if (shown) sharp(b, id); else bmp = b; }, function(){ if (id === run) load.textContent = '畫面還不夠清楚。請檢查網路，回到全圖再試一次。'; });
     getLib().then(function(){
       setTimeout(function(){
         if (id !== run || !D.open) return clearTimeout(slow); clean();
-        P = pannellum.viewer('pvv', { type:'equirectangular', panorama:DIR + 'c' + (i + 1) + '-' + (Math.max(innerWidth, innerHeight) > 1000 ? 6144 : 4096) + '.webp' + V, autoLoad:true, ignoreGPanoXMP:true, showControls:false, keyboardZoom:true, yaw:st ? st.y : q.y, pitch:st ? st.p : -34, hfov:st ? st.f : FOV() + 14, minHfov:30, maxHfov:112, minPitch:-90, maxPitch:55, friction:.12 });
+        P = pannellum.viewer('pvv', { type:'equirectangular', panorama:DIR + 'l' + (i + 1) + '.webp' + V, autoLoad:true, ignoreGPanoXMP:true, showControls:false, keyboardZoom:true, yaw:st ? st.y : q.y, pitch:st ? st.p : -34, hfov:st ? st.f : FOV() + 14, minHfov:30, maxHfov:112, minPitch:-90, maxPitch:55, friction:.12 });
         P.on('error', function(){ clearTimeout(slow); if (id === run) fail(); });
         var ready = false; P.on('load', function(){
-          if (ready || id !== run) return; ready = true; clearTimeout(slow); load.textContent = ''; scene(p); D.classList.add('pv-on'); last = ''; tick();
+          if (ready || id !== run) return; ready = true; clearTimeout(slow); load.textContent = ''; shown = true; if (bmp) sharp(bmp, id, true); scene(p); D.classList.add('pv-on'); last = ''; tick();
           if (st) { var k = -1; com.forEach(function(o, j){ if (o.n === st.n) k = j; }); used(); spin(false); if (k >= 0) pick(k); else if (st.m) menu(); return; }   // 從物件頁回來：停在離開前的畫面
           P.lookAt(-17, q.y, FOV(), 2600, function(){ if (id === run && P && spinOn && !D.classList.contains('pv-used')) turn(); });
         });
@@ -240,7 +261,9 @@
   function face(i){ var c = T.plates[cur].cam, b = com[i].b[0] || { x:com[i].rd[0], y:com[i].rd[1], z:com[i].rd[2], h:0 }, x = b.x - c[0], y = b.y - c[1]; P.lookAt(Math.max(-42, Math.atan2(b.z + b.h / 2 - c[2], Math.hypot(x, y)) * 180 / Math.PI + (wide() ? 0 : -9)), Math.atan2(x, y) * 180 / Math.PI + (wide() ? -8 : 0), Math.min(P.getHfov(), FOV() - 16), 1100); }
   function tick(now){
     raf = requestAnimationFrame(tick); if (!P || !lay) return;
-    var w = ov.clientWidth, h = ov.clientHeight, yw = P.getYaw() * Math.PI / 180, pt = pit() * Math.PI / 180, hf = P.getHfov(), mv = false; now = now || performance.now(); seen = [yw * 180 / Math.PI, pt * 180 / Math.PI, hf]; curtain(w, h, yw, pt, hf, now);
+    var w = ov.clientWidth, h = ov.clientHeight, yw = P.getYaw() * Math.PI / 180, pt = pit() * Math.PI / 180, hf = P.getHfov(), mv = false; now = now || performance.now();
+    if (mixer) { var mx = mixer; if (!mx.t) mx.t = now; var mz = Math.min(1, (now - mx.t) / mx.d); mx.g.uniform1f(mx.u, mz * mz * (3 - 2 * mz)); mx.g.drawArrays(mx.g.TRIANGLES, 0, 6); if (mz === 1) mixer = null; }
+    seen = [yw * 180 / Math.PI, pt * 180 / Math.PI, hf]; curtain(w, h, yw, pt, hf, now);
     var f = w / 2 / Math.tan(hf * Math.PI / 360), cy = Math.cos(yw), sy = Math.sin(yw), cp = Math.cos(pt), sp = Math.sin(pt), C = T.plates[cur].cam;
     var pj = function(x, y, z){ var X = x * cy - y * sy, Y = x * sy + y * cy, F = Y * cp + z * sp, U = -Y * sp + z * cp; return F < 4 ? null : [w / 2 + f * X / F, h / 2 - f * U / F, F]; }, s = function(a){ return a[0].toFixed(1) + ' ' + a[1].toFixed(1); };
     flow(w, h, pj, f, now);
@@ -314,5 +337,5 @@
   function close(){ if (back) { back = false; history.back(); } else history.replaceState(null, '', HERE); shut(); }
   addEventListener('popstate', function(){ var i = which(); if (i < 0) { back = false; return shut(); } if (D && D.open) { if (i !== cur) go(i); return; } back = true; open(i); });
   if (which() >= 0) { back = !!(history.state && history.state.pano); var w0 = window.BK && BK.want; open(which(), w0 && w0.s && isFinite(w0.s.y) && w0.s.y !== null ? w0.s : null); }
-  window.__tour = { get v(){ return P; }, get seen(){ return seen; }, get cam(){ return T.plates[cur].cam; }, get com(){ return com; }, get veil(){ return veil; }, get lms(){ return lms; }, get crs(){ return crs; } };
+  window.__tour = { get v(){ return P; }, get seen(){ return seen; }, get mixer(){ return mixer; }, get cam(){ return T.plates[cur].cam; }, get com(){ return com; }, get veil(){ return veil; }, get lms(){ return lms; }, get crs(){ return crs; } };
 })();

@@ -30,39 +30,73 @@
   function opening(ms){ return ms < OPEN ? 1.5 * soft(ms / OPEN) : ms < OPEN + SETTLE ? 1.5 - .5 * ease((ms - OPEN) / SETTLE) : 1; }
   function closing(ms, from){ return ms < CLOSE ? from * (1 - soft(ms / CLOSE)) : 0; }
   /*畫面結束*/
-  var STEP = .025, uri = [], keep = [];
+  var STEP = .025, uri = [];
+  // 備用的游標只用關鍵字：另外指定圖檔會在下載完成前閃出系統箭頭
+  function hand(t){ return t < .5 ? 'default' : 'pointer'; }
   function frame(t){
     var i = Math.round(t / STEP);
-    if (!uri[i]) uri[i] = 'url("data:image/svg+xml,' + encodeURIComponent(svg(i * STEP)) + '") 6 5,url(' + base + (t < .5 ? 'cur-arrow' : 'cur-link') + '.png) 6 5,' + (t < .5 ? 'default' : 'pointer');
+    if (!uri[i]) uri[i] = 'url("data:image/svg+xml,' + encodeURIComponent(svg(i * STEP)) + '") 6 5,' + hand(i * STEP);
     return uri[i];
   }
-  var base = document.currentScript.src.replace(/[^\/]*$/, '');
-  var el = null, open = false, now = 0, from = 0, t0 = 0, raf = 0, last = '';
+  var el = null, open = false, now = 0, from = 0, t0 = 0, raf = 0, last = '', slow = false, tk = 0;
+  function put(f){ if (f !== last) { el.style.setProperty('cursor', f, 'important'); last = f; } }
   function clear(){ if (el && last) el.style.removeProperty('cursor'); last = ''; }
+  function stop(){ cancelAnimationFrame(raf); raf = 0; }
   function tick(ts){
     raf = 0;
     if (!t0) t0 = ts;
     var ms = ts - t0, done = open ? ms >= OPEN + SETTLE : ms >= CLOSE;
     now = open ? Math.max(opening(ms), ms < OPEN ? from : 0) : closing(ms, from);
     if (done || !el || !el.isConnected) { now = open ? 1 : 0; clear(); return; }
-    var f = frame(now);
-    if (f !== last) { el.style.setProperty('cursor', f, 'important'); last = f; }
+    if (!slow || ++tk % 2) put(frame(now));   // 大區塊減半換圖次數
     raf = requestAnimationFrame(tick);
   }
   addEventListener('pointerover', function(e){
     if (e.pointerType !== 'mouse' || e.target === el || !e.target.style) return;
-    clear(); el = e.target;
+    unpush(); clear(); el = e.target;
     var c = getComputedStyle(el).cursor, k = /cur-link/.test(c) ? 1 : /cur-arrow/.test(c) ? 0 : -1;
-    if (k < 0) { open = false; now = 0; cancelAnimationFrame(raf); raf = 0; return; }   // 放大鏡、拖動、輸入：直接換
+    if (k < 0) { open = false; now = 0; stop(); return; }   // 放大鏡、拖動、輸入：直接換
     if (!!k !== open) { open = !!k; from = now; t0 = 0; }
     else if (!raf) return;
-    // 很大的區塊不逐格換圖，避免整頁重算
-    if (!open && el.getElementsByTagName('*').length > 400) { now = 0; cancelAnimationFrame(raf); raf = 0; return; }
-    if (raf) { var f = frame(now); el.style.setProperty('cursor', f, 'important'); last = f; }
-    else raf = requestAnimationFrame(tick);
+    // 換圖會讓裡面的元素跟著重算：大區塊換少一點，非常大的才不播
+    var n = open ? 0 : el.getElementsByTagName('*').length;
+    if (n > 4000) { now = 0; stop(); return; }
+    slow = n > 400; tk = 0;
+    put(frame(now));   // 當下就接上，不讓「已打開」的靜態圖先閃一下
+    if (!raf) raf = requestAnimationFrame(tick);
   }, { passive: true });
-  // 網頁閒下來才先把每一格備好，第一次碰到就順
-  (window.requestIdleCallback || function(f){ setTimeout(f, 1500); })(function(){
-    for (var t = 0; t <= 1.5001; t += STEP) { var m = new Image(); m.src = frame(t).slice(5).split('")')[0]; keep.push(m); }
-  }, { timeout: 4000 });
+  // 有些瀏覽器（例如 Dia）一按下去就把游標換回系統箭頭，而且不會自己換回來。
+  // 按下時把定位點移 1px 再還原，瀏覽器才會當成新游標重新送出。
+  var np = null, nt = 0;
+  function unpush(){ clearTimeout(nt); if (np) np.style.removeProperty('cursor'); np = null; }
+  function shift(c){ return c.replace(/\) (\d+) (\d+),/, function(_, x, y){ return ') ' + (+x + 1) + ' ' + y + ','; }); }
+  addEventListener('pointerdown', function(e){
+    var t = e.target;
+    if (e.pointerType !== 'mouse' || !t.style) return;
+    unpush();
+    if (raf && t === el) { put(shift(frame(now))); return; }   // 動畫中：下一格會自己接上
+    var c = getComputedStyle(t).cursor, d = shift(c);
+    if (d === c) return;
+    np = t; t.style.setProperty('cursor', d, 'important'); nt = setTimeout(unpush, 60);
+  }, { passive: true, capture: true });
+  // 滑鼠離開網頁（例如移到瀏覽器工具列）就歸零，回來時重新開門
+  document.documentElement.addEventListener('pointerleave', function(){ stop(); clear(); el = null; open = false; now = 0; });
+  // 網頁閒下來才把每一格畫成高解析圖備好：第一次碰到就順，不支援向量游標的 Safari 也能播
+  var idle = window.requestIdleCallback || function(f){ setTimeout(f, 60); }, N = Math.round(1.5 / STEP), cv = document.createElement('canvas');
+  cv.width = cv.height = 64;
+  function prep(i){
+    if (i > N) return;
+    var m = new Image(), next = function(){ idle(function(){ prep(i + 1); }, { timeout: 500 }); };
+    m.onload = function(){
+      try {
+        var g = cv.getContext('2d'); g.clearRect(0, 0, 64, 64); g.drawImage(m, 0, 0, 64, 64);
+        var c = 'image-set(url("' + cv.toDataURL() + '") 2x) 6 5,' + hand(i * STEP);
+        if (CSS.supports('cursor', c)) uri[i] = c;
+      } catch (e) {}
+      next();
+    };
+    m.onerror = next;
+    m.src = 'data:image/svg+xml,' + encodeURIComponent(svg(i * STEP).replace('width="32" height="32"', 'width="64" height="64"'));
+  }
+  idle(function(){ prep(0); }, { timeout: 1500 });
 })();

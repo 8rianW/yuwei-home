@@ -2,7 +2,7 @@
 (function(){
   // 專屬游標的開門動畫，只有用滑鼠的裝置才下載
   if (document.currentScript && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    var cj = document.createElement('script'); cj.src = document.currentScript.src.replace(/theme\.js.*$/, 'cur.js?v=1'); document.head.appendChild(cj);
+    var cj = document.createElement('script'); cj.src = document.currentScript.src.replace(/theme\.js.*$/, 'cur.js?v=2'); document.head.appendChild(cj);
   }
   var LOGO = 'logo.png?v=20261222';
   // 依站主需求：動畫一律完整播放

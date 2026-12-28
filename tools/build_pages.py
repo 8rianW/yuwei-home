@@ -405,7 +405,7 @@ def guide(g, h):
 
 # 鳥瞰圖：tools/tour.json 有這個地區、圖也放好了才會出現；沒有就完全不影響網頁
 TOUR = json.loads((ROOT / 'tools/tour.json').read_text(encoding='utf-8')) if (ROOT / 'tools/tour.json').exists() else {}
-TOURV = '5'
+TOURV = '6'
 TOURUI = '看物件清單以下沒標在圖上不是發光的路段確切位置筆這個方向其他生活圈面向東南西北土地透天別墅正在打開沒有打開請檢查網路回到全圖再試一次目前沒有在售物件間商圈太平進去環繞看切換按住拖曳看看四周放大縮小面向北東南西，。0123456789'
 
 
@@ -436,7 +436,9 @@ def tour(slug, ls):
                 w = l.get('road') or c.get('road', {}).get(l['id'].replace('-', ''))
                 (rd[i].setdefault(w, []) if w in has[i] else etc[i]).append({**({'g': 1} if l['type'] == '土地' else {}), 'u': url(l), 'p': price(l), 't': '，'.join(x for x in (l['community'] or l['type'], l['layout'], f"{nf(l['ping'], 2)} 坪" if l['ping'] else '') if x)})
 
-    def look(i):   # 一進去先面向看得到最多物件的方向
+    def look(i):   # 一進去先面向看得到最多物件的方向；有指定（face）就照指定
+        if 'face' in c['plates'][i]:
+            return c['plates'][i]['face']
         cx, cy = J['plates'][i]['cam'][:2]
         at = [(sum(b['r'][::2]) / len(b['r'][::2]), sum(b['r'][1::2]) / len(b['r'][1::2]), len(com[k])) for k in com if c['com'][k] == i for b in J['com'][k]['b'][:1]] + [(*has[i][r][:2], len(v)) for r, v in rd[i].items()]
         an = [(math.degrees(math.atan2(x - cx, y - cy)), w) for x, y, w in at]

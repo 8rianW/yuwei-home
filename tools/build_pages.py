@@ -399,26 +399,93 @@ def rng(xs, u=' 萬'):
 
 
 def guide(g, h):
-    p = GUIDE.get((g, re.sub('商圈$', '', h)))
+    p = GUIDE.get((g, re.sub('(商圈|生活圈)$', '', h)))
     return f'<small><a href="{p}">適合住嗎？</a></small>' if p else ''
+
+
+# 鳥瞰圖：tools/tour.json 有這個地區、圖也放好了才會出現；沒有就完全不影響網頁
+TOUR = json.loads((ROOT / 'tools/tour.json').read_text(encoding='utf-8')) if (ROOT / 'tools/tour.json').exists() else {}
+TOURV = '3'
+TOURUI = '看物件清單以下沒標在圖上不是發光的路段確切位置筆這個方向其他生活圈面向東南西北土地透天別墅正在打開沒有打開請檢查網路回到全圖再試一次目前沒有在售物件間商圈太平進去環繞看切換按住拖曳看看四周放大縮小面向北東南西，。0123456789'
+
+
+def zone(l):
+    """太平的物件屬於哪個生活圈：社區看樓棟實際位置，其他看後台填的商圈。鳥瞰圖、清單、分組都用這一個"""
+    i = TOUR['com'].get(l['community'])
+    return i if i is not None else next((i for a in AREAS(l) for i, q in enumerate(TOUR['plates']) if a in q['tags']), None)
+
+
+HILL = lambda l: zone(l) is None and (re.match('長龍路|北田路|山田路|竹村路|竹正路', l.get('road') or '') or any(re.search('山區|頭汴|車籠埔山', a) for a in AREAS(l)))
+
+
+def tour(slug, ls):
+    """商圈間數每次用最新物件算。社區看樓棟實際位置，透天和土地只讓整段路發光，不標確切位置"""
+    c = TOUR if slug == 'taiping' else None
+    if not c or not all((ROOT / c['dir'] / f).exists() for f in ('ov.webp', 'ovm.webp', 'tour.json')):
+        return ''
+    n, com, etc, rd = [0] * len(c['plates']), {}, [[] for _ in c['plates']], [{} for _ in c['plates']]
+    J = json.loads((ROOT / c['dir'] / 'tour.json').read_text(encoding='utf-8'))
+    has = [p['rd'] for p in J['plates']]
+    for l in ls:
+        i = zone(l)
+        if l['community'] in c['com']:
+            com.setdefault(l['community'], []).append({'u': url(l), 'p': price(l), 't': '，'.join(x for x in (l['layout'], f"{nf(l['ping'], 2)} 坪" if l['ping'] else '') if x)})
+        if i is not None:
+            n[i] += 1
+            if l['community'] not in com:
+                w = l.get('road') or c.get('road', {}).get(l['id'].replace('-', ''))
+                (rd[i].setdefault(w, []) if w in has[i] else etc[i]).append({**({'g': 1} if l['type'] == '土地' else {}), 'u': url(l), 'p': price(l), 't': '，'.join(x for x in (l['community'] or l['type'], l['layout'], f"{nf(l['ping'], 2)} 坪" if l['ping'] else '') if x)})
+
+    def look(i):   # 一進去先面向看得到最多物件的方向
+        cx, cy = J['plates'][i]['cam'][:2]
+        at = [(sum(b['r'][::2]) / len(b['r'][::2]), sum(b['r'][1::2]) / len(b['r'][1::2]), len(com[k])) for k in com if c['com'][k] == i for b in J['com'][k]['b'][:1]] + [(*has[i][r][:2], len(v)) for r, v in rd[i].items()]
+        an = [(math.degrees(math.atan2(x - cx, y - cy)), w) for x, y, w in at]
+        return max(range(-180, 180, 4), key=lambda y: sum(w * math.exp(-(((a - y + 180) % 360 - 180) / 26) ** 2 / 2) for a, w in an)) if an else c['plates'][i]['yaw']
+    d = {'dir': c['dir'], 'v': TOURV, 'cr': '地圖資料 © ' + '、'.join(a for a, _ in c['credit']), 'c': com, 'p': [{'n': q['n'], 't': q['t'], 'y': look(i), 'c': n[i], 'l': etc[i], 'r': rd[i]} for i, q in enumerate(c['plates'])]}
+    lb = ''.join(f'<button class="tw-lb" type="button" data-i="{i}" aria-label="{esc(q["n"])}生活圈，{f"{n[i]} 間在售，" if n[i] else ""}看環繞" style="--x:{q["at"][0][0]}%;--y:{q["at"][0][1]}%;--mx:{q["at"][1][0]}%;--my:{q["at"][1][1]}%">{esc(q["n"])}{f"<small>{n[i]} 間</small>" if n[i] else ""}</button>' for i, q in enumerate(c['plates']))
+    src = '、'.join(f'<a href="{esc(h)}" target="_blank" rel="noopener">{esc(a)}</a>' for a, h in c['credit'])
+    return (f'<section class="tw" id="tw" data-tw="{esc(json.dumps(d, ensure_ascii=False))}"><div class="tw-hd"><h2>{esc(c["title"])}</h2><p>選一個生活圈，進去環繞一圈。</p></div><div class="tw-st"><picture><source media="(max-width:760px)" srcset="{c["dir"]}ovm.webp?v={TOURV}" width="1200" height="1600"><img src="{c["dir"]}ov.webp?v={TOURV}" width="2400" height="1232" loading="lazy" decoding="async" alt="台中太平區的 3D 鳥瞰圖，依生活圈分成八塊，東側是山區"></picture>{lb}'
+            f'<div class="tw-card" hidden><h3></h3><p></p><p class="tw-n"></p><button type="button" class="tw-go">進去環繞看看</button></div></div><p class="pv-src">{esc(c["note"])}。地圖資料 © {src}</p></section>')
+
+
+def tourhead(p):
+    """有鳥瞰圖的頁面才載入它的樣式和程式"""
+    if 'id="tw"' not in p:
+        return p
+    t = TOURUI + TOUR['title'] + ''.join(q['n'] for q in TOUR['plates']) + ''.join(TOUR['com']) + '萬'
+    m = ''.join(sorted({c for c in t if '\u2fff' < c < '\ud800' and c not in HAVE}))
+    f = f'<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400&display=swap&text={urllib.parse.quote(m)}" rel="stylesheet">\n' if m else ''
+    return (p.replace("img-src 'self' data:", "img-src 'self' data: blob:", 1).replace('</head>', f'{f}<link rel="stylesheet" href="pano/pano.css?v={TOURV}">\n</head>', 1)
+            .replace('</body>', f'<script src="pano/tour.js?v={TOURV}"></script>\n</body>', 1))
 
 
 def district(g, ls, others):
     """地區買房頁：只寫手上物件算得出來的事實，不寫行情評論"""
     d = g.replace('台中市', '')
     path = f'house/{SLUG[d]}/'
+    tp = SLUG[d] == 'taiping' and TOUR
+    sf = '生活圈' if tp else '商圈'
+    A = (lambda l: [TOUR['plates'][i]['n'] for i in [zone(l)] if i is not None]) if tp else AREAS
     cnt = {}
     for l in ls:
-        for a in AREAS(l):
+        for a in A(l):
             cnt[a] = cnt.get(a, 0) + 1
     tops = sorted(cnt, key=lambda a: -cnt[a])
     secs, used = [], set()
     for a in tops:
-        x = [l for l in ls if l['id'] not in used and AREAS(l)[:1] == [a]]
+        x = [l for l in ls if l['id'] not in used and A(l)[:1] == [a]]
         if len(x) > 1:
-            secs.append((a + '商圈', x))
+            secs.append((a + sf, x))
             used |= {l['id'] for l in x}
     rest = [l for l in ls if l['id'] not in used]
+    hill = [l for l in rest if tp and HILL(l)]
+    one = [l for l in rest if tp and A(l)]
+    if one:   # 只有一間的生活圈合成一段，名稱都列出來，和鳥瞰圖的間數對得上
+        secs.append(('、'.join(dict.fromkeys(A(l)[0] for l in one)) + sf, one))
+        rest = [l for l in rest if l not in one]
+    rest = [l for l in rest if l not in hill]
+    if hill:   # 聖和、頭汴、東汴、黃竹四個里：只列清單，鳥瞰圖沒有這一塊
+        secs.append(('太平山區', hill))
     if rest:
         secs.append((d + ('其他地段' if secs else '在售物件'), rest))
     types = []
@@ -428,7 +495,7 @@ def district(g, ls, others):
     facts = ''.join(f'<div><dt>{esc(t)}</dt><dd>{esc(r)}</dd></div>' for _, t, r in types[:4] if r)
     near = '、'.join(tops[:5])
     lead = f'{"目前的物件多在" + near + "一帶。" if near else ""}資料逐筆查核後才上架，好的、不好的都寫在裡面。' if ls else f'{d}目前沒有在售物件。告訴我預算和房數，有合適的我先通知你。'
-    body = (f'<a class="back" href="house/">← 全部在售物件</a><div class="lhead arh"><div class="h2row"><div><h1 class="allh">台中{esc(d)}買房</h1></div></div><div class="arl"><p>{esc(lead)}</p>{f"<dl>{facts}</dl>" if facts else ""}</div></div>'
+    body = (f'<a class="back" href="house/">← 全部在售物件</a><div class="lhead arh"><div class="h2row"><div><h1 class="allh">台中{esc(d)}買房</h1></div></div><div class="arl"><p>{esc(lead)}</p>{f"<dl>{facts}</dl>" if facts else ""}</div></div>' + tour(SLUG[d], ls)
             + ''.join(f'<section class="rel"><h2>{esc(h)}{guide(g, h)}</h2><div class="grid">{"".join(card(l, 0) for l in x)}</div></section>' for h, x in secs)
             + f'<div class="arend"><h2>沒看到喜歡的？</h2><p>告訴我預算、房數和想住的路段，我去{esc(d)}幫你找。</p><p class="aract"><a class="btn pri" href="{LINE_URL}" target="_blank" rel="noopener">加 LINE 告訴我</a><a class="btn" href="./#tools">先算每月要繳多少</a></p>'
             + (f'<nav class="arnav" aria-label="其他地區"><span>其他地區</span>{"".join(f"""<a href="{p}">{esc(o.replace("台中市", ""))}買房</a>""" for o, p in others if o != g)}</nav>' if len(others) > 1 else '') + '</div>')
@@ -438,8 +505,8 @@ def district(g, ls, others):
     cv = next((l['photos'][0] for l in ls if l['photos']), None)
     tl = '、'.join(tops[:3])
     kinds = '、'.join(t for _, t, _ in types[:3])
-    return page('../../', 'all', path, f'台中{d}買房｜{tl + "商圈" if tl else ""}{"在售物件" if ls else "找房"}｜昱韋嚴選好宅',
-                (f'台中市{d}{kinds}在售物件，總價{rng([l["price"] for l in ls], "萬")}，{"涵蓋" + near + "商圈，" if near else ""}附坪數、格局、屋齡與實拍照片。' if ls else f'想在台中市{d}買房，可以先說預算與房數。') + '王昱韋｜住商不動產台中屯區加盟店，0970-819815。', body, photo(cv) if cv else None, ld)
+    return tourhead(page('../../', 'all', path, f'台中{d}買房｜{tl + sf if tl else ""}{"在售物件" if ls else "找房"}｜昱韋嚴選好宅',
+                (f'台中市{d}{kinds}在售物件，總價{rng([l["price"] for l in ls], "萬")}，{"涵蓋" + near + sf + "，" if near else ""}附坪數、格局、屋齡與實拍照片。' if ls else f'想在台中市{d}買房，可以先說預算與房數。') + '王昱韋｜住商不動產台中屯區加盟店，0970-819815。', body, photo(cv) if cv else None, ld))
 
 
 def shuxiao(ls):
@@ -460,7 +527,7 @@ def shuxiao(ls):
                             + ''.join(f'<div><dt>{k}</dt><dd>{esc(v)}</dd></div>' for k, v in (('總價', price(l)), ('房間', f'{l["rooms"]:g} 房'), ('權狀', nf(l['ping'], 0) + ' 坪'), ('屋齡', nf(l['age'], 0) + ' 年')))
                             + f'</dl><span class="go">看{esc(l["community"])}</span></a>')
         pair = f'<section class="sx-pair" aria-labelledby="s0"><h2 id="s0">差不多的價錢，<br>兩種房子</h2><p>要大一點，還是新一點？先想好這件事，看屋會快很多。</p><div>{one(a, "老社區")}{one(c, "新大樓")}</div></section>'
-    secs = [(h, x) for h, x in (('新大樓', new), ('老社區', old), ('其他', rest)) if x]
+    secs = [(h, x) for h, x in (('新大樓', new), ('老社區', old), ('屋齡 15 年以內' if all(l['age'] is not None for l in rest) else '其他', rest)) if x]
     lst = '<div class="sx-list">' + ''.join(f'<section class="rel"><h2>{h if len(secs) > 1 else "在售物件"}</h2><div class="grid">{"".join(card(l, 0) for l in x)}</div></section>' for h, x in secs) + '</div>' if ls else ''
     body = f'<a class="back" href="{up}">← 太平區買房</a>' + (ROOT / 'tools/shuxiao.html').read_text(encoding='utf-8').strip().replace('{PAIR}', pair).replace('{LIST}', lst).replace('{LINE}', LINE_URL).replace('{UP}', up)
     ld = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': '太平樹孝商圈，適合住嗎？', 'url': SITE + path, 'inLanguage': 'zh-Hant', 'datePublished': '2026-12-27', 'author': {'@type': 'Person', 'name': '王昱韋', 'url': SITE}, 'publisher': {'@id': SITE + '#agent'}, 'about': {'@type': 'Place', 'name': '台中市太平區樹孝商圈'}},
@@ -497,7 +564,7 @@ def main():
     areas = sorted(AREAP.items(), key=lambda x: -len(groups.get(x[0], [])))
     pages = {f'house/{l["id"]}/index.html': detail(l, ls) for l in ls}
     pages.update({p + 'index.html': district(g, groups.get(g, []), areas) for g, p in areas})
-    pages['house/shuxiao/index.html'] = shuxiao([l for l in groups.get('台中市太平區', []) if '樹孝' in AREAS(l)])
+    pages['house/shuxiao/index.html'] = shuxiao([l for l in groups.get('台中市太平區', []) if '樹孝' in [TOUR['plates'][i]['n'] for i in [zone(l)] if i is not None]])
     gs = sorted(groups.items(), key=lambda g: (not INAREA(g[1][0]), -len(g[1]), g[0]))
     # 篩選：只在瀏覽器裡把不符合的卡片藏起來（house.js），網頁原始內容仍是全部物件，搜尋引擎看得到
     opt = lambda vs, t: '<option value="">不限</option>' + ''.join(f'<option value="{v}">{v:,} {t}</option>' for v in vs)

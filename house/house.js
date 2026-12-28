@@ -3,9 +3,9 @@
   var $=function(i){return document.getElementById(i)},tt;
   var toast=function(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2400)};
   var copy=function(s){return navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()};
-  // 剛上架、網頁還沒產生的物件：轉到首頁的物件畫面
+  // 剛上架、網頁還沒產生的物件：轉到首頁顯示重點，網頁好了會自動換過去
   var m=/\/house\/([0-9a-f]{32})\/?$/i.exec(location.pathname);
-  if(m&&document.querySelector('meta[name=robots]')){location.replace(document.baseURI+'#l-'+m[1]);return}
+  if(m&&document.querySelector('meta[name=robots]')){location.replace(document.baseURI+'#n-'+m[1]);return}
   var h=document.querySelector('header.top'),setH=function(){document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};setH();addEventListener('resize',setH);
   // 縮圖還沒產生時改用原圖
   var fb=function(im){var o=im.dataset.o;if(o){im.dataset.o='';im.src=o}};

@@ -10,6 +10,7 @@ SITE = 'https://8whome.com/'
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'house'
 VER = '16'
+HJS = '17'   # house.js 改了內容就加一（看過的人會留 30 天）
 FIRST, LAZY = 'loading="eager" fetchpriority="high"', 'loading="lazy"'  # 物件照片：第一張優先載，其餘滑到才載
 esc = lambda v: html.escape(str('' if v is None else v), quote=True)
 idx = (ROOT / 'index.html').read_text(encoding='utf-8')
@@ -330,7 +331,7 @@ def page(base, sec, path, title, desc, body, img=None, ld=None, robots=None, ext
 </div></section></main>
 <footer><div class="wrap" id="foot">{FOOT}</div></footer>
 {extra}<div class="toast" id="toast" role="status"></div>
-<script src="house/house.js?v={VER}"></script>
+<script src="house/house.js?v={HJS}"></script>
 <script src="{THEMEJS}"></script>
 {f'<script src="{SHARE}"></script>' if sec == "detail" else ""}
 </body>

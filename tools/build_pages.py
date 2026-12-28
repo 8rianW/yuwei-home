@@ -6,7 +6,7 @@
 import datetime, html, json, math, re, shutil, sys, urllib.parse, urllib.request
 from pathlib import Path
 
-SITE = 'https://8whome.pages.dev/'
+SITE = 'https://8whome.com/'
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'house'
 VER = '12'
@@ -296,7 +296,7 @@ def page(base, sec, path, title, desc, body, img=None, ld=None, robots=None, ext
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <base href="{base}">
-<script src="{'/yuwei-home/' if robots else ''}move.js?v=1"></script>
+<script src="{'/yuwei-home/' if robots else ''}move.js?v=2"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">

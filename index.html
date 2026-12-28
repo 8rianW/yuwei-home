@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KoYCALzBXk2iiDI+0TbK06kp2bMIIXU2ivIzg1FmyVg=' 'sha256-+jaAuSdRUzkDvX7RbF/Dg8TMJ3//4ARbbJCqaWgYC0s=' 'sha256-94NgX7T868HZ9rFKJbF7J7sRMiD2+xmPZ92Lj/9yE3o=' https://static.cloudflareinsights.com/beacon.min.js/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KoYCALzBXk2iiDI+0TbK06kp2bMIIXU2ivIzg1FmyVg=' 'sha256-+jaAuSdRUzkDvX7RbF/Dg8TMJ3//4ARbbJCqaWgYC0s=' 'sha256-m1mdygDh4mejyANk3dP/OyzYtdY/NiKpT4tETWRU5mI=' https://static.cloudflareinsights.com/beacon.min.js/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script src="move.js?v=2"></script>
 <script src="back.js?v=1"></script>
 <link rel="preload" as="style" href="theme.css?v=20261230a">
@@ -916,7 +916,7 @@ addEventListener('hashchange',route);
 $('pf').addEventListener('input',()=>{SHOW=12;renderHome()});
 // 填完才對調上下限，打字途中不動
 $('pf').addEventListener('change',e=>{const a=$('pmin'),b=$('pmax');if((e.target===a||e.target===b)&&+a.value&&+b.value&&+a.value>+b.value)[a.value,b.value]=[b.value,a.value]});
-$('pq').addEventListener('input',()=>{SHOW=12;renderHome()});$('pclr').onclick=()=>{clearFilters();toast('已清除全部條件');$('pq').focus({preventScroll:true})};
+$('pq').addEventListener('input',()=>{SHOW=12;renderHome()});$('pclr').onclick=()=>{clearFilters();toast('已清除全部條件');const t=document.querySelector('#home h2');t.tabIndex=-1;t.focus({preventScroll:true})};
 $('goList').onclick=()=>document.querySelector('#home .h2row').scrollIntoView({behavior:'smooth',block:'start'});
 $('qchips').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;$('pd').value=b.dataset.d;SHOW=12;renderHome()});
 $('ftog').onclick=()=>{const o=$('pf').classList.toggle('open');$('ftog').setAttribute('aria-expanded',o)};$('more').onclick=()=>{if(BRIEF){location.href='house/';return}SHOW+=SHOW_STEP;renderHome()};$('pf').addEventListener('submit',e=>e.preventDefault());

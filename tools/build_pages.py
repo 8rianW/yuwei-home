@@ -88,14 +88,21 @@ AREAP = {}
 GUIDE = {('台中市太平區', '樹孝'): 'house/shuxiao/'}
 
 
+def pkok(l):
+    """車位價和坪數都有才一起扣；缺一個就用含車位單價"""
+    return (l['parkPrice'] or 0) > 0 and (l['ping'] or 0) > (l['parkPing'] or 0) > 0
+
+
 def uinc(l):
-    return not LAND(l) and bool(l['parking']) and l['parking'] != '無車位' and not ((l['parkPrice'] or 0) > 0 and (l['parkPing'] or 0) > 0)
+    return not LAND(l) and bool(l['parking']) and l['parking'] != '無車位' and not pkok(l)
 
 
 def unit(l):
     if LAND(l):
         return l['price'] / LP(l) if l['price'] and LP(l) else None
-    return (l['price'] - (l['parkPrice'] or 0)) / (l['ping'] - (l['parkPing'] or 0)) if l['price'] and l['ping'] else None
+    if not (l['price'] and l['ping']):
+        return None
+    return (l['price'] - l['parkPrice']) / (l['ping'] - l['parkPing']) if pkok(l) else l['price'] / l['ping']
 
 
 price = lambda l: nf(l['price'], 2) + ' 萬' if l['price'] is not None else '價格洽詢'
@@ -142,7 +149,7 @@ def specs(l):
         r = [('總價', price(l)), ('土地單價', u and nf(u) + ' 萬/坪'), ('地坪', LP(l) and nf(LP(l)) + ' 坪'), ('路段', l.get('road')), ('商圈', '、'.join(AREAS(l))),
              ('使用分區', l['zoning']), ('臨路寬度', l['roadWidth'] and nf(l['roadWidth']) + ' 米'), ('面寬', l['frontage'] and nf(l['frontage']) + ' 米')]
     else:
-        r = [('總價', price(l)), ('類型', l['type']), ('單價（含車位）' if uinc(l) else '單價（扣車位）', u and nf(u) + ' 萬/坪'), ('權狀坪數', l['ping'] and nf(l['ping']) + ' 坪'),
+        r = [('總價', price(l)), ('類型', l['type']), ('單價（含車位）' if uinc(l) else '單價（扣車位）' if pkok(l) else '單價', u and nf(u) + ' 萬/坪'), ('權狀坪數', l['ping'] and nf(l['ping']) + ' 坪'),
              ('主建物', l['mainPing'] and nf(l['mainPing']) + ' 坪'), ('路段', l.get('road')), ('商圈', '、'.join(AREAS(l))), ('格局', l['layout']), ('樓層', l['floorLabel']),
              ('屋齡', l['age'] is not None and nf(l['age']) + ' 年'), ('車位', l['parking']), ('管理費', l['fee'] and nf(l['fee'], 0) + ' 元/月'), ('社區戶數', l['units'] and nf(l['units'], 0) + ' 戶')]
     return ''.join(f'<div{TP if k == "總價" else ""}><span>{esc(k)}</span><b>{brk(v)}</b></div>' for k, v in r if v)

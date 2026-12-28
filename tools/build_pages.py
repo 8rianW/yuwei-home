@@ -408,7 +408,7 @@ def guide(g, h):
 
 # 鳥瞰圖：tools/tour.json 有這個地區、圖也放好了才會出現；沒有就完全不影響網頁
 TOUR = json.loads((ROOT / 'tools/tour.json').read_text(encoding='utf-8')) if (ROOT / 'tools/tour.json').exists() else {}
-TOURV = '8'
+TOURV = '9'
 TOURUI = '看物件清單以下沒標在圖上不是發光的路段確切位置筆這個方向其他生活圈面向東南西北土地透天別墅正在打開沒有打開請檢查網路回到全圖再試一次目前沒有在售物件間商圈太平進去環繞看切換按住拖曳看看四周放大縮小面向北東南西，。0123456789'
 
 
@@ -449,7 +449,7 @@ def tour(slug, ls):
     d = {'dir': c['dir'], 'v': TOURV, 'cr': '地圖資料 © ' + '、'.join(a for a, _ in c['credit']), 'c': com, 'p': [{'n': q['n'], 's': q['slug'], 't': q['t'], 'y': look(i), 'c': n[i], 'l': etc[i], 'r': rd[i]} for i, q in enumerate(c['plates'])]}
     lb = ''.join(f'<button class="tw-lb" type="button" data-i="{i}" aria-label="{esc(q["n"])}生活圈，{f"{n[i]} 間在售，" if n[i] else ""}看環繞" style="--x:{q["at"][0][0]}%;--y:{q["at"][0][1]}%;--mx:{q["at"][1][0]}%;--my:{q["at"][1][1]}%">{esc(q["n"])}{f"<small>{n[i]} 間</small>" if n[i] else ""}</button>' for i, q in enumerate(c['plates']))
     src = '、'.join(f'<a href="{esc(h)}" target="_blank" rel="noopener">{esc(a)}</a>' for a, h in c['credit'])
-    return (f'<section class="tw" id="tw" data-tw="{esc(json.dumps(d, ensure_ascii=False))}"><div class="tw-hd"><h2>{esc(c["title"])}</h2><p>選一個生活圈，進去環繞一圈。</p></div><div class="tw-st"><picture><source media="(max-width:760px)" srcset="{c["dir"]}ovm.webp?v={TOURV}" width="1200" height="1600"><img src="{c["dir"]}ov.webp?v={TOURV}" width="2400" height="1232" loading="lazy" decoding="async" alt="台中太平區的 3D 鳥瞰圖，依生活圈分成八塊，東側是山區"></picture>{lb}'
+    return (f'<section class="tw" id="tw" data-tw="{esc(json.dumps(d, ensure_ascii=False))}"><div class="tw-hd"><h2>{esc(c["title"])}</h2><p>選一個生活圈，進去環繞一圈。</p></div><div class="tw-st" style="--ld:url({c["blur"][0]});--lm:url({c["blur"][1]})"><picture><source media="(max-width:760px)" type="image/avif" srcset="{c["dir"]}ovm.avif?v={TOURV}" width="1200" height="1600"><source media="(max-width:760px)" srcset="{c["dir"]}ovm.webp?v={TOURV}" width="1200" height="1600"><source type="image/avif" srcset="{c["dir"]}ov.avif?v={TOURV}" width="2400" height="1232"><img src="{c["dir"]}ov.webp?v={TOURV}" width="2400" height="1232" loading="lazy" decoding="async" alt="台中太平區的 3D 鳥瞰圖，依生活圈分成八塊，東側是山區"></picture>{lb}'
             f'<div class="tw-card" hidden><h3></h3><p></p><p class="tw-n"></p><button type="button" class="tw-go">進去環繞看看</button></div></div><p class="pv-src">{esc(c["note"])}。地圖資料 © {src}</p></section>')
 
 

@@ -1371,3 +1371,4 @@ header.top,#hero,main,footer{visibility:visible}
 .hero-sub #mN.skel{width:1.3em}
 .hero-sub #mU.skel{width:2.95em}
 #detBox:empty,#detBox:has(>.empty){min-height:100vh}
+.gal .gi picture{display:contents}

@@ -9,7 +9,7 @@ from pathlib import Path
 SITE = 'https://8whome.pages.dev/'
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'house'
-VER = '11'
+VER = '12'
 esc = lambda v: html.escape(str('' if v is None else v), quote=True)
 idx = (ROOT / 'index.html').read_text(encoding='utf-8')
 cfg = (ROOT / 'config.js').read_text(encoding='utf-8')
@@ -95,6 +95,12 @@ def pkok(l):
 
 def uinc(l):
     return not LAND(l) and bool(l['parking']) and l['parking'] != '無車位' and not pkok(l)
+
+
+def pkt(l):
+    """車位條件，和 index.html 的 PKT 相同"""
+    p = l['parking']
+    return '' if LAND(l) or not p else 'no' if p == '無車位' else 'mech' if '機械' in p else 'flat'
 
 
 def unit(l):
@@ -259,8 +265,9 @@ def card(l, n):
     facts = [x for x in facts if x and re.sub(r'\s', '', x) not in said]
     ph = f'<div class="ph"><img src="{esc(thumb(cv))}" data-o="{esc(photo(cv))}" alt="{esc(disp(l))}" loading="lazy" decoding="async"></div>' if cv else '<div class="ph none" aria-hidden="true"></div>'
     body = ''.join('<span' + (PG if re.fullmatch('(地坪 )?[0-9.,]+ 坪', x) else AG if x.startswith('屋齡') else '') + f'>{esc(x)}</span>' for x in facts)
+    pk = f' data-k="{pkt(l)}"' if pkt(l) else ''
     num = lambda k, v: f' data-{k}="{v:g}"' if v is not None else ''
-    return (f'<article class="card"{num("p", l["price"])}{num("r", l["rooms"])}><a class="cardlink" href="{url(l)}" aria-label="{esc(disp(l))}，看詳情"></a>{ph}<div class="band"><div class="dist">{esc(" · ".join(x for x in [place(l), l["type"]] if x))}</div>'
+    return (f'<article class="card"{num("p", l["price"])}{num("r", l["rooms"])}{pk}><a class="cardlink" href="{url(l)}" aria-label="{esc(disp(l))}，看詳情"></a>{ph}<div class="band"><div class="dist">{esc(" · ".join(x for x in [place(l), l["type"]] if x))}</div>'
             f'<div class="nm">{seg(disp(l))}</div><div class="price">{price_html(l)}{pchg(l)}</div></div><div class="body">{body}</div><div class="cardact"><span class="go">看詳情 →</span></div></article>')
 
 
@@ -494,8 +501,8 @@ def main():
     opt = lambda vs, t: '<option value="">不限</option>' + ''.join(f'<option value="{v}">{v:,} {t}</option>' for v in vs)
     PRS = (800, 1000, 1200, 1500, 2000, 3000, 5000)
     lfil = (f'<form class="lfil" id="lf" role="search" aria-label="篩選物件"><label for="lfm">最低價格<select id="lfm">{opt(PRS, "萬以上")}</select></label><label for="lfp">最高價格<select id="lfp">{opt(PRS, "萬以內")}</select></label>'
-            f'<label for="lfr">房數<select id="lfr">{opt((2, 3, 4, 5), "房以上")}</select></label><div class="lfs"><p role="status" id="lfn"></p><button class="linkbtn" type="button" id="lfx" aria-label="清除條件" hidden>清除</button></div></form><noscript><style>.lfil{{display:none!important}}</style></noscript>')
-    none = f'<div class="empty" id="lf0" hidden><p>目前沒有同時符合的物件。可以放寬價格或房數，或直接告訴我你的條件，我幫你留意。</p><p><a class="btn pri" href="{LINE_URL}" target="_blank" rel="noopener">加 LINE 告訴我</a></p></div>'
+            f'<label for="lfr">房數<select id="lfr">{opt((2, 3, 4, 5), "房以上")}</select></label><label for="lfk">車位<select id="lfk"><option value="">不限</option><option value="any">有車位</option><option value="flat">平面車位</option><option value="mech">機械車位</option><option value="no">無車位</option></select></label><div class="lfs"><p role="status" id="lfn"></p><button class="linkbtn" type="button" id="lfx" aria-label="清除條件" hidden>清除</button></div></form><noscript><style>.lfil{{display:none!important}}</style></noscript>')
+    none = f'<div class="empty" id="lf0" hidden><p>目前沒有同時符合的物件。可以放寬價格、房數或車位，或直接告訴我你的條件，我幫你留意。</p><p><a class="btn pri" href="{LINE_URL}" target="_blank" rel="noopener">加 LINE 告訴我</a></p></div>'
     body = f'<div class="lhead"><div class="h2row"><div><h1 class="allh">全部在售物件 <small>{len(ls)} 間</small></h1></div></div>{lfil}</div><nav class="dnav" aria-label="依行政區看物件">' + ''.join(f'<a href="house/#d{i}">{esc(g.replace("台中市", ""))}</a>' for i, (g, x) in enumerate(gs)) + '</nav>' + none
     body += ''.join(f'<section class="rel" id="d{i}" data-g="{esc(g)}"><h2>{esc(g)}{f"""<small><a href="{AREAP[g]}">依商圈看</a></small>""" if g in AREAP else ""}</h2><div class="grid">{"".join(card(l, 0) for l in x)}</div></section>' for i, (g, x) in enumerate(gs))
     names = '、'.join(g.replace('台中市', '') for g, _ in gs[:5])

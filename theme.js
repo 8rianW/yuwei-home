@@ -4,7 +4,7 @@
   if (document.currentScript && matchMedia('(hover:hover) and (pointer:fine)').matches) {
     var cj = document.createElement('script'); cj.src = document.currentScript.src.replace(/theme\.js.*$/, 'cur.js?v=2'); document.head.appendChild(cj);
   }
-  var LOGO = 'logo.png?v=20261222';
+  var LOGO = 'logo.webp?v=1';
   // 依站主需求：動畫一律完整播放
   // 頁首 LOGO
   var brand = document.querySelector('.top .brand');

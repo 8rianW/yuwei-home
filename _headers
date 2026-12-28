@@ -9,3 +9,91 @@
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
   Referrer-Policy: no-referrer
+
+# 看過的檔案留在客人的手機裡。這些檔案改了內容，一定要把網址後面的 ?v= 加一，否則看過的人會繼續看到舊的
+/pano/taiping/*
+  Cache-Control: public, max-age=31536000, immutable
+/bg.avif
+  Cache-Control: public, max-age=31536000, immutable
+/bg.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/logo.webp
+  Cache-Control: public, max-age=31536000, immutable
+/logo-halo.webp
+  Cache-Control: public, max-age=31536000, immutable
+/logo-spread.webp
+  Cache-Control: public, max-age=31536000, immutable
+/logo-l.webp
+  Cache-Control: public, max-age=31536000, immutable
+/logo-r.webp
+  Cache-Control: public, max-age=31536000, immutable
+/logo-side-l.webp
+  Cache-Control: public, max-age=31536000, immutable
+/logo-side-r.webp
+  Cache-Control: public, max-age=31536000, immutable
+/theme.css
+  Cache-Control: public, max-age=2592000
+/theme.js
+  Cache-Control: public, max-age=2592000
+/back.js
+  Cache-Control: public, max-age=2592000
+/move.js
+  Cache-Control: public, max-age=2592000
+/share.js
+  Cache-Control: public, max-age=2592000
+/intro.js
+  Cache-Control: public, max-age=2592000
+/cur.js
+  Cache-Control: public, max-age=2592000
+/pano/tour.js
+  Cache-Control: public, max-age=2592000
+/pano/pano.css
+  Cache-Control: public, max-age=2592000
+/pano/pannellum.js
+  Cache-Control: public, max-age=2592000
+/pano/pannellum.css
+  Cache-Control: public, max-age=2592000
+/house/house.js
+  Cache-Control: public, max-age=2592000
+/house/site.css
+  Cache-Control: public, max-age=2592000
+/house/orient.js
+  Cache-Control: public, max-age=2592000
+/house/orient.css
+  Cache-Control: public, max-age=2592000
+/sell/sell.css
+  Cache-Control: public, max-age=2592000
+/qingan/qingan.css
+  Cache-Control: public, max-age=2592000
+/vendor/*
+  Cache-Control: public, max-age=2592000
+/wall-lit.jpg
+  Cache-Control: public, max-age=2592000
+/wall-seam.jpg
+  Cache-Control: public, max-age=2592000
+/logo-glow.webp
+  Cache-Control: public, max-age=2592000
+/cur-arrow.png
+  Cache-Control: public, max-age=2592000
+/cur-arrow-2x.png
+  Cache-Control: public, max-age=2592000
+/cur-drag.png
+  Cache-Control: public, max-age=2592000
+/cur-drag-2x.png
+  Cache-Control: public, max-age=2592000
+/cur-hold.png
+  Cache-Control: public, max-age=2592000
+/cur-hold-2x.png
+  Cache-Control: public, max-age=2592000
+/cur-link.png
+  Cache-Control: public, max-age=2592000
+/cur-link-2x.png
+  Cache-Control: public, max-age=2592000
+/cur-text.png
+  Cache-Control: public, max-age=2592000
+/cur-text-2x.png
+  Cache-Control: public, max-age=2592000
+/cur-zoom.png
+  Cache-Control: public, max-age=2592000
+/cur-zoom-2x.png
+  Cache-Control: public, max-age=2592000

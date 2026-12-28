@@ -1,3 +1,5 @@
+:root{--wall:url(bg.jpg?v=20261222b)}
+@supports (background:image-set(url(bg.avif) type("image/avif"))){:root{--wall:image-set(url(bg.avif?v=1) type("image/avif"),url(bg.jpg?v=20261222b) type("image/jpeg"))}}
 /* 前台精緻版：襯線標題、細字英數、香檳金點綴、髮絲線。之後改風格只要改這個檔案。 */
 :root{
  --bg:#363b37;--paper:#2c302d;--deep:#222623;--walnut:#262a27;--sand:#3d433e;
@@ -279,9 +281,9 @@ footer .wrap{white-space:normal!important;opacity:1!important}
  --bz:linear-gradient(100deg,#4d3520 0%,#9b6d3a 18%,#e2bd84 38%,#a2743f 55%,#d7ac6d 74%,#5e4126 100%);
  --bzv:linear-gradient(180deg,#e2bd84,#9b6d3a 55%,#5e4126)}
 body{background:var(--bg)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) url(bg.jpg?v=20261222b) center/cover no-repeat;pointer-events:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) var(--wall) center/cover no-repeat;pointer-events:none}
 .card,.grid .lead,.promise>*,.det>div,.side .box,.filters label,.slide,.pickhead>div,.cv>*,.lb .lbb{background:rgba(52,64,56,.58)!important;-webkit-backdrop-filter:blur(14px) saturate(1.05);backdrop-filter:blur(14px) saturate(1.05)}
-footer{background:#1f2721 url(bg.jpg?v=20261222b) center/cover!important}
+footer{background:#1f2721 var(--wall) center/cover!important}
 header.top{background:#232c26e6}
 header.top .bar{border-bottom:0!important;box-shadow:none!important;position:relative}
 header.top .bar::after,footer::before{content:"";position:absolute;left:0;right:0;height:1px;background:var(--bz);opacity:.75}
@@ -356,7 +358,7 @@ footer{padding:0!important}
 /* 層級：L0 墨綠塗料材質（頁面底）／L1 深墨綠實色（版頭、頁尾、物件卡、篩選列、資訊框）／L2 卡片內文區稍亮／L3 淺鼠尾草亮色（跑馬燈、標籤） */
 :root{--l0:#3c4a40;--l1:#171d19;--l1b:#1d2420;--l2:#222b25;--l3:#b4b296;--edge:#c29a6233;--bg:#3c4a40;--paper:#1d2420;--deep:#141915}
 html{background:var(--l0)}body{background:transparent!important}
-body::before{opacity:1!important;mix-blend-mode:normal!important;z-index:-1!important;background:linear-gradient(180deg,#0c100e33,#0c100e1a 40%,#0c100e40),var(--l0) url(bg.jpg?v=20261222b) center/cover no-repeat}
+body::before{opacity:1!important;mix-blend-mode:normal!important;z-index:-1!important;background:linear-gradient(180deg,#0c100e33,#0c100e1a 40%,#0c100e40),var(--l0) var(--wall) center/cover no-repeat}
 /* 區塊之間不再蓋一層黑，讓材質露出來 */
 .grid,.det,.promise,.cv,.side{background-color:transparent!important}
 /* L1：深色實面，不透明、不模糊，跟材質底拉開明度 */
@@ -804,7 +806,7 @@ html.intro-on .wash{opacity:1;transform:scaleX(1.7)}
 @media(max-width:760px){
  body .lg{display:none}
  .sm{display:inline}
- body::before{background:linear-gradient(180deg,#0a0d0bd9,#0a0d0bc7 40%,#0a0d0bd9),var(--l0) url(bg.jpg?v=20261222b) center/cover no-repeat}
+ body::before{background:linear-gradient(180deg,#0a0d0bd9,#0a0d0bc7 40%,#0a0d0bd9),var(--l0) var(--wall) center/cover no-repeat}
  /* 第一個畫面 */
  .hero-top{min-height:min(58svh,500px);align-content:center;padding-block:44px 34px;row-gap:22px}
  .hero-top h1{font-size:min(10.6vw,56px);line-height:1.42!important;letter-spacing:0!important;white-space:nowrap}
@@ -942,7 +944,7 @@ html.intro-on .wash{opacity:1;transform:scaleX(1.7)}
 @keyframes barin{from{transform:translateY(110%);visibility:hidden}to{transform:none;visibility:visible}}
 
 /* ============ v16：雜誌版面——金線是書脊，左邊放大標題和照片，右邊放說明；全站不放卡片框 ============ */
-body::before{background:linear-gradient(180deg,#0a0d0bd9,#0a0d0bc7 40%,#0a0d0bd9),var(--l0) url(bg.jpg?v=20261222b) center/cover no-repeat}
+body::before{background:linear-gradient(180deg,#0a0d0bd9,#0a0d0bc7 40%,#0a0d0bd9),var(--l0) var(--wall) center/cover no-repeat}
 .dline{display:none}
 .promise,.cv{background:none!important;box-shadow:none!important}
 .promise::before,.cv::before,.cv-photo::after{content:none!important}

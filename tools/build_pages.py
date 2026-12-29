@@ -9,8 +9,8 @@ from pathlib import Path
 SITE = 'https://8whome.com/'
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'house'
-VER = '16'
-HJS = '17'   # house.js 改了內容就加一（看過的人會留 30 天）
+VER = '17'
+HJS = '18'   # house.js 改了內容就加一（看過的人會留 30 天）
 FIRST, LAZY = 'loading="eager" fetchpriority="high"', 'loading="lazy"'  # 物件照片：第一張優先載，其餘滑到才載
 esc = lambda v: html.escape(str('' if v is None else v), quote=True)
 idx = (ROOT / 'index.html').read_text(encoding='utf-8')
@@ -362,12 +362,27 @@ def orient(l):
 
 def detail(l, order):
     t, ph = disp(l), l['photos'] or []
+    zn = zone(l) if TOUR and place(l) == '台中市太平區' else None
+    if place(l) in AREAP:   # 上一間／下一間：同一個行政區，和清單同順序
+        order = [x for _, g in parts(place(l), [x for x in order if place(x) == place(l)]) for x in g]
     k = order.index(l)
     pn = lambda x, s: f'<a class="pn" href="{url(x)}"><small>{s}</small><span>{esc(disp(x))}</span></a>' if x else '<span></span>'
     others = [x for x in order if x is not l]
     same = [x for x in others if DD(x['district']) and x['district'] == l['district']]
     near = [x for x in others if x not in same and l['price'] and x['price'] and abs(x['price'] - l['price']) / l['price'] < .3 and INAREA(x)]
+    if zn is not None:
+        same.sort(key=lambda x: zone(x) != zn)
     pick = (same + near)[:4]
+    znm = TOUR['plates'][zn]['n'] + '生活圈' if zn is not None else ''
+    rh = (znm if znm and pick and all(zone(x) == zn for x in pick) else place(l)) + '的其他物件' if same else '價位相近的物件'
+    say = intro(l['intro']) if l['intro'] else ''
+    # 重點和真話先講，再看採光、從空中看位置，其他說明放後面
+    ds = re.findall(r'<details[\s\S]*?</details>', say)
+    t1, t2 = [''.join(x for x in ds if ('class="is fold"' in x) == q) for q in (False, True)]
+    air = (f'<a class="airl" href="{AREAP[place(l)]}#air-{TOUR["plates"][zn]["slug"]}"><img src="{TOUR["dir"]}d{zn + 1}.webp?v={TOURV}" alt="" {LAZY} decoding="async"><span><b>從空中看{esc(znm)}</b><small>{"圖上標的是路段，不是確切位置" if l["community"] not in TOUR["com"] else "看社區位置，和附近的學校、公園"}</small></span></a>') if zn is not None else ''
+    box = lambda c, h: f'<div class="intro {c}">{h}</div>' if h else ''
+    mid = box('i1', t1) + orient(l) + air + box('i2', t2)
+    shr = f'<button class="linkbtn" type="button" id="share" data-share="item" data-url="{SITE}{url(l)}" aria-haspopup="dialog">分享這間</button>'
     ask = f'data-ask="{esc(t + ("，" + price(l) if l["price"] is not None else ""))}" data-url="{SITE}{url(l)}"'
     gal = ''
     if ph:
@@ -378,11 +393,11 @@ def detail(l, order):
     kick = ' · '.join(x for x in [place(l), l['community'] if l['community'] and l['community'] not in t else '', l['type']] if x)
     loan = f'./?p={nf(l["price"], 2).replace(",", "")}#tools' if l['price'] is not None else './#tools'
     body = f'''<a class="back" href="{AREAP.get(place(l), "house/")}">← {place(l).replace("台中市", "") if place(l) in AREAP else ""}全部{"" if place(l) in AREAP else "在售"}物件</a>{gal}<div class="det"><div><div class="head"><div class="kick">{esc(kick)}</div><h1>{seg(t)}</h1><div class="price">{price_html(l)}</div>{pchg(l, True)}</div>
- <div class="specs">{specs(l)}</div>{orient(l)}{f'<div class="intro">{intro(l["intro"])}</div>' if l['intro'] else ''}<p class="note">{esc(NOTE)}</p></div>
- <div class="side"><div class="box ask"><h3>想看這間？</h3><p>名稱和連結會自動複製好，到 LINE 貼上就能問。</p><div class="askbtn"><button class="btn pri" type="button" {ask}>用 LINE 問這間</button><a class="btn" href="tel:0970819815">撥電話</a></div><button class="linkbtn" type="button" id="share" data-share="item" data-url="{SITE}{url(l)}" aria-haspopup="dialog">分享這間</button></div>
- <div class="box"><a class="tl" href="{loan}">算這間每月要繳多少</a></div></div></div>
+ <div class="specs">{specs(l)}</div>{mid}<p class="note">{esc(NOTE)}</p></div>
+ <div class="side"><div class="box ask"><h3>想看這間？</h3><p>名稱和連結會自動複製好，到 LINE 貼上就能問。</p><div class="askbtn"><button class="btn pri" type="button" {ask}>用 LINE 問這間</button><a class="btn" href="tel:0970819815">撥電話</a></div></div>
+ <div class="box two"><a class="tl" href="{loan}">算這間每月要繳多少</a>{shr}</div></div></div>
 <nav class="pnav" aria-label="上一間／下一間">{pn(order[k-1] if k else None, '← 上一間')}{pn(order[k+1] if k + 1 < len(order) else None, '下一間 →')}</nav>
-{f'<section class="rel"><h2>{esc(place(l)) + "的其他物件" if same else "價位相近的物件"}</h2><div class="grid">{"".join(card(x, i) for i, x in enumerate(pick))}</div>{f"""<p class="armore"><a class="btn" href="{AREAP[place(l)]}">看{esc(place(l).replace("台中市", ""))}全部物件</a>{"".join(f"<a class=btn href={GUIDE[(place(l), a)]}>{esc(a)}商圈適合住嗎？</a>" for a in AREAS(l) if (place(l), a) in GUIDE)}</p>""" if place(l) in AREAP else ""}</section>' if pick else ''}
+{f'<section class="rel"><h2>{esc(rh)}</h2><div class="grid">{"".join(card(x, i) for i, x in enumerate(pick))}</div>{f"""<p class="armore"><a class="btn" href="{AREAP[place(l)]}">看{esc(place(l).replace("台中市", ""))}全部物件</a>{"".join(f"<a class=btn href={GUIDE[(place(l), a)]}>{esc(a)}商圈適合住嗎？</a>" for a in AREAS(l) if (place(l), a) in GUIDE)}</p>""" if place(l) in AREAP else ""}</section>' if pick else ''}
 <div class="mbar"><button class="btn pri" type="button" {ask}>帶這間問我</button><a class="btn" href="tel:0970819815">撥電話</a></div>'''
     offer = {'@type': 'Offer', 'availability': 'https://schema.org/InStock', 'priceCurrency': 'TWD', 'price': round(l['price'] * 10000)} if l['price'] is not None else None
     ld = [{'@context': 'https://schema.org', '@type': 'RealEstateListing', 'name': t, 'url': SITE + url(l), 'description': summary(l), 'image': [SITE + photo(p) for p in ph[:5]],
@@ -409,8 +424,8 @@ def guide(g, h):
 
 # 鳥瞰圖：tools/tour.json 有這個地區、圖也放好了才會出現；沒有就完全不影響網頁
 TOUR = json.loads((ROOT / 'tools/tour.json').read_text(encoding='utf-8')) if (ROOT / 'tools/tour.json').exists() else {}
-TOURV = '9'
-TOURUI = '看物件清單以下沒標在圖上不是發光的路段確切位置筆這個方向其他生活圈面向東南西北土地透天別墅正在打開沒有打開請檢查網路回到全圖再試一次目前沒有在售物件間商圈太平進去環繞看切換按住拖曳看看四周放大縮小面向北東南西，。0123456789'
+TOURV = '10'
+TOURUI = '點一個從空中符合條件的這回到看物件清單以下沒標在圖上不是發光的路段確切位置筆這個方向其他生活圈面向東南西北土地透天別墅正在打開沒有打開請檢查網路回到全圖再試一次目前沒有在售物件間商圈太平進去環繞看切換按住拖曳看看四周放大縮小面向北東南西，。0123456789'
 
 
 def zone(l):
@@ -422,7 +437,7 @@ def zone(l):
 HILL = lambda l: zone(l) is None and (re.match('長龍路|北田路|山田路|竹村路|竹正路', l.get('road') or '') or any(re.search('山區|頭汴|車籠埔山', a) for a in AREAS(l)))
 
 
-def tour(slug, ls):
+def tour(slug, ls, fd=False):
     """商圈間數每次用最新物件算。社區看樓棟實際位置，透天和土地只讓整段路發光，不標確切位置"""
     c = TOUR if slug == 'taiping' else None
     if not c or not all((ROOT / c['dir'] / f).exists() for f in ('ov.webp', 'ovm.webp', 'tour.json')):
@@ -450,8 +465,12 @@ def tour(slug, ls):
     d = {'dir': c['dir'], 'v': TOURV, 'cr': '地圖資料 © ' + '、'.join(a for a, _ in c['credit']), 'c': com, 'p': [{'n': q['n'], 's': q['slug'], 't': q['t'], 'y': look(i), 'c': n[i], 'l': etc[i], 'r': rd[i]} for i, q in enumerate(c['plates'])]}
     lb = ''.join(f'<button class="tw-lb" type="button" data-i="{i}" aria-label="{esc(q["n"])}生活圈，{f"{n[i]} 間在售，" if n[i] else ""}看環繞" style="--x:{q["at"][0][0]}%;--y:{q["at"][0][1]}%;--mx:{q["at"][1][0]}%;--my:{q["at"][1][1]}%">{esc(q["n"])}{f"<small>{n[i]} 間</small>" if n[i] else ""}</button>' for i, q in enumerate(c['plates']))
     src = '、'.join(f'<a href="{esc(h)}" target="_blank" rel="noopener">{esc(a)}</a>' for a, h in c['credit'])
-    return (f'<section class="tw" id="tw" data-tw="{esc(json.dumps(d, ensure_ascii=False))}"><div class="tw-hd"><h2>{esc(c["title"])}</h2><p>選一個生活圈，進去環繞一圈。</p></div><div class="tw-st" style="--ld:url({c["blur"][0]});--lm:url({c["blur"][1]})"><picture><source media="(max-width:760px)" type="image/avif" srcset="{c["dir"]}ovm.avif?v={TOURV}" width="1200" height="1600"><source media="(max-width:760px)" srcset="{c["dir"]}ovm.webp?v={TOURV}" width="1200" height="1600"><source type="image/avif" srcset="{c["dir"]}ov.avif?v={TOURV}" width="2400" height="1232"><img src="{c["dir"]}ov.webp?v={TOURV}" width="2400" height="1232" loading="lazy" decoding="async" alt="台中太平區的 3D 鳥瞰圖，依生活圈分成八塊，東側是山區"></picture>{lb}'
+    h = (f'<section class="tw" id="tw" data-tw="{esc(json.dumps(d, ensure_ascii=False))}"><div class="tw-hd"><h2>{esc(c["title"])}</h2><p>選一個生活圈，進去環繞一圈。</p></div><div class="tw-st" style="--ld:url({c["blur"][0]});--lm:url({c["blur"][1]})"><picture><source media="(max-width:760px)" type="image/avif" srcset="{c["dir"]}ovm.avif?v={TOURV}" width="1200" height="1600"><source media="(max-width:760px)" srcset="{c["dir"]}ovm.webp?v={TOURV}" width="1200" height="1600"><source type="image/avif" srcset="{c["dir"]}ov.avif?v={TOURV}" width="2400" height="1232"><img src="{c["dir"]}ov.webp?v={TOURV}" width="2400" height="1232" loading="lazy" decoding="async" alt="台中太平區的 3D 鳥瞰圖，依生活圈分成八塊，東側是山區"></picture>{lb}'
             f'<div class="tw-card" hidden><h3></h3><p></p><p class="tw-n"></p><button type="button" class="tw-go">進去環繞看看</button></div></div><p class="pv-src">{esc(c["note"])}。地圖資料 © {src}</p></section>')
+    if fd:   # 找房頁：標題在外面，圖上只留一句話；圖的說明移到最下面
+        h = h.replace(f'<div class="tw-hd"><h2>{esc(c["title"])}</h2><p>選一個生活圈，進去環繞一圈。</p></div>', f'<h2 class="fd-sr">{esc(c["title"])}</h2><div class="tw-crop"><p class="tw-say">點一個生活圈，從空中看</p>')
+        h = h.replace('<button type="button" class="tw-go">進去環繞看看</button></div></div>', '<div class="tw-gos"><button type="button" class="tw-go">從空中看</button><button type="button" class="tw-go tw-go2">看物件</button></div></div></div></div>').replace(f'{esc(c["note"])}。', '')
+    return h
 
 
 def tourhead(p):
@@ -465,54 +484,120 @@ def tourhead(p):
             .replace('</body>', f'<script src="pano/tour.js?v={TOURV}"></script>\n</body>', 1))
 
 
-def district(g, ls, others):
-    """地區買房頁：只寫手上物件算得出來的事實，不寫行情評論"""
-    d = g.replace('台中市', '')
-    path = f'house/{SLUG[d]}/'
-    tp = SLUG[d] == 'taiping' and TOUR
-    sf = '生活圈' if tp else '商圈'
-    A = (lambda l: [TOUR['plates'][i]['n'] for i in [zone(l)] if i is not None]) if tp else AREAS
+FDV = '1'   # house/find.css、find.js 改了就加一
+PRS = (800, 1000, 1200, 1500, 2000, 3000, 5000)
+
+
+def find(g, ls, others):
+    """找房頁：行政區 → 鳥瞰圖 → 篩選 → 清單 → 這一區的價格"""
+    al = g is None   # 全部物件：一開始就是推薦順序，選「依行政區」才分組
+    d = '' if al else g.replace('台中市', '')
+    path, tp = 'house/' if al else f'house/{SLUG[d]}/', d == '太平區' and TOUR
+    NM = [q['n'] for q in TOUR['plates']] if tp else []
+    zs, secs, hm = parts(g, ls), [], {}
+    solo = len(zs) == 1 and not tp
+    new = {l['id']: i for i, l in enumerate(sorted(ls, key=lambda l: l['updated_at'] or '', reverse=True))}
+
+    rec = {l['id']: i for i, l in enumerate(ls)}
+
+    def cd(l):
+        z = zone(l) if tp else None
+        return card(l, 0).replace('<article class="card"', f'<article class="card" data-t="{esc(l["type"] or "")}" data-u="{new[l["id"]]}" data-o="{rec[l["id"]]}"' + (f' data-h="{hm[l["id"]]}"' if al else '') + (f' data-z="{z}"' if z is not None else ''), 1)
+    for k, (z, x) in enumerate(zs):
+        one = isinstance(z, int)
+        h = NM[z] + '生活圈' if one else '、'.join(dict.fromkeys(NM[zone(l)] for l in x)) + '生活圈' if z == 'one' else z or (d + ('其他地段' if len(zs) > 1 else '在售物件'))
+        lk = ''.join([f'<a href="{path}#air-{TOUR["plates"][z]["slug"]}" data-air="{TOUR["plates"][z]["slug"]}">從空中看</a>', f'<a href="{GUIDE[(g, NM[z])]}">適合住嗎？</a>' if (g, NM[z]) in GUIDE else '']) if one else ''
+        if al:
+            hm.update((l['id'], k) for l in x)
+            h = h.replace('台中市', '')
+            lk = f'<a href="{AREAP[z]}">{"看鳥瞰圖" if TOUR and z == "台中市太平區" else "只看" + h}</a>' if z in AREAP else ''
+        hc = ' class="fd-sr"' if solo else ''
+        hw = esc(h).replace('生活圈', '<wbr>生活圈')
+        secs.append(f'<section class="rel{" solo" if solo else " mix" if z == "其他地區" else ""}" id="z{k}"{" data-m=1" if z == "one" else ""}{" hidden" if al else ""}><h2{hc}><span>{hw}</span>{f"<small>{lk}</small>" if lk else ""}</h2><div class="grid">{"" if al else "".join(cd(l) for l in x)}</div></section>')
+    order = ls if al else [l for _, x in zs for l in x]
+    types = sorted(((len([1 for l in ls if l['type'] == t]), t, rng([l['price'] for l in ls if l['type'] == t])) for t in dict.fromkeys(l['type'] for l in ls if l['type'])), key=lambda x: -x[0])
+    facts = ''.join(f'<div><dt>{esc(t)}</dt><dd>{esc(r)}</dd></div>' for _, t, r in types if r)
     cnt = {}
     for l in ls:
-        for a in A(l):
+        for a in ([NM[zone(l)]] if tp and zone(l) is not None else [] if tp else AREAS(l)):
             cnt[a] = cnt.get(a, 0) + 1
-    tops = sorted(cnt, key=lambda a: -cnt[a])
-    secs, used = [], set()
-    for a in tops:
-        x = [l for l in ls if l['id'] not in used and A(l)[:1] == [a]]
-        if len(x) > 1:
-            secs.append((a + sf, x))
-            used |= {l['id'] for l in x}
-    rest = [l for l in ls if l['id'] not in used]
-    hill = [l for l in rest if tp and HILL(l)]
-    one = [l for l in rest if tp and A(l)]
-    if one:   # 只有一間的生活圈合成一段，名稱都列出來，和鳥瞰圖的間數對得上
-        secs.append(('、'.join(dict.fromkeys(A(l)[0] for l in one)) + sf, one))
-        rest = [l for l in rest if l not in one]
-    rest = [l for l in rest if l not in hill]
-    if hill:   # 聖和、頭汴、東汴、黃竹四個里：只列清單，鳥瞰圖沒有這一塊
-        secs.append(('太平山區', hill))
-    if rest:
-        secs.append((d + ('其他地段' if secs else '在售物件'), rest))
-    types = []
-    for t in dict.fromkeys(l['type'] for l in ls if l['type']):
-        types.append((len([1 for l in ls if l['type'] == t]), t, rng([l['price'] for l in ls if l['type'] == t])))
-    types.sort(reverse=True)
-    facts = ''.join(f'<div><dt>{esc(t)}</dt><dd>{esc(r)}</dd></div>' for _, t, r in types[:4] if r)
+    tops, sf = sorted(cnt, key=lambda a: -cnt[a]), '生活圈' if tp else '商圈'
     near = '、'.join(tops[:5])
-    lead = f'{"目前的物件多在" + near + "一帶。" if near else ""}資料逐筆查核後才上架，好的、不好的都寫在裡面。' if ls else f'{d}目前沒有在售物件。告訴我預算和房數，有合適的我先通知你。'
-    body = (f'<a class="back" href="house/">← 全部在售物件</a><div class="lhead arh"><div class="h2row"><div><h1 class="allh">台中{esc(d)}買房</h1></div></div><div class="arl"><p>{esc(lead)}</p>{f"<dl>{facts}</dl>" if facts else ""}</div></div>' + tour(SLUG[d], ls)
-            + ''.join(f'<section class="rel"><h2>{esc(h)}{guide(g, h)}</h2><div class="grid">{"".join(card(l, 0) for l in x)}</div></section>' for h, x in secs)
-            + f'<div class="arend"><h2>沒看到喜歡的？</h2><p>告訴我預算、房數和想住的路段，我去{esc(d)}幫你找。</p><p class="aract"><a class="btn pri" href="{LINE_URL}" target="_blank" rel="noopener">加 LINE 告訴我</a><a class="btn" href="./#tools">先算每月要繳多少</a></p>'
-            + (f'<nav class="arnav" aria-label="其他地區"><span>其他地區</span>{"".join(f"""<a href="{p}">{esc(o.replace("台中市", ""))}買房</a>""" for o, p in others if o != g)}</nav>' if len(others) > 1 else '') + '</div>')
+    opt = lambda t: '<option value="">不限</option>' + ''.join(f'<option value="{v}">{v:,} 萬{t}</option>' for v in PRS)
+    ch = lambda k, xs: '<div class="fd-op">' + ''.join(f'<button type="button" data-k="{k}" data-v="{esc(str(v))}" aria-pressed="{"false" if v else "true"}">{esc(t)}</button>' for v, t in xs) + '</div>'
+    srt = '<option value="rec">推薦</option><option value="zone">依行政區</option>' if al else f'<option value="zone">{"依生活圈" if tp else "推薦" if solo else "依商圈"}</option>'
+    see = f'<button class="btn pri fd-see" type="button">看 {len(ls)} 間</button>'
+    bar = (f'<form class="fd-bar" id="fdb" role="search" aria-label="篩選和排序" data-z="{esc(json.dumps(NM, ensure_ascii=False))}"><div class="fd-row">'
+           + ''.join(f'<button type="button" aria-expanded="false" aria-controls="fp{i}"><span>{t}</span></button>' for i, t in enumerate(('價格', '房數', '更多')))
+           + f'<label class="fd-so"><i style="font-style:normal">排序</i><select id="fso">{srt}<option value="new">最近更新</option><option value="lo">總價低到高</option><option value="hi">總價高到低</option></select></label></div>'
+           f'<div class="fd-pan" id="fp0" hidden><div class="fd-two"><label>最低價格<select id="fmin">{opt("以上")}</select></label><label>最高價格<select id="fmax">{opt("以內")}</select></label></div>{see}</div>'
+           f'<div class="fd-pan" id="fp1" hidden><fieldset><legend>房數</legend>{ch("room", [("", "不限")] + [(n, f"{n} 房以上") for n in (2, 3, 4, 5)])}</fieldset></div>'
+           f'<div class="fd-pan" id="fp2" hidden><fieldset><legend>類型</legend>{ch("type", [("", "不限")] + [(t, t) for _, t, _ in types])}</fieldset><fieldset><legend>車位</legend>{ch("park", (("", "不限"), ("any", "有車位"), ("flat", "平面車位"), ("mech", "機械車位"), ("no", "無車位")))}</fieldset>{see}</div></form>'
+           '<noscript><style>.fd-bar{display:none!important}</style></noscript>')
+    body = (f'<div class="fd{" fd-all" if al else ""}"><nav class="dnav fd-ar" aria-label="選行政區"><a href="house/"' + (' aria-current="page"' if al else '') + '>全部</a>' + ''.join(f'<a href="{p}"{" aria-current=page" if o == g else ""}>{esc(re.sub("台中市|區$", "", o) if len(o) > 5 else o.replace("台中市", ""))}</a>' for o, p in others) + '</nav>'
+            f'<div class="fd-hd"><h1 class="allh">{"全部在售物件" if al else f"台中{esc(d)}買房"}</h1><p>{len(ls)} 間在售</p></div>' + (tour('taiping', ls, True) if tp else '')
+            + f'<div class="fd-l" id="fdl0">{bar}<p class="fd-st" role="status"><span id="fdn">{len(ls)} 間</span><button class="linkbtn" type="button" id="fdx" hidden>清除</button></p>'
+            f'<div class="fd0" id="fd0" hidden><p>目前沒有同時符合的物件。放寬一點條件，或告訴我，我幫你找。</p><div><button class="btn" type="button" id="fd1">清除條件</button><a class="btn pri" href="{LINE_URL}" target="_blank" rel="noopener">加 LINE 告訴我</a></div></div>'
+            f'<div id="fdl"><section class="rel" id="flt"{"" if al else " hidden"}><h2 class="fd-sr">{"在售物件" if al else "依條件排序的物件"}</h2><div class="grid">{"".join(cd(l) for l in ls) if al else ""}</div></section>{"".join(secs)}</div></div>'
+            + ('' if al else f'<section class="fd-ab"><h2>{esc(d)}現在的價格</h2><div class="arl">{f"<dl>{facts}</dl>" if facts else ""}</div><div><p>依我手上的在售物件整理，資料逐筆查核後才上架。</p>{f"""<p class="fd-nt">{esc(TOUR["note"])}。</p>""" if tp else ""}</div></section>')
+            + f'<div class="arend"><h2>沒看到喜歡的？</h2><p>{"告訴我預算、房數和想住的地區，我幫你找" if al else f"告訴我預算、房數和想住的路段，我去{esc(d)}幫你找"}。</p><p class="aract"><a class="btn pri" href="{LINE_URL}" target="_blank" rel="noopener">加 LINE 告訴我</a><a class="btn" href="./#tools">先算每月要繳多少</a></p></div></div>')
+    add = lambda p: p.replace('</head>', f'<link rel="stylesheet" href="house/find.css?v={FDV}">\n</head>', 1).replace('</body>', f'<script src="house/find.js?v={FDV}"></script>\n</body>', 1)
+    if al:
+        names = '、'.join(str(k).replace('台中市', '') for k, _ in zs[:5] if k != '其他地區')
+        return add(page('../', 'all', path, f'台中買房｜{names}在售物件一覽｜昱韋嚴選好宅', f'{names}等地區在售物件共 {len(ls)} 間，附總價、坪數、格局、屋齡與實拍照片，資料逐筆查核後才上架。王昱韋｜住商不動產台中屯區加盟店。', body, bk='全部物件'))
     ld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': f'台中{d}買房', 'url': SITE + path, 'inLanguage': 'zh-Hant', 'isPartOf': {'@id': SITE + '#site'}, 'about': {'@type': 'Place', 'name': g},
-           'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': SITE + url(l), 'name': disp(l)} for i, l in enumerate(l for _, x in secs for l in x)]}},
+           'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': SITE + url(l), 'name': disp(l)} for i, l in enumerate(order)]}},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': '昱韋嚴選好宅', 'item': SITE}, {'@type': 'ListItem', 'position': 2, 'name': '全部物件', 'item': SITE + 'house/'}, {'@type': 'ListItem', 'position': 3, 'name': f'台中{d}買房'}]}]
     cv = next((l['photos'][0] for l in ls if l['photos']), None)
-    tl = '、'.join(tops[:3])
-    kinds = '、'.join(t for _, t, _ in types[:3])
-    return tourhead(page('../../', 'all', path, f'台中{d}買房｜{tl + sf if tl else ""}{"在售物件" if ls else "找房"}｜昱韋嚴選好宅',
-                (f'台中市{d}{kinds}在售物件，總價{rng([l["price"] for l in ls], "萬")}，{"涵蓋" + near + sf + "，" if near else ""}附坪數、格局、屋齡與實拍照片。' if ls else f'想在台中市{d}買房，可以先說預算與房數。') + '王昱韋｜住商不動產台中屯區加盟店，0970-819815。', body, photo(cv) if cv else None, ld, bk=d + '物件'))
+    p = page('../../', 'all', path, f'台中{d}買房｜{"、".join(tops[:3]) + sf if tops else ""}在售物件｜昱韋嚴選好宅', f'台中市{d}{"、".join(t for _, t, _ in types[:3])}在售物件，總價{rng([l["price"] for l in ls], "萬")}，{"涵蓋" + near + sf + "，" if near else ""}附坪數、格局、屋齡與實拍照片。王昱韋｜住商不動產台中屯區加盟店，0970-819815。', body, photo(cv) if cv else None, ld, bk=d + '物件')
+    return tourhead(add(p))
+
+
+def parts(g, ls):
+    """清單的分組：太平依生活圈，其他區依商圈；全部物件（g 是 None）依行政區，只有一間的合成「其他地區」"""
+    if g == '台中市太平區' and TOUR:
+        return zorder(ls)
+    by, one = {}, []
+    if g is None:
+        for l in ls:
+            by.setdefault(place(l), []).append(l)
+        gs = sorted(by.items(), key=lambda x: (not INAREA(x[1][0]), -len(x[1]), x[0]))
+        one = [l for _, x in gs if len(x) == 1 for l in x]
+        return [(k, x) for k, x in gs if len(x) > 1] + ([('其他地區', one)] if one else [])
+    cnt = {}
+    for l in ls:
+        for a in AREAS(l):
+            cnt[a] = cnt.get(a, 0) + 1
+    out, used = [], set()
+    for a in sorted(cnt, key=lambda a: -cnt[a]):
+        x = [l for l in ls if l['id'] not in used and AREAS(l)[:1] == [a]]
+        if len(x) > 1:
+            out.append((a + '商圈', x))
+            used |= {l['id'] for l in x}
+    rest = [l for l in ls if l['id'] not in used]
+    return out + ([(None, rest)] if rest else [])
+
+
+def zorder(ls):
+    """太平的物件依生活圈分組：間數多的在前；只有一間的生活圈合成一組；山區和其他放最後。清單和「上一間／下一間」用同一個順序"""
+    by = {}
+    for l in ls:
+        by.setdefault(zone(l), []).append(l)
+    zs = sorted((k for k in by if k is not None), key=lambda k: -len(by[k]))
+    out = [(k, by[k]) for k in zs if len(by[k]) > 1]
+    one = [l for k in zs if len(by[k]) == 1 for l in by[k]]
+    hill = [l for l in by.get(None, []) if HILL(l)]
+    rest = [l for l in by.get(None, []) if l not in hill]
+    return out + ([('one', one)] if one else []) + ([('太平山區', hill)] if hill else []) + ([(None, rest)] if rest else [])
+
+
+def empty(g, others):
+    """行政區的物件都賣完了：網址留著，不讓搜尋過來的人看到找不到"""
+    d = g.replace('台中市', '')
+    body = ('<div class="fd"><nav class="dnav fd-ar" aria-label="選行政區"><a href="house/">全部</a>' + ''.join(f'<a href="{p}"{" aria-current=page" if o == g else ""}>{esc(o.replace("台中市", "").replace("區", "") if len(o) > 5 else o.replace("台中市", ""))}</a>' for o, p in others)
+            + f'</nav><div class="fd-hd"><h1 class="allh">台中{esc(d)}買房</h1></div><div class="arend"><h2>目前沒有在售物件。</h2><p>告訴我預算和房數，有合適的我先通知你。</p><p class="aract"><a class="btn pri" href="{LINE_URL}" target="_blank" rel="noopener">加 LINE 告訴我</a><a class="btn" href="house/">看其他地區</a></p></div></div>')
+    p = page('../../', 'all', f'house/{SLUG[d]}/', f'台中{d}買房｜找房｜昱韋嚴選好宅', f'想在台中市{d}買房，可以先說預算與房數。王昱韋｜住商不動產台中屯區加盟店，0970-819815。', body, bk=d + '物件')
+    return p.replace('</head>', f'<link rel="stylesheet" href="house/find.css?v={FDV}">\n</head>', 1)
 
 
 def shuxiao(ls):
@@ -569,19 +654,9 @@ def main():
             AREAP[g] = f'house/{s}/'
     areas = sorted(AREAP.items(), key=lambda x: -len(groups.get(x[0], [])))
     pages = {f'house/{l["id"]}/index.html': detail(l, ls) for l in ls}
-    pages.update({p + 'index.html': district(g, groups.get(g, []), areas) for g, p in areas})
+    pages.update({p + 'index.html': find(g, groups[g], areas) if groups.get(g) else empty(g, areas) for g, p in areas})
     pages['house/shuxiao/index.html'] = shuxiao([l for l in groups.get('台中市太平區', []) if '樹孝' in [TOUR['plates'][i]['n'] for i in [zone(l)] if i is not None]])
-    gs = sorted(groups.items(), key=lambda g: (not INAREA(g[1][0]), -len(g[1]), g[0]))
-    # 篩選：只在瀏覽器裡把不符合的卡片藏起來（house.js），網頁原始內容仍是全部物件，搜尋引擎看得到
-    opt = lambda vs, t: '<option value="">不限</option>' + ''.join(f'<option value="{v}">{v:,} {t}</option>' for v in vs)
-    PRS = (800, 1000, 1200, 1500, 2000, 3000, 5000)
-    lfil = (f'<form class="lfil" id="lf" role="search" aria-label="篩選物件"><label for="lfm">最低價格<select id="lfm">{opt(PRS, "萬以上")}</select></label><label for="lfp">最高價格<select id="lfp">{opt(PRS, "萬以內")}</select></label>'
-            f'<label for="lfr">房數<select id="lfr">{opt((2, 3, 4, 5), "房以上")}</select></label><label for="lfk">車位<select id="lfk"><option value="">不限</option><option value="any">有車位</option><option value="flat">平面車位</option><option value="mech">機械車位</option><option value="no">無車位</option></select></label><div class="lfs"><p role="status" id="lfn"></p><button class="linkbtn" type="button" id="lfx" aria-label="清除條件" hidden>清除</button></div></form><noscript><style>.lfil{{display:none!important}}</style></noscript>')
-    none = f'<div class="empty" id="lf0" hidden><p>目前沒有同時符合的物件。可以放寬價格、房數或車位，或直接告訴我你的條件，我幫你留意。</p><p><a class="btn pri" href="{LINE_URL}" target="_blank" rel="noopener">加 LINE 告訴我</a></p></div>'
-    body = f'<div class="lhead"><div class="h2row"><div><h1 class="allh">全部在售物件 <small>{len(ls)} 間</small></h1></div></div>{lfil}</div><nav class="dnav" aria-label="依行政區看物件">' + ''.join(f'<a href="house/#d{i}">{esc(g.replace("台中市", ""))}</a>' for i, (g, x) in enumerate(gs)) + '</nav>' + none
-    body += ''.join(f'<section class="rel" id="d{i}" data-g="{esc(g)}"><h2>{esc(g)}{f"""<small><a href="{AREAP[g]}">依商圈看</a></small>""" if g in AREAP else ""}</h2><div class="grid">{"".join(card(l, 0) for l in x)}</div></section>' for i, (g, x) in enumerate(gs))
-    names = '、'.join(g.replace('台中市', '') for g, _ in gs[:5])
-    pages['house/index.html'] = page('../', 'all', 'house/', f'台中買房｜{names}在售物件一覽｜昱韋嚴選好宅', f'{names}等地區在售物件共 {len(ls)} 間，附總價、坪數、格局、屋齡與實拍照片，資料逐筆查核後才上架。王昱韋｜住商不動產台中屯區加盟店。', body, bk='全部物件')
+    pages['house/index.html'] = find(None, ls, areas)
     base = urllib.parse.urlparse(SITE).path
     pages['404.html'] = page(base, 'all', '404.html', '找不到這一頁｜昱韋嚴選好宅', '這一頁不存在，或物件已下架。', '<div class="h2row"><div><h1 class="allh">找不到這一頁</h1></div></div><p>這間物件可能已成交或下架。</p><p><a class="btn pri" href="house/">看全部在售物件</a></p>', robots='noindex')
     last = max(l['updated_at'] or '' for l in ls)[:10]
@@ -599,18 +674,8 @@ body .rel h2{font-size:20px;letter-spacing:.06em!important;margin:0 0 18px}
 .dnav a small{color:var(--gold2)}
 .dnav a:hover{border-color:var(--gold)}
 #all .rel{scroll-margin-top:100px}
-#all .card[hidden],#all .rel[hidden],.dnav a[hidden],#lf0[hidden],#lfx[hidden]{display:none!important}
-.lfil{display:grid;grid-template-columns:minmax(0,15em) minmax(0,15em) auto 1fr;gap:12px 16px;align-items:end;margin:0 0 20px}
-.lfil label{display:grid;gap:6px;font-size:15px;color:var(--mute)}
-.lfil select{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:3px;background:var(--deep);color:var(--ink);font-size:17px}
-.lfil select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.lfil p{margin:0;min-height:48px;display:flex;align-items:center;font-size:17px}
-.lfil p:empty{min-height:0}
-.lfil .btn{justify-self:start;min-height:48px;font-size:16px}
-#lf0{margin-top:20px;font-size:17px}
-#lf0 p{margin:0 0 14px}
+#all .card[hidden],#all .rel[hidden],.dnav a[hidden]{display:none!important}
 .lmore{display:flex;width:100%;margin-top:12px;min-height:52px;font-size:17px}
-@media(max-width:760px){.lfil{grid-template-columns:1fr 1fr}.lfil .btn{justify-self:end}}
 '''
     keep = {l['id'] for l in ls}
     if OUT.exists():

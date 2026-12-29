@@ -1,0 +1,253 @@
+{
+ "title": "從空中看北屯",
+ "alt": "台中北屯區的 3D 鳥瞰圖，依生活圈分成十塊，綠線是捷運，東側是大坑山區",
+ "hill": "大坑山區",
+ "v": "1",
+ "cr": "OpenStreetMap 貢獻者、臺中市政府、內政部",
+ "note": "依政府公開資料製作的示意模型，部分新大樓的外型和捷運高架的高度是估計的。生活圈沒有官方界線，是參考里界和主要道路畫的",
+ "dir": "pano/beitun/",
+ "credit": [
+  [
+   "OpenStreetMap 貢獻者",
+   "https://www.openstreetmap.org/copyright"
+  ],
+  [
+   "臺中市政府數位發展局",
+   "https://data.gov.tw/dataset/169806"
+  ],
+  [
+   "臺中市政府都市發展局",
+   "https://mcgbm.taichung.gov.tw/opendata/docs/a1.html"
+  ],
+  [
+   "內政部",
+   "https://data.gov.tw/dataset/7438"
+  ]
+ ],
+ "plates": [
+  {
+   "n": "中清水湳",
+   "tags": [
+    "中清",
+    "水湳",
+    "大德",
+    "中清水湳"
+   ],
+   "t": "中清路兩側，有仁愛國小、大德國中和水湳公園，捷運文心中清站在南端。",
+   "slug": "zhongqing",
+   "at": [
+    [
+     15.97,
+     43.66
+    ],
+    [
+     39.8,
+     87.42
+    ]
+   ],
+   "yaw": -15
+  },
+  {
+   "n": "十四期",
+   "tags": [
+    "十四期",
+    "14期"
+   ],
+   "t": "四平路、松竹路三段一帶的重劃區，有四張犁國小、四張犁國中和四張犁公園。",
+   "slug": "phase14",
+   "at": [
+    [
+     27.16,
+     35.84
+    ],
+    [
+     28.3,
+     74.67
+    ]
+   ],
+   "yaw": -21
+  },
+  {
+   "n": "十一期洲際",
+   "tags": [
+    "十一期",
+    "11期",
+    "洲際",
+    "十一期洲際"
+   ],
+   "t": "崇德路三段兩側，有北屯區公所、仁美國小、松強國小和仁美公園。",
+   "slug": "phase11",
+   "at": [
+    [
+     39.91,
+     35.25
+    ],
+    [
+     29.08,
+     60.33
+    ]
+   ],
+   "yaw": 5
+  },
+  {
+   "n": "文心崇德",
+   "tags": [
+    "崇德",
+    "文心崇德"
+   ],
+   "t": "文心路四段和崇德路二段交會處，有捷運文心崇德站、文心國小和崇德國中。",
+   "slug": "wenxin",
+   "at": [
+    [
+     33.57,
+     59.21
+    ],
+    [
+     63.91,
+     65.82
+    ]
+   ],
+   "yaw": 48
+  },
+  {
+   "n": "北屯昌平",
+   "tags": [
+    "昌平",
+    "太原綠園道",
+    "北屯昌平"
+   ],
+   "t": "北屯路、昌平路一帶，有北屯國小、文昌國小和北屯市場，捷運四維國小站、松竹站也在這裡。",
+   "slug": "changping",
+   "at": [
+    [
+     44.84,
+     58.52
+    ],
+    [
+     55.74,
+     55.51
+    ]
+   ],
+   "yaw": -155
+  },
+  {
+   "n": "北屯機捷",
+   "tags": [
+    "機捷",
+    "北屯機捷",
+    "北屯好市多",
+    "好市多",
+    "南興",
+    "舊社"
+   ],
+   "t": "捷運北屯總站和舊社站都在這裡，還有好市多、南興國中小和南興公園。",
+   "slug": "jijie",
+   "at": [
+    [
+     57.02,
+     47.97
+    ],
+    [
+     52.1,
+     44.59
+    ]
+   ],
+   "yaw": -57
+  },
+  {
+   "n": "太原東光",
+   "tags": [
+    "東光",
+    "太原東光",
+    "太原車站",
+    "三光"
+   ],
+   "t": "台鐵太原站周邊，有東光國小、三光國中和東光公園。",
+   "slug": "taiyuan",
+   "at": [
+    [
+     50.79,
+     71.76
+    ],
+    [
+     81.22,
+     53.39
+    ]
+   ],
+   "yaw": 179
+  },
+  {
+   "n": "軍功水景",
+   "tags": [
+    "軍功",
+    "水景",
+    "軍功水景"
+   ],
+   "t": "軍功路、東山路一帶，有軍功國小、建功國小、東山高中和葳格高中。",
+   "slug": "jungong",
+   "at": [
+    [
+     66.53,
+     61.29
+    ],
+    [
+     71.64,
+     35.37
+    ]
+   ],
+   "yaw": -34
+  },
+  {
+   "n": "東山和平",
+   "tags": [
+    "和平",
+    "東山和平"
+   ],
+   "t": "台 74 線東側到大坑山腳，有和平公園、新都生態公園和東山黃昏市場。",
+   "slug": "dongshan",
+   "at": [
+    [
+     80.92,
+     48.96
+    ],
+    [
+     50.45,
+     23.68
+    ]
+   ],
+   "yaw": 35
+  },
+  {
+   "n": "廍子",
+   "tags": [
+    "廍子",
+    "廍子重劃區"
+   ],
+   "t": "廍子路、太原路三段一帶，有廍子國小、廍子國中、廍子公園和中臺科技大學。",
+   "slug": "buzi",
+   "at": [
+    [
+     86.13,
+     72.14
+    ],
+    [
+     75.78,
+     21.93
+    ]
+   ],
+   "yaw": 170
+  }
+ ],
+ "com": {
+  "班芙春泉": 7,
+  "大城四月泊樂": 9,
+  "郡將真情": 4,
+  "聖及第華廈": 3,
+  "大城三月花見": 9,
+  "惠宇和樂/WE GO": 7
+ },
+ "blur": [
+  "data:image/webp;base64,UklGRkACAABXRUJQVlA4WAoAAAAgAAAAHwAADwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggUgAAADAEAJ0BKiAAEAA+0VSkS6gko6GwCAEAGgljAJ0ygAJcmg4m1x64RViKAAD518I02CXNA6RLeQDmSZbIUudx5ty8DptTw/TF8rgQd5FO3GXbgAA=",
+  "data:image/webp;base64,UklGRn4CAABXRUJQVlA4WAoAAAAgAAAAFwAAHwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggkAAAAHAFAJ0BKhgAIAA+0VakTagkIyIwGAgBABoJZQDDNBD0pJyJ8g1gJevw90Xwi0hRRygYtAAA/tiadD4i6FrABA7+bfrEtLWpspWEGog5fpiAukjnH8YPHMF0d6dB+8vK4FyeQfQn06ZnpzrgsGhtHpDzknPF7BJVo9q3O9etytmWLWoJkcOXmpIaB2vYLCAAAA=="
+ ]
+}

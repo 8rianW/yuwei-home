@@ -1,7 +1,10 @@
 {
- "blur": ["data:image/webp;base64,UklGRkYCAABXRUJQVlA4WAoAAAAgAAAAHwAADwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggWAAAABAEAJ0BKiAAEAA+0VajS6gkoyGwCAEAGgllAABb696BzDAODPGBSggAAP64nfG43ZCKmmc6oiGxrIS3FOv2gfzsvNPnCS94VXFLKaRLlbY9e+tEFh4AAAA=", "data:image/webp;base64,UklGRoACAABXRUJQVlA4WAoAAAAgAAAAFwAAHwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggkgAAAJAFAJ0BKhgAIAA+0V6mTqglIyIoCqkAGgllALsAESH4aaNBkj90rH3DnaLbWpYWal1BYb56AP6eXH3w4Pz4HzQAjztpBkYN5Z+lcA4gMPYzMk3gvfd98JfVSZZyN1N/2rYcBsOoBg0lJ3In76gsc2E/IdCGoYyFmezGvRCStvQsYJB6YxoxRi2ai0TqRARwIAAA"],
  "title": "從空中看太平",
- "note": "依政府公開資料製作的示意模型。生活圈沒有官方界線，是參考區段徵收範圍、里界和主要道路畫的",
+ "alt": "台中太平區的 3D 鳥瞰圖，依生活圈分成八塊，東側是山區",
+ "hill": "太平山區",
+ "v": "11",
+ "cr": "OpenStreetMap 貢獻者、臺中市政府、內政部",
+ "note": "依政府公開資料製作的示意模型，部分新大樓的外型是估計的。生活圈沒有官方界線，是參考區段徵收範圍、里界和主要道路畫的",
  "dir": "pano/taiping/",
  "credit": [
   [
@@ -11,6 +14,10 @@
   [
    "臺中市政府數位發展局",
    "https://data.gov.tw/dataset/169806"
+  ],
+  [
+   "臺中市政府都市發展局",
+   "https://mcgbm.taichung.gov.tw/opendata/docs/a1.html"
   ],
   [
    "內政部",
@@ -24,6 +31,7 @@
     "新光"
    ],
    "t": "旱溪東路到台 74 線之間，新光國小、新光國中、新高國小都在這裡。",
+   "slug": "xinguang",
    "at": [
     [
      15.3,
@@ -34,8 +42,7 @@
      29.11
     ]
    ],
-   "yaw": 112,
-   "slug": "xinguang"
+   "yaw": 112
   },
   {
    "n": "樹孝",
@@ -43,6 +50,7 @@
     "樹孝"
    ],
    "t": "台 74 線到廍子溪之間，樹孝路是主要商圈，新平國小在這裡。",
+   "slug": "shuxiao",
    "at": [
     [
      18.3,
@@ -53,8 +61,7 @@
      24.51
     ]
    ],
-   "yaw": -46,
-   "slug": "shuxiao"
+   "yaw": -46
   },
   {
    "n": "太平中山",
@@ -64,6 +71,8 @@
     "北太平"
    ],
    "t": "中山路二段、長安路和大興路一帶，有中華國小、中山市場、國軍臺中總醫院和華盛頓高中。",
+   "face": -92,
+   "slug": "zhongshan",
    "at": [
     [
      22.81,
@@ -74,9 +83,7 @@
      28.63
     ]
    ],
-   "yaw": -107,
-   "face": -92,
-   "slug": "zhongshan"
+   "yaw": -107
   },
   {
    "n": "十甲",
@@ -85,6 +92,7 @@
     "宜昌路"
    ],
    "t": "宜昌路、新平路一帶，有宜欣國小、宜欣市場和賢德醫院。",
+   "slug": "shijia",
    "at": [
     [
      34.51,
@@ -95,8 +103,7 @@
      38.76
     ]
    ],
-   "yaw": -88,
-   "slug": "shijia"
+   "yaw": -88
   },
   {
    "n": "勤益科大",
@@ -104,6 +111,8 @@
     "勤益科大"
    ],
    "t": "勤益科技大學周邊，光華高工和太平分局也在附近。",
+   "face": 14,
+   "slug": "qinyi",
    "at": [
     [
      38.52,
@@ -114,9 +123,7 @@
      39.91
     ]
    ],
-   "yaw": 73,
-   "face": 14,
-   "slug": "qinyi"
+   "yaw": 73
   },
   {
    "n": "太平市區",
@@ -124,6 +131,7 @@
     "太平市區"
    ],
    "t": "區公所、太平國小、長安醫院和東平夜市都在這裡。",
+   "slug": "shiqu",
    "at": [
     [
      51.33,
@@ -134,8 +142,7 @@
      52.84
     ]
    ],
-   "yaw": 86,
-   "slug": "shiqu"
+   "yaw": 86
   },
   {
    "n": "長億",
@@ -144,6 +151,7 @@
     "小鎮"
    ],
    "t": "長億國小、長億觀光夜市和太平圖書館一帶。",
+   "slug": "changyi",
    "at": [
     [
      68.55,
@@ -154,8 +162,7 @@
      68.43
     ]
    ],
-   "yaw": 138,
-   "slug": "changyi"
+   "yaw": 138
   },
   {
    "n": "光興",
@@ -164,6 +171,7 @@
     "慈明高中"
    ],
    "t": "慈明高中、光隆國小和車籠埔國小一帶。",
+   "slug": "guangxing",
    "at": [
     [
      78.2,
@@ -174,8 +182,7 @@
      80.02
     ]
    ],
-   "yaw": 79,
-   "slug": "guangxing"
+   "yaw": 79
   }
  ],
  "road": {
@@ -197,5 +204,9 @@
   "聚佳大值": 1,
   "昌祐閱灣": 0,
   "協勝詠心": 3
- }
+ },
+ "blur": [
+  "data:image/webp;base64,UklGRkQCAABXRUJQVlA4WAoAAAAgAAAAHwAADwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggVgAAAPADAJ0BKiAAEAA+0VSjS6gkoyGwCAEAGgllAABb69Tru4mj7aVAuAAA/rid8bjU2T+HGg5XU7bvKlBu6rBrnfM2uRNcbV0S/JpQqi7wHUffIpeHAAAA",
+  "data:image/webp;base64,UklGRoICAABXRUJQVlA4WAoAAAAgAAAAFwAAHwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgglAAAAPAEAJ0BKhgAIAA+0VyoTiglI6IoCqkAGgllAMb0FrTFdL6/SVAdh/YxcSMPskRLgAD+6Z1tk+hF3pdoTWzbGTsykIsV1AIw0QebMyN0zfwaS74IQAZNbt/8My/irLlSSQI4pnen7gJ2gAKuXXXaqc0oda3fXdZbzdSYycoPMOdLiwTQEdtqG9LTYA3pWKfDE2AAAAA="
+ ]
 }

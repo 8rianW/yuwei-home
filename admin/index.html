@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-n9LLfTs1xQXL1asoqpHg2giVELjecyeUxZ3en5C+w9g='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-R5jXXTS3YpRRAOoxf+BtNa5IeVWGCinco6MgGcSmsdY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -87,7 +87,7 @@ body:not([data-sec=today]) .kpi span,body:not([data-sec=today]) .kpi small{font-
 #lfil .chks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 20px}
 #lfil .chks .chk{margin:0;padding-top:0;font-size:14px}
 #bDetail .chip{white-space:normal}
-@media(max-width:760px){#buyers .cols{grid-template-columns:minmax(0,1fr)!important}#bDetail .tier .item{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}#bDetail .tier .item .acts{justify-content:flex-start}#bDetail .tier .item .btn{white-space:nowrap}#bDetail .tier h4{flex-wrap:wrap}#bDetail .tier h4 .small{flex-basis:100%}}
+@media(max-width:760px){#buyers .cols{grid-template-columns:minmax(0,1fr)!important}#bDetail .tier .item{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}#bDetail .tier .item .acts{justify-content:flex-start}#bDetail .tier .item .btn{white-space:nowrap}#bDetail .tier h4{flex-wrap:wrap}#bDetail .tier h4 .small{flex-basis:100%}#bDetail summary h4{max-width:calc(100% - 24px);vertical-align:top}}
 #login{visibility:hidden}
 #rpf label{display:grid;gap:4px;font-size:13px;color:var(--mute)}#rpf label input,#rpf label select,#rpf label textarea{width:100%;color:var(--ink)}#rpf textarea{min-height:84px;resize:vertical}
 .mk{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.7}.mk b{font-size:15px}.mk .up{color:var(--acc)}.mk .dn{color:#5b8a5e}
@@ -838,12 +838,13 @@ function match(b,l){const c=[],m=[],n=[];let hard=false;const no=t=>{c.push(t);h
 function renderBuyers(){const bs=D.buyers.filter(LIVE_B).sort((a,b)=>(a.grade||'Z').localeCompare(b.grade||'Z'));if(!selB&&bs[0])selB=bs[0].id;
  $('bList').innerHTML=bs.length?bs.map(b=>`<button class="bbtn" type="button" data-sb="${b.id}" aria-pressed="${b.id===selB}"><span class="g">${esc(b.grade||'—')}</span><strong>${esc(b.name)}</strong><span class="small">${esc((b.regions||[]).join('、')||'區域未填')} · ${b.budget_max?esc(b.budget_max)+' 萬內':'預算未填'} · ${esc(b.stage||'')}</span></button>`).join(''):'<p class="empty">沒有活躍買方。</p>';
  const b=byId('buyers',selB);if(!b){$('bDetail').innerHTML='<p class="empty">選一位買方開始配案。</p>';return}
- const seen=rel(b.id,'seen'),ai=rel(b.id,'ai'),fit=rel(b.id,'fit');
+ const seen=rel(b.id,'seen'),ai=rel(b.id,'ai'),fit=rel(b.id,'fit'),nope=rel(b.id,'bad');
  const res=LS().filter(l=>!['已成交','暫停'].includes(l.status)).map(l=>({l,...match(b,l)}));
  const hiB=num(b.budget_max);
  res.forEach(x=>{if(x.tier!=='no'||x.c.length!==1||x.hard)return;const over=hiB&&x.l.price>hiB?(x.l.price-hiB)/hiB:0;if(/^超預算/.test(x.c[0])&&over>0.15)return;x.tier='near';x.gap=over});
- const byN=(a,b)=>a.n.length-b.n.length,T={rec:res.filter(x=>x.tier==='rec').sort(byN),cand:res.filter(x=>x.tier==='cand').sort(byN),near:res.filter(x=>x.tier==='near').sort((a,b)=>((a.gap?0:1)-(b.gap?0:1))||((a.gap||0)-(b.gap||0))||((a.l.price??1e9)-(b.l.price??1e9))),no:res.filter(x=>x.tier==='no')};
- const row=x=>`<li class="item"><div><div class="t">${esc(x.l.name)}</div><div class="m">${x.c.length?'<span class="chip warn">'+esc(x.c.join('、'))+'</span>':''}${x.n.length?'<span class="chip">'+esc(x.n.join('、'))+'</span>':''}${x.m.length?'<span class="chip">缺：'+esc(x.m.join('、'))+'</span>':''}${x.unv.length&&!x.c.length?'<span class="chip">'+esc(x.unv.join('、'))+'</span>':''}${seen.has(x.l.id)?'<span class="chip sage">已看過</span>':''}${fit.has(x.l.id)?'<span class="chip sage">已確認適合</span>':''}${ai.has(x.l.id)?'<span class="chip acc">AI 候選</span>':''}</div></div><div class="acts"><button class="btn sm" data-edit="listings:${x.l.id}">查看</button>${x.tier!=='no'&&!ai.has(x.l.id)&&!fit.has(x.l.id)?`<button class="btn sm" data-rel="ai:${x.l.id}">列入候選</button>`:''}${!fit.has(x.l.id)&&x.tier!=='no'?`<button class="btn sm pri" data-rel="fit:${x.l.id}">確認適合</button>`:fit.has(x.l.id)?`<button class="btn sm pri" data-showing="${x.l.id}">安排帶看</button><button class="btn sm" data-unrel="fit:${x.l.id}">取消適合</button>`:''}${!seen.has(x.l.id)?`<button class="btn sm" data-rel="seen:${x.l.id}">已看過</button>`:''}</div></li>`;
+ res.forEach(x=>{if(nope.has(x.l.id))x.tier='bad'});
+ const byN=(a,b)=>a.n.length-b.n.length,T={bad:res.filter(x=>x.tier==='bad'),rec:res.filter(x=>x.tier==='rec').sort(byN),cand:res.filter(x=>x.tier==='cand').sort(byN),near:res.filter(x=>x.tier==='near').sort((a,b)=>((a.gap?0:1)-(b.gap?0:1))||((a.gap||0)-(b.gap||0))||((a.l.price??1e9)-(b.l.price??1e9))),no:res.filter(x=>x.tier==='no')};
+ const row=x=>`<li class="item"><div><div class="t">${esc(x.l.name)}</div><div class="m">${x.c.length?'<span class="chip warn">'+esc(x.c.join('、'))+'</span>':''}${x.n.length?'<span class="chip">'+esc(x.n.join('、'))+'</span>':''}${x.m.length?'<span class="chip">缺：'+esc(x.m.join('、'))+'</span>':''}${x.unv.length&&!x.c.length?'<span class="chip">'+esc(x.unv.join('、'))+'</span>':''}${seen.has(x.l.id)?'<span class="chip sage">已看過</span>':''}${fit.has(x.l.id)?'<span class="chip sage">已確認適合</span>':''}${ai.has(x.l.id)?'<span class="chip acc">AI 候選</span>':''}</div></div><div class="acts"><button class="btn sm" data-edit="listings:${x.l.id}">查看</button>${x.tier==='bad'?`<button class="btn sm" data-unrel="bad:${x.l.id}">復原</button></div></li>`:`${x.tier!=='no'&&!ai.has(x.l.id)&&!fit.has(x.l.id)?`<button class="btn sm" data-rel="ai:${x.l.id}">列入候選</button>`:''}${!fit.has(x.l.id)&&x.tier!=='no'?`<button class="btn sm pri" data-rel="fit:${x.l.id}">確認適合</button>`:fit.has(x.l.id)?`<button class="btn sm pri" data-showing="${x.l.id}">安排帶看</button><button class="btn sm" data-unrel="fit:${x.l.id}">取消適合</button>`:''}${!seen.has(x.l.id)?`<button class="btn sm" data-rel="seen:${x.l.id}">已看過</button>`:''}${x.tier!=='no'||ai.has(x.l.id)||fit.has(x.l.id)?`<button class="btn sm" data-rel="bad:${x.l.id}">不適合</button>`:''}</div></li>`}`;
  const pickUrl=SITE+'#p-'+b.pick_token;
  $('bDetail').innerHTML=`<div class="h2row"><h2 style="font-size:26px">${esc(b.name)}</h2><div class="acts"><button class="btn sm pri" type="button" data-ask="${b.id}">詢問需求文案</button><button class="btn sm" data-edit="buyers:${b.id}">編輯需求</button></div></div>
  <div class="need">${[['預算',[b.budget_min,b.budget_max].filter(x=>x!=null).join('–')],['區域',(b.regions||[]).join('、')],['房型',b.house_type],['房數',[b.rooms_min,b.rooms_max].filter(x=>x!=null).join('–')],['屋齡上限',b.age_max],['樓層',[b.floor_min,b.floor_max].filter(x=>x!=null).join('–')+(b.no_top?'，不要頂樓':'')],['車位',b.parking_need],['明火',b.fire_need],['購屋期限',b.deadline],['下一步',b.next_action]].filter(([,v])=>v!=null&&v!=='').map(([k,v])=>`<div><span>${esc(k)}</span>${esc(v)}</div>`).join('')}</div>
@@ -853,14 +854,21 @@ function renderBuyers(){const bs=D.buyers.filter(LIVE_B).sort((a,b)=>(a.grade||'
  <div class="tier"><h4><b>${T.rec.length}</b>正式推薦<span class="small">條件全符合，且已確認成屋、在售、可推薦</span></h4><ul class="list">${T.rec.map(row).join('')||emptyLi('目前沒有可正式推薦的物件。')}</ul></div>
  <div class="tier"><h4><b>${T.cand.length}</b>待核候選<span class="small">已知條件沒衝突，但資料不足或未查證</span></h4><ul class="list">${T.cand.map(row).join('')||emptyLi('沒有待核候選。')}</ul></div>
  <div class="tier"><h4><b>${T.near.length}</b>差一點符合<span class="small">只差一個條件（預算最多超過 15%），可以主動問買方要不要看。沒車位、土地、必須的條件、排除頂樓不會放這裡</span></h4><ul class="list">${T.near.map(row).join('')||emptyLi('沒有只差一點的物件。')}</ul></div>
- <details class="tier"><summary><h4 style="display:inline-flex"><b>${T.no.length}</b>不符合</h4></summary><ul class="list">${T.no.map(row).join('')}</ul></details>`}
-async function setRel(kind,lid,on){const bid=selB;
+ <details class="tier"><summary><h4 style="display:inline-flex"><b>${T.no.length}</b>不符合</h4></summary><ul class="list">${T.no.map(row).join('')}</ul></details>
+ ${T.bad.length?`<details class="tier" id="bBad"${BADOPEN?' open':''}><summary><h4 style="display:inline-flex"><b>${T.bad.length}</b>已標記不適合<span class="small">不再推薦給這位買方，按「復原」就會回到原本的分類</span></h4></summary><ul class="list">${T.bad.map(row).join('')}</ul></details>`:''}`;
+ const bx=$('bBad');if(bx)bx.addEventListener('toggle',()=>{BADOPEN=bx.open})}
+let BADOPEN=false;
+async function setRel(kind,lid,on){const bid=selB;let also='';
+ // 標記不適合：先從候選和專屬配案頁拿掉，再記下不適合
+ if(on&&kind==='bad'){const had=D.bl.filter(x=>x.buyer_id===bid&&x.listing_id===lid&&['ai','fit'].includes(x.kind)).map(x=>x.kind);
+  if(had.length){const r=await sb.from('buyer_listings').delete().match({buyer_id:bid,listing_id:lid}).in('kind',['ai','fit']);if(r.error){toast('存檔失敗：'+r.error.message);renderAll();return}
+   D.bl=D.bl.filter(x=>!(x.buyer_id===bid&&x.listing_id===lid&&['ai','fit'].includes(x.kind)));also=had.includes('fit')?'，也從專屬配案頁拿掉了':'，也移出候選了'}}
  const {error}=on?await sb.from('buyer_listings').upsert({buyer_id:bid,listing_id:lid,kind}):await sb.from('buyer_listings').delete().match({buyer_id:bid,listing_id:lid,kind});
- if(error){toast('存檔失敗：'+error.message);return}
+ if(error){toast('存檔失敗：'+error.message);renderAll();return}
  if(on)D.bl.push({buyer_id:bid,listing_id:lid,kind,created_at:new Date().toISOString()});else D.bl=D.bl.filter(x=>!(x.buyer_id===bid&&x.listing_id===lid&&x.kind===kind));
  if(on&&kind==='ai')await patch('buyers',bid,{match_status:'有候選待核對',last_match:TODAY},'已列入 AI 候選');
  else if(on&&kind==='fit')await patch('buyers',bid,{match_status:'已人工確認',last_match:TODAY},'已確認適合');
- else{toast(on?'已記錄':'已取消');renderAll()}}
+ else{toast(kind==='bad'?(on?'已標記不適合'+also:'已復原'):on?'已記錄':'已取消');renderAll()}}
 
 /* ---------- 屋主 ---------- */
 function renderOwners(){const c={};D.owners.forEach(o=>{const s=o.status||'未填';c[s]=(c[s]||0)+1});const mx=Math.max(1,...Object.values(c));

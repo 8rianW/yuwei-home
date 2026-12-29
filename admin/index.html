@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EOy8iWBS4SpCh0ciGumb41k8scbkxd8nzSqXpXh6Lm8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-n9LLfTs1xQXL1asoqpHg2giVELjecyeUxZ3en5C+w9g='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -86,6 +86,8 @@ body:not([data-sec=today]) .kpi b{font-size:18px!important;display:inline;margin
 body:not([data-sec=today]) .kpi span,body:not([data-sec=today]) .kpi small{font-size:11px}
 #lfil .chks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 20px}
 #lfil .chks .chk{margin:0;padding-top:0;font-size:14px}
+#bDetail .chip{white-space:normal}
+@media(max-width:760px){#buyers .cols{grid-template-columns:minmax(0,1fr)!important}#bDetail .tier .item{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}#bDetail .tier .item .acts{justify-content:flex-start}#bDetail .tier .item .btn{white-space:nowrap}#bDetail .tier h4{flex-wrap:wrap}#bDetail .tier h4 .small{flex-basis:100%}}
 #login{visibility:hidden}
 #rpf label{display:grid;gap:4px;font-size:13px;color:var(--mute)}#rpf label input,#rpf label select,#rpf label textarea{width:100%;color:var(--ink)}#rpf textarea{min-height:84px;resize:vertical}
 .mk{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.7}.mk b{font-size:15px}.mk .up{color:var(--acc)}.mk .dn{color:#5b8a5e}
@@ -603,7 +605,7 @@ const F={
   ['行銷與廣告',[['target_audience','目標客群','area'],['price_strategy','價格策略','area'],['marketing_strategy','行銷策略','area'],['plan_progress','銷售企劃進度','sel','PLAN'],['listed_on','上架位置','multi','LISTED'],['listing_link','刊登連結','text'],['fb_price','FB 廣告價（萬）','num'],['fb_title','FB 廣告標題','text'],['fb_check','FB 刊登核對','sel','FBCHK'],['fb_date','FB 刊登日期','date'],['fb_note','FB 查核備註','area'],['notes','其他備註','area']]]]},
  buyers:{title:'買方',name:'name',sections:[
   ['基本',[['name','姓名','text',1],['phone','電話','text'],['stage','客戶階段','sel','STAGE'],['grade','等級','sel','GRADE'],['source','來源','sel','BSRC'],['purpose','購屋目的','sel','PURP'],['contact_status','聯絡狀態','sel','OCON'],['last_contact','最近聯絡日','date'],['next_follow','下次追蹤日','date'],['next_action','下一步動作','text',0,'wide']]],
-  ['需求',[['regions','需求區域','multi','DIST'],['budget_min','預算下限（萬）','num'],['budget_max','預算上限（萬）','num'],['down_payment','自備款（萬）','num'],['house_type','需求房型','sel','HTYPE'],['rooms_min','房數下限','num'],['rooms_max','房數上限','num'],['area_min','坪數下限','num'],['area_max','坪數上限','num'],['age_max','屋齡上限','num'],['floor_min','樓層下限','num'],['floor_max','樓層上限','num'],['no_top','排除頂樓','bool'],['parking_need','車位需求','sel','PNEED'],['fire_need','明火需求','sel','FNEED'],['deadline','購屋期限','date'],['deadline_note','購屋時限說明','text']]],
+  ['需求',[['regions','需求區域','multi','DIST'],['budget_min','預算下限（萬）','num'],['budget_max','預算上限（萬）','num'],['down_payment','自備款（萬）','num'],['house_type','需求房型','sel','HTYPE'],['rooms_min','房數下限','num'],['rooms_max','房數上限','num'],['area_min','坪數下限','num'],['area_max','坪數上限','num'],['age_max','屋齡上限','num'],['floor_min','樓層下限','num'],['floor_max','樓層上限','num'],['no_top','排除頂樓','bool'],['parking_need','車位需求（選「偏好平面」也代表一定要有車位）','sel','PNEED'],['fire_need','明火需求','sel','FNEED'],['deadline','購屋期限','date'],['deadline_note','購屋時限說明','text']]],
   ['文字條件',[['hard','硬性條件','area'],['prefer','偏好條件','area'],['exclude','排除條件','area'],['notes','備註','area']]],
   ['配案',[['match_status','配案狀態','sel','MATCH'],['last_match','最近配案日','date'],['ai_note','AI 配案說明','area']]],
   ['專屬配案頁（給買方看）',[['pick_open','開啟配案頁','bool'],['pick_name','頁面稱呼（例如「林先生」）','text'],['pick_note','給買方的留言','area']]]]},
@@ -818,36 +820,39 @@ document.addEventListener('change',async e=>{const t=e.target;
 
 /* ---------- 配案 ---------- */
 let selB=null;
-function match(b,l){const c=[],m=[];const rg=b.regions||[];
+// c＝不符合、m＝資料不足、n＝可以接受但要提醒；hard＝客人說必須或排除的條件，不能算「差一點」
+function match(b,l){const c=[],m=[],n=[];let hard=false;const no=t=>{c.push(t);hard=true};const rg=b.regions||[];
  if(rg.length&&!rg.includes('其他')){if(!l.dist)m.push('區域');else if(!rg.includes(l.dist))c.push('不在需求區域（'+l.dist+'）')}
  const hi=num(b.budget_max);if(hi){if(l.price==null)m.push('開價');else if(l.price>hi)c.push('超預算 '+f1(l.price-hi)+' 萬')}
- if(b.house_type){if(!l.type)m.push('類型');else if(l.type!==b.house_type)c.push('類型為'+l.type)}
+ const land=l.type==='土地'&&b.house_type!=='土地'&&!!(b.house_type||num(b.rooms_min)||num(b.rooms_max)||num(b.age_max)||num(b.floor_min)||num(b.floor_max));if(land)no('這是土地');else if(b.house_type){if(!l.type)m.push('類型');else if(l.type!==b.house_type)c.push('類型為'+l.type)}
  const rl=num(b.rooms_min),rh=num(b.rooms_max);if(rl||rh){if(l.rooms==null)m.push('房數');else{if(rl&&l.rooms<rl)c.push(l.rooms+'房，不足');if(rh&&l.rooms>rh)c.push(l.rooms+'房，超過')}}
  const pl=num(b.area_min),ph=num(b.area_max);if(pl||ph){if(l.ping==null)m.push('坪數');else{if(pl&&l.ping<pl)c.push('坪數不足');if(ph&&l.ping>ph)c.push('坪數過大')}}
  const ag=num(b.age_max);if(ag){if(l.age==null)m.push('屋齡');else if(l.age>ag)c.push('屋齡 '+l.age+' 年')}
- if(l.type!=='透天/別墅'){const fl=num(b.floor_min),fh=num(b.floor_max);if(fl||fh||b.no_top){if(l.floor==null)m.push('樓層');else{if(fl&&l.floor<fl)c.push(l.floor+'樓偏低');if(fh&&l.floor>fh)c.push(l.floor+'樓偏高');if(b.no_top){if(l.top==null)m.push('總樓層');else if(l.floor===l.top)c.push('頂樓')}}}}
- if(b.parking_need==='必須平面'){if(!l.park)m.push('車位');else if(l.park!=='平面')c.push('車位為'+l.park)}
- if(b.parking_need==='需車位不限形式'){if(!l.park)m.push('車位');else if(l.park==='無車位')c.push('無車位')}
- if(b.fire_need==='必須'){if(!l.fire||l.fire==='待查')m.push('明火');else if(l.fire==='無')c.push('無明火')}
+ if(l.type!=='透天/別墅'){const fl=num(b.floor_min),fh=num(b.floor_max);if(fl||fh||b.no_top){if(l.floor==null)m.push('樓層');else{if(fl&&l.floor<fl)c.push(l.floor+'樓偏低');if(fh&&l.floor>fh)c.push(l.floor+'樓偏高');if(b.no_top){if(l.top==null)m.push('總樓層');else if(l.floor===l.top)no('頂樓')}}}}
+ // 必須平面、偏好平面、不限形式，三種都一定要有車位
+ if(['必須平面','偏好平面','需車位不限形式'].includes(b.parking_need)){if(!l.park)m.push('車位');else if(l.park==='無車位')no('沒有車位');else if(l.park!=='平面'){if(b.parking_need==='必須平面')no('車位為'+l.park);else if(b.parking_need==='偏好平面')n.push('車位是'+l.park+'，買方偏好平面')}}
+ if(b.fire_need==='必須'){if(!l.fire||l.fire==='待查')m.push('明火');else if(l.fire==='無')no('無明火')}
+ if(b.fire_need==='偏好'&&l.fire==='無')n.push('無明火，買方偏好有');
  const unv=[];if(!l.ok)unv.push('未開可推薦');if(l.built!=='已確認成屋'&&l.type!=='土地')unv.push('成屋'+(l.built||'未查'));if(!['銷售中','議價中'].includes(l.status))unv.push('狀態'+(l.status||'未填'));
- return{tier:c.length?'no':(!m.length&&!unv.length?'rec':'cand'),c,m,unv}}
+ return{tier:c.length?'no':(!m.length&&!unv.length?'rec':'cand'),c,m,n,unv,hard}}
 function renderBuyers(){const bs=D.buyers.filter(LIVE_B).sort((a,b)=>(a.grade||'Z').localeCompare(b.grade||'Z'));if(!selB&&bs[0])selB=bs[0].id;
  $('bList').innerHTML=bs.length?bs.map(b=>`<button class="bbtn" type="button" data-sb="${b.id}" aria-pressed="${b.id===selB}"><span class="g">${esc(b.grade||'—')}</span><strong>${esc(b.name)}</strong><span class="small">${esc((b.regions||[]).join('、')||'區域未填')} · ${b.budget_max?esc(b.budget_max)+' 萬內':'預算未填'} · ${esc(b.stage||'')}</span></button>`).join(''):'<p class="empty">沒有活躍買方。</p>';
  const b=byId('buyers',selB);if(!b){$('bDetail').innerHTML='<p class="empty">選一位買方開始配案。</p>';return}
  const seen=rel(b.id,'seen'),ai=rel(b.id,'ai'),fit=rel(b.id,'fit');
  const res=LS().filter(l=>!['已成交','暫停'].includes(l.status)).map(l=>({l,...match(b,l)}));
  const hiB=num(b.budget_max);
- res.forEach(x=>{if(x.tier!=='no'||x.c.length!==1)return;const over=hiB&&x.l.price>hiB?(x.l.price-hiB)/hiB:0;if(/^超預算/.test(x.c[0])&&over>0.15)return;x.tier='near';x.gap=over});
- const T={rec:res.filter(x=>x.tier==='rec'),cand:res.filter(x=>x.tier==='cand'),near:res.filter(x=>x.tier==='near').sort((a,b)=>((a.gap?0:1)-(b.gap?0:1))||((a.gap||0)-(b.gap||0))||((a.l.price??1e9)-(b.l.price??1e9))),no:res.filter(x=>x.tier==='no')};
- const row=x=>`<li class="item"><div><div class="t">${esc(x.l.name)}</div><div class="m">${x.c.length?'<span class="chip warn">'+esc(x.c.join('、'))+'</span>':''}${x.m.length?'<span class="chip">缺：'+esc(x.m.join('、'))+'</span>':''}${x.unv.length&&!x.c.length?'<span class="chip">'+esc(x.unv.join('、'))+'</span>':''}${seen.has(x.l.id)?'<span class="chip sage">已看過</span>':''}${fit.has(x.l.id)?'<span class="chip sage">已確認適合</span>':''}${ai.has(x.l.id)?'<span class="chip acc">AI 候選</span>':''}</div></div><div class="acts"><button class="btn sm" data-edit="listings:${x.l.id}">查看</button>${x.tier!=='no'&&!ai.has(x.l.id)&&!fit.has(x.l.id)?`<button class="btn sm" data-rel="ai:${x.l.id}">列入候選</button>`:''}${!fit.has(x.l.id)&&x.tier!=='no'?`<button class="btn sm pri" data-rel="fit:${x.l.id}">確認適合</button>`:fit.has(x.l.id)?`<button class="btn sm pri" data-showing="${x.l.id}">安排帶看</button><button class="btn sm" data-unrel="fit:${x.l.id}">取消適合</button>`:''}${!seen.has(x.l.id)?`<button class="btn sm" data-rel="seen:${x.l.id}">已看過</button>`:''}</div></li>`;
+ res.forEach(x=>{if(x.tier!=='no'||x.c.length!==1||x.hard)return;const over=hiB&&x.l.price>hiB?(x.l.price-hiB)/hiB:0;if(/^超預算/.test(x.c[0])&&over>0.15)return;x.tier='near';x.gap=over});
+ const byN=(a,b)=>a.n.length-b.n.length,T={rec:res.filter(x=>x.tier==='rec').sort(byN),cand:res.filter(x=>x.tier==='cand').sort(byN),near:res.filter(x=>x.tier==='near').sort((a,b)=>((a.gap?0:1)-(b.gap?0:1))||((a.gap||0)-(b.gap||0))||((a.l.price??1e9)-(b.l.price??1e9))),no:res.filter(x=>x.tier==='no')};
+ const row=x=>`<li class="item"><div><div class="t">${esc(x.l.name)}</div><div class="m">${x.c.length?'<span class="chip warn">'+esc(x.c.join('、'))+'</span>':''}${x.n.length?'<span class="chip">'+esc(x.n.join('、'))+'</span>':''}${x.m.length?'<span class="chip">缺：'+esc(x.m.join('、'))+'</span>':''}${x.unv.length&&!x.c.length?'<span class="chip">'+esc(x.unv.join('、'))+'</span>':''}${seen.has(x.l.id)?'<span class="chip sage">已看過</span>':''}${fit.has(x.l.id)?'<span class="chip sage">已確認適合</span>':''}${ai.has(x.l.id)?'<span class="chip acc">AI 候選</span>':''}</div></div><div class="acts"><button class="btn sm" data-edit="listings:${x.l.id}">查看</button>${x.tier!=='no'&&!ai.has(x.l.id)&&!fit.has(x.l.id)?`<button class="btn sm" data-rel="ai:${x.l.id}">列入候選</button>`:''}${!fit.has(x.l.id)&&x.tier!=='no'?`<button class="btn sm pri" data-rel="fit:${x.l.id}">確認適合</button>`:fit.has(x.l.id)?`<button class="btn sm pri" data-showing="${x.l.id}">安排帶看</button><button class="btn sm" data-unrel="fit:${x.l.id}">取消適合</button>`:''}${!seen.has(x.l.id)?`<button class="btn sm" data-rel="seen:${x.l.id}">已看過</button>`:''}</div></li>`;
  const pickUrl=SITE+'#p-'+b.pick_token;
  $('bDetail').innerHTML=`<div class="h2row"><h2 style="font-size:26px">${esc(b.name)}</h2><div class="acts"><button class="btn sm pri" type="button" data-ask="${b.id}">詢問需求文案</button><button class="btn sm" data-edit="buyers:${b.id}">編輯需求</button></div></div>
  <div class="need">${[['預算',[b.budget_min,b.budget_max].filter(x=>x!=null).join('–')],['區域',(b.regions||[]).join('、')],['房型',b.house_type],['房數',[b.rooms_min,b.rooms_max].filter(x=>x!=null).join('–')],['屋齡上限',b.age_max],['樓層',[b.floor_min,b.floor_max].filter(x=>x!=null).join('–')+(b.no_top?'，不要頂樓':'')],['車位',b.parking_need],['明火',b.fire_need],['購屋期限',b.deadline],['下一步',b.next_action]].filter(([,v])=>v!=null&&v!=='').map(([k,v])=>`<div><span>${esc(k)}</span>${esc(v)}</div>`).join('')}</div>
  ${b.hard||b.exclude||b.prefer?`<p class="small" style="margin-top:10px">文字條件需人工核對：${esc([b.hard&&'硬性｜'+b.hard,b.prefer&&'偏好｜'+b.prefer,b.exclude&&'排除｜'+b.exclude].filter(Boolean).join('　'))}</p>`:''}
+ ${(!b.parking_need||b.parking_need==='待確認')&&/車位/.test([b.hard,b.prefer].join(' '))&&!/(不需|不用|不要|不必|免)[^，、。；\n]{0,4}車位/.test([b.hard,b.prefer].join(' '))?'<p class="small" style="margin-top:10px"><span class="chip warn">文字條件有提到車位，但「車位需求」還沒選，系統不會檢查車位。請按「編輯需求」補選。</span></p>':''}
  <div class="card" style="margin-top:12px;background:var(--sand)"><strong>專屬配案頁</strong>：${b.pick_open?`已開啟，放「確認適合」且前台有上架的物件（目前 ${[...fit].filter(id=>{const r=byId('listings',id);return r&&L(r).pub}).length} 間）。<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn sm" href="${esc(pickUrl)}" target="_blank" rel="noopener">打開</a><button class="btn sm" type="button" data-copy="${esc(pickUrl)}">複製連結</button></div>`:`未開啟。<button class="btn sm" type="button" data-pickon="${b.id}">開啟配案頁</button>`}</div>
  <div class="tier"><h4><b>${T.rec.length}</b>正式推薦<span class="small">條件全符合，且已確認成屋、在售、可推薦</span></h4><ul class="list">${T.rec.map(row).join('')||emptyLi('目前沒有可正式推薦的物件。')}</ul></div>
  <div class="tier"><h4><b>${T.cand.length}</b>待核候選<span class="small">已知條件沒衝突，但資料不足或未查證</span></h4><ul class="list">${T.cand.map(row).join('')||emptyLi('沒有待核候選。')}</ul></div>
- <div class="tier"><h4><b>${T.near.length}</b>差一點符合<span class="small">只差一個條件（預算最多超過 15%），可以主動問買方要不要看</span></h4><ul class="list">${T.near.map(row).join('')||emptyLi('沒有只差一點的物件。')}</ul></div>
+ <div class="tier"><h4><b>${T.near.length}</b>差一點符合<span class="small">只差一個條件（預算最多超過 15%），可以主動問買方要不要看。沒車位、土地、必須的條件、排除頂樓不會放這裡</span></h4><ul class="list">${T.near.map(row).join('')||emptyLi('沒有只差一點的物件。')}</ul></div>
  <details class="tier"><summary><h4 style="display:inline-flex"><b>${T.no.length}</b>不符合</h4></summary><ul class="list">${T.no.map(row).join('')}</ul></details>`}
 async function setRel(kind,lid,on){const bid=selB;
  const {error}=on?await sb.from('buyer_listings').upsert({buyer_id:bid,listing_id:lid,kind}):await sb.from('buyer_listings').delete().match({buyer_id:bid,listing_id:lid,kind});
@@ -885,7 +890,7 @@ const askHi=(nm,b)=>(nm?nm+'您好':'您好')+'，我是'+(b&&b.stage&&b.stage!=
 function askText(b,nm){b=b||{};const ok=v=>v&&v!=='待確認',txt=v=>String(v||'').split(/\n+/).map(x=>x.replace(/^[\s・•\-*]+|[\s。；;]+$/g,'')).filter(Boolean).join('；');
  const rg=(b.regions||[]).filter(x=>x!=='其他'),bud=askRange(b.budget_min,b.budget_max,'萬'),down=num(b.down_payment),rooms=askRange(b.rooms_min,b.rooms_max,'房'),area=askRange(b.area_min,b.area_max,'坪'),age=num(b.age_max),fl=askRange(b.floor_min,b.floor_max,'樓').replace('以內','以下');
  const due=b.deadline&&b.deadline>=TODAY?b.deadline.slice(0,4)+' 年 '+(+b.deadline.slice(5,7))+' 月 '+(+b.deadline.slice(8,10))+' 日前':'',when=[due,txt(b.deadline_note)].filter(Boolean).join('，');
- const pk={必須平面:'一定要平面',偏好平面:'希望是平面',需車位不限形式:'要，平面或機械都可以',不需車位:'不用'}[b.parking_need],fire={必須:'一定要能用明火',偏好:'希望能用明火'}[b.fire_need],hard=txt(b.hard),pre=txt(b.prefer),exc=[b.no_top?'頂樓':'',txt(b.exclude)].filter(Boolean).join('；');
+ const pk={必須平面:'一定要平面',偏好平面:'要，希望是平面',需車位不限形式:'要，平面或機械都可以',不需車位:'不用'}[b.parking_need],fire={必須:'一定要能用明火',偏好:'希望能用明火'}[b.fire_need],hard=txt(b.hard),pre=txt(b.prefer),exc=[b.no_top?'頂樓':'',txt(b.exclude)].filter(Boolean).join('；');
  const known=[['區域',rg.join('、')],['總價',bud],['自備款',down!=null?'約 '+down.toLocaleString('zh-Hant')+' 萬':''],['房型',[ok(b.house_type)?b.house_type.replace('/','或'):'',rooms].filter(Boolean).join('，')],['坪數',area],['屋齡',age!=null?age+' 年以內':''],['樓層',fl],['車位',pk],['廚房',fire],['用途',b.purpose],['時間',when],['一定要有',hard],['希望有',pre],['不要',exc]].filter(x=>x[1]);
  const q=[];
  if(!rg.length)q.push('想找哪一區？有習慣的生活圈也可以說');

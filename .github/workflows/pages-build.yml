@@ -15,7 +15,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 2   # 平常 20 秒；GitHub 卡住時早點放棄，讓下一次接手
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4，固定版本避免被掉包
       - run: python3 tools/build_pages.py

@@ -13,6 +13,8 @@
 # 看過的檔案留在客人的手機裡。這些檔案改了內容，一定要把網址後面的 ?v= 加一，否則看過的人會繼續看到舊的
 /pano/taiping/*
   Cache-Control: public, max-age=31536000, immutable
+/pano/beitun/*
+  Cache-Control: public, max-age=31536000, immutable
 /bg.avif
   Cache-Control: public, max-age=31536000, immutable
 /bg.jpg

@@ -105,6 +105,7 @@ main>section.on{display:block}
 .out dt.hd{opacity:1;font-weight:700;color:#e3c38f}.out dd.hd{color:#e3c38f}
 .out .sep{grid-column:1/-1;border-top:1px solid #ffffff2a;margin:4px 0}
 .out p{font-size:13px;opacity:.8;margin:14px 0 0}
+.out .own{border-top:1px solid #ffffff2a;margin-top:16px;padding-top:16px}.out.empty .own{display:none}
 .out .stk{display:flex;height:14px;border-radius:99px;overflow:hidden;margin-top:14px;background:#ffffff22}
 .out .stk i{display:block;height:100%}
 #k_first .out{position:static}

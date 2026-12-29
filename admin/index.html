@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AwnbSFJiHwSmoKDbDih3QmZfP2aOgfb3qpyp0ooLgBY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qvrvMowwCZrYg5w56DKJR0ym05jGKem+DaowDezT6vg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -220,7 +220,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sand)}
 </div></section>
 
 <section id="buyers"><div class="wrap">
- <div class="h2row"><h2>買方配案</h2><div class="acts"><button class="btn pri" type="button" data-new="buyers">＋ 新增買方</button></div></div>
+ <div class="h2row"><h2>買方配案</h2><div class="acts"><button class="btn" type="button" data-ask="">詢問需求文案</button><button class="btn pri" type="button" data-new="buyers">＋ 新增買方</button></div></div>
  <p class="small" style="margin-top:-6px">正式推薦、待核候選、不符合三層分開。「列入候選」只記在 AI 候選；「確認適合」才會出現在這位買方的專屬配案頁。</p>
  <div class="cols" style="grid-template-columns:minmax(0,.8fr) minmax(0,2fr)"><div style="display:grid;gap:8px;align-content:start" id="bList"></div><div id="bDetail" class="card"><p class="empty">選一位買方開始配案。</p></div></div>
 </div></section>
@@ -822,7 +822,7 @@ function renderBuyers(){const bs=D.buyers.filter(LIVE_B).sort((a,b)=>(a.grade||'
  const T={rec:res.filter(x=>x.tier==='rec'),cand:res.filter(x=>x.tier==='cand'),near:res.filter(x=>x.tier==='near').sort((a,b)=>((a.gap?0:1)-(b.gap?0:1))||((a.gap||0)-(b.gap||0))||((a.l.price??1e9)-(b.l.price??1e9))),no:res.filter(x=>x.tier==='no')};
  const row=x=>`<li class="item"><div><div class="t">${esc(x.l.name)}</div><div class="m">${x.c.length?'<span class="chip warn">'+esc(x.c.join('、'))+'</span>':''}${x.m.length?'<span class="chip">缺：'+esc(x.m.join('、'))+'</span>':''}${x.unv.length&&!x.c.length?'<span class="chip">'+esc(x.unv.join('、'))+'</span>':''}${seen.has(x.l.id)?'<span class="chip sage">已看過</span>':''}${fit.has(x.l.id)?'<span class="chip sage">已確認適合</span>':''}${ai.has(x.l.id)?'<span class="chip acc">AI 候選</span>':''}</div></div><div class="acts"><button class="btn sm" data-edit="listings:${x.l.id}">查看</button>${x.tier!=='no'&&!ai.has(x.l.id)&&!fit.has(x.l.id)?`<button class="btn sm" data-rel="ai:${x.l.id}">列入候選</button>`:''}${!fit.has(x.l.id)&&x.tier!=='no'?`<button class="btn sm pri" data-rel="fit:${x.l.id}">確認適合</button>`:fit.has(x.l.id)?`<button class="btn sm pri" data-showing="${x.l.id}">安排帶看</button><button class="btn sm" data-unrel="fit:${x.l.id}">取消適合</button>`:''}${!seen.has(x.l.id)?`<button class="btn sm" data-rel="seen:${x.l.id}">已看過</button>`:''}</div></li>`;
  const pickUrl=SITE+'#p-'+b.pick_token;
- $('bDetail').innerHTML=`<div class="h2row"><h2 style="font-size:26px">${esc(b.name)}</h2><div class="acts"><button class="btn sm" data-edit="buyers:${b.id}">編輯需求</button></div></div>
+ $('bDetail').innerHTML=`<div class="h2row"><h2 style="font-size:26px">${esc(b.name)}</h2><div class="acts"><button class="btn sm pri" type="button" data-ask="${b.id}">詢問需求文案</button><button class="btn sm" data-edit="buyers:${b.id}">編輯需求</button></div></div>
  <div class="need">${[['預算',[b.budget_min,b.budget_max].filter(x=>x!=null).join('–')],['區域',(b.regions||[]).join('、')],['房型',b.house_type],['房數',[b.rooms_min,b.rooms_max].filter(x=>x!=null).join('–')],['屋齡上限',b.age_max],['樓層',[b.floor_min,b.floor_max].filter(x=>x!=null).join('–')+(b.no_top?'，不要頂樓':'')],['車位',b.parking_need],['明火',b.fire_need],['購屋期限',b.deadline],['下一步',b.next_action]].filter(([,v])=>v!=null&&v!=='').map(([k,v])=>`<div><span>${esc(k)}</span>${esc(v)}</div>`).join('')}</div>
  ${b.hard||b.exclude||b.prefer?`<p class="small" style="margin-top:10px">文字條件需人工核對：${esc([b.hard&&'硬性｜'+b.hard,b.prefer&&'偏好｜'+b.prefer,b.exclude&&'排除｜'+b.exclude].filter(Boolean).join('　'))}</p>`:''}
  <div class="card" style="margin-top:12px;background:var(--sand)"><strong>專屬配案頁</strong>：${b.pick_open?`已開啟，放「確認適合」且前台有上架的物件（目前 ${[...fit].filter(id=>{const r=byId('listings',id);return r&&L(r).pub}).length} 間）。<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn sm" href="${esc(pickUrl)}" target="_blank" rel="noopener">打開</a><button class="btn sm" type="button" data-copy="${esc(pickUrl)}">複製連結</button></div>`:`未開啟。<button class="btn sm" type="button" data-pickon="${b.id}">開啟配案頁</button>`}</div>
@@ -857,6 +857,37 @@ function openCall(id){const o=byId('owners',id);if(!o)return;$('dT').textContent
  $('dF').innerHTML=`<span></span><button class="btn pri" type="button" id="c_save">存檔</button>`;
  $('c_save').onclick=async()=>{const r=await patch('owners',o.id,{status:$('c_st').value,call_count:(o.call_count||0)+1,last_call:TODAY,next_step:$('c_next').value,next_call:$('c_nx').value||null,...addLog(o,$('c_note').value)},'電聯已記錄');if(r)$('dlg').close()};
  $('dlg').showModal()}
+
+/* ---------- 詢問買方需求的文案 ---------- */
+// 只用下面列出的欄位；電話、等級、來源、備註、下一步、AI 說明等內部資料一律不放
+const askRange=(a,b,u)=>{a=num(a);b=num(b);const n=x=>x.toLocaleString('zh-Hant');return a!=null&&b!=null?(a===b?n(a)+' '+u:n(Math.min(a,b))+'–'+n(Math.max(a,b))+' '+u):b!=null?n(b)+' '+u+'以內':a!=null?n(a)+' '+u+'以上':''};
+const askCall=b=>String(b&&(b.pick_name||b.name)||'').split(/[（(｜|\/／\-－—_,，、0-9０-９]/)[0].trim();
+const askHi=(nm,b)=>(nm?nm+'您好':'您好')+'，我是'+(b&&b.stage&&b.stage!=='新名單'?'昱韋':'住商不動產的王昱韋')+'。';
+function askText(b,nm){b=b||{};const ok=v=>v&&v!=='待確認',txt=v=>String(v||'').split(/\n+/).map(x=>x.replace(/^[\s・•\-*]+|[\s。；;]+$/g,'')).filter(Boolean).join('；');
+ const rg=(b.regions||[]).filter(x=>x!=='其他'),bud=askRange(b.budget_min,b.budget_max,'萬'),down=num(b.down_payment),rooms=askRange(b.rooms_min,b.rooms_max,'房'),area=askRange(b.area_min,b.area_max,'坪'),age=num(b.age_max),fl=askRange(b.floor_min,b.floor_max,'樓').replace('以內','以下');
+ const due=b.deadline&&b.deadline>=TODAY?b.deadline.slice(0,4)+' 年 '+(+b.deadline.slice(5,7))+' 月 '+(+b.deadline.slice(8,10))+' 日前':'',when=[due,txt(b.deadline_note)].filter(Boolean).join('，');
+ const pk={必須平面:'一定要平面',偏好平面:'希望是平面',需車位不限形式:'要，平面或機械都可以',不需車位:'不用'}[b.parking_need],fire={必須:'一定要能用明火',偏好:'希望能用明火'}[b.fire_need],hard=txt(b.hard),pre=txt(b.prefer),exc=[b.no_top?'頂樓':'',txt(b.exclude)].filter(Boolean).join('；');
+ const known=[['區域',rg.join('、')],['總價',bud],['自備款',down!=null?'約 '+down.toLocaleString('zh-Hant')+' 萬':''],['房型',[ok(b.house_type)?b.house_type.replace('/','或'):'',rooms].filter(Boolean).join('，')],['坪數',area],['屋齡',age!=null?age+' 年以內':''],['樓層',fl],['車位',pk],['廚房',fire],['用途',b.purpose],['時間',when],['一定要有',hard],['希望有',pre],['不要',exc]].filter(x=>x[1]);
+ const q=[];
+ if(!rg.length)q.push('想找哪一區？有習慣的生活圈也可以說');
+ if(!bud&&down==null)q.push('總價和自備款大概抓多少？概略就好');else if(!bud)q.push('總價大概抓多少？');else if(down==null)q.push('自備款大概準備多少？概略就好');
+ if(!ok(b.house_type)&&!rooms)q.push('想找電梯大樓、華廈、公寓還是透天？要幾房？');else if(!ok(b.house_type))q.push('想找電梯大樓、華廈、公寓還是透天？');else if(!rooms)q.push('需要幾房？');
+ if(!area&&age==null)q.push('坪數和屋齡有沒有要求？');else if(!area)q.push('坪數有沒有要求？');else if(age==null)q.push('屋齡有沒有要求？');
+ if(!pk)q.push('需要車位嗎？平面、機械都可以嗎？');
+ if(!b.purpose&&!when)q.push('這次是首購、換屋還是置產？預計什麼時候買？');else if(!b.purpose)q.push('這次是首購、換屋還是置產？');else if(!when)q.push('預計什麼時候買？');
+ if(!hard&&!pre&&!exc)q.push('有沒有一定要有，或一定不要的？例如要能用明火、不要頂樓');else if(b.fire_need==='待確認')q.push('廚房需要能用明火嗎？');
+ const ql=q.length>1?q.map((x,i)=>(i+1)+'. '+x).join('\n'):q.join(''),end='不用一次想好，先回知道的就可以。';
+ return askHi(nm,b)+'\n'+(!known.length?'想先了解您的需求，比較好幫您找適合的房子：\n\n'+ql+'\n\n'+end:'我先把您的需求整理成這樣，有要改的直接跟我說：\n\n'+known.map(x=>'・'+x[0]+'：'+x[1]).join('\n')+'\n\n'+(q.length?(q.length>1?'另外想再跟您確認：\n\n':'另外想再跟您確認，')+ql+'\n\n'+end:'如果都沒變，我就照這個方向幫您找。'))}
+function openAsk(id){const bs=D.buyers.filter(b=>LIVE_B(b)||b.id===id).sort((a,b)=>String(a.name).localeCompare(String(b.name),'zh-Hant'));
+ $('dT').textContent='詢問需求文案';
+ $('dB').innerHTML=`<fieldset><label>客人<select id="k_b"><option value="">通用（還沒建立名單）</option>${bs.map(b=>`<option value="${esc(b.id)}"${b.id===id?' selected':''}>${esc(b.name)}</option>`).join('')}</select></label><label>稱呼<input id="k_n" autocomplete="off" placeholder="例如：林先生"></label><p class="small" id="k_m" role="status" style="grid-column:1/-1;margin:0"></p><label class="wide">文案（可以直接改）<textarea id="k_t" rows="8" style="resize:vertical"></textarea></label></fieldset>`;
+ $('dF').innerHTML='<span></span><button class="btn pri" type="button" id="k_c">複製文案</button>';
+ const cur=()=>byId('buyers',$('k_b').value),t=$('k_t'),c=$('k_c'),grow=()=>{t.style.height='auto';t.style.height=t.scrollHeight+4+'px';c.textContent='複製文案'};
+ const fill=()=>{const b=cur();$('k_n').value=askCall(b);t.value=askText(b,$('k_n').value.trim());$('k_m').textContent=b?''+(b.hard||b.prefer||b.exclude||b.deadline_note?'文案有用到您自己寫的條件，傳出去前請看一下。':'')+'不會帶出電話、等級和備註。':'';grow()};
+ $('k_b').onchange=fill;$('k_n').oninput=()=>{t.value=t.value.replace(/^[^\n]*/,()=>askHi($('k_n').value.trim(),cur()));grow()};t.oninput=grow;
+ c.onclick=async()=>{try{await navigator.clipboard.writeText(t.value);c.textContent='已複製'}catch{t.focus();t.select();$('k_m').textContent='沒辦法自動複製，文字已經選好，請按 Ctrl 或 ⌘ 加 C。'}};
+ $('dlg').showModal();fill()}
+document.addEventListener('click',e=>{const k=e.target.closest('[data-ask]');if(k)openAsk(k.dataset.ask)});
 
 /* ---------- 委託屋主 ---------- */
 let selC=null;

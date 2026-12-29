@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qvrvMowwCZrYg5w56DKJR0ym05jGKem+DaowDezT6vg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ltu/urou8z7O3yGsH0c+pflHpP3YQdwqfnCJq5jXfVQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -198,7 +198,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sand)}
  <div class="h2row"><h2>今日行動</h2><p class="small" id="todayDate"></p></div>
  <div class="cols">
   <div><h3>今天與逾期的任務</h3><ul class="list" id="tTasks"></ul><h3>本週接下來</h3><ul class="list" id="tWeek"></ul></div>
-  <div><h3>委託到期預警（自接）</h3><ul class="list" id="tExpire"></ul><h3>廣告價格待同步</h3><ul class="list" id="tFb"></ul><h3>該追蹤的買方</h3><ul class="list" id="tBuy"></ul><h3>該回報的委託屋主</h3><ul class="list" id="tRep"></ul><h3>本週生日</h3><ul class="list" id="tBday"></ul><h3>該電聯的屋主</h3><ul class="list" id="tOwn"></ul></div>
+  <div><h3>合約到期自動下架</h3><p class="small" style="margin:0 0 8px">不分是誰簽的，到期當天 23:45 從前台下架。續約後改到期日，就會重新上架。</p><ul class="list" id="tOff"></ul><h3>委託到期預警（30 天內）</h3><ul class="list" id="tExpire"></ul><h3>廣告價格待同步</h3><ul class="list" id="tFb"></ul><h3>該追蹤的買方</h3><ul class="list" id="tBuy"></ul><h3>該回報的委託屋主</h3><ul class="list" id="tRep"></ul><h3>本週生日</h3><ul class="list" id="tBday"></ul><h3>該電聯的屋主</h3><ul class="list" id="tOwn"></ul></div>
  </div>
  <p class="rule">固定節奏：週二下午新光市場發傳單；週三、四 19:00–21:00 電話開發與追蹤；週一、二、五晚上上課，不排房仲工作。</p>
 </div></section>
@@ -596,7 +596,7 @@ const F={
   ['車位與設備',[['parking','車位','sel','PARK'],['parking_entry','入庫方式','sel','ENTRY'],['park_area','車位坪數','num'],['park_price','車位價（萬）','num'],['parking_no','車位編號','text'],['parking_rights','車位權利','text'],['moto','機車位','sel','YN3'],['kitchen_fire','廚房明火','sel','YN3'],['decor','裝潢收納','text',0,'wide']]],
   ['前台公開（客戶看得到）',[['recommendable','可推薦（勾了才會上前台）','bool'],['featured','首頁精選（上首頁跑馬燈）','bool'],['public_title','公開標題','text',0,'wide'],['public_intro','公開介紹（AI 寫好的整段直接貼上，系統自動分段；不要寫門牌、屋主、底價）','area'],['photos','照片','photos']]],
   ['狀態與查核',[['sale_status','銷售狀態','sel','SALE'],['house_check','成屋查核','sel','HCHK'],['object_status','物件狀態','sel','OBJ'],['data_check','資料查核狀態','sel','DCHK'],['data_note','資料來源／查核備註','area']]],
-  ['委託與屋主（不公開；只有委託價和開價不同時，前台會標降價或漲價）',[['client_id','委託屋主（打字搜尋；新名字存檔時自動建立；聯絡資料以委託屋主為準）','clref'],['owner_type','委託歸屬','sel','OTYPE'],['source','來源','sel','LSRC'],['exclusive','專簽','bool'],['entrust_start','委託開始日','date'],['entrust_end','委託到期日','date'],['entrust_price','委託價（萬，原開價）','num'],['floor_price','底價（萬）','num'],['service_fee','服務費（%）','num'],['owner_name','屋主姓名','text'],['owner_phone','屋主電話','text'],['owner_demand','屋主訴求','area'],['owner_contact_status','屋主聯絡狀態','sel','OCON'],['owner_report_date','屋主回報日','date'],['last_contact','最後聯絡日','date'],['next_follow','下次追蹤日','date'],['agent','負責業務','text']]],
+  ['委託與屋主（不公開；只有委託價和開價不同時，前台會標降價或漲價）',[['client_id','委託屋主（打字搜尋；新名字存檔時自動建立；聯絡資料以委託屋主為準）','clref'],['owner_type','委託歸屬','sel','OTYPE'],['source','來源','sel','LSRC'],['exclusive','專簽','bool'],['entrust_start','委託開始日','date'],['entrust_end','委託到期日（當天 23:45 自動停止公開；空白就不會停）','date'],['entrust_price','委託價（萬，原開價）','num'],['floor_price','底價（萬）','num'],['service_fee','服務費（%）','num'],['owner_name','屋主姓名','text'],['owner_phone','屋主電話','text'],['owner_demand','屋主訴求','area'],['owner_contact_status','屋主聯絡狀態','sel','OCON'],['owner_report_date','屋主回報日','date'],['last_contact','最後聯絡日','date'],['next_follow','下次追蹤日','date'],['agent','負責業務','text']]],
   ['行銷與廣告',[['target_audience','目標客群','area'],['price_strategy','價格策略','area'],['marketing_strategy','行銷策略','area'],['plan_progress','銷售企劃進度','sel','PLAN'],['listed_on','上架位置','multi','LISTED'],['listing_link','刊登連結','text'],['fb_price','FB 廣告價（萬）','num'],['fb_title','FB 廣告標題','text'],['fb_check','FB 刊登核對','sel','FBCHK'],['fb_date','FB 刊登日期','date'],['fb_note','FB 查核備註','area'],['notes','其他備註','area']]]]},
  buyers:{title:'買方',name:'name',sections:[
   ['基本',[['name','姓名','text',1],['phone','電話','text'],['stage','客戶階段','sel','STAGE'],['grade','等級','sel','GRADE'],['source','來源','sel','BSRC'],['purpose','購屋目的','sel','PURP'],['contact_status','聯絡狀態','sel','OCON'],['last_contact','最近聯絡日','date'],['next_follow','下次追蹤日','date'],['next_action','下一步動作','text',0,'wide']]],
@@ -714,20 +714,31 @@ async function patch(t,id,obj,msg){return save(t,{id,...obj},msg)}
 const dAll=d=>num(d.total)>0&&num(d.area)>0?num(d.total)/num(d.area):null;
 const dNop=d=>/車位未拆價/.test(d.notes||'')||!(num(d.park_price)>0)&&!!dAll(d)&&num(d.unit)>dAll(d)*1.02;
 const uNet=d=>dNop(d)?null:num(d.unit)||null,uCar=d=>num(d.park_price)>0||dNop(d)?dAll(d):null;
+/* 委託到期當天 23:45（台灣時間）起停止公開，和資料庫 public_listings 的規則一致 */
+const ENDED=r=>!!r.entrust_end&&Date.now()>=Date.parse(String(r.entrust_end).slice(0,10)+'T23:45:00+08:00');
 const L=r=>{const p=num(r.price),g=num(r.area_total),pp=num(r.park_price)||0,pg=num(r.park_area)||0,pk=pp>0&&pg>0&&g>pg;return{r,id:r.id,name:r.name||'（未命名）',dist:r.district,type:r.type,price:p,ping:g,
  unit:p&&g?(pk?(p-pp)/(g-pg):p/g):null,uInc:['平面','機械上','機械下'].includes(r.parking)&&!pk,age:r.built_year?NOW.getFullYear()-r.built_year:null,rooms:num(r.rooms),floor:num(r.floor),top:num(r.floors_total),park:r.parking,fire:r.kitchen_fire,
  status:r.sale_status,built:r.house_check,ok:!!r.recommendable,own:r.owner_type,exp:r.entrust_end,fb:num(r.fb_price),fbChk:r.fb_check,layout:r.layout,fl:r.floor_text,photos:r.photos||[],
- feat:!!r.featured,pub:!!r.recommendable&&(r.house_check==='已確認成屋'||r.type==='土地')&&['銷售中','議價中'].includes(r.sale_status)}};
+ feat:!!r.featured,pub:!!r.recommendable&&(r.house_check==='已確認成屋'||r.type==='土地')&&['銷售中','議價中'].includes(r.sale_status)&&!ENDED(r),ended:ENDED(r)}};
 const LS=()=>D.listings.map(L);
 const OPEN_T=r=>!r.status||r.status==='未開始'||r.status==='進行中';
 const LIVE_B=b=>!['已成交','已流失'].includes(b.stage);
 const NOCALL=o=>['明確拒絕來電','仲介勿擾'].includes(o.attitude)||o.house_check!=='已確認成屋'||['拒絕合作','已售出','排除非成屋','取得委託'].includes(o.status);
 const rel=(bid,kind)=>new Set(D.bl.filter(x=>x.buyer_id===bid&&x.kind===kind).map(x=>x.listing_id));
 const TSORT=(a,b)=>((a.date||'9')+(a.start_time||'99')).localeCompare((b.date||'9')+(b.start_time||'99'));
+/* 今日行動的兩個到期欄位，同一間不重複直接列出。自動下架：今天會下架和已經到期的；預警：30 天內到期，分自接和非自接 */
+const expRow=(l,say)=>{const d=l.exp?dayDiff(l.exp):null;return`<li class="item"><div><div class="t">${esc(l.name)}</div><div class="m">${l.exp?`<span class="chip ${l.ended||d<=7?'acc':d<=14?'warn':''}">${l.ended?'已到期':d===0?'今天到期':'剩 '+d+' 天'}</span>`:'<span class="chip warn">沒填到期日</span>'}${esc(say.filter(Boolean).join(' · '))}</div></div><div class="acts" style="flex:none"><button class="btn sm" style="white-space:nowrap" data-edit="listings:${l.id}">查看</button></div></li>`};
+const expOwn=l=>l.own==='自接委託'?'自接':l.own==='非自接委託'?'非自接':'歸屬未確認',expDay=l=>String(l.exp).slice(0,10).replace(/-/g,'/');
+function renderExp(){const all=LS().filter(l=>l.status!=='已成交'),on=all.filter(l=>l.exp).sort((a,b)=>a.exp.localeCompare(b.exp)),no=all.filter(l=>!l.exp&&l.pub),now=on.filter(l=>dayDiff(l.exp)<=0),nx=on.filter(l=>dayDiff(l.exp)>0),up=nx.filter(l=>l.pub);
+ const more=(t,a,f)=>a.length?`<li><details><summary class="small" style="cursor:pointer;padding:12px 0">${t}</summary><ul class="list">${a.map(f).join('')}</ul></details></li>`:'';
+ $('tOff').innerHTML=(now.length?now.map(l=>expRow(l,[l.ended?(l.ok?'前台已下架，續約請改到期日':'原本就沒上架'):l.pub?'今天 23:45 下架':'目前沒有上架',expOwn(l)])).join(''):emptyLi('今天沒有要下架的物件。'))+more('已排定自動下架的 '+up.length+' 間'+(up.length?'，最近一間 '+md(up[0].exp):''),up,l=>expRow(l,[expDay(l)+' 23:45 下架',expOwn(l)]))+more('上架中但沒填到期日的 '+no.length+' 間，不會自動下架',no,l=>expRow(l,[expOwn(l)]));
+ const w=nx.filter(l=>dayDiff(l.exp)<=30),mine=w.filter(l=>l.own==='自接委託'),oth=w.filter(l=>l.own!=='自接委託'),hd=(t,n)=>`<li class="small" style="padding:4px 0">${t}　${n} 間</li>`;
+ const row=l=>expRow(l,['到期 '+md(l.exp),l.pub?'':'目前沒有上架',l.r.client_id?'屋主 '+nameOf('clients',l.r.client_id):'',l.own==='自接委託'?'記得約屋主談續約':(l.own==='非自接委託'?'':'歸屬未確認 · ')+'記得問承辦人續約了沒']);
+ $('tExpire').innerHTML=w.length?hd('自接',mine.length)+mine.map(row).join('')+hd('非自接',oth.length)+oth.map(row).join(''):emptyLi('30 天內沒有要到期的委託。')}
 function alerts(){const ls=LS();
  const tasks=D.tasks.filter(r=>OPEN_T(r)&&r.date&&r.date<=TODAY).sort(TSORT);
  const week=D.tasks.filter(r=>OPEN_T(r)&&r.date>TODAY&&r.date<=addDays(7)).sort(TSORT);
- const exp=ls.filter(l=>l.own==='自接委託'&&l.exp&&dayDiff(l.exp)<=30&&l.status!=='已成交').sort((a,b)=>a.exp.localeCompare(b.exp));
+ const exp=ls.filter(l=>l.exp&&!l.ended&&dayDiff(l.exp)<=30&&l.status!=='已成交').sort((a,b)=>a.exp.localeCompare(b.exp));
  const fb=ls.filter(l=>l.fb!=null&&l.price!=null&&l.fb!==l.price&&l.status!=='已成交');
  const buy=D.buyers.filter(b=>LIVE_B(b)&&b.next_follow&&b.next_follow<=TODAY);
  const own=D.owners.filter(o=>!NOCALL(o)&&o.next_call&&o.next_call<=TODAY);
@@ -749,7 +760,7 @@ function taskItem(r){const late=r.date&&r.date<TODAY;const relN=[nameOf('buyers'
 function renderToday(){const a=alerts();
  $('tTasks').innerHTML=a.tasks.length?a.tasks.map(taskItem).join(''):emptyLi('今天和之前的任務都完成了。');
  $('tWeek').innerHTML=a.week.length?a.week.map(taskItem).join(''):emptyLi('未來 7 天沒有排定任務。');
- $('tExpire').innerHTML=a.exp.length?a.exp.map(l=>{const d=dayDiff(l.exp);return`<li class="item"><div><div class="t">${esc(l.name)}</div><div class="m"><span class="chip ${d<=7?'acc':d<=14?'warn':''}">${d<0?'已過期 '+(-d)+' 天':'剩 '+d+' 天'}</span>到期 ${esc(md(l.exp))}${l.r.client_id?' · 屋主 '+esc(nameOf('clients',l.r.client_id)):''} · 記得約屋主談續約</div></div><div class="acts"><button class="btn sm" data-edit="listings:${l.id}">查看</button></div></li>`}).join(''):emptyLi('沒有 30 天內到期的自接委託。');
+ renderExp();
  $('tFb').innerHTML=a.fb.length?a.fb.map(l=>`<li class="item"><div><div class="t">${esc(l.name)}</div><div class="m">開價 ${esc(l.price)} 萬 · FB ${esc(l.fb)} 萬 <span class="chip warn">差 ${esc(f1(l.price-l.fb))} 萬</span></div></div><div class="acts"><button class="btn sm" data-edit="listings:${l.id}">查看</button></div></li>`).join(''):emptyLi('廣告價格都一致。');
  $('tBuy').innerHTML=a.buy.length?a.buy.map(b=>`<li class="item"><div><div class="t">${esc(b.name)} <span class="chip">${esc(b.grade||'未分級')}</span></div><div class="m">${esc(b.next_action||'沒有寫下一步')}</div></div><div class="acts"><a class="btn sm" href="#buyers" data-sb="${b.id}">配案</a></div></li>`).join(''):emptyLi('今天沒有到期要追的買方。');
  $('tRep').innerHTML=a.rep.length?a.rep.map(c=>{const d=dayDiff(c.next_report);return`<li class="item"><div><div class="t">${esc(c.name)}</div><div class="m"><span class="chip ${d<0?'acc':''}">${d<0?'晚了 '+(-d)+' 天':'今天'}</span>${esc(clListings(c.id).map(l=>l.name.replace(/^[\d,，.]+萬\s*[｜|]\s*/,'')).join('、').slice(0,40)||'沒有連結物件')}</div></div><div class="acts"><a class="btn sm pri" href="#clients" data-sc="${c.id}">記錄回報</a></div></li>`}).join(''):emptyLi('今天沒有要回報的委託屋主。');
@@ -757,7 +768,7 @@ function renderToday(){const a=alerts();
  $('tOwn').innerHTML=a.own.length?a.own.map(o=>`<li class="item"><div><div class="t">${esc(o.name)}</div><div class="m">${esc(o.district||'')} · 已打 ${esc(o.call_count||0)} 次 · ${esc(o.next_step||'')}</div></div><div class="acts"><button class="btn sm pri" data-call="${o.id}">記錄電聯</button></div></li>`).join(''):emptyLi('今天沒有排定電聯的屋主。')}
 
 /* ---------- 物件 ---------- */
-function lCard(l){const flags=[];if(l.pub)flags.push('<span class="chip sage">前台上架中</span>');if(l.feat)flags.push('<span class="chip feat">★ 精選</span>');if(l.ok&&!l.pub){const why=[l.built!=='已確認成屋'&&l.type!=='土地'?'成屋未確認':'',!['銷售中','議價中'].includes(l.status)?'銷售狀態「'+(l.status||'未填')+'」':''].filter(Boolean);flags.push('<span class="chip warn">未上架：'+esc(why.join('、'))+'</span>')}
+function lCard(l){const flags=[];if(l.pub)flags.push('<span class="chip sage">前台上架中</span>');if(l.feat)flags.push('<span class="chip feat">★ 精選</span>');if(l.ok&&!l.pub){const why=[l.built!=='已確認成屋'&&l.type!=='土地'?'成屋未確認':'',!['銷售中','議價中'].includes(l.status)?'銷售狀態「'+(l.status||'未填')+'」':'',l.ended?'委託 '+md(l.exp)+' 已到期':''].filter(Boolean);flags.push('<span class="chip warn">未上架：'+esc(why.join('、'))+'</span>')}
  if(l.built!=='已確認成屋'&&l.type!=='土地')flags.push('<span class="chip warn">成屋'+esc(l.built||'未查')+'</span>');
  if(l.fbChk==='廣告待對應物件'||l.fbChk==='疑似對應待確認')flags.push('<span class="chip warn">'+esc(l.fbChk)+'</span>');
  if(l.own==='自接委託')flags.push('<span class="chip acc">自接</span>');
@@ -779,7 +790,7 @@ function renderListings(){const v=i=>$(i).value;let ls=LS();const qv=v('fq').tri
  if(LVIEW==='grid'){$('lGrid').className='grid';$('lGrid').innerHTML=ls.map(lCard).join('');return}
  $('lGrid').className='';
  const arrow=k=>S.k===k?(S.dir>0?' ↑':' ↓'):'';
- const why=l=>[!l.ok?'沒勾可推薦':'',l.built!=='已確認成屋'&&l.type!=='土地'?'成屋未確認':'',!['銷售中','議價中'].includes(l.status)?'狀態「'+(l.status||'未填')+'」':''].filter(Boolean).join('、');
+ const why=l=>[!l.ok?'沒勾可推薦':'',l.built!=='已確認成屋'&&l.type!=='土地'?'成屋未確認':'',!['銷售中','議價中'].includes(l.status)?'狀態「'+(l.status||'未填')+'」':'',l.ended?'委託 '+md(l.exp)+' 已到期':''].filter(Boolean).join('、');
  $('lGrid').innerHTML=`<div class="ltab-wrap"><table class="ltab"><thead><tr><th class="th"></th><th data-sort="name">物件${arrow('name')}</th><th>區</th><th data-sort="price" class="num">開價${arrow('price')}</th><th data-sort="unit" class="num">單價${arrow('unit')}</th><th data-sort="ping" class="num">坪數${arrow('ping')}</th><th>銷售狀態</th><th class="c">可推薦</th><th class="c">精選</th><th>前台</th><th data-sort="upd">更新${arrow('upd')}</th></tr></thead><tbody>${ls.map(l=>{const cv=l.photos[0];
   return`<tr><td class="th">${cv?`<img src="${esc(photoUrl(tPath(cv)))}" data-o="${esc(photoUrl(cv))}" alt="" loading="lazy">`:'<span></span>'}</td>
   <td class="nm"><button type="button" data-edit="listings:${l.id}">${esc(String(l.name).replace(/^[\d,，.]+萬\s*[｜|]\s*/,''))}</button><small>${esc([l.type,l.layout||'',l.age!=null?'屋齡 '+l.age+' 年':''].filter(Boolean).join(' · '))}${l.own==='自接委託'?' · 自接':''}</small></td>
@@ -1269,8 +1280,8 @@ function enhanceListing(row){
   const fl=['電梯大樓','華廈'].includes(d.type)&&+d.floor>=10?'高樓層':d.type==='透天/別墅'&&d.floors_total?'全棟 1-'+d.floors_total+' 樓':'';
   const pk=['平面','機械上','機械下'].includes(d.parking)?(d.parking_entry||'')+d.parking+'車位':d.parking==='無車位'?'無車位':'';
   const facts=[d.type,d.layout,d.area_total?(+d.area_total).toFixed(1).replace(/\.0$/,'')+' 坪':'',fl,d.built_year?'屋齡 '+(NOW.getFullYear()-d.built_year)+' 年':'',pk].filter(Boolean);
-  const chk=[['可推薦',!!d.recommendable],[d.type==='土地'?'成屋查核：土地免查':'成屋查核：已確認成屋',d.house_check==='已確認成屋'||d.type==='土地'],['銷售狀態：銷售中／議價中',['銷售中','議價中'].includes(d.sale_status)],['開價',d.price!=null],['照片',(edit.photos||[]).length>0],['公開介紹',!!d.public_intro]];
-  const live=chk.slice(0,3).every(x=>x[1]);
+  const chk=[['可推薦',!!d.recommendable],[d.type==='土地'?'成屋查核：土地免查':'成屋查核：已確認成屋',d.house_check==='已確認成屋'||d.type==='土地'],['銷售狀態：銷售中／議價中',['銷售中','議價中'].includes(d.sale_status)],[!d.entrust_end?'委託到期日：沒填，不會自動停止公開':ENDED(d)?'委託 '+md(d.entrust_end)+' 已到期：續約請改到期日':'委託到期日：'+md(d.entrust_end)+' 23:45 停止公開',!ENDED(d)],['開價',d.price!=null],['照片',(edit.photos||[]).length>0],['公開介紹',!!d.public_intro]];
+  const live=chk.slice(0,4).every(x=>x[1]);
   if($('f_public_title'))$('f_public_title').value=title;
   const tp=title.split('｜').filter(x=>x!==distTxt(d.district)),nm=tp[0]||'（標題會自動產生）',f1x=x=>(+x).toFixed(1).replace(/\.0$/,''),secs=INTRO.parse(d.public_intro),hasLead=secs.find(x=>/重點/.test(x[0]));
   const place=(O.DIST.includes(d.district)&&d.district!=='其他'?'台中市':'')+distTxt(d.district||''),pr=d.price!=null&&d.price!==''?(+d.price).toLocaleString('zh-Hant',{maximumFractionDigits:2}):'';

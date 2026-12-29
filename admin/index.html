@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-R5jXXTS3YpRRAOoxf+BtNa5IeVWGCinco6MgGcSmsdY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BHnVShsVL6OqHKp97viKTIyDz6qnz97dsD+iK9NASa4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -584,7 +584,7 @@ const photoUrl=p=>CFG.url+'/storage/v1/object/public/listing-photos/'+p.split('/
 const O={
  DIST:['中區','東區','南區','西區','北區','西屯','南屯','北屯','太平','大里','霧峰','烏日','大雅','潭子','神岡','龍井','沙鹿','清水','梧棲','其他'],
  DIR:['北','東北','東','東南','南','西南','西','西北'],TYPE:['電梯大樓','華廈','公寓','透天/別墅','店面','土地'],SALE:['待查證','待上架','銷售中','議價中','已成交','暫停'],HCHK:['待查證','已確認成屋','非成屋'],
- ZONE:['住宅區','商業區','工業區','農業區','特定農業區','一般農業區','山坡地保育區','鄉村區','特定專用區'],PARK:['無車位','平面','機械上','機械下'],ENTRY:['升降','坡道','門口'],YN3:['有','無','待查'],OTYPE:['自接委託','非自接委託','待確認'],LSRC:['自行開發','公件','配件','同業配件'],
+ ZONE:['住宅區','商業區','工業區','農業區','特定農業區','一般農業區','山坡地保育區','鄉村區','特定專用區'],PARK:['無車位','平面','機械上','機械下'],ENTRY:['升降','坡道','門口','室內車庫'],YN3:['有','無','待查'],OTYPE:['自接委託','非自接委託','待確認'],LSRC:['自行開發','公件','配件','同業配件'],
  DCHK:['原始資料部分核對','歷史紀錄待原件','資料衝突待確認'],FBCHK:['截圖已核對','疑似對應待確認','廣告待對應物件','本次截圖未見'],LISTED:['FB','IG','小幫手'],PLAN:['待規劃','企劃中','執行中','復盤調整','已完成'],
  OBJ:['待開發','待上架','已委託','已出價','已簽約','已結案'],OCON:['待聯絡','需追蹤','已聯絡'],
  STAGE:['新名單','需求確認','積極帶看','已出價','暫緩','已成交','已流失'],GRADE:['A+','A','A-','B+','B','B-','C'],HTYPE:['電梯大樓','華廈','公寓','透天/別墅'],
@@ -1209,7 +1209,7 @@ function cleanIntro(t){if(!t)return t;t=String(t);const at=t.search(/【一句�
 function aiPrompt(d){const land=d.type==='土地',house=d.type==='透天/別墅',has=x=>x!=null&&x!=='',n1=x=>(+x).toLocaleString('zh-Hant',{maximumFractionDigits:2});
  const cm=typeof d.community_id==='string'&&d.community_id.startsWith('new:')?d.community_id.slice(4):nameOf('communities',d.community_id);
  const fl=+d.floor,tp=+d.floors_total,flo=land?'':house?(tp?'全棟 1-'+tp+' 樓':''):!fl?'':tp&&fl===tp?'頂樓':fl===1?'一樓':fl>=10?'高樓層':'9 樓以下（說明裡不要寫樓層）';
- const pk=d.parking==='無車位'?'無車位':d.parking?(d.parking_entry||'')+d.parking+'車位':'';
+ const pk=d.parking==='無車位'?'無車位':d.parking?((d.parking_entry||'')+d.parking+'車位').replace('室內車庫平面車位','室內車庫'):'';
  const rows=[['類型',d.type],['地區',(O.DIST.includes(d.district)&&d.district!=='其他'?'台中市':'')+distTxt(d.district||'')],['社區',cm,house||land],['路段',roadOf(d.address)],['商圈',d.trade_area],['開價',has(d.price)&&n1(d.price)+' 萬'],
   ['格局',joinLayout(d)||d.layout,land],['權狀坪數',has(d.area_total)&&n1(d.area_total)+' 坪',land],['主建物',has(d.area_main)&&n1(d.area_main)+' 坪',land],['附屬建物',has(d.area_acc)&&n1(d.area_acc)+' 坪',1],['共有部分',has(d.area_common)&&n1(d.area_common)+' 坪',1],['土地坪數',has(d.area_land)&&n1(d.area_land)+' 坪',!(land||house)],
   ['使用分區',land&&d.land_zoning,!land],['臨路寬度',land&&has(d.road_width)&&n1(d.road_width)+' 米',!land],['面寬',land&&has(d.frontage)&&n1(d.frontage)+' 米',!land],
@@ -1299,7 +1299,7 @@ function enhanceListing(row){
  function preview(){const d={...row,...readForm('listings')};const box=$('edp');if(!box)return;
   const cv=(edit.photos||[])[0],title=genTitle(d),cname=typeof d.community_id==='string'&&d.community_id.startsWith('new:')?d.community_id.slice(4):nameOf('communities',d.community_id);
   const fl=['電梯大樓','華廈'].includes(d.type)&&+d.floor>=10?'高樓層':d.type==='透天/別墅'&&d.floors_total?'全棟 1-'+d.floors_total+' 樓':'';
-  const pk=['平面','機械上','機械下'].includes(d.parking)?(d.parking_entry||'')+d.parking+'車位':d.parking==='無車位'?'無車位':'';
+  const pk=['平面','機械上','機械下'].includes(d.parking)?((d.parking_entry||'')+d.parking+'車位').replace('室內車庫平面車位','室內車庫'):d.parking==='無車位'?'無車位':'';
   const facts=[d.type,d.layout,d.area_total?(+d.area_total).toFixed(1).replace(/\.0$/,'')+' 坪':'',fl,d.built_year?'屋齡 '+(NOW.getFullYear()-d.built_year)+' 年':'',pk].filter(Boolean);
   const chk=[['可推薦',!!d.recommendable],[d.type==='土地'?'成屋查核：土地免查':'成屋查核：已確認成屋',d.house_check==='已確認成屋'||d.type==='土地'],['銷售狀態：銷售中／議價中',['銷售中','議價中'].includes(d.sale_status)],[!d.entrust_end?'委託到期日：沒填，不會自動停止公開':ENDED(d)?'委託 '+md(d.entrust_end)+' 已到期：續約請改到期日':'委託到期日：'+md(d.entrust_end)+' 23:45 停止公開',!ENDED(d)],['開價',d.price!=null],['照片',(edit.photos||[]).length>0],['公開介紹',!!d.public_intro]];
   const live=chk.slice(0,4).every(x=>x[1]);

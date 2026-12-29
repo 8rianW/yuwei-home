@@ -6,6 +6,9 @@
   var W = $('#tw'); if (!W) return;
   var B = JSON.parse(W.dataset.tw), ST = $('.tw-st', W), LB = $$('.tw-lb', W), card = $('.tw-card', W), T = null, got = null, on = -1, svg = null, spr = [], pin = false;
   var phone = matchMedia('(max-width:760px)'), touch = false, S = function(){ return phone.matches ? 'm' : 'd'; }, DIR = B.dir, V = '?v=' + B.v;
+  // 找房頁的篩選（house/find.js）：有條件時，每個生活圈的間數和進去看到的物件都只算符合的
+  var TW = window.TW || {}, K = function(L){ return TW.f ? L.filter(function(l){ return TW.f.ids[l.u]; }) : L; }, N = function(i){ return TW.f ? TW.f.n[i] : B.p[i].c; }, NT = function(i){ return N(i) ? (TW.f ? '符合條件 ' + N(i) + ' 間' : N(i) + ' 間在售') : TW.f ? '沒有符合條件的物件' : '目前沒有在售物件'; };
+  var cnt = function(b, i, u){ var m = $('small', b), n = N(i); if (!n) { if (m) m.remove(); } else (m || el('small', '', b)).textContent = n + u; };
   var data = function(){ return got || (got = fetch(DIR + 'tour.json' + V).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ T = j; draw(); return j; }).catch(function(e){ got = null; throw e; })); };
 
   // ---- 鳥瞰圖
@@ -41,7 +44,7 @@
     spr.forEach(function(s, k){ s && s.classList.toggle('tw-up', k === i); });
     W.classList.toggle('tw-on', i >= 0); if (i < 0) { card.hidden = true; return; }
     var s = sprite(i), q = B.p[i]; if (s) { var up = function(){ if (on === i) { s.getBoundingClientRect(); s.classList.add('tw-up'); } }; s.complete ? up() : s.addEventListener('load', up, { once:true }); }
-    $('h3', card).textContent = q.n + '生活圈'; $('p', card).textContent = q.t; $('.tw-n', card).textContent = q.c ? q.c + ' 間在售' : '目前沒有在售物件'; card.hidden = false;
+    $('h3', card).textContent = q.n + '生活圈'; $('p', card).textContent = q.t; $('.tw-n', card).textContent = NT(i); card.hidden = false; var g2o = $('.tw-go2', card); if (g2o) g2o.hidden = !N(i);
     if (phone.matches) { card.style.cssText = ''; var pb = T && T.plates[i].m.s; card.classList.toggle('tw-tp', !!pb && pb[1] + pb[3] / 2 > 50); } else {   // 說明卡放在板塊旁邊，不蓋住板塊
       var b = T ? T.plates[i].d.s : [40, 40, 10, 10], r = b[0] + b[2] / 2 < 50, w = ST.clientWidth, h = ST.clientHeight, x = r ? (b[0] + b[2]) / 100 * w + 22 : b[0] / 100 * w - card.offsetWidth - 22, y = (b[1] + b[3] / 2) / 100 * h - card.offsetHeight / 2;
       card.style.left = Math.max(12, Math.min(w - card.offsetWidth - 12, x)) + 'px'; card.style.top = Math.max(12, Math.min(h - card.offsetHeight - 12, y)) + 'px';
@@ -52,6 +55,7 @@
   ST.addEventListener('pointermove', function(e){ if (e.pointerType === 'mouse' && !e.target.closest('.tw-card')) { data().catch(function(){}); rise(hit(e)); } });
   ST.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse') rise(-1); });
   ST.addEventListener('click', function(e){
+    if (e.target.closest('.tw-go2')) { var z = on; rise(-1); return TW.list(z); }
     if (e.target.closest('.tw-go')) return enter(on);
     var i = hit(e); if (i < 0) { if (!e.target.closest('.tw-card')) rise(-1); return; }
     if (touch && on !== i) { data().catch(function(){}); return rise(i); }   // 手機：第一下浮起看介紹，第二下進去
@@ -59,6 +63,8 @@
   });
   LB.forEach(function(b, i){ b.addEventListener('focus', function(){ if (b.matches(':focus-visible')) data().then(function(){ if (document.activeElement === b) rise(i); }, function(){}); }); });
   phone.addEventListener('change', function(){ if (T) draw(); });
+  TW.on = function(){ rise(-1); LB.forEach(function(b, i){ cnt(b, i, ' 間'); b.classList.toggle('tw-z', !!TW.f && !N(i)); b.setAttribute('aria-label', B.p[i].n + '生活圈，' + (N(i) ? NT(i) + '，' : '') + '看環繞'); }); };
+  if (TW.f) TW.on();
   new IntersectionObserver(function(en, ob){ if (!en[0].isIntersecting) return; ob.disconnect(); data().then(function(){ if (!phone.matches) (window.requestIdleCallback || setTimeout)(function(){ T.plates.forEach(function(_, i){ sprite(i); }); }); }, function(){}); }, { rootMargin:'300px' }).observe(ST);
 
   // ---- 地標的線條圖示
@@ -74,7 +80,7 @@
       + '<nav class="pv-spots" aria-label="切換生活圈"></nav><div class="pv-ctl"><button type="button" data-act="in" aria-label="放大">＋</button><button type="button" data-act="out" aria-label="縮小">－</button><button type="button" data-act="spin" aria-pressed="true">環繞</button></div><p class="pv-cr"></p></div>';
     document.body.appendChild(D); load = $('.pv-load', D); info = $('.pv-info', D); nav = $('.pv-spots', D); ov = $('.tw-ov', D);
     $('.pv-cr', D).textContent = B.cr;
-    B.p.forEach(function(q, i){ var b = el('button', '', nav); b.type = 'button'; b.textContent = q.n; if (q.c) el('small', '', b).textContent = q.c; b.onclick = function(){ if (i !== cur) go(i); }; });
+    B.p.forEach(function(q, i){ var b = el('button', '', nav); b.type = 'button'; b.textContent = q.n; b.onclick = function(){ if (i !== cur) go(i); }; });
     D.addEventListener('cancel', function(e){ e.preventDefault(); close(); });
     D.addEventListener('click', function(e){
       var b = e.target.closest('[data-act]'); if (!b) return; var a = b.dataset.act;
@@ -111,14 +117,17 @@
   function turn(){ var f = P.getHfov(); P.startAutoRotate(SPIN, P.getPitch()); P.setHfov(f - .001, 1); }   // 用現在的角度和遠近繼續環繞；元件原本會自己拉回一開始的樣子
   function spin(v){ spinOn = v; $('[data-act=spin]', D).setAttribute('aria-pressed', v); if (P) v ? turn() : P.stopAutoRotate(); }
   // 每個生活圈有自己的網址（#air-shuxiao），可以直接傳給客人；從物件頁回來也靠它回到同一個生活圈
-  var HERE = location.pathname + location.search, AIR = function(i){ return HERE + '#air-' + B.p[i].s; }, which = function(){ var m = /^#air-([a-z]+)$/.exec(location.hash), k = -1; if (m) B.p.forEach(function(q, i){ if (q.s === m[1]) k = i; }); return k; };
+  var HERE = function(){ return location.pathname + location.search; }, AIR = function(i){ return HERE() + '#air-' + B.p[i].s; }, which = function(){ var m = /^#air-([a-z]+)$/.exec(location.hash), k = -1; if (m) B.p.forEach(function(q, i){ if (q.s === m[1]) k = i; }); return k; };
+  // 從物件頁的「從空中看」進來：鏡頭對著那間，關掉就回到那間物件
+  var home = (function(){ var m = /\/(house\/[0-9a-f]{32}\/)$/i.exec(document.referrer), t = (performance.getEntriesByType('navigation')[0] || {}).type; return m && document.referrer.indexOf(location.origin) === 0 && which() >= 0 && history.length > 1 && !(window.BK && BK.want && t !== 'back_forward') ? m[1] : ''; })();
+  var where = function(i){ var c = T.plates[i].cam, has = function(l){ return l.u === home; }, a = null, n; if (!home) return null; for (n in B.c) if (T.com[n] && T.com[n].p === i && B.c[n].some(has)) { var r = T.com[n].b[0].r, k = r.length / 2, x = 0, y = 0; for (var j = 0; j < k; j++) { x += r[2 * j] / k; y += r[2 * j + 1] / k; } a = [x, y]; } for (n in B.p[i].r) if (T.plates[i].rd[n] && B.p[i].r[n].some(has)) a = T.plates[i].rd[n]; return a && Math.atan2(a[0] - c[0], a[1] - c[1]) * 180 / Math.PI; };
   function open(i, st){   // 直接打開，不從鳥瞰圖推進。st 是離開前的鏡頭和選到的社區
-    if (!D) build(); from = LB[i]; D.className = 'tw-in'; $('.tw-fly', D).replaceChildren(); document.documentElement.classList.add('pv-lock'); W.scrollIntoView({ block:'center', behavior:'instant' }); D.showModal(); $('[data-act=close]', D).focus({ preventScroll:true });
+    if (!D) build(); if (home) $('[data-act=close]', D).textContent = '回到這間物件'; from = LB[i]; D.className = 'tw-in'; $('.tw-fly', D).replaceChildren(); document.documentElement.classList.add('pv-lock'); W.scrollIntoView({ block:'center', behavior:'instant' }); D.showModal(); $('[data-act=close]', D).focus({ preventScroll:true });
     data().then(function(){ if (D.open) go(i, 0, st); }, fail);
   }
-  if (window.BK) BK.src = function(){
-    if (!D || !D.open || cur < 0) return null; var q = B.p[cur], nm = {}, L = []; $$('a.cardlink').forEach(function(a){ nm[a.getAttribute('href')] = (a.getAttribute('aria-label') || '').replace('，看詳情', ''); });
-    com.forEach(function(o){ o.L.forEach(function(l){ L.push(l); }); }); q.l.forEach(function(l){ L.push(l); });
+  var src0 = window.BK && BK.src; if (window.BK) BK.src = function(){
+    if (!D || !D.open || cur < 0) return src0 ? src0() : null; var q = B.p[cur], nm = {}, L = []; $$('a.cardlink').forEach(function(a){ nm[a.getAttribute('href')] = (a.getAttribute('aria-label') || '').replace('，看詳情', ''); });
+    com.forEach(function(o){ o.L.forEach(function(l){ L.push(l); }); }); K(q.l).forEach(function(l){ L.push(l); });
     return { t:q.n + '鳥瞰圖', s:{ y:P && P.getYaw(), p:P && pit(), f:P && P.getHfov(), n:sel >= 0 ? com[sel].n : '', m:sel < 0 && !info.hidden }, l:L.map(function(l){ return [l.u.split('/')[1], nm[l.u] || l.t]; }) };
   };
   function enter(i){
@@ -137,21 +146,22 @@
   function clean(){ cancelAnimationFrame(raf); if (P) { var v = P; P = null; if (v.isLoaded()) v.destroy(); else v.on('load', function(){ v.destroy(); }); } var n = el('div'); n.id = 'pvv'; $('#pvv').replaceWith(n); ov.replaceChildren(); com = []; lms = []; crs = []; cf = null; hov = sel = -1; }
   function go(i, wait, st){
     history.replaceState(history.state, '', AIR(i));
-    var id = ++run, q = B.p[i], p = T.plates[i], t0 = performance.now(); cur = i; $('.pv-hint', D).textContent = q.c ? '拖曳看四周，點名字看物件' : '按住拖曳，看看四周';
+    var id = ++run, q = B.p[i], p = T.plates[i], t0 = performance.now(), wh = st ? null : where(i); cur = i; $('.pv-hint', D).textContent = N(i) ? '拖曳看四周，點名字看物件' : '按住拖曳，看看四周';
     D.classList.remove('pv-on', 'tw-err'); pick(-1); load.textContent = ''; $$('button', nav).forEach(function(b, k){ b.classList.toggle('pv-cur', k === i); });
     var b = nav.children[i]; nav.scrollTo({ left:b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior:'smooth' });
-    $('.pv-ttl b', D).textContent = q.n + '生活圈'; $('.pv-ttl span', D).textContent = ''; $('.tw-lsb', D).hidden = !q.c;
+    $('.pv-ttl b', D).textContent = q.n + '生活圈'; $('.pv-ttl span', D).textContent = ''; $('.tw-lsb', D).hidden = !N(i); $$('button', nav).forEach(function(b, k){ cnt(b, k, ''); });
     var slow = setTimeout(function(){ if (id === run) load.textContent = '正在打開'; }, 2300);
     wall(i, id); mixer = null; var bmp = null, shown = false; new Image().src = DIR + 'l' + (i + 1) + '.webp' + V;
     big(i).then(function(b){ if (id !== run) return b.close(); if (shown) sharp(b, id); else bmp = b; }, function(){ if (id === run) load.textContent = '畫面還不夠清楚。請檢查網路，回到全圖再試一次。'; });
     getLib().then(function(){
       setTimeout(function(){
         if (id !== run || !D.open) return clearTimeout(slow); clean();
-        P = pannellum.viewer('pvv', { type:'equirectangular', panorama:DIR + 'l' + (i + 1) + '.webp' + V, autoLoad:true, ignoreGPanoXMP:true, showControls:false, keyboardZoom:true, yaw:st ? st.y : q.y, pitch:st ? st.p : -34, hfov:st ? st.f : FOV() + 14, minHfov:30, maxHfov:112, minPitch:-90, maxPitch:55, friction:.12 });
+        P = pannellum.viewer('pvv', { type:'equirectangular', panorama:DIR + 'l' + (i + 1) + '.webp' + V, autoLoad:true, ignoreGPanoXMP:true, showControls:false, keyboardZoom:true, yaw:st ? st.y : wh !== null ? wh - 26 : q.y, pitch:st ? st.p : -34, hfov:st ? st.f : FOV() + 14, minHfov:30, maxHfov:112, minPitch:-90, maxPitch:55, friction:.12 });
         P.on('error', function(){ clearTimeout(slow); if (id === run) fail(); });
         var ready = false; P.on('load', function(){
           if (ready || id !== run) return; ready = true; clearTimeout(slow); load.textContent = ''; shown = true; if (bmp) sharp(bmp, id, true); scene(p); D.classList.add('pv-on'); last = ''; tick();
           if (st) { var k = -1; com.forEach(function(o, j){ if (o.n === st.n) k = j; }); used(); spin(false); if (k >= 0) pick(k); else if (st.m) menu(); return; }   // 從物件頁回來：停在離開前的畫面
+          if (wh !== null) { com.forEach(function(o, j){ if (o.L.some(function(l){ return l.u === home; })) sel = j; }); tip(); used(); spin(false); return P.lookAt(-20, wh, FOV() - 6, 2600); }
           P.lookAt(-17, q.y, FOV(), 2600, function(){ if (id === run && P && spinOn && !D.classList.contains('pv-used')) turn(); });
         });
         ['mousedown', 'touchstart', 'wheel'].forEach(function(e){ $('#pvv').addEventListener(e, function(){ used(); if (spinOn) spin(false); }, { passive:true, capture:true }); });
@@ -199,10 +209,10 @@
   function scene(p){
     var c = p.cam, id = run; cf = el('canvas', '', ov); g3 = cf.getContext('2d'); cv = el('canvas', '', ov); g2 = cv.getContext('2d'); off = document.createElement('canvas'); o2 = off.getContext('2d'); lay = true;
     for (var n in B.c) if (T.com[n] && T.com[n].p === cur) (function(n){
-      var o = { n:n, k:0, L:B.c[n], b:T.com[n].b.map(function(b){ var x = 0, y = 0, m = b.r.length / 2, i; for (i = 0; i < m; i++) { x += b.r[2 * i]; y += b.r[2 * i + 1]; } return { x:x / m, y:y / m, z:b.z, h:b.h, r:b.r }; }) };
-      o.d = Math.hypot(o.b[0].x - c[0], o.b[0].y - c[1]); o.a = 1; com.push(o);
+      var o = { n:n, k:0, L:K(B.c[n]), b:T.com[n].b.map(function(b){ var x = 0, y = 0, m = b.r.length / 2, i; for (i = 0; i < m; i++) { x += b.r[2 * i]; y += b.r[2 * i + 1]; } return { x:x / m, y:y / m, z:b.z, h:b.h, r:b.r }; }) };
+      if (!o.L.length) return; o.d = Math.hypot(o.b[0].x - c[0], o.b[0].y - c[1]); o.a = 1; com.push(o);
     })(n);
-    var R = B.p[cur].r; for (var r in R) if (p.rd[r]) (function(r){   // 透天和土地：整段路發光，不指出是哪一棟
+    var R = {}; for (var r0 in B.p[cur].r) R[r0] = K(B.p[cur].r[r0]); for (var r in R) if (p.rd[r] && R[r].length) (function(r){   // 透天和土地：整段路發光，不指出是哪一棟
       var v = p.rd[r], o = { n:r, k:0, L:R[r], b:[], rd:v, u1:R[r].every(function(l){ return l.g; }) ? ' 筆' : ' 間', d:Math.hypot(v[0] - c[0], v[1] - c[1]) };
       o.ln = (v[4] || []).map(function(a){ var q = [], i, j, m; for (i = 1; i < a.length; i += 3) { if (i > 3) for (m = Math.ceil(Math.hypot(a[i] - a[i - 3], a[i + 1] - a[i - 2]) / 24), j = 1; j < m; j++) q.push([0, 1, 2].map(function(k){ return a[i - 3 + k] + (a[i + k] - a[i - 3 + k]) * j / m; })); q.push([a[i], a[i + 1], a[i + 2]]); }
         return { v:a[0], q:q.map(function(e, i){ var s = q[Math.max(0, i - 1)], t = q[Math.min(q.length - 1, i + 1)], l = Math.hypot(t[0] - s[0], t[1] - s[1]) || 1; return [e[0], e[1], e[2], -(t[1] - s[1]) / l, (t[0] - s[0]) / l]; }) }; });
@@ -253,9 +263,9 @@
   }
   function row(l, u){ var a = el('a', '', u); a.href = l.u; el('b', '', a).textContent = l.p; el('span', '', a).textContent = l.t; }
   function menu(){   // 這個商圈的全部物件：有標位置的社區點了會轉過去，透天和土地直接連到物件頁
-    if (!info.hidden && sel < 0) return pick(-1); sel = -1; tip(); var q = B.p[cur], u = $('.tw-ls', info); $('h3', info).textContent = q.n + '生活圈'; $('p', info).textContent = q.c + ' 間在售'; u.replaceChildren();
+    if (!info.hidden && sel < 0) return pick(-1); sel = -1; tip(); var q = B.p[cur], u = $('.tw-ls', info); $('h3', info).textContent = q.n + '生活圈'; $('p', info).textContent = NT(cur); u.replaceChildren(); var ql = K(q.l);
     com.forEach(function(o, i){ var b = el('button', 'tw-cb', u); b.type = 'button'; el('b', '', b).textContent = o.n; el('span', '', b).textContent = o.L.length + (o.u1 || ' 間'); b.onclick = function(){ face(i); pick(i); }; b.onmouseenter = b.onfocus = function(){ hov = i; tip(); }; b.onmouseleave = b.onblur = function(){ if (hov === i) { hov = -1; tip(); } }; });
-    if (q.l.length) { if (com.length) el('p', 'tw-lh', u).textContent = '以下沒有標在圖上'; q.l.forEach(function(l){ row(l, u); }); }
+    if (ql.length) { if (com.length) el('p', 'tw-lh', u).textContent = '以下沒有標在圖上'; ql.forEach(function(l){ row(l, u); }); }
     info.hidden = false; used(); spin(false);
   }
   function face(i){ var c = T.plates[cur].cam, b = com[i].b[0] || { x:com[i].rd[0], y:com[i].rd[1], z:com[i].rd[2], h:0 }, x = b.x - c[0], y = b.y - c[1]; P.lookAt(Math.max(-42, Math.atan2(b.z + b.h / 2 - c[2], Math.hypot(x, y)) * 180 / Math.PI + (wide() ? 0 : -9)), Math.atan2(x, y) * 180 / Math.PI + (wide() ? -8 : 0), Math.min(P.getHfov(), FOV() - 16), 1100); }
@@ -316,7 +326,7 @@
       var o = x[0], a = o.t, v = false, W0 = o.rd ? o.sw / 2 + 5 : 6, W1 = o.rd ? W0 : o.sw + 14; if (a && a[0] > W0 + 4 && a[0] < w - W1 - 4 && a[1] > 120 && a[1] < h - 90) for (var u = x[1] === i && o.sv ? -1 : 0; u < 9 && !v; u++) { var up = u < 0 ? o.u || 0 : u * 26, b = [a[0] - W0, a[1] - 18 - up - o.sh, a[0] + W1, a[1] - 14 - up]; v = b[1] > 62 && !R.some(function(r){ return b[0] < r[2] && b[2] > r[0] && b[1] < r[3] && b[3] > r[1]; }); if (v) { R.push(b); if (o.u !== up) { o.u = up; o.e.style.setProperty('--u', up + 'px'); } } }   // 太擠就往上錯開
       if (a) o.e.style.transform = 'translate(' + a[0].toFixed(1) + 'px,' + a[1].toFixed(1) + 'px)'; if (v !== o.sv) { o.sv = v; o.e.classList.toggle('tw-s', v); }
       var on = x[1] === i; if (on !== o.hi) { o.hi = on; o.e.classList.toggle('tw-on', on); } if (!on) return;
-      var tq = ov.tip, show = !!tp && !(v && o.rd); tq.classList.toggle('tw-ct', v); tq.classList.toggle('tw-s', show); if (!show) return;   // 名字看得到，就只在上方補間數；看不到才連名字一起寫
+      var tq = ov.tip, show = !!tp && !(v && (o.rd || home && hov < 0 && info.hidden)); tq.classList.toggle('tw-ct', v); tq.classList.toggle('tw-s', show); if (!show) return;   // 名字看得到，就只在上方補間數；看不到才連名字一起寫
       var tw = tq.offsetWidth / 2 + 8, tx = Math.max(tw, Math.min(w - tw, v ? a[0] + o.sw / 2 : tp[0])), ty = v ? Math.max(100, a[1] - 20 - o.u - o.sh) : Math.max(130, tp[1] - 14); tq.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px)'; if (!v) R.push([tx - tw, ty - 66, tx + tw, ty]);
     });
     crs.forEach(function(o){   // 路名：順著路的方向寫，字永遠是正的；太陡的路改成直排
@@ -331,10 +341,10 @@
       var a = pj(m.x, m.y, m.z), v = false; if (a && a[0] > m.w / 2 + 4 && a[0] < w - m.w / 2 - 4 && a[1] > 120 && a[1] < h - 90) { var b = [a[0] - m.w / 2 - 7, a[1] - 54, a[0] + m.w / 2 + 7, a[1] - 20]; v = !R.some(function(r){ return b[0] < r[2] && b[2] > r[0] && b[1] < r[3] && b[3] > r[1]; }); if (v) R.push(b); }
       if (a) m.e.style.transform = 'translate(' + a[0].toFixed(1) + 'px,' + a[1].toFixed(1) + 'px)'; if (v !== m.v) { m.v = v; m.e.classList.toggle('tw-s', v); }
     });
-    var dd = ['北', '東北', '東', '東南', '南', '西南', '西', '西北'][Math.round(((P.getYaw() % 360) + 360) % 360 / 45) % 8], q = B.p[cur], see = com.reduce(function(a, o){ return a + (o.on || o.t && o.t[0] > 0 && o.t[0] < w && o.t[1] > 0 && o.t[1] < h ? o.L.length : 0); }, 0), tt = q.c ? q.c + ' 間在售，' + (see ? '往' + dd + '看有 ' + see + ' 間' : '物件在其他方向') : '面向' + dd, e = $('.pv-ttl span', D); if (e.textContent !== tt) e.textContent = tt;
+    var dd = ['北', '東北', '東', '東南', '南', '西南', '西', '西北'][Math.round(((P.getYaw() % 360) + 360) % 360 / 45) % 8], q = B.p[cur], see = com.reduce(function(a, o){ return a + (o.on || o.t && o.t[0] > 0 && o.t[0] < w && o.t[1] > 0 && o.t[1] < h ? o.L.length : 0); }, 0), tt = N(cur) ? NT(cur) + '，' + (see ? '往' + dd + '看有 ' + see + ' 間' : '物件在其他方向') : (TW.f ? NT(cur) + '，' : '') + '面向' + dd, e = $('.pv-ttl span', D); if (e.textContent !== tt) e.textContent = tt;
   }
   function shut(){ if (!D || !D.open) return; run++; D.close(); clean(); cur = -1; spinOn = true; $('[data-act=spin]', D).setAttribute('aria-pressed', 'true'); document.documentElement.classList.remove('pv-lock'); if (from) from.focus({ preventScroll:true }); rise(-1); }
-  function close(){ if (back) { back = false; history.back(); } else history.replaceState(null, '', HERE); shut(); }
+  function close(){ if (home) return history.back(); if (back) { back = false; history.back(); } else history.replaceState(null, '', HERE()); shut(); }
   addEventListener('popstate', function(){ var i = which(); if (i < 0) { back = false; return shut(); } if (D && D.open) { if (i !== cur) go(i); return; } back = true; open(i); });
   if (which() >= 0) { back = !!(history.state && history.state.pano); var w0 = window.BK && BK.want; open(which(), w0 && w0.s && isFinite(w0.s.y) && w0.s.y !== null ? w0.s : null); }
   window.__tour = { get v(){ return P; }, get seen(){ return seen; }, get mixer(){ return mixer; }, get cam(){ return T.plates[cur].cam; }, get com(){ return com; }, get veil(){ return veil; }, get lms(){ return lms; }, get crs(){ return crs; } };

@@ -3,7 +3,7 @@
 用法：在網站根目錄執行  python3 tools/build_pages.py
 換網址時要改：下面的 SITE、index.html 與 card.html 裡的網址、move.js（舊網址轉址）、robots.txt。
 404.html 用 /yuwei-home/move.js 載入轉址程式，新網址靠 _redirects 對應過去。"""
-import datetime, html, json, math, re, shutil, sys, urllib.parse, urllib.request
+import datetime, html, json, math, re, sys, urllib.parse, urllib.request
 from pathlib import Path
 
 SITE = 'https://8whome.com/'
@@ -701,12 +701,11 @@ body .rel h2{font-size:20px;letter-spacing:.06em!important;margin:0 0 18px}
 #all .card[hidden],#all .rel[hidden],.dnav a[hidden]{display:none!important}
 .lmore{display:flex;width:100%;margin-top:12px;min-height:52px;font-size:17px}
 '''
+    # 停止公開的物件：網址留著，換成「已停止刊登」。直接刪掉的話，Cloudflare 會繼續給客人看舊的那一頁，最久一星期
+    off = page(base, 'all', 'house/off/', '這間物件已停止刊登｜昱韋嚴選好宅', '這間物件已停止刊登。', '<div class="h2row"><div><h1 class="allh">這間物件已停止刊登</h1></div></div><p>可能已成交或下架。想找類似的，可以看看其他物件，或直接問我。</p><p><a class="btn pri" href="house/">看全部在售物件</a></p>', robots='noindex').replace('<meta name="robots"', '<meta name="ROBOTS"')   # 大寫：house.js 看到小寫的 robots 會當成剛上架，轉去首頁
     keep = {l['id'] for l in ls}
-    if OUT.exists():
-        for d in OUT.iterdir():
-            if d.is_dir() and re.fullmatch('[0-9a-fA-F]{32}', d.name) and d.name not in keep:
-                shutil.rmtree(d)
-                print('移除已下架：', d.name)
+    gone = {d.name for d in OUT.iterdir() if d.is_dir() and re.fullmatch('[0-9a-fA-F]{32}', d.name)} | {'43351c414e608131beb4d41cca66bd62'}
+    pages.update({f'house/{i}/index.html': off for i in gone - keep})
     n = 0
     for p, s in pages.items():
         f = ROOT / p

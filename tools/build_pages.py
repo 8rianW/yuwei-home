@@ -664,6 +664,7 @@ def main():
         sys.exit('沒有讀到任何物件，為了安全不更動網頁')
     for l in ls:
         x = pl.get(l['id'].replace('-', ''), {})
+        l['parking'] = l['parking'] and l['parking'].replace('室內車庫平面車位', '室內車庫')   # 透天一樓自家車庫，不必再寫平面車位
         l['road'], l['area'] = x.get('road') or '', x.get('trade_area') or ''
         l['window_dir'], l['door_dir'], l['was'] = x.get('window_dir'), x.get('door_dir'), x.get('was_price')
     ls.sort(key=lambda l: l['id'])

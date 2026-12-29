@@ -1,4 +1,4 @@
-// 太平鳥瞰圖：商圈板塊 → 商圈環繞。位置資料在 pano/taiping/tour.json，間數由 tools/build_pages.py 寫在 data-tw。
+// 鳥瞰圖：生活圈板塊 → 生活圈環繞。每一區的圖和位置資料在 pano/<區>/（tour.json），間數由 tools/build_pages.py 寫在 data-tw。
 (function(){
   'use strict';
   var $ = function(q, r){ return (r || document).querySelector(q); }, $$ = function(q, r){ return [].slice.call((r || document).querySelectorAll(q)); };
@@ -75,7 +75,7 @@
   function build(){
     D = el('dialog'); D.id = 'pano'; D.setAttribute('aria-label', '生活圈環繞');
     D.innerHTML = '<div class="tw-fly"></div><div id="pvv"></div><div class="tw-ov"></div><p class="pv-load" role="status"></p>'
-      + '<div class="pv-ui"><div class="pv-ttl"><b></b><span></span><button type="button" class="tw-lsb" data-act="list">看物件清單</button></div><div class="tw-top"><button type="button" data-act="close">回到太平全圖</button></div><p class="pv-hint">按住拖曳，看看四周</p>'
+      + '<div class="pv-ui"><div class="pv-ttl"><b></b><span></span><button type="button" class="tw-lsb" data-act="list">看物件清單</button></div><div class="tw-top"><button type="button" data-act="close">回到' + B.d + '全圖</button></div><p class="pv-hint">按住拖曳，看看四周</p>'
       + '<div class="pv-info" hidden><button type="button" class="pv-ix" data-act="info" aria-label="關閉說明">×</button><h3></h3><p></p><div class="tw-ls"></div></div>'
       + '<nav class="pv-spots" aria-label="切換生活圈"></nav><div class="pv-ctl"><button type="button" data-act="in" aria-label="放大">＋</button><button type="button" data-act="out" aria-label="縮小">－</button><button type="button" data-act="spin" aria-pressed="true">環繞</button></div><p class="pv-cr"></p></div>';
     document.body.appendChild(D); load = $('.pv-load', D); info = $('.pv-info', D); nav = $('.pv-spots', D); ov = $('.tw-ov', D);

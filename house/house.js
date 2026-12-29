@@ -6,6 +6,12 @@
   // 剛上架、網頁還沒產生的物件：轉到首頁顯示重點，網頁好了會自動換過去
   var m=/\/house\/([0-9a-f]{32})\/?$/i.exec(location.pathname);
   if(m&&document.querySelector('meta[name=robots]')){location.replace(document.baseURI+'#n-'+m[1]);return}
+  // 保險：網頁重做卡住時，已停止公開的物件也不能繼續顯示。向資料庫問現在公開的有哪些；連不上就照常顯示
+  var ids=function(l){if(!l||!l.length)return;var on={};l.forEach(function(x){on[x]=1});
+    if(m&&!on[m[1].toLowerCase()]&&!document.querySelector('meta[name=ROBOTS]')){location.replace(new URL('house/off/',document.baseURI));return}
+    document.querySelectorAll('main .card a[href*="house/"],main a.card[href*="house/"]').forEach(function(a){var k=/house\/([0-9a-f]{32})\//i.exec(a.getAttribute('href'));if(k&&!on[k[1].toLowerCase()])(a.closest('.card')||a).style.display='none'})};
+  var c0;try{c0=JSON.parse(sessionStorage.getItem('onsale'))}catch(e){}
+  if(c0&&Date.now()-c0.t<6e4)ids(c0.l);else{var sc=document.createElement('script');sc.src='config.js';sc.onload=function(){var C=window.SITE_CONFIG;if(!C)return;fetch(C.url+'/rest/v1/public_listings?select=id',{headers:{apikey:C.anonKey,Authorization:'Bearer '+C.anonKey}}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;var l=j.map(function(x){return x.id});try{sessionStorage.setItem('onsale',JSON.stringify({t:Date.now(),l:l}))}catch(e){}ids(l)}).catch(function(){})};document.head.appendChild(sc)}
   var h=document.querySelector('header.top'),setH=function(){document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};setH();addEventListener('resize',setH);
   // 縮圖還沒產生時改用原圖
   var fb=function(im){var o=im.dataset.o;if(o){im.dataset.o='';im.src=o}};

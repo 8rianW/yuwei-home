@@ -1,0 +1,81 @@
+/* 找房頁：行政區 → 鳥瞰圖 → 篩選 → 清單 */
+.fd-ar{margin:0;border:0!important;padding-top:0!important}
+.fd-ar a[aria-current]{color:var(--gold2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.5em}
+.fd-hd{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin:18px 0 22px}
+#all .fd-hd .allh{margin:0;font-size:clamp(30px,3vw,44px)!important;line-height:1.35!important}
+.fd-hd p{margin:0;color:var(--mute);font-size:16px;white-space:nowrap}
+.fd .tw{margin-top:0}
+.fd .tw-crop{position:relative;overflow:hidden}
+.fd .tw-say{position:absolute;left:0;top:0;z-index:1;margin:0;padding:18px 40px 22px 22px;font:400 19px/1.5 var(--serif);letter-spacing:.06em;color:#fff3da;text-shadow:0 1px 8px #161917,0 0 3px #161917;pointer-events:none;transition:opacity .4s}.tw-on .tw-say{opacity:0}
+.fd .pv-src{margin:10px 0 0;font-size:12.5px;color:#9da197}
+.fd .tw-lb.tw-z{opacity:.58}
+.fd .tw-go2{display:none}
+/* 篩選列 */
+.fd-bar{position:sticky;top:var(--hh,77px);z-index:20;margin:34px 0 0;background:#141a16f7;border-block:1px solid var(--line)}
+.fd-bar::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:inherit}
+.fd-row{display:flex;align-items:center;gap:0 36px}
+.fd-row button{display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:0;border:0;background:none;color:var(--ink);font:400 17px var(--sans);letter-spacing:.03em;white-space:nowrap;cursor:pointer;transition:color .25s}
+.fd-row button::after{content:"";width:7px;height:7px;margin-top:-4px;border:solid var(--gold2);border-width:0 1.3px 1.3px 0;rotate:45deg;transition:rotate .3s,margin .3s}
+.fd-row button[aria-expanded=true]::after{rotate:225deg;margin-top:4px}
+.fd-row button:hover,.fd-row .fd-set{color:var(--gold2)}
+.fd-row button:focus-visible,.fd-pan button:focus-visible{outline:2px solid var(--gold2);outline-offset:-2px}
+.fd-so{display:flex;align-items:center;gap:12px;margin-left:auto;color:var(--mute);font-size:16px;white-space:nowrap}
+.fd-so select,.fd-pan select{min-height:48px;padding:8px 26px 8px 0;border:0;border-bottom:1px solid #ffffff38;border-radius:0;background:none;color:var(--ink);font:400 17px var(--sans)}
+.fd-so select{border:0}.fd-bar select option{background:#141a16}.fd-bar select:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.fd-pan{position:absolute;left:0;top:calc(100% + 1px);display:grid;gap:18px;min-width:min(460px,100%);padding:22px 28px 26px;background:#1b211d;border-top:1px solid var(--gold);box-shadow:0 26px 40px -18px #000c}
+.fd-pan[hidden],.fd [hidden]{display:none!important}
+.fd-pan .fd-two{display:grid;grid-template-columns:1fr 1fr;gap:28px}.fd-pan label{display:grid;gap:2px;color:var(--mute);font-size:15px}.fd-pan select{width:100%}
+.fd-pan fieldset{margin:0;padding:0;border:0;min-width:0}.fd-pan legend{padding:0;color:var(--mute);font-size:15px}
+.fd-op{display:flex;flex-wrap:wrap;gap:0 26px}
+.fd-op button{min-height:48px;padding:0;border:0;background:none;color:var(--ink);font:400 17px var(--sans);cursor:pointer}
+.fd-op button:hover{color:var(--gold2)}.fd-op button[aria-pressed=true]{color:var(--gold2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.5em}
+.fd-st{display:flex;align-items:center;gap:22px;min-height:48px;margin:14px 0 0;color:var(--mute);font-size:16px}.fd-st span{outline:0}
+.fd-st button{min-height:44px;margin:0!important;padding:0}
+.fd0{padding:28px 0 8px;font-size:18px}.fd0 p{margin:0 0 18px}.fd0 div{display:flex;flex-wrap:wrap;gap:12px}
+#all .fd-l .rel{margin-top:64px;scroll-margin-top:calc(var(--hh,77px) + 88px)}
+#all .fd-l .rel:nth-child(-n+2){margin-top:20px}
+#all .fd-l .rel h2{outline:0}
+#all .fd-l .rel h2 small{display:flex;flex-wrap:wrap;gap:0 20px}
+#all .fd-l :is(#flt,.solo){display:block}
+.fd-ab{margin-top:112px;padding-top:56px;border-top:1px solid var(--line)}
+.fd-ab h2{margin:0 0 20px;font-size:clamp(26px,2.6vw,34px)!important;line-height:1.4}
+.fd-ab p{margin:0}.fd-ab .fd-nt{margin-top:26px;color:var(--mute);font-size:15px;line-height:1.8;max-width:44em}
+@media(min-width:761px){
+ .fd-ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0 64px}.fd-ab .arl{grid-row:span 2}
+ #all .fd-l .rel h2{top:calc(var(--hh,77px) + 92px)}
+ #all .fd-l :is(#flt,.solo) .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ #all:has(.fd){padding-top:14px}
+ .fd-hd{margin:8px 0 14px;gap:12px}
+ .fd .tw-crop{margin-inline:calc(50% - 50vw)}
+ .fd .tw-st{margin:-10.6vw 0 0}
+ .fd .tw-say{padding:12px 24px;font-size:16px}
+ .fd .tw-card.tw-tp{top:10.6vw}
+ .fd .tw .tw-gos,.fd .tw-gos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .fd .tw-go2{display:flex!important;background:none!important;color:#f0cf95!important;border:1px solid #e2c59580!important}
+ .fd-bar{margin-top:22px}
+ .fd-row{gap:0 26px}.fd-row button{min-height:56px;font-size:16.5px;gap:8px;min-width:0}
+ .fd-row button span{overflow:hidden;text-overflow:ellipsis}.fd-row button::after{flex:none}
+ .fd-so{gap:0}.fd-so i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .fd-so select{padding-right:20px;font-size:16.5px;color:var(--mute);text-align:right;text-align-last:right}
+ .fd-pan{right:0;padding:20px 24px 24px;margin-inline:-24px;min-width:0}
+ .fd-st{margin-top:6px;gap:18px}
+ #all .fd-l .rel{margin-top:52px}#all .fd-l .rel:nth-child(-n+2){margin-top:8px}
+ .fd-ab{margin-top:72px;padding-top:44px}
+}
+.fd-sr{position:absolute;width:1px;height:1px;margin:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.fd-pan select{text-indent:-4px}
+.fd-l .rel h2 span{word-break:keep-all}
+@media(max-width:760px){.fd .fd-ar{margin-inline:-24px;padding-inline:24px;scroll-padding-inline:24px}#all .fd-l .rel h2 small{margin-left:0}}
+.fd-pan .fd-see{justify-content:center;min-height:52px;margin-top:4px;font-size:17px}.fd-pan .fd-see:disabled{opacity:.6;background:none;color:var(--mute);border-color:var(--line)}
+.fd-st>*{white-space:nowrap}
+@media(max-width:760px){
+ .fd-row:has(.fd-set){justify-content:space-between;gap:0 12px}.fd-row:has(.fd-set) button{gap:7px;letter-spacing:0;flex:0 1 auto}.fd-row button:nth-child(2){flex-shrink:0!important}
+}
+@media(max-width:360px){.fd-row button,.fd-st,.fd-so select{font-size:15px!important}.fd-st{gap:12px}}
+.fd-l .lmore{display:flex;justify-content:center;width:100%;margin-top:20px;min-height:54px;font-size:17px}
+@media(min-width:761px){.fd-l #flt .lmore{width:auto;margin:48px auto 0;padding-inline:36px}}
+/* 全部物件：不同行政區混在一起時，卡片要寫出是哪一區 */
+#all .fd-all :is(#flt,.mix) .card .nm:has(.seg:nth-child(3)) .seg:first-child{display:inline}

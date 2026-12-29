@@ -77,5 +77,31 @@
 @media(max-width:360px){.fd-row button,.fd-st,.fd-so select{font-size:15px!important}.fd-st{gap:12px}}
 .fd-l .lmore{display:flex;justify-content:center;width:100%;margin-top:20px;min-height:54px;font-size:17px}
 @media(min-width:761px){.fd-l #flt .lmore{width:auto;margin:48px auto 0;padding-inline:36px}}
-/* 全部物件：不同行政區混在一起時，卡片要寫出是哪一區 */
-#all .fd-all :is(#flt,.mix) .card .nm:has(.seg:nth-child(3)) .seg:first-child{display:inline}
+/* 全部物件：依價格排成一列時，卡片要寫出是哪一區 */
+#all .fd-all #flt .card .nm:has(.seg:nth-child(3)) .seg:first-child{display:inline}
+/* 只有一間的行政區：電腦上並排 */
+@media(min-width:761px){
+ .fd-un:has(.rel:not([hidden])){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 28px;margin-top:72px}
+ #all .fd-l .fd-un .rel{display:block;margin:0}#all .fd-l .fd-un .rel h2{position:static;margin:0 0 20px}#all .fd-l .fd-un .grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ #all .fd-l .fd-un .rel{margin-top:52px}
+ .fd-all .fd-row button:nth-child(2){flex-shrink:1!important}.fd-all .fd-row button:nth-child(3){flex-shrink:0!important}
+ .fd-all .fd-row{justify-content:space-between;gap:0 10px}.fd-all .fd-row button{gap:7px;flex:0 1 auto}
+}
+.fd-ds .fd-op{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:0 24px}.fd-ds button{text-align:left}
+.fd-ds button:is([data-v*="縣"],[data-v*="台北"],[data-v*="市"]){grid-column:span 2}
+/* 前面的組被篩掉時，第一個看得到的組貼齊上面 */
+#all .fd-l #fdl>.rel:not([hidden]):not(.rel:not([hidden])~.rel){margin-top:20px}
+#fdl:not(:has(>.rel:not([hidden])))>.fd-un{margin-top:20px!important}
+@media(max-width:760px){.fd-ds .fd-op{grid-template-columns:repeat(4,auto)}#all .fd-l #fdl>.rel:not([hidden]):not(.rel:not([hidden])~.rel){margin-top:8px}
+ .fd-all .fd-row button:last-of-type{flex:none}#all .fd-l #fdl:not(:has(>.rel:not([hidden])))>.fd-un .rel:not([hidden]):not(.rel:not([hidden])~.rel){margin-top:8px}}
+/* 視窗沒開滿（平板、半個螢幕）：每排少放一間，價格移到名稱下面，名稱才不會被擠成直排 */
+@media(min-width:761px) and (max-width:1239px){
+ .fd-un:has(.rel:not([hidden])),#all .fd-l :is(#flt,.solo) .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #all .fd-l .card:not(.sk){grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"ph" "nm" "price" "body"}
+ #all .fd-l .card .price{margin:6px 0 4px;font-size:26px}
+}
+@media(min-width:761px) and (max-width:900px){
+ .fd-un:has(.rel:not([hidden])),#all .fd-l :is(#flt,.solo) .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

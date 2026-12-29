@@ -2,7 +2,7 @@
  "title": "從空中看太平",
  "alt": "台中太平區的 3D 鳥瞰圖，依生活圈分成八塊，東側是山區",
  "hill": "太平山區",
- "v": "11",
+ "v": "12",
  "cr": "OpenStreetMap 貢獻者、臺中市政府、內政部",
  "note": "依政府公開資料製作的示意模型，部分新大樓的外型是估計的。生活圈沒有官方界線，是參考區段徵收範圍、里界和主要道路畫的",
  "dir": "pano/taiping/",
@@ -103,7 +103,7 @@
      38.76
     ]
    ],
-   "yaw": -88
+   "yaw": -74
   },
   {
    "n": "勤益科大",
@@ -142,7 +142,7 @@
      52.84
     ]
    ],
-   "yaw": 86
+   "yaw": 179
   },
   {
    "n": "長億",
@@ -203,7 +203,9 @@
   "聚佳大砌": 1,
   "聚佳大值": 1,
   "昌祐閱灣": 0,
-  "協勝詠心": 3
+  "協勝詠心": 3,
+  "順天緮華": 5,
+  "德鼎國際森活": 3
  },
  "blur": [
   "data:image/webp;base64,UklGRkQCAABXRUJQVlA4WAoAAAAgAAAAHwAADwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggVgAAAPADAJ0BKiAAEAA+0VSjS6gkoyGwCAEAGgllAABb69Tru4mj7aVAuAAA/rid8bjU2T+HGg5XU7bvKlBu6rBrnfM2uRNcbV0S/JpQqi7wHUffIpeHAAAA",

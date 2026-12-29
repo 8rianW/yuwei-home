@@ -4,7 +4,7 @@
 import html, re
 import build_pages as b
 
-VER = '1'
+VER = '2'
 line = b.esc(b.LINE_URL)
 
 # 常見問題：頁面和給搜尋引擎看的資料用同一份
@@ -38,7 +38,7 @@ title = '新青安資格 2026：年齡、所得、台中房價上限｜昱韋嚴
 desc = '新青安（青安 3.0）六項資格白話整理：未滿 50 歲、年所得 200 萬以下、名下無房、台中房價 2,000 萬以下。附額度、2026 年 12 月最新利率與每月還款。'
 ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in QS]}]
 bar = f'<div class="q-bar"><a class="btn pri" href="./?k=first#tools">算我每月繳多少</a><a class="btn" href="{line}" target="_blank" rel="noopener">LINE 問昱韋</a></div>\n'
-p = b.page('../', 'qingan', 'qingan/', title, desc, body, ld=ld, extra=bar)
+p = b.page('../', 'qingan', 'qingan/', title, desc, b.UPN + body, ld=ld, extra=bar)
 # 標題字型只含常用字，這一頁標題多出來的字另外補抓
 heads = ''.join(re.sub('<[^>]+>', '', x) for _, x in re.findall(r'<(h[1-3]|b)\b[^>]*>([\s\S]*?)</\1>', body))
 miss = ''.join(sorted({c for c in html.unescape(heads) if c > '\u2fff' and c not in b.HAVE}))

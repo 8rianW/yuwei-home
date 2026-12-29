@@ -36,6 +36,12 @@
   addEventListener('pointerover', warm, { passive:true }); addEventListener('touchstart', warm, { passive:true });
 
   D.addEventListener('DOMContentLoaded', function(){
+    // 筆記文章：從太平頁或試算點進來的，返回就回到剛才那裡；其他情況回筆記目錄
+    var up = D.querySelector('a.back[data-up]'), rf = D.referrer && new URL(D.referrer), nm = rf && rf.origin === L.origin && ({ '/house/taiping/':'太平區物件', '/':'試算' })[rf.pathname];
+    if (up && nm && history.length > 1) {
+      up.textContent = '← 回到' + nm; up.href = rf.pathname === '/' ? './#tools' : rf.href;
+      up.addEventListener('click', function(e){ if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); history.back(); });
+    }
     if (!item) {   // 清單頁：網頁內容是固定的，直接捲回原位。首頁和鳥瞰圖等自己的資料好了再處理
       if (BK.want && !BK.want.s) BK.seat();
       return;

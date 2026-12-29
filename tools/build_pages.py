@@ -10,7 +10,7 @@ SITE = 'https://8whome.com/'
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'house'
 VER = '19'
-HJS = '18'   # house.js 改了內容就加一（看過的人會留 30 天）
+HJS = '19'   # house.js 改了內容就加一（看過的人會留 30 天）
 FIRST, LAZY = 'loading="eager" fetchpriority="high"', 'loading="lazy"'  # 物件照片：第一張優先載，其餘滑到才載
 esc = lambda v: html.escape(str('' if v is None else v), quote=True)
 idx = (ROOT / 'index.html').read_text(encoding='utf-8')
@@ -283,7 +283,7 @@ assert '${' not in FOOT, '頁尾有無法處理的內容'
 DIALOG = cut('<dialog class="askd"', '</dialog>').replace('id="askL" href="#"', f'id="askL" href="{LINE_URL}"')
 LB = '''<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="照片放大檢視" hidden><div class="lbstage"><img id="lbi" alt=""></div>
  <button class="lbb" id="lbx" type="button" aria-label="關閉">✕</button><button class="lbb" id="lbp" type="button" aria-label="上一張">←</button><button class="lbb" id="lbn" type="button" aria-label="下一張">→</button><span class="lbc" id="lbc"></span></div>'''
-CSP = f"default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: {API}; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+CSP = f"default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: {API}; connect-src 'self' {API}; object-src 'none'; base-uri 'self'; form-action 'none'"
 
 
 # 分享到 LINE、Facebook 時的預覽文字：廣告要寫經紀業名稱並標明加盟店，放最前面才不會被截掉
@@ -703,6 +703,7 @@ body .rel h2{font-size:20px;letter-spacing:.06em!important;margin:0 0 18px}
 '''
     # 停止公開的物件：網址留著，換成「已停止刊登」。直接刪掉的話，Cloudflare 會繼續給客人看舊的那一頁，最久一星期
     off = page(base, 'all', 'house/off/', '這間物件已停止刊登｜昱韋嚴選好宅', '這間物件已停止刊登。', '<div class="h2row"><div><h1 class="allh">這間物件已停止刊登</h1></div></div><p>可能已成交或下架。想找類似的，可以看看其他物件，或直接問我。</p><p><a class="btn pri" href="house/">看全部在售物件</a></p>', robots='noindex').replace('<meta name="robots"', '<meta name="ROBOTS"')   # 大寫：house.js 看到小寫的 robots 會當成剛上架，轉去首頁
+    pages['house/off/index.html'] = off
     keep = {l['id'] for l in ls}
     gone = {d.name for d in OUT.iterdir() if d.is_dir() and re.fullmatch('[0-9a-fA-F]{32}', d.name)} | {'43351c414e608131beb4d41cca66bd62'}
     pages.update({f'house/{i}/index.html': off for i in gone - keep})

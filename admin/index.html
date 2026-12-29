@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XQ+3R3g9TXy57bepN6f1EYaryyr7NtZEEs2VjewyMXs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0gjbYd6XmgNS+6ATjEC34i5XD3h6R39al+reqJqjZqg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -278,6 +278,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sand)}
 .out dt.hd{opacity:1;font-weight:700;color:#ffb48f}.out dd.hd{color:#ffb48f}
 .out .sep{grid-column:1/-1;border-top:1px solid #ffffff2a;margin:4px 0}
 .out p{font-size:13px;opacity:.8;margin:14px 0 0}
+.out .own{border-top:1px solid #ffffff2a;margin-top:16px;padding-top:16px}.out.empty .own{display:none}
 .out .stk{display:flex;height:14px;border-radius:99px;overflow:hidden;margin-top:14px;background:#ffffff22}
 .out .stk i{display:block;height:100%}
 #k_first .out{position:static}
@@ -400,7 +401,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sand)}
   <div class="calc" id="k_buytax">
    <form><p class="ex wide">已先放範例數字，改成你自己的，結果會馬上更新。</p>
     <label><span class="lt">成交總價（萬）</span><input id="bt_p" type="number" min="0" inputmode="decimal" step="any" value="1280"></label>
-    <label><span class="lt">房貸金額（萬）<button type="button" class="q" aria-label="說明：房貸金額（萬）" data-t="跟銀行借多少，用來算抵押權設定的規費。空白就用總價 8 成估算。">?</button></span><input id="bt_loan" type="number" min="0" inputmode="decimal" step="any" placeholder="空白＝總價 8 成"></label>
+    <label><span class="lt">房貸金額（萬）<button type="button" class="q" aria-label="說明：房貸金額（萬）" data-t="跟銀行借多少，用來算應有自備款，還有抵押權設定的規費。空白就用總價 8 成估算。">?</button></span><input id="bt_loan" type="number" min="0" inputmode="decimal" step="any" placeholder="空白＝總價 8 成"></label>
     <div class="ask" id="ask_bdoc" role="radiogroup" aria-labelledby="aq_bdoc"><p class="lt"><span id="aq_bdoc">手邊有這間的房屋稅單、地價稅單嗎？</span><button type="button" class="q" aria-label="說明：手邊有這間的房屋稅單、地價稅單嗎？" data-t="房屋稅單上有房屋的課稅現值，地價稅單上有申報地價。賣方或代書手上通常有，也可以請我幫你查。">?</button></p><div class="yn"><label><input type="radio" name="r_bdoc" value="y"><span>有</span></label><label><input type="radio" name="r_bdoc" value="n"><span>沒有，先概估</span></label></div></div>
     <label class="btd"><span class="lt">房屋評定現值（萬）<button type="button" class="q" aria-label="說明：房屋評定現值（萬）" data-t="看房屋稅單上的「課稅現值」，契稅就是用它算的。不知道可以空白，會依總價概估。">?</button></span><input id="bt_h" type="number" min="0" inputmode="decimal" step="any" placeholder="空白＝依總價概估"></label>
     <label class="btd"><span class="lt">公告土地現值總額（萬）<button type="button" class="q" aria-label="說明：公告土地現值總額（萬）" data-t="每平方公尺公告土地現值 × 持分面積。土地謄本或地政網站查得到，也可以請代書查。空白會依總價概估。">?</button></span><input id="bt_l" type="number" min="0" inputmode="decimal" step="any" placeholder="空白＝依總價概估"></label>
@@ -412,7 +413,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--sand)}
     <button type="button" class="xmore wide" data-l="進階設定：代書費、履約保證費" aria-expanded="false">進階設定：代書費、履約保證費<span>▾</span></button>
     <details class="note wide xopt"><summary>計算方式</summary><p>房屋部分：契稅＝評定現值×6%、印花稅＝評定現值×0.1%、移轉登記費＝評定現值×0.1%。土地部分：已開徵土地增值稅的土地免契稅；印花稅＝公告現值×0.1%、移轉登記費＝申報地價×0.1%。每張權狀書狀費 80 元。房貸設定登記費＝房貸×1.2×0.1%。現值空白時，以台中常見比例概估：房屋評定現值約總價 6%、公告土地現值約 25%、申報地價約 5.5%。</p></details>
    </form>
-   <div class="out" aria-live="polite"><div class="lab" id="bo_l">買方稅費合計</div><div class="big" id="bo_t">—</div><p class="vd" id="bo_v"></p><dl id="bo_dl"></dl><p id="bo_p"></p><details class="wk"><summary>看算式和法條依據</summary><div id="bo_w"></div></details><div class="cta" data-k="bo"></div></div>
+   <div class="out" aria-live="polite"><div class="lab" id="bo_l">買方稅費合計</div><div class="big" id="bo_t">—</div><p class="vd" id="bo_v"></p><div class="own"><div class="lab" id="bo_ol">應有自備款</div><div class="big" id="bo_o">—</div><p class="vd" id="bo_ov"></p></div><dl id="bo_dl"></dl><p id="bo_p"></p><details class="wk"><summary>看算式和法條依據</summary><div id="bo_w"></div></details><div class="cta" data-k="bo"></div></div>
   </div>
 
   <div class="calc" id="k_selltax">
@@ -1502,10 +1503,10 @@ function feeSync(){['fs','bt','st'].forEach(k=>$(k+'_feeL').style.display=$(k+'_
 function calcBuy(){const doc=(document.querySelector('#k_buytax input[name=r_bdoc]:checked')||{}).value==='y',VB=i=>doc||i==='bt_loan'?V(i):null;document.querySelectorAll('#k_buytax .btd').forEach(x=>x.style.display=doc?'':'none');
  if(need('buytax',['bt_p']))return;const p=(V('bt_p')||0)*1e4,est=['bt_h','bt_l','bt_d'].some(i=>VB(i)==null),pick=(i,r)=>VB(i)!=null?VB(i)*1e4:p*r,h=pick('bt_h',0.06),l=pick('bt_l',0.25),ld=pick('bt_d',0.055),loan=pick('bt_loan',0.8);
  const hDeed=h*0.06,hStamp=h*0.001,hReg=h*0.001,hBook=h?80:0,lStamp=l*0.001,lReg=ld*0.001,lBook=(l||ld)?80:0;
- const hT=hDeed+hStamp+hReg+hBook,lT=lStamp+lReg+lBook,mort=loan*1.2*0.001+(loan?80:0),{fee,rows:fr}=feeOf('bt',p),sc=V('bt_sc')||0,esc_=p*(V('bt_esc')||0)/100,cT=mort+fee+sc+esc_,t=hT+lT+cT;
+ const hT=hDeed+hStamp+hReg+hBook,lT=lStamp+lReg+lBook,mort=loan*1.2*0.001+(loan?80:0),{fee,rows:fr}=feeOf('bt',p),sc=V('bt_sc')||0,esc_=p*(V('bt_esc')||0)/100,cT=mort+fee+sc+esc_,t=hT+lT+cT,down=Math.max(0,p-loan),own=down+t;
  const eh=VB('bt_h')==null?'（概估）':'',el=VB('bt_l')==null?'（概估）':'',ed=VB('bt_d')==null?'（概估）':'';
- WK('bo',[...(est?[['概估的現值',[eh&&`房屋 = 總價 × 6% = ${N4(h)} 萬`,el&&`公告土地現值 = 總價 × 25% = ${N4(l)} 萬`,ed&&`申報地價 = 總價 × 5.5% = ${N4(ld)} 萬`].filter(Boolean).join('；')+'。填實際數字才會準。']]:[]),['契稅',`${N4(h)} 萬${eh} × 6% = ${W(hDeed)}`],['印花稅',`（房屋 ${N4(h)} + 土地 ${N4(l)}）萬${eh||el} × 0.1% = ${W(hStamp+lStamp)}`],['移轉登記費',`（房屋 ${N4(h)} + 土地 ${N4(ld)}）萬${eh||ed} × 0.1% = ${W(hReg+lReg)}`],['書狀費',`每張 80 元，房屋、土地、他項權利共 ${W(hBook+lBook+(loan?80:0))}`],...(loan?[['房貸設定登記費',`${N4(loan)} 萬 × 1.2 × 0.1% = ${W(loan*.0012)}`]]:[]),['履約保證費',`${N4(p)} 萬 × ${V('bt_esc')||0}% = ${W(esc_)}`]],[['契稅條例 2（土地免徵）',LAWU('G0340105','2')],['3（6%）',LAWU('G0340105','3')],['13（評定標準價格）',LAWU('G0340105','13')],['印花稅法 7',LAWU('G0340091','7')],['土地法 76（登記費）',LAWU('D0060001','76')]]);
- $('bo_t').textContent=W(t);$('bo_l').textContent='買方稅費合計'+(fee?'（含仲介服務費）':'');$('bo_p').textContent=fee?'自備款、裝潢和搬家費不在這裡。':'自備款、裝潢和搬家費不在這裡；仲介服務費另外談，也沒有算進來。';VD('bo_v',`買這間除了頭期款，還要再準備約 ${f1(t/1e4)} 萬的稅費和規費${fee?'，已含仲介服務費':''}（約總價 ${p?(t/p*100).toFixed(1):'—'}%）。`+(est?(doc?'還空著的現值，先依總價概估。':'房屋、土地現值先依總價概估，有稅單的話選「有」，填進去會更準。'):''));dl('bo_dl',[['#','房屋部分',W(hT)],['契稅（評定現值×6%）',W(hDeed)],['印花稅（評定現值×0.1%）',W(hStamp)],['移轉登記費（評定現值×0.1%）',W(hReg)],['建物權狀書狀費',W(hBook)],['#','土地部分',W(lT)],['契稅','免'],['印花稅（公告現值×0.1%）',W(lStamp)],['移轉登記費（申報地價×0.1%）',W(lReg)],['土地權狀書狀費',W(lBook)],['#','房地合併',W(cT)],['房貸設定登記費',W(mort)],...fr,['代書費',W(sc)],['履約保證費',W(esc_)],'-',['占總價',p?(t/p*100).toFixed(2)+'%':'—']])}
+ WK('bo',[...(est?[['概估的現值',[eh&&`房屋 = 總價 × 6% = ${N4(h)} 萬`,el&&`公告土地現值 = 總價 × 25% = ${N4(l)} 萬`,ed&&`申報地價 = 總價 × 5.5% = ${N4(ld)} 萬`].filter(Boolean).join('；')+'。填實際數字才會準。']]:[]),['契稅',`${N4(h)} 萬${eh} × 6% = ${W(hDeed)}`],['印花稅',`（房屋 ${N4(h)} + 土地 ${N4(l)}）萬${eh||el} × 0.1% = ${W(hStamp+lStamp)}`],['移轉登記費',`（房屋 ${N4(h)} + 土地 ${N4(ld)}）萬${eh||ed} × 0.1% = ${W(hReg+lReg)}`],['書狀費',`每張 80 元，房屋、土地、他項權利共 ${W(hBook+lBook+(loan?80:0))}`],...(loan?[['房貸設定登記費',`${N4(loan)} 萬 × 1.2 × 0.1% = ${W(loan*.0012)}`]]:[]),['履約保證費',`${N4(p)} 萬 × ${V('bt_esc')||0}% = ${W(esc_)}`],['應有自備款',`總價 ${N4(p)} 萬 − 房貸 ${N4(loan)} 萬 = 頭期款 ${N4(down)} 萬；加上稅費 ${W(t)} = ${W(own)}`]],[['契稅條例 2（土地免徵）',LAWU('G0340105','2')],['3（6%）',LAWU('G0340105','3')],['13（評定標準價格）',LAWU('G0340105','13')],['印花稅法 7',LAWU('G0340091','7')],['土地法 76（登記費）',LAWU('D0060001','76')]]);
+ $('bo_t').textContent=W(t);$('bo_l').textContent='買方稅費合計'+(fee?'（含仲介服務費）':'');$('bo_p').textContent=fee?'裝潢和搬家費不在這裡。':'裝潢和搬家費不在這裡；仲介服務費另外談，也沒有算進來。';$('bo_o').textContent=loan>p?'—':W(own);$('bo_ol').textContent='應有自備款'+(fee?'（含仲介服務費）':'');VD('bo_ov',loan>p?'房貸金額比總價高，請再確認一次。':`頭期款 ${WW(down)}＋上面的稅費 ${WW(t)}。${VB('bt_loan')==null?'房貸先用總價 8 成估算；':''}銀行核貸比較少的話，差額也要自己準備。`);VD('bo_v',`買這間除了頭期款，還要再準備約 ${f1(t/1e4)} 萬的稅費和規費${fee?'，已含仲介服務費':''}（約總價 ${p?(t/p*100).toFixed(1):'—'}%）。`+(est?(doc?'還空著的現值，先依總價概估。':'房屋、土地現值先依總價概估，有稅單的話選「有」，填進去會更準。'):''));dl('bo_dl',[['#','房屋部分',W(hT)],['契稅（評定現值×6%）',W(hDeed)],['印花稅（評定現值×0.1%）',W(hStamp)],['移轉登記費（評定現值×0.1%）',W(hReg)],['建物權狀書狀費',W(hBook)],['#','土地部分',W(lT)],['契稅','免'],['印花稅（公告現值×0.1%）',W(lStamp)],['移轉登記費（申報地價×0.1%）',W(lReg)],['土地權狀書狀費',W(lBook)],['#','房地合併',W(cT)],['房貸設定登記費',W(mort)],...fr,['代書費',W(sc)],['履約保證費',W(esc_)],'-',['占總價',p?(t/p*100).toFixed(2)+'%':'—']])}
 // 持有幾個月：只知道年份時是一個範圍，稅率先取範圍內較高的
 function holdM(){const by=V('st_buy'),m=+$('st_mon').value,d=new Date(),n=(d.getFullYear()-by)*12+d.getMonth()+1;if(!by||by<1901||by>d.getFullYear()||(m&&n<m))return null;const lo=Math.max(0,m?n-m-1:n-13),hi=m?n-m+1:n;return{lo,hi,yrs:m?(n-m)/12|0:d.getFullYear()-by,rate:lo<24?.45:lo<60?.35:lo<120?.2:.15}}
 const N4=n=>(Math.round(n)/1e4).toLocaleString('zh-Hant',{maximumFractionDigits:4});

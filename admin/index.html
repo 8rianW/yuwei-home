@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mrIdaWFx5FCB3YNhaETOuNxyJHB4tfOiYatmgGtK6WE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AwnbSFJiHwSmoKDbDih3QmZfP2aOgfb3qpyp0ooLgBY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -511,6 +511,7 @@ dialog::backdrop{background:#2b231dcc}
 .db .hint{font-size:12px;color:var(--acc)}
 .atoast{position:fixed;right:16px;bottom:16px;z-index:9999;max-width:min(420px,calc(100vw - 32px));background:var(--card,#fff);color:inherit;border:1px solid var(--line,#ddd);border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}.atoast p{margin:0 0 10px}.atb{display:flex;gap:8px;justify-content:flex-end}
 .drl{display:grid;gap:6px;margin-top:6px}.drr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line,#ddd);border-radius:10px}
+.zh{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:-4px;font-size:13px;color:var(--mute)}.zh:empty{display:none}.zh .btn{min-height:36px}
 .chint{display:block;margin-top:4px;font-size:12px;color:var(--acc,#c0562f)}
 .db label.off{opacity:.45}
 .chip.feat{background:#c29a62;color:#1d241f;border-color:#c29a62}
@@ -591,7 +592,7 @@ const O={
 /* ---------- 欄位設定（產生表單用）---------- */
 const F={
  listings:{title:'物件',name:'name',sections:[
-  ['基本資料',[['name','物件名稱（內部）','text',1,'wide'],['district','行政區（可選台中各區，外縣市直接輸入，例：雲林斗六）','dl','DIST'],['type','類型','sel','TYPE'],['community_id','所屬社區（打字搜尋；新名稱存檔時自動建立）','cref'],['address','地址（前台只會顯示到路名，門牌不公開）','text',0,'wide'],['trade_area','商圈（前台可搜尋；多個用「、」分開，例：樹孝、東山）','dl','AREA','wide'],['price','開價（萬）','num'],['area_total','權狀坪數','num'],['area_main','主建物坪數','num'],['area_acc','附屬建物坪數','num'],['area_common','共有部分坪數','num'],['area_land','土地坪數','num'],['land_zoning','使用分區','dl','ZONE'],['road_width','臨路寬度（米）','num'],['frontage','面寬（米）','num'],['rooms','房','num'],['_halls','廳','num'],['baths','衛','num'],['_balc','陽台','num'],['_lext','其他空間（選填，例：儲藏室）','text'],['layout','格局（自動產生）','text'],['floor','所在樓層','num'],['floors_total','總樓層','num'],['floor_text','樓層/總樓層','text'],['built_year','完工年（西元）','num'],['mgmt_fee','管理費（月均元）','num'],['units','社區戶數','num'],['window_dir','落地窗朝哪邊（站在窗前面向外，看手機指南針）','dir'],['door_dir','大門朝哪邊（可不填；站在門口面向外）','dir']]],
+  ['基本資料',[['name','物件名稱（內部）','text',1,'wide'],['district','行政區（可選台中各區，外縣市直接輸入，例：雲林斗六）','dl','DIST'],['type','類型','sel','TYPE'],['community_id','所屬社區（打字搜尋；新名稱存檔時自動建立）','cref'],['address','地址（前台只會顯示到路名，門牌不公開）','text',0,'wide'],['trade_area','商圈（填好地址會自動帶出；可再加，用「、」分開）','dl','AREA','wide'],['price','開價（萬）','num'],['area_total','權狀坪數','num'],['area_main','主建物坪數','num'],['area_acc','附屬建物坪數','num'],['area_common','共有部分坪數','num'],['area_land','土地坪數','num'],['land_zoning','使用分區','dl','ZONE'],['road_width','臨路寬度（米）','num'],['frontage','面寬（米）','num'],['rooms','房','num'],['_halls','廳','num'],['baths','衛','num'],['_balc','陽台','num'],['_lext','其他空間（選填，例：儲藏室）','text'],['layout','格局（自動產生）','text'],['floor','所在樓層','num'],['floors_total','總樓層','num'],['floor_text','樓層/總樓層','text'],['built_year','完工年（西元）','num'],['mgmt_fee','管理費（月均元）','num'],['units','社區戶數','num'],['window_dir','落地窗朝哪邊（站在窗前面向外，看手機指南針）','dir'],['door_dir','大門朝哪邊（可不填；站在門口面向外）','dir']]],
   ['車位與設備',[['parking','車位','sel','PARK'],['parking_entry','入庫方式','sel','ENTRY'],['park_area','車位坪數','num'],['park_price','車位價（萬）','num'],['parking_no','車位編號','text'],['parking_rights','車位權利','text'],['moto','機車位','sel','YN3'],['kitchen_fire','廚房明火','sel','YN3'],['decor','裝潢收納','text',0,'wide']]],
   ['前台公開（客戶看得到）',[['recommendable','可推薦（勾了才會上前台）','bool'],['featured','首頁精選（上首頁跑馬燈）','bool'],['public_title','公開標題','text',0,'wide'],['public_intro','公開介紹（AI 寫好的整段直接貼上，系統自動分段；不要寫門牌、屋主、底價）','area'],['photos','照片','photos']]],
   ['狀態與查核',[['sale_status','銷售狀態','sel','SALE'],['house_check','成屋查核','sel','HCHK'],['object_status','物件狀態','sel','OBJ'],['data_check','資料查核狀態','sel','DCHK'],['data_note','資料來源／查核備註','area']]],
@@ -1050,13 +1051,55 @@ function renderMarket(){const ls0=LS().filter(l=>l.unit&&l.status!=='已成交'&
  $('mDeals').tBodies[0].innerHTML=pr.length?pr.map(p=>`<tr class="click" data-edit="deals:${p.id}"><td>${esc(p.title)}${p.special?' <span class="chip warn">特殊</span>':''}</td><td>${esc(p.district||'')}</td><td>${esc(p.date||'')}</td><td>${p.total!=null?esc(p.total)+' 萬':''}</td><td>${dNop(p)&&dAll(p)?esc(f1(dAll(p)))+'<br><span class="small" title="車位沒有拆出價錢，這是含車位的單價">含車位</span>':esc(p.unit??'')}</td><td>${esc(p.area??'')}</td></tr>`).join(''):'<tr><td colspan="6" class="small">還沒有成交紀錄。</td></tr>';
  $('mComm').innerHTML=D.communities.length?D.communities.map(c=>{const n=D.deals.filter(d=>d.community_id===c.id).length,k=D.listings.filter(l=>l.community_id===c.id).length;return`<button class="card" type="button" style="text-align:left" data-edit="communities:${c.id}"><h3 style="margin:0 0 4px;font-size:19px">${esc(c.name)}</h3><div class="small">${esc([c.district,c.type,c.built_year&&c.built_year+' 年',c.units&&c.units+' 戶',c.fee_per_ping&&c.fee_per_ping+' 元/坪'].filter(Boolean).join(' · '))}</div>${c.price_range?'<p style="margin:8px 0 0"><span class="chip acc">行情 '+esc(c.price_range)+' 萬/坪</span></p>':''}${c.pros?'<p style="margin:8px 0 0;font-size:14px">＋ '+esc(c.pros)+'</p>':''}${c.cons?'<p style="margin:4px 0 0;font-size:14px;color:var(--mute)">－ '+esc(c.cons)+'</p>':''}<p class="small" style="margin:8px 0 0">${k} 個物件 · ${n} 筆成交</p></button>`}).join(''):'<p class="empty">還沒有社區資料。</p>'}
 
+/* ---------- 地址 → 商圈（生活圈） ---------- */
+// zones.json 由官方門牌位置和鳥瞰圖的生活圈界線產生：t＝哪些商圈名稱算這一區，r＝路 → 區號，跨區的路再分巷弄和單雙號門牌範圍
+let ZT=null;const loadZones=()=>ZT?Promise.resolve(ZT):fetch('zones.json?v=1').then(r=>r.ok?r.json():null).then(j=>ZT=j).catch(()=>null);
+const zoneNames=()=>ZT?Object.values(ZT).flatMap(d=>d.n||[]):[];
+// 回傳 {n:生活圈名稱[], c:[區號…], how:'門牌'|'整條路'|'鄰近門牌'|'跨區'|'範圍外'|'查不到'}；不是有鳥瞰圖的行政區回傳 null
+function zoneOf(addr,dist){if(!ZT)return null;let a=half(addr).replace(/－/g,'-').replace(/[（(][^）)]*[）)]/g,'').replace(/^\d{3,6}(?=\D)/,'').replace(/^台灣省?/,'').replace(/^台中[市縣]/,'');
+ let d=String(dist||'');const m=a.match(/^(?!園區)(\D{1,3}?區)/);if(m){d=m[1];a=a.slice(m[1].length)}else if(/^(太平|北屯)市/.test(a)){d=a.slice(0,2)+'區';a=a.slice(3)}if(d&&!/區$/.test(d))d+='區';
+ const t=ZT[d];if(!t||!t.r)return null;if(!a)return{t,c:[],how:''};
+ a=a.replace(/(\d+)(?=[段街路])/g,(x,n)=>+n<100?numCN(+n):x);
+ const cut=x=>x.match(/^([^\d~]+)(\d+巷)?(\d+弄)?(\d+)?/);let k=cut(a);
+ if(!k||t.r[k[1]]===undefined)k=cut(a.replace(/^[^\d路街巷段]{1,4}?[里村](\d+鄰)?/,''));
+ if(!k||t.r[k[1]]===undefined)return{t,c:[],how:/地號|\d+地/.test(a)?'地號':'查不到'};
+ const out=(c,how)=>{c=[...new Set(c)];return c.length>1?{t,c:c.filter(z=>z>=0),how:'跨區'}:c[0]<0?{t,c:[],how:'範圍外'}:{t,c,how}};
+ const flat=v=>typeof v==='number'?[v]:v.flat().map(x=>x[2]);let v=t.r[k[1]];if(typeof v==='number')return out([v],'整條路');
+ const la=(k[2]||'')+(k[3]||''),n=k[4]?+k[4]:null;let e=v[la];
+ if(e===undefined){const lane=k[2]?Object.keys(v).filter(x=>x.startsWith(k[2])):Object.keys(v);return out((lane.length?lane:Object.keys(v)).flatMap(x=>flat(v[x])),'鄰近門牌')}
+ if(typeof e==='number')return out([e],'門牌');if(n==null)return out((la?[la]:Object.keys(v)).flatMap(x=>flat(v[x])),'整條路');
+ const side=e[n%2?0:1].length?e[n%2?0:1]:e[n%2?1:0],hit=side.find(x=>n>=x[0]&&n<=x[1]);if(hit)return out([hit[2]],'門牌');
+ const lo=side.filter(x=>x[1]<n).pop(),hi=side.find(x=>x[0]>n);return out([lo,hi].filter(Boolean).map(x=>x[2]),'鄰近門牌')}
+// 前台怎麼認商圈：照順序看，第一個對得到的名稱就算那一區（和 tools/build_pages.py 的 zone 一致）
+const zoneOfAreas=(t,x)=>{for(const a of String(x||'').split(/[、,，;；\/\s]+/).filter(Boolean)){const i=t.t.findIndex(q=>q.includes(a));if(i>=0)return i}return-1};
+function zoneHelp(row){const ta=$('f_trade_area'),ad=$('f_address'),di=$('f_district'),ci=$('f_community_id');if(!ta||!ad)return;
+ const h=document.createElement('div');h.className='zh';h.setAttribute('role','status');ta.closest('label').after(h);h.style.gridColumn='1/-1';let auto=null,tm=0;
+ const put=x=>{ta.value=x;ta.dispatchEvent(new Event('input',{bubbles:true}))};
+ const btn=(txt,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=txt;b.onclick=fn;return b};
+ const show=(txt,...bs)=>{h.replaceChildren(...(txt?[Object.assign(document.createElement('span'),{textContent:txt})]:[]),...bs)};
+ const add=nm=>()=>{auto=null;const cur=ta.value.split(/[、,，;；]+/).map(x=>x.trim()).filter(x=>x&&x!==nm);put([nm,...cur].join('、'));run(false)};
+ function run(fill){if(!h.isConnected)return;const c=ci&&D.communities.find(x=>String(x.name).trim()===ci.value.trim()),own=ad.value.trim(),src=own||(c&&c.address)||'';
+  const r=zoneOf(src,di&&di.value||c&&c.district);if(!r){if(auto!==null&&ta.value===auto){auto=null;put('')}return show('')}
+  const nm=r.c.map(i=>r.t.n[i]),from=own?'這個地址':'社區地址';
+  if(r.c.length===1){const one=nm[0],cur=ta.value.trim(),guess=r.how==='鄰近門牌'?'（門牌資料沒有這一號，依附近門牌推估）':'';
+   if(fill&&(!cur||cur===auto)){if(cur!==one)put(one);auto=one;return show('已依'+(own?'地址':'社區地址')+'帶入「'+one+'」生活圈'+guess)}
+   if(!cur)return show(from+'在「'+one+'」生活圈'+guess,btn('填入「'+one+'」',add(one)));
+   const z=zoneOfAreas(r.t,cur);if(z===r.c[0])return show(cur===auto?'已依'+(own?'地址':'社區地址')+'帶入「'+one+'」生活圈'+guess:'✓ 會算在「'+one+'」生活圈');
+   return show(from+'在「'+one+'」生活圈，'+(z<0?'目前填的商圈對不到鳥瞰圖':'目前會算在「'+r.t.n[z]+'」')+guess,btn('加上「'+one+'」',add(one)))}
+  if(auto!==null&&ta.value===auto){auto=null;put('')}
+  if(r.c.length>1){const z=zoneOfAreas(r.t,ta.value);if(z>=0&&r.c.includes(z))return show('✓ 會算在「'+r.t.n[z]+'」生活圈');return show(/號/.test(src)?'這裡在生活圈交界，請選一個：':'這條路跨幾個生活圈，補上門牌就能判斷，或直接選：',...nm.map(x=>btn(x,add(x))))}
+  show({'範圍外':'這個地址在山區或界線外，不屬於鳥瞰圖的任何生活圈','查不到':ad.value.trim().length>3?'查不到這條路，請確認路名，或自己選商圈':'','地號':'地號沒有門牌可以對，請自己選商圈'}[r.how]||'')}
+ const later=()=>{clearTimeout(tm);tm=setTimeout(()=>run(true),450)};
+ loadZones().then(j=>{if(!j||!h.isConnected)return;const dl=$('dl_trade_area');if(dl){const has=new Set([...dl.options].map(o=>o.value));zoneNames().filter(x=>!has.has(x)).forEach(x=>dl.append(new Option('',x)))}
+  [ad,di,ci].forEach(e=>e&&(e.addEventListener('input',later),e.addEventListener('change',later)));ta.addEventListener('input',e=>{if(e.isTrusted)run(false)});run(false)})}
+
 /* ---------- 通用表單 ---------- */
 let edit=null;
 const LANDF=['land_zoning','road_width','frontage'];const HAS_LAND=()=>D.listings.some(r=>'land_zoning' in r);
 function fieldHtml(t,[k,l,type,arg,wide],row){const v=row[k];const id='f_'+k;const W=wide==='wide'||type==='area'?' class="wide"':'';
  if(type==='text')return`<label${W}>${esc(l)}<input id="${id}" value="${esc(v??'')}"${arg===1?' required':''}></label>`;
  if(k==='trade_area'&&!D.listings.some(r=>'trade_area' in r))return'';
- if(type==='dl'){if(LANDF.includes(k)&&!HAS_LAND())return'';return`<label${W}>${esc(l)}<input id="${id}" list="dl_${k}" value="${esc(v??'')}" autocomplete="off"><datalist id="dl_${k}">${(arg==='AREA'?[...new Set(D.listings.flatMap(r=>String(r.trade_area||'').split('、')).map(x=>x.trim()).filter(Boolean))].sort():O[arg]).map(o=>`<option value="${esc(o)}">`).join('')}</datalist></label>`}
+ if(type==='dl'){if(LANDF.includes(k)&&!HAS_LAND())return'';return`<label${W}>${esc(l)}<input id="${id}" list="dl_${k}" value="${esc(v??'')}" autocomplete="off"><datalist id="dl_${k}">${(arg==='AREA'?[...new Set(zoneNames().concat(D.listings.flatMap(r=>String(r.trade_area||'').split('、')).map(x=>x.trim()).filter(Boolean)))].sort():O[arg]).map(o=>`<option value="${esc(o)}">`).join('')}</datalist></label>`}
  if(LANDF.includes(k)&&!HAS_LAND())return'';
  if(type==='num')return`<label>${esc(l)}<input id="${id}" type="number"${/(^|_)floor(_min|_max)?$/.test(id)?'':' min="0"'} step="any" value="${esc(v??'')}"></label>`;
  if(type==='dir'){if(!D.listings.some(r=>k in r))return'';const nm=k==='window_dir'?'落地窗':'大門';return`<div class="dirf" id="w_${k}"><span>${esc(l)}</span><input type="hidden" id="${id}" value="${esc(v??'')}"><div class="dir8" role="group" aria-label="${nm}朝向">${['西北','北','東北','西','','東','西南','南','東南'].map(x=>x?`<button type="button" data-dir="${x}" aria-pressed="${x===v}">${x}</button>`:`<i aria-hidden="true">${nm}</i>`).join('')}</div><p class="dirh" hidden></p></div>`}
@@ -1242,7 +1285,7 @@ function openEdit(t,id,pre){const row=id?{...byId(t,id)}:{...(t==='listings'?{sa
  if(t==='listings'&&$('f_public_title')){const ti=$('f_public_title');ti.readOnly=true;ti.title='由系統依行政區、社區（或地址路段）、樓層與格局自動產生';
   const lb=ti.closest('label');if(lb)lb.firstChild.textContent='公開標題（系統自動產生）';
   const upd=()=>{ti.value=genTitle({...row,...readForm('listings')})};upd();$('ef').addEventListener('input',upd);$('ef').addEventListener('change',upd);
-  enhanceListing(row);
+  enhanceListing(row);zoneHelp(row);
   {const ci=$('f_community_id'),ef=$('ef');let last='';if(ci){const run=fill=>{ef.querySelectorAll('.chint').forEach(x=>x.remove());const nm=ci.value.trim();const c=nm&&D.communities.find(x=>String(x.name).trim()===nm);if(!c){last='';return}
     const got=[];for(const [ck,lk,lab] of C2L){const e=$('f_'+lk);const cv=c[ck];if(!e||!c2lOk(ck,cv))continue;
      if(e.value===''){if(fill&&last!==nm){e.value=String(cv);got.push(lab)}}

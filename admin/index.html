@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BHnVShsVL6OqHKp97viKTIyDz6qnz97dsD+iK9NASa4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fHTC4bxc11csZZVImZhyVKgYNRp+LVbYYdzdpJzT9y4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -597,7 +597,7 @@ const O={
 /* ---------- 欄位設定（產生表單用）---------- */
 const F={
  listings:{title:'物件',name:'name',sections:[
-  ['基本資料',[['name','物件名稱（內部）','text',1,'wide'],['district','行政區（可選台中各區，外縣市直接輸入，例：雲林斗六）','dl','DIST'],['type','類型','sel','TYPE'],['community_id','所屬社區（打字搜尋；新名稱存檔時自動建立）','cref'],['address','地址（前台只會顯示到路名，門牌不公開）','text',0,'wide'],['trade_area','商圈（填好地址會自動帶出；可再加，用「、」分開）','dl','AREA','wide'],['price','開價（萬）','num'],['area_total','權狀坪數','num'],['area_main','主建物坪數','num'],['area_acc','附屬建物坪數','num'],['area_common','共有部分坪數','num'],['area_land','土地坪數','num'],['land_zoning','使用分區','dl','ZONE'],['road_width','臨路寬度（米）','num'],['frontage','面寬（米）','num'],['rooms','房','num'],['_halls','廳','num'],['baths','衛','num'],['_balc','陽台','num'],['_lext','其他空間（選填，例：儲藏室）','text'],['layout','格局（自動產生）','text'],['floor','所在樓層','num'],['floors_total','總樓層','num'],['floor_text','樓層/總樓層','text'],['built_year','完工年（西元）','num'],['mgmt_fee','管理費（月均元）','num'],['units','社區戶數','num'],['window_dir','落地窗朝哪邊（站在窗前面向外，看手機指南針）','dir'],['door_dir','大門朝哪邊（可不填；站在門口面向外）','dir']]],
+  ['基本資料',[['name','物件名稱（內部）','text',1,'wide'],['district','行政區（可選台中各區，外縣市直接輸入，例：雲林斗六）','dl','DIST'],['type','類型','sel','TYPE'],['community_id','所屬社區（打字搜尋；新名稱存檔時自動建立）','cref'],['address','地址（前台只會顯示到路名，門牌不公開）','text',0,'wide'],['trade_area','商圈（填好地址會自動帶出；可再加，用「、」分開）','dl','AREA','wide'],['price','開價（萬）','num'],['area_total','權狀坪數','num'],['area_main','主建物坪數','num'],['area_acc','附屬建物坪數','num'],['area_common','共有部分坪數','num'],['area_land','土地坪數','num'],['land_zoning','使用分區','dl','ZONE'],['road_width','臨路寬度（米）','num'],['frontage','面寬（米）','num'],['rooms','房','num'],['_halls','廳','num'],['baths','衛','num'],['_balc','陽台','num'],['_lext','其他空間（選填，例：儲藏室）','text'],['layout','格局（自動產生）','text'],['floor','所在樓層（整棟填 1-3 這種格式）','flo'],['floors_total','總樓層','num'],['floor_text','樓層/總樓層','text'],['built_year','完工年（西元）','num'],['mgmt_fee','管理費（月均元）','num'],['units','社區戶數','num'],['window_dir','落地窗朝哪邊（站在窗前面向外，看手機指南針）','dir'],['door_dir','大門朝哪邊（可不填；站在門口面向外）','dir']]],
   ['車位與設備',[['parking','車位','sel','PARK'],['parking_entry','入庫方式','sel','ENTRY'],['park_area','車位坪數','num'],['park_price','車位價（萬）','num'],['parking_no','車位編號','text'],['parking_rights','車位權利','text'],['moto','機車位','sel','YN3'],['kitchen_fire','廚房明火','sel','YN3'],['decor','裝潢收納','text',0,'wide']]],
   ['前台公開（客戶看得到）',[['recommendable','可推薦（勾了才會上前台）','bool'],['featured','首頁精選（上首頁跑馬燈）','bool'],['public_title','公開標題','text',0,'wide'],['public_intro','公開介紹（AI 寫好的整段直接貼上，系統自動分段；不要寫門牌、屋主、底價）','area'],['photos','照片','photos']]],
   ['狀態與查核',[['sale_status','銷售狀態','sel','SALE'],['house_check','成屋查核','sel','HCHK'],['object_status','物件狀態','sel','OBJ'],['data_check','資料查核狀態','sel','DCHK'],['data_note','資料來源／查核備註','area']]],
@@ -1159,11 +1159,16 @@ function zoneHelp(row){const ta=$('f_trade_area'),ad=$('f_address'),di=$('f_dist
 /* ---------- 通用表單 ---------- */
 let edit=null;
 const LANDF=['land_zoning','road_width','frontage'];const HAS_LAND=()=>D.listings.some(r=>'land_zoning' in r);
+// 所在樓層可以填單一樓層（3）或範圍（1-3，透天、樓店用）。範圍存在「樓層/總樓層」的文字裡，數字欄位留空
+const floNorm=x=>String(x??'').normalize('NFKC').replace(/\s+/g,'').replace(/[−–—~〜至到]/g,'-');
+const floRange=x=>{const m=floNorm(x).match(/^(\d+)[樓F]?-(\d+(?:\.\d+)?)[樓F]?(?:\/(\d+(?:\.\d+)?)[樓F]?)?$/i);return m&&+m[2]>+m[1]?{lo:+m[1],hi:+m[2],top:m[3]?+m[3]:null}:null};
+const floOne=x=>{const m=floNorm(x).match(/^(-?\d+(?:\.\d+)?)[樓F]?$/i);return m?+m[1]:null};
 function fieldHtml(t,[k,l,type,arg,wide],row){const v=row[k];const id='f_'+k;const W=wide==='wide'||type==='area'?' class="wide"':'';
  if(type==='text')return`<label${W}>${esc(l)}<input id="${id}" value="${esc(v??'')}"${arg===1?' required':''}></label>`;
  if(k==='trade_area'&&!D.listings.some(r=>'trade_area' in r))return'';
  if(type==='dl'){if(LANDF.includes(k)&&!HAS_LAND())return'';return`<label${W}>${esc(l)}<input id="${id}" list="dl_${k}" value="${esc(v??'')}" autocomplete="off"><datalist id="dl_${k}">${(arg==='AREA'?[...new Set(zoneNames().concat(D.listings.flatMap(r=>String(r.trade_area||'').split('、')).map(x=>x.trim()).filter(Boolean)))].sort():O[arg]).map(o=>`<option value="${esc(o)}">`).join('')}</datalist></label>`}
  if(LANDF.includes(k)&&!HAS_LAND())return'';
+ if(type==='flo'){const g=v==null||v===''?floRange(row.floor_text):null;return`<label>${esc(l)}<input id="${id}" autocomplete="off" placeholder="例：3，整棟填 1-3" value="${esc(g?g.lo+'-'+g.hi:v??'')}"></label>`}
  if(type==='num')return`<label>${esc(l)}<input id="${id}" type="number"${/(^|_)floor(_min|_max)?$/.test(id)?'':' min="0"'} step="any" value="${esc(v??'')}"></label>`;
  if(type==='dir'){if(!D.listings.some(r=>k in r))return'';const nm=k==='window_dir'?'落地窗':'大門';return`<div class="dirf" id="w_${k}"><span>${esc(l)}</span><input type="hidden" id="${id}" value="${esc(v??'')}"><div class="dir8" role="group" aria-label="${nm}朝向">${['西北','北','東北','西','','東','西南','南','東南'].map(x=>x?`<button type="button" data-dir="${x}" aria-pressed="${x===v}">${x}</button>`:`<i aria-hidden="true">${nm}</i>`).join('')}</div><p class="dirh" hidden></p></div>`}
  if(type==='date')return`<label>${esc(l)}<input id="${id}" type="date" value="${esc(v??'')}"></label>`;
@@ -1183,6 +1188,7 @@ function readForm(t){const out={};for(const [,fs] of F[t].sections)for(const [k,
  if(type==='doors'){out.doors=(edit.doors||[]).map(x=>({...x}));out.address=out.doors[0]?out.doors[0].addr:null;continue}
  if(type==='clref'){const nm=e.value.trim();const c=nm&&(D.clients||[]).find(x=>String(x.name).trim()===nm);out[k]=!nm?null:c?c.id:'newc:'+nm;continue}
  if(type==='cref'){const nm=e.value.trim();const c=nm&&D.communities.find(x=>String(x.name).trim()===nm);out[k]=!nm?null:c?c.id:'new:'+nm;continue}
+ if(type==='flo'){out[k]=floOne(e.value);continue}
  if(type==='num')out[k]=e.value===''?null:+e.value;else if(type==='bool')out[k]=e.checked;else if(type==='multi')out[k]=[...e.querySelectorAll('input:checked')].map(x=>x.value);else if(type==='date'||type==='time'||type==='ref'||type==='sel')out[k]=e.value||null;else out[k]=e.value.trim()===''?null:(k==='public_intro'?tidyLines(e.value):e.value)}
  return out}
 /* ---------- 對外標題：由系統依欄位產生（行政區｜社區或路段｜樓層特色 格局） ---------- */
@@ -1270,14 +1276,20 @@ function enhanceListing(row){
  document.querySelectorAll('.etabs button').forEach(b=>b.onclick=()=>showTab(+b.dataset.tab));
  // 社區選了：行政區、戶數、完工年空白時自動帶入
  $('f_community_id')&&$('f_community_id').addEventListener('change',()=>{const c=D.communities.find(x=>String(x.name).trim()===v('community_id').trim());if(!c)return;if(!v('district'))set('district',c.district);if(!v('units'))set('units',c.units);if(!v('built_year'))set('built_year',c.built_year);sync()});
+ // 填完所在樓層：透天的總樓層空白就跟著帶；清空時，自動產生的「樓層/總樓層」也一起清掉
+ const flT=()=>{const g=floRange(v('floor')),t=$('f_floor_text'),tp=v('floors_total');if(g&&t){t.value=g.lo+'-'+g.hi+'樓'+(tp?'／'+tp+'樓':'')}};
+ $('f_floor')&&$('f_floor').addEventListener('change',()=>{const g=floRange(v('floor')),t=$('f_floor_text');if(g&&!v('floors_total')&&v('type')==='透天/別墅')set('floors_total',g.hi);if(!v('floor').trim()&&t&&t.dataset.auto)t.value='';flT();sync()});
+ $('f_floors_total')&&$('f_floors_total').addEventListener('change',()=>{flT();sync()});
  function sync(){
   // 格局 → 房數、衛浴數
   const lay=joinLayout({rooms:v('rooms'),_halls:v('_halls'),baths:v('baths'),_balc:v('_balc'),_lext:v('_lext')});
   if(lay){set('layout',lay);lock('layout',true,'依「房／廳／衛／陽台」自動產生')}else lock('layout',false);
   // 樓層、總樓層 ↔ 樓層/總樓層
-  const fl=v('floor'),tp=v('floors_total');
-  if(fl&&tp){set('floor_text',fl+'樓／'+tp+'樓');lock('floor_text',true,'依「所在樓層」「總樓層」自動產生')}
-  else{lock('floor_text',false);const ft=String(v('floor_text')).match(/(\d+)\D+(\d+)/);if(ft&&!fl&&!tp){set('floor',ft[1]);set('floors_total',ft[2]);return sync()}}
+  const fl=v('floor').trim(),tp=v('floors_total'),fr=floRange(fl),f1n=floOne(fl);
+  {const e=$('f_floor');if(e)e.setCustomValidity(!fl||fr&&fr.top==null||f1n!=null?'':'樓層請填數字，例如 3；整棟請填 1-3 這種格式');hint('floor',fr&&tp&&fr.hi>+tp?'比總樓層 '+tp+' 樓還高，請確認':'')}
+  if(fr){const o=floRange(v('floor_text'));if(!(o&&o.lo===fr.lo&&o.hi===fr.hi&&(o.top==null?!tp||+tp===fr.hi:+tp===o.top)))set('floor_text',fr.lo+'-'+fr.hi+'樓'+(tp?'／'+tp+'樓':''));$('f_floor_text').dataset.auto=1;lock('floor_text',true,'依「所在樓層」「總樓層」自動產生')}
+  else if(f1n!=null&&tp){set('floor_text',f1n+'樓／'+tp+'樓');$('f_floor_text').dataset.auto=1;lock('floor_text',true,'依「所在樓層」「總樓層」自動產生')}
+  else{lock('floor_text',false);const g=!fl&&!tp&&floRange(v('floor_text'));if(g){set('floor',g.lo+'-'+g.hi);if(g.top||v('type')==='透天/別墅')set('floors_total',g.top||g.hi);return sync()}const ft=String(v('floor_text')).match(/(\d+)\D+(\d+)/);if(ft&&!fl&&!tp){set('floor',ft[1]);set('floors_total',ft[2]);return sync()}}
   // 土地才顯示的欄位
   const isLand=v('type')==='土地';['area_land',...LANDF].forEach(k=>{const e=$('f_'+k);const lb=e&&e.closest('label');if(lb)lb.style.display=(k==='area_land'||isLand)?'':'none'});
   ['window_dir','door_dir'].forEach(k=>{const b=$('w_'+k);if(!b)return;b.hidden=isLand;b.querySelectorAll('[data-dir]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.dir===v(k)))});

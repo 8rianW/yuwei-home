@@ -1242,3 +1242,10 @@ main,#hero{transition:opacity .25s}.bk-w main,.bk-w #hero{opacity:0;transition:n
 .det .head .price .zhuan{width:32px;height:32px;margin-left:18px;font-size:19px!important;line-height:32px!important;vertical-align:.3em}
 @media (hover:hover){.zhuan{transition:background-color .6s}.card:hover .zhuan,.slide.on:hover .zhuan{background-color:#5b3f1f}}
 @media (max-width:760px){.zhuan{width:25px;height:25px;margin-left:9px;font-size:15px!important;line-height:25px!important}}
+
+/* 很窄的螢幕：logo 等比縮小、不被擠扁；選單的字不斷行 */
+.fx-id .fmark,footer .fmark img,.top .brand .mark{flex:none!important}
+@media (max-width:300px){.fx-id .fmark,footer .fmark img{--lh:48px}.fx-id{gap:12px}.fx-id b{font-size:18px}}
+.top nav a{white-space:nowrap}
+@media (max-width:279px){.top nav{gap:0 9px!important}.top nav a{font-size:13px!important;letter-spacing:0!important;padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}}
+@media (max-width:300px){.cbar .btn,.mbar .btn{white-space:nowrap;padding-inline:8px!important;font-size:16px!important;justify-content:center}}

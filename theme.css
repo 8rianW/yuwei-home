@@ -409,7 +409,8 @@ body,.promise p,.card .body,.card .dist,.filters label,.specs span,.det .intro,.
 .pnav .pn{display:block;padding:18px 24px;background:var(--l1);color:var(--ink);text-decoration:none;min-height:44px}
 .pnav .pn:last-child{text-align:right}
 .pnav .pn small{display:block;font-size:12px;letter-spacing:.12em;color:var(--gold2)}
-.pnav .pn span{display:block;margin-top:4px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pnav .seg{padding:0}.pnav .seg::before{content:none}.pnav .seg i{position:static;width:auto;height:auto;clip-path:none;font-style:normal}
+.pnav .pn>span{display:block;margin-top:4px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pnav .pn:hover{background:var(--l1b)}
 .rel{margin-top:56px}
 .rel h3{font:400 20px "Noto Serif TC",serif;letter-spacing:.06em;margin:0 0 18px}
@@ -459,7 +460,7 @@ body{font-size:17px;line-height:1.85}
 .card .body{font-size:16px!important;color:#dddbc9!important}
 .card .go{font-size:16px!important;letter-spacing:.08em!important}
 .specs b{font-size:19px!important;font-weight:500}
-.pnav .pn span{font-size:16px}
+.pnav .pn>span{font-size:16px}
 #tools label,#tools .cmp>p,#tools .crow .nm small,#tools .crow .v small,#tools .out .lab,#tools .out p,#tools details.note,.ftip,.calc .tipbox,.calc .ex{font-size:15.5px!important}
 #tools .out dl{font-size:16.5px}
 #tnav button{font-size:16px}
@@ -1039,7 +1040,16 @@ body::before{background:linear-gradient(180deg,#0a0d0bd9,#0a0d0bc7 40%,#0a0d0bd9
  body .det .intro .tr h2.ih{color:var(--gold2)!important}
  .pnav{margin-top:40px;gap:0 24px;border-block:1px solid var(--line)}
  .pnav .pn{padding:18px 0;background:none!important}
+ .pnav .pn>span{display:flex;flex-wrap:wrap;gap:0 10px;overflow:visible;white-space:normal;font-size:15px;line-height:1.6;color:var(--mute)}
+ .pnav .pn:last-child>span{justify-content:flex-end}
+ .pnav .seg i{display:none}
+ .pnav .seg:nth-child(2){order:-1;flex:1 0 100%;font:400 18px/1.5 var(--serif);letter-spacing:.03em;color:var(--ink)}
 }
+.calc label:has(#ln_plan){grid-column:1/-1}
+@media(min-width:1240px){.calc label:has(#ln_plan){grid-column:span 2}}
+@media(max-width:360px){.calc :is(#un_l,#ln_plan){font-size:15px}}
+.calc select{text-overflow:ellipsis}
+@media(min-width:761px) and (max-width:1239px){#all .rel h2{font-size:21px!important;letter-spacing:.02em!important}}
 /* ============ 分享選單（share.js）============ */
 .shd{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
 .shm[hidden],.shi[hidden],.shd [hidden]{display:none!important}

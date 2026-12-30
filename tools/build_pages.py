@@ -261,6 +261,18 @@ def rest_layout(l):
 PG, AG, LI, LD, LDP = ' class="pg"', ' class="ag"', ' class="li"', ' class="ld"', ' class="ld pl"'
 
 
+# 專簽：物件名稱旁邊加一個「專」，和 index.html 的 exN 相同
+EX = '<b class="zhuan" title="專任委託" aria-label="專任委託">專</b>'
+
+
+def exn(h, l):
+    if not l.get('excl'):
+        return h
+    p = h.split('</span>')
+    p[1 if len(p) > 2 else 0] += EX
+    return '</span>'.join(p)
+
+
 def card(l, n):
     cv = (l['photos'] or [None])[0]
     facts = [LP(l) and '地坪 ' + nf(LP(l)) + ' 坪', l['zoning']] if LAND(l) else [rest_layout(l), l['ping'] and nf(l['ping']) + ' 坪', l['floorLabel'], l['age'] is not None and '屋齡 ' + nf(l['age']) + ' 年', l['parking']]
@@ -271,7 +283,7 @@ def card(l, n):
     pk = f' data-k="{pkt(l)}"' if pkt(l) else ''
     num = lambda k, v: f' data-{k}="{v:g}"' if v is not None else ''
     return (f'<article class="card"{num("p", l["price"])}{num("r", l["rooms"])}{pk}><a class="cardlink" href="{url(l)}" aria-label="{esc(disp(l))}，看詳情"></a>{ph}<div class="band"><div class="dist">{esc(" · ".join(x for x in [place(l), l["type"]] if x))}</div>'
-            f'<div class="nm">{seg(disp(l))}</div><div class="price">{price_html(l)}{pchg(l)}</div></div><div class="body">{body}</div><div class="cardact"><span class="go">看詳情 →</span></div></article>')
+            f'<div class="nm">{exn(seg(disp(l)), l)}</div><div class="price">{price_html(l)}{pchg(l)}</div></div><div class="body">{body}</div><div class="cardact"><span class="go">看詳情 →</span></div></article>')
 
 
 FOOT = re.search(r"\$\('foot'\)\.innerHTML=`([\s\S]*?)`;", idx).group(1)
@@ -405,7 +417,7 @@ def detail(l, order):
                + ('<div class="galnav"><button class="btn" type="button" id="gp" aria-label="上一張">←</button><button class="btn" type="button" id="gn" aria-label="下一張">→</button></div>' if len(ph) > 1 else '') + '</div>')
     kick = ' · '.join(x for x in [place(l), l['community'] if l['community'] and l['community'] not in t else '', l['type']] if x)
     loan = f'./?p={nf(l["price"], 2).replace(",", "")}#tools' if l['price'] is not None else './#tools'
-    body = f'''<a class="back" href="{AREAP.get(place(l), "house/")}">← {place(l).replace("台中市", "") if place(l) in AREAP else ""}全部{"" if place(l) in AREAP else "在售"}物件</a>{gal}<div class="det"><div><div class="head"><div class="kick">{esc(kick)}</div><h1>{seg(t)}</h1><div class="price">{price_html(l)}</div>{pchg(l, True)}</div>
+    body = f'''<a class="back" href="{AREAP.get(place(l), "house/")}">← {place(l).replace("台中市", "") if place(l) in AREAP else ""}全部{"" if place(l) in AREAP else "在售"}物件</a>{gal}<div class="det"><div><div class="head"><div class="kick">{esc(kick)}</div><h1>{seg(t)}</h1><div class="price">{price_html(l)}{EX if l.get("excl") else ""}</div>{pchg(l, True)}</div>
  <div class="specs">{specs(l)}</div>{mid}<p class="note">{esc(NOTE)}</p></div>
  <div class="side"><div class="box ask"><h3>想看這間？</h3><p>名稱和連結會自動複製好，到 LINE 貼上就能問。</p><div class="askbtn"><button class="btn pri" type="button" {ask}>用 LINE 問這間</button><a class="btn" href="tel:0970819815">撥電話</a></div></div>
  <div class="box two"><a class="tl" href="{loan}">算這間每月要繳多少</a>{shr}</div></div></div>
@@ -670,7 +682,7 @@ def main():
         x = pl.get(l['id'].replace('-', ''), {})
         l['parking'] = l['parking'] and l['parking'].replace('室內車庫平面車位', '室內車庫')   # 透天一樓自家車庫，不必再寫平面車位
         l['road'], l['area'] = x.get('road') or '', x.get('trade_area') or ''
-        l['window_dir'], l['door_dir'], l['was'] = x.get('window_dir'), x.get('door_dir'), x.get('was_price')
+        l['window_dir'], l['door_dir'], l['was'], l['excl'] = x.get('window_dir'), x.get('door_dir'), x.get('was_price'), x.get('exclusive')
     ls.sort(key=lambda l: l['id'])
     ls.sort(key=lambda l: l['updated_at'] or '', reverse=True)
     ls.sort(key=lambda l: (not INAREA(l), not l['featured'], not l['photos']))

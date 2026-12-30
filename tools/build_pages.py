@@ -391,7 +391,7 @@ def detail(l, order):
     if place(l) in AREAP:   # 上一間／下一間：同一個行政區，和清單同順序
         order = [x for _, g in parts(place(l), [x for x in order if place(x) == place(l)]) for x in g]
     k = order.index(l)
-    pn = lambda x, s: f'<a class="pn" href="{url(x)}"><small>{s}</small><span>{esc(disp(x))}</span></a>' if x else '<span></span>'
+    pn = lambda x, s: f'<a class="pn" href="{url(x)}"><small>{s}</small><span>{seg(disp(x))}</span></a>' if x else '<span></span>'
     others = [x for x in order if x is not l]
     same = [x for x in others if DD(x['district']) and x['district'] == l['district']]
     near = [x for x in others if x not in same and l['price'] and x['price'] and abs(x['price'] - l['price']) / l['price'] < .3 and INAREA(x)]
@@ -454,7 +454,7 @@ for _g, _f in (('台中市太平區', 'tour.json'), ('台中市北屯區', 'tour
         _t = json.loads((ROOT / 'tools' / _f).read_text(encoding='utf-8'))
         if all((ROOT / _t['dir'] / f).exists() for f in ('ov.webp', 'ovm.webp', 'tour.json')):
             TOURS[_g] = _t
-TOURV = '11'
+TOURV = '12'
 TOURUI = '點一個從空中符合條件的這回到看物件清單以下沒標在圖上不是發光的路段確切位置筆這個方向其他生活圈面向東南西北土地透天別墅正在打開沒有打開請檢查網路回到全圖再試一次目前沒有在售物件間商圈太平北屯進去環繞看切換按住拖曳看看四周放大縮小面向北東南西，。0123456789'
 
 
@@ -518,7 +518,7 @@ def tourhead(p, T):
             .replace('</body>', f'<script src="pano/tour.js?v={TOURV}"></script>\n</body>', 1))
 
 
-FDV = '3'   # house/find.css、find.js 改了就加一
+FDV = '4'   # house/find.css、find.js 改了就加一
 PRS = (800, 1000, 1200, 1500, 2000, 3000, 5000)
 
 

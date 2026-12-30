@@ -506,7 +506,7 @@ def tourhead(p, T):
             .replace('</body>', f'<script src="pano/tour.js?v={TOURV}"></script>\n</body>', 1))
 
 
-FDV = '2'   # house/find.css、find.js 改了就加一
+FDV = '3'   # house/find.css、find.js 改了就加一
 PRS = (800, 1000, 1200, 1500, 2000, 3000, 5000)
 
 
@@ -525,7 +525,7 @@ def find(g, ls, others):
 
     def cd(l):
         z = zone(l) if tp else None
-        return card(l, 0).replace('<article class="card"', f'<article class="card" data-t="{esc(l["type"] or "")}" data-u="{new[l["id"]]}" data-o="{rec[l["id"]]}"' + (f' data-d="{esc(dn(l))}"' if al else '') + (f' data-z="{z}"' if z is not None else ''), 1)
+        return card(l, 0).replace('<article class="card"', f'<article class="card" data-t="{esc(l["type"] or "")}" data-u="{new[l["id"]]}" data-o="{rec[l["id"]]}"' + (f' data-y="{l["age"]:g}"' if l['age'] is not None and not LAND(l) else '') + (f' data-d="{esc(dn(l))}"' if al else '') + (f' data-z="{z}"' if z is not None else ''), 1)
     for k, (z, x) in enumerate(zs):
         one = isinstance(z, int)
         h = NM[z] + '生活圈' if one else '、'.join(dict.fromkeys(NM[zone(l)] for l in x)) + '生活圈' if z == 'one' else z or (d + ('其他地段' if len(zs) > 1 else '在售物件'))
@@ -551,14 +551,18 @@ def find(g, ls, others):
     opt = lambda t: '<option value="">不限</option>' + ''.join(f'<option value="{v}">{v:,} 萬{t}</option>' for v in PRS)
     ch = lambda k, xs: '<div class="fd-op">' + ''.join(f'<button type="button" data-k="{k}" data-v="{esc(str(v))}" aria-pressed="{"false" if v else "true"}">{esc(t)}</button>' for v, t in xs) + '</div>'
     srt = '<option value="zone">依行政區</option><option value="rec">推薦</option>' if al else f'<option value="zone">{"依生活圈" if tp else "推薦" if solo else "依商圈"}</option>'
+    ages = ''.join(f'<option value="{v}">{t}</option>' for v, t in (('0-10', '10 年以內'), ('11-20', '11–20 年'), ('21-30', '21–30 年'), ('31-40', '31–40 年'), ('41-', '41 年以上')))   # 屋齡：每十年一級
     see = f'<button class="btn pri fd-see" type="button">看 {len(ls)} 間</button>'
     bar = (f'<form class="fd-bar" id="fdb" role="search" aria-label="篩選和排序" data-z="{esc(json.dumps(NM, ensure_ascii=False))}"><div class="fd-row">'
-           + ''.join(f'<button type="button" aria-expanded="false" aria-controls="fp{i}"><span>{t}</span></button>' for i, t in enumerate(['行政區'] * al + ['價格', '房數', '更多']))
+           + ''.join(f'<button type="button" aria-expanded="false" aria-controls="fp{i}"><span>{t}</span></button>' for i, t in enumerate(['行政區'] * al + ['價格', '房數', '屋齡', '更多']))
            + f'<label class="fd-so"><i style="font-style:normal">排序</i><select id="fso">{srt}<option value="new">最近更新</option><option value="lo">總價低到高</option><option value="hi">總價高到低</option></select></label></div>'
            + (f'<div class="fd-pan" id="fp0" hidden><fieldset class="fd-ds"><legend>行政區</legend>{ch("dist", [("", "不限")] + [(dn(x[0]), dn(x[0])) for _, x in zs])}</fieldset></div>' if al else '')
            + f'<div class="fd-pan" id="fp{al + 0}" hidden><div class="fd-two"><label>最低價格<select id="fmin">{opt("以上")}</select></label><label>最高價格<select id="fmax">{opt("以內")}</select></label></div>{see}</div>'
            f'<div class="fd-pan" id="fp{al + 1}" hidden><fieldset><legend>房數</legend>{ch("room", [("", "不限")] + [(n, f"{n} 房以上") for n in (2, 3, 4, 5)])}</fieldset></div>'
-           f'<div class="fd-pan" id="fp{al + 2}" hidden><fieldset><legend>類型</legend>{ch("type", [("", "不限")] + [(t, t) for _, t, _ in types])}</fieldset><fieldset><legend>車位</legend>{ch("park", (("", "不限"), ("any", "有車位"), ("flat", "平面車位"), ("mech", "機械車位"), ("no", "無車位")))}</fieldset>{see}</div></form>'
+           f'<div class="fd-pan" id="fp{al + 2}" hidden><label>屋齡<select id="fage"><option value="">不限</option>{ages}<option value="x">自己輸入</option></select></label>'
+           '<fieldset class="fd-yr"><legend>或填幾年到幾年</legend><div><input id="fylo" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="0" aria-label="屋齡最少幾年"><span>到</span><input id="fyhi" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="不限" aria-label="屋齡最多幾年"><span>年</span></div></fieldset>'
+           f'{see}</div>'
+           f'<div class="fd-pan" id="fp{al + 3}" hidden><fieldset><legend>類型</legend>{ch("type", [("", "不限")] + [(t, t) for _, t, _ in types])}</fieldset><fieldset><legend>車位</legend>{ch("park", (("", "不限"), ("any", "有車位"), ("flat", "平面車位"), ("mech", "機械車位"), ("no", "無車位")))}</fieldset>{see}</div></form>'
            '<noscript><style>.fd-bar{display:none!important}</style></noscript>')
     body = (f'<div class="fd{" fd-all" if al else ""}"><nav class="dnav fd-ar" aria-label="選行政區"><a href="house/"' + (' aria-current="page"' if al else '') + '>全部</a>' + ''.join(f'<a href="{p}"{" aria-current=page" if o == g else ""}>{esc(re.sub("台中市|區$", "", o) if len(o) > 5 else o.replace("台中市", ""))}</a>' for o, p in others) + '</nav>'
             f'<div class="fd-hd"><h1 class="allh">{"全部在售物件" if al else f"台中{esc(d)}買房"}</h1><p>{len(ls)} 間在售</p></div>' + tour(g, ls, True)

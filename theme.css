@@ -1234,3 +1234,11 @@ main,#hero{transition:opacity .25s}.bk-w main,.bk-w #hero{opacity:0;transition:n
 /* 頁尾只留店名、電話和法定資訊；其他入口都在頁面上方 */
 @media(min-width:761px){.fx{grid-template-columns:minmax(0,1fr) auto}.fx-ct{text-align:right}}
 .calc .ex a{display:inline-flex;align-items:center;min-height:44px;margin-left:1em;color:var(--gold2);text-underline-offset:4px}
+
+/* 專簽：名稱旁邊一塊小木牌「專」，右側亮一道光縫；照片外緣也亮一道，不蓋到照片 */
+.zhuan{display:inline-block;box-sizing:border-box;position:relative;width:27px;height:27px;margin-left:12px;padding:0 1px 0 0;vertical-align:.02em;font:400 16px/27px var(--serif)!important;letter-spacing:0!important;text-align:center;color:#f6e6c4!important;background:radial-gradient(110% 120% at 100% 50%,#b9803fa6,#b9803f00),#0b0e0c}
+.zhuan::before{content:"";position:absolute;top:-3px;bottom:-3px;right:0;width:2px;background:linear-gradient(180deg,#fff1cf,#f0c987 60%,#f0c98766);box-shadow:0 0 8px 1px #e9b96a80}
+.card:has(.zhuan) .ph,.slide:has(.zhuan) .ph{box-shadow:2px 0 0 #f0c987,7px 0 16px -5px #e9b96ab3}
+.det .head .price .zhuan{width:32px;height:32px;margin-left:18px;font-size:19px!important;line-height:32px!important;vertical-align:.3em}
+@media (hover:hover){.zhuan{transition:background-color .6s}.card:hover .zhuan,.slide.on:hover .zhuan{background-color:#5b3f1f}}
+@media (max-width:760px){.zhuan{width:25px;height:25px;margin-left:9px;font-size:15px!important;line-height:25px!important}}

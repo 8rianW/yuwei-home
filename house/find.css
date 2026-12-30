@@ -110,3 +110,11 @@
 .fd-yr input{width:4.4em;min-height:48px;padding:8px 0;border:0;border-bottom:1px solid #ffffff38;border-radius:0;background:none;color:var(--ink);font:400 17px var(--sans);text-align:center}
 .fd-yr input::placeholder{color:#a3a89c}.fd-yr input:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 @media(max-width:760px){.fd-row button:nth-last-of-type(2){flex-shrink:0!important}.fd-row:has(.fd-set~.fd-set~.fd-set) .fd-set::after{display:none}}
+/* 手機篩選列：字一律完整；選很多條件放不下時可以左右滑 */
+@media(max-width:760px){
+ .fd .fd-row,.fd-row{overflow-x:auto;scrollbar-width:none;margin-inline:-24px;padding-inline:24px;scroll-padding-inline:24px}.fd-row::-webkit-scrollbar{display:none}
+ .fd-bar .fd-row button:nth-child(n){flex:none!important}.fd-row button span{flex:none;overflow:visible}
+ .fd-all .fd-row,.fd-row:has(.fd-set){gap:0 9px}.fd-all .fd-row button,.fd-row:has(.fd-set) button{gap:6px;letter-spacing:0}
+}
+@media(max-width:360px){.fd-pan .fd-two{gap:20px}.fd-pan .fd-two select{padding-right:18px;font-size:16px}#all .fd-hd{gap:8px}#all .fd-hd .allh{font-size:25px!important;letter-spacing:.02em}.fd-all .fd-row button{gap:5px;font-size:14.5px!important}.fd-all .fd-row,.fd-row:has(.fd-set){gap:0 7px}}
+@media(min-width:761px) and (max-width:1000px){.fd-row{gap:0 24px}.fd-so select{padding-right:22px}}

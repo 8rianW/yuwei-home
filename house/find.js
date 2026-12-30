@@ -4,7 +4,7 @@
   var $ = function(i){ return document.getElementById(i); }, $$ = function(q, r){ return [].slice.call((r || document).querySelectorAll(q)); };
   var F = $('fdb'); if (!F) return;
   var N = $('fmin'), P = $('fmax'), S = $('fso'), L = $('fdl'), flat = $('flt'), Z = JSON.parse(F.dataset.z), ALL = $$('.card', L), SEC = $$('.rel', L).filter(function(s){ return s !== flat; });
-  var bt = $$('.fd-row button', F), pn = $$('.fd-pan', F), ph = matchMedia('(max-width:760px)'), KEEP = 4, open = {}, V = { room:'', type:'', park:'', dist:'' }, A = bt.length - 3;   // A：全部物件多一個「行政區」
+  var bt = $$('.fd-row button', F), pn = $$('.fd-pan', F), ph = matchMedia('(max-width:760px)'), KEEP = 4, open = {}, V = { room:'', type:'', park:'', dist:'' }, A = bt.length - 4, Y = $('fage'), YL = $('fylo'), YH = $('fyhi');   // A：全部物件多一個「行政區」
   try { open = JSON.parse(sessionStorage.getItem('fdopen') || '{}'); } catch (e) {}
   ALL.forEach(function(c, i){ c.home = c.parentNode; c.no = +c.dataset.o; });
   var DEF = S.value, PATH = location.pathname, one = SEC.length < 2, STEP = ph.matches ? 12 : 24;   // 一整列時分批看
@@ -17,7 +17,12 @@
   if (has(N, u.get('min'))) N.value = u.get('min'); if (has(P, u.get('max'))) P.value = u.get('max'); if (+N.value && +P.value && +N.value >= +P.value) N.value = '';
   if (has(S, u.get('sort'))) S.value = u.get('sort');
   ['room', 'type', 'park', 'dist'].forEach(function(k){ var v = u.get(k) || ''; if ($$('[data-k="' + k + '"]', F).some(function(b){ return b.dataset.v === v; })) V[k] = v; });
-  function qs(all){ var q = []; if (all && V.dist) q.push('dist=' + encodeURIComponent(V.dist)); if (N.value) q.push('min=' + N.value); if (P.value) q.push('max=' + P.value); if (V.room) q.push('room=' + V.room); if (V.park) q.push('park=' + V.park);
+  // 屋齡：選一個級距，或自己輸入幾年到幾年（網址寫成 age=11-20）
+  var num = function(e){ return /^\d{1,2}$/.test(e.value) ? +e.value : ''; }, age = function(){ return YL.value === '' && YH.value === '' ? '' : num(YL) + '-' + num(YH); };
+  function setAge(v){ var m = /^(\d{0,2})-(\d{0,2})$/.exec(v || ''); if (!m || v === '-') m = ['', '', '']; YL.value = m[1]; YH.value = m[2]; pickAge(); }
+  function pickAge(){ var a = age().replace(/^-/, '0-'); Y.value = !a ? '' : has(Y, a) ? a : 'x'; }
+  setAge(u.get('age'));
+  function qs(all){ var q = []; if (all && V.dist) q.push('dist=' + encodeURIComponent(V.dist)); if (N.value) q.push('min=' + N.value); if (P.value) q.push('max=' + P.value); if (V.room) q.push('room=' + V.room); if (V.park) q.push('park=' + V.park); if (age()) q.push('age=' + age());
     if (V.type) q.push('type=' + encodeURIComponent(V.type)); if (all ? S.value !== DEF : /new|lo|hi/.test(S.value)) q.push('sort=' + S.value); return q.length ? '?' + q.join('&') : ''; }
 
   function more(s, x, n, step){   // 只露出前 n 間，其他按了再看
@@ -28,9 +33,10 @@
   }
   var keep = function(){ try { sessionStorage.setItem('fdopen', JSON.stringify(open)); } catch (e) {} };
   function draw(){
-    var m = +N.value, p = +P.value, r = +V.room, k = V.park, on = !!(m || p || r || k || V.type || V.dist), zone = S.value === 'zone', n = Z.map(function(){ return 0; }), ids = {}, hit = [];
+    var m = +N.value, p = +P.value, r = +V.room, k = V.park, y0 = num(YL), y1 = num(YH), yx = y0 !== '' && y1 !== '' && y0 > y1 ? y0 : null, y = !!age(), on = !!(m || p || r || k || y || V.type || V.dist), zone = S.value === 'zone', n = Z.map(function(){ return 0; }), ids = {}, hit = [];
+    if (yx !== null) { y0 = y1; y1 = yx; }
     [].forEach.call(N.options, function(o){ o.disabled = !!(p && +o.value >= p); }); [].forEach.call(P.options, function(o){ o.disabled = !!(m && o.value && +o.value <= m); });
-    ALL.forEach(function(c){ var d = c.dataset, ok = (!m || d.p && +d.p >= m) && (!p || d.p && +d.p <= p) && (!r || d.r && +d.r >= r) && (!k || d.k === k || k === 'any' && (d.k === 'flat' || d.k === 'mech')) && (!V.type || d.t === V.type) && (!V.dist || d.d === V.dist);
+    ALL.forEach(function(c){ var d = c.dataset, ok = (!m || d.p && +d.p >= m) && (!p || d.p && +d.p <= p) && (!r || d.r && +d.r >= r) && (!k || d.k === k || k === 'any' && (d.k === 'flat' || d.k === 'mech')) && (!y || d.y && Math.floor(d.y) >= +y0 && (y1 === '' || Math.floor(d.y) <= y1)) && (!V.type || d.t === V.type) && (!V.dist || d.d === V.dist);
       c.hidden = !(c.ok = ok); if (ok) { hit.push(c); ids[c.querySelector('a').getAttribute('href')] = 1; if (d.z) n[+d.z]++; } });
     // 依生活圈：放回各組。依價格、更新：全部排成一列，才比得出高低
     if (zone) ALL.forEach(function(c){ c.home.appendChild(c); });
@@ -43,7 +49,8 @@
       more(s, x, ph.matches && !one && !V.dist && x.length > KEEP + 2 && !open[PATH + s.id] ? KEEP : x.length);   // 手機：一組太多間時先看幾間
     });
     // 按鈕直接寫出選了什麼，不用打開也知道
-    var say = [m && p ? fmt(m) + '–' + fmt(p) + ' 萬' : p ? fmt(p) + ' 萬以內' : m ? fmt(m) + ' 萬以上' : '價格', r ? r + ' 房以上' : '房數', V.type || k ? [V.type, k && $$('[data-k=park]', F).filter(function(b){ return b.dataset.v === k; })[0].textContent].filter(Boolean).join('、') : '更多'], act = [m || p, r, V.type || k]; if (A) { if (ph.matches && r) say[1] = r + ' 房+'; say.unshift((ph.matches ? V.dist.replace(/^.{2}[縣市]/, '') : V.dist) || '行政區'); act.unshift(V.dist); }
+    var say = [m && p ? fmt(m) + '–' + fmt(p) + ' 萬' : p ? fmt(p) + ' 萬以內' : m ? fmt(m) + ' 萬以上' : '價格', r ? r + ' 房以上' : '房數', !y ? '屋齡' : y1 === '' ? y0 + ' 年以上' : +y0 ? y0 === y1 ? y0 + ' 年' : y0 + '–' + y1 + ' 年' : y1 + ' 年內', V.type || k ? [V.type, k && $$('[data-k=park]', F).filter(function(b){ return b.dataset.v === k; })[0].textContent].filter(Boolean).join('、') : '更多'], act = [m || p, r, y, V.type || k]; if (A) { if (ph.matches && r) say[1] = r + ' 房+'; say.unshift((ph.matches ? V.dist.replace(/^.{2}[縣市]/, '') : V.dist) || '行政區'); act.unshift(V.dist); }
+    if (ph.matches && act.filter(Boolean).length > 2) say = say.map(function(t){ return t.replace(/,/g, '').replace(/ /g, '').replace('房以上', '房+').replace('車位', ''); });   // 手機同時選很多：字縮短才放得下
     bt.forEach(function(b, i){ b.firstChild.textContent = say[i]; b.classList.toggle('fd-set', !!act[i]); });
     $$('[data-k]', F).forEach(function(b){ b.setAttribute('aria-pressed', V[b.dataset.k] === b.dataset.v); });
     $('fdn').textContent = (on ? '符合 ' : '') + hit.length + ' 間'; $('fdx').hidden = !on; $('fd0').hidden = !!hit.length;
@@ -65,7 +72,13 @@
   document.addEventListener('pointerdown', function(e){ if (!F.contains(e.target)) shut(); });
   F.addEventListener('keydown', function(e){ if (e.key !== 'Escape') return; var i = pn.findIndex(function(p){ return !p.hidden; }); if (i >= 0) { shut(); bt[i].focus(); } });
   N.onchange = P.onchange = S.onchange = save;
-  var clear = function(){ N.value = P.value = V.room = V.type = V.park = V.dist = ''; shut(); save(); var n = $('fdn'); n.tabIndex = -1; n.focus({ preventScroll:true }); };
+  Y.onchange = function(){ if (Y.value === 'x') return YL.focus(); setAge(Y.value); save(); };
+  [YL, YH].forEach(function(e){
+    e.oninput = function(){ var v = e.value.replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/\D/g, ''); if (v !== e.value) e.value = v; pickAge(); draw(); };
+    e.onchange = save;
+    e.addEventListener('focusout', function(v){ var a = num(YL), b = num(YH); if (v.relatedTarget === YL || v.relatedTarget === YH || a === '' || b === '' || a <= b) return; YL.value = b; YH.value = a; pickAge(); save(); });   // 大小打反：兩格都離開後才對調
+  });
+  var clear = function(){ setAge(''); N.value = P.value = V.room = V.type = V.park = V.dist = ''; shut(); save(); var n = $('fdn'); n.tabIndex = -1; n.focus({ preventScroll:true }); };
   $('fdx').onclick = $('fd1').onclick = clear;
   // 從鳥瞰圖回到清單，直接看那個生活圈的物件
   TW.list = function(i){ if (S.value !== 'zone') { S.value = 'zone'; save(); } var s = SEC.filter(function(s){ return !s.hidden && $$('.card', s).some(function(c){ return +c.dataset.z === i && !c.hidden; }); })[0]; if (!s) return; var h = s.querySelector('h2'); s.scrollIntoView({ behavior:'smooth', block:'start' }); h.tabIndex = -1; h.focus({ preventScroll:true }); };

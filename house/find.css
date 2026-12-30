@@ -105,3 +105,8 @@
 @media(min-width:761px) and (max-width:900px){
  .fd-un:has(.rel:not([hidden])),#all .fd-l :is(#flt,.solo) .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* 屋齡：下拉選單，或自己輸入 */
+.fd-yr div{display:flex;align-items:center;gap:14px;color:var(--mute);font-size:17px}
+.fd-yr input{width:4.4em;min-height:48px;padding:8px 0;border:0;border-bottom:1px solid #ffffff38;border-radius:0;background:none;color:var(--ink);font:400 17px var(--sans);text-align:center}
+.fd-yr input::placeholder{color:#a3a89c}.fd-yr input:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@media(max-width:760px){.fd-row button:nth-last-of-type(2){flex-shrink:0!important}.fd-row:has(.fd-set~.fd-set~.fd-set) .fd-set::after{display:none}}

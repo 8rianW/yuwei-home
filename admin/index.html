@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fHTC4bxc11csZZVImZhyVKgYNRp+LVbYYdzdpJzT9y4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vpp8mlmbJzl2+UeINkDC9vys1CLBYUwCC38wot4ziKo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://anpmgrnbrrjxvvizpnon.supabase.co; connect-src 'self' https://anpmgrnbrrjxvvizpnon.supabase.co wss://anpmgrnbrrjxvvizpnon.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜昱韋嚴選好宅</title>
@@ -543,9 +543,14 @@ label[hidden]{display:none!important}
 @media(max-width:960px){.ed{grid-template-columns:minmax(0,1fr)}.edp{position:static;max-height:none}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:92vw}
 .toast.on{opacity:1}
+/* 後台有新版的提醒；開著編輯視窗時會移到視窗裡面 */
+.newv{position:sticky;top:0;z-index:45;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;padding:10px 20px;background:var(--sand);color:var(--ink);border-bottom:1px solid var(--line);font-size:15px}
+.newv[hidden]{display:none}
+#dlg .newv{position:static;justify-content:space-between}
 </style>
 <dialog id="dlg"><div class="dh"><h2 id="dT"></h2><button type="button" id="dX" aria-label="關閉">✕</button></div><div class="db" id="dB"></div><div class="dfoot" id="dF"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
+<div class="newv" id="newv" role="status" hidden><span id="nvT">後台有新版</span><button type="button" class="btn sm pri" id="nvGo">換成新版</button></div>
 </div>
 
 <script src="../vendor/supabase-2.45.4.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o"></script>
@@ -1388,6 +1393,19 @@ const isDirty=()=>!!($('ef')&&edit&&edit.snap!=null&&JSON.stringify(readForm(edi
 function tryClose(){if(isDirty()&&!confirm('這筆有修改還沒存檔，確定要關閉嗎？\n\n按「取消」可以回去存檔。'))return;$('dlg').close()}
 $('dlg').addEventListener('cancel',e=>{if(isDirty()){e.preventDefault();tryClose()}});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&$('dlg').open&&$('e_save')){e.preventDefault();$('e_save').click()}});
+// 後台有新版時提醒：每次改版，最上面安全設定裡的程式碼指紋都會變，讀線上版本開頭 2KB 來比對
+{const pick=t=>(String(t).match(/'(sha256-[^']+)'/)||[])[1]||'';
+ const mine=pick(document.querySelector('meta[http-equiv="Content-Security-Policy"]')?.content),born=Date.parse(document.lastModified)||0,url=location.pathname;let last=0,found=false;
+ const typed=()=>$('dlg').open&&($('ef')?isDirty():[...$('dB').querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),textarea')].some(e=>e.value!==e.defaultValue));
+ const place=()=>{if(!found)return;const n=$('newv'),d=$('dlg');n.hidden=false;if(d.open){if(n.parentNode!==d)d.insertBefore(n,$('dB'))}else if(n.parentNode!==document.body)document.body.prepend(n);else if(document.body.firstElementChild!==n)document.body.prepend(n)};
+ async function check(force){if(found||!mine||document.hidden||(!force&&Date.now()-last<6e4))return;last=Date.now();
+  try{const r=await fetch(url+'?v='+last,{cache:'no-store',headers:{Range:'bytes=0-2047'}});if(!r.ok)return;const now=pick(await r.text()),at=Date.parse(r.headers.get('last-modified')||'')||0;
+   if(now&&now!==mine&&at>born){found=true;place()}}catch{}}
+ $('nvGo').onclick=async()=>{if(typed()&&!confirm('這筆有修改還沒存檔，換成新版後會不見。\n\n按「取消」可以先回去存檔。'))return;
+  const b=$('nvGo');b.disabled=true;b.textContent='更新中…';try{await fetch(url,{cache:'reload'})}catch{}location.reload()};
+ new MutationObserver(place).observe($('dlg'),{attributes:true,attributeFilter:['open']});
+ document.addEventListener('visibilitychange',()=>check());addEventListener('focus',()=>check());addEventListener('pageshow',()=>check());$('reload').addEventListener('click',()=>check(true));
+ setInterval(()=>check(),3e5);setTimeout(()=>check(true),1500)}
 function renderPhotos(){setTimeout(()=>window.__pv&&$('edp')&&window.__pv(),0);const p=edit.photos;$('ph').innerHTML=p.length?(p.length>1?'<p class="phhint">按住照片拖曳可以調整順序，放開就會儲存；第一張是封面。</p>':'')+p.map((x,i)=>`<figure draggable="true" data-i="${i}"><span class="pno">${i+1}</span><img src="${esc(photoUrl(x))}" alt="照片 ${i+1}" loading="lazy" draggable="false"><figcaption>${i?`<button type="button" data-pcover="${i}">設為封面</button>`:'<span class="chip acc">封面</span>'}<button type="button" data-pdel="${i}">刪除</button></figcaption></figure>`).join(''):'<p class="small">還沒有照片。可以直接把照片拖到下面的框裡；新物件會自動先存檔。</p>';phDrag()}
 // 照片拖曳排序：放開後立即儲存
 function phDrag(){const ph=$('ph');let from=null;
